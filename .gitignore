@@ -1,0 +1,25 @@
+﻿# Esclude cartelle di build
+bin/
+obj/
+
+# File di layout di Code::Blocks
+*.depend
+*.layout
+*.workspace
+*.cbp.*
+*.autosave
+
+# File temporanei del sistema
+*~
+*.bak
+*.swp
+.DS_Store
+Thumbs.db
+
+# File eseguibili (per sicurezza)
+*.exe
+*.o
+*.out
+*.a
+*.so
+*.dll
