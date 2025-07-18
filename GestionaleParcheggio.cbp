@@ -31,9 +31,33 @@
 		<Compiler>
 			<Add option="-Wall" />
 		</Compiler>
+		<Unit filename="IOfun.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="IOfun.h" />
+		<Unit filename="README.md">
+			<Option target="&lt;{~None~}&gt;" />
+		</Unit>
+		<Unit filename="StrutturaDati.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="StrutturaDati.h" />
 		<Unit filename="main.c">
 			<Option compilerVar="CC" />
 		</Unit>
+		<Unit filename="managementVeicoli.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="managementVeicoli.h" />
+		<Unit filename="parcheggio.csv" />
+		<Unit filename="testing.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="testing.h" />
+		<Unit filename="utils.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="utils.h" />
 		<Extensions>
 			<lib_finder disable_auto="1" />
 		</Extensions>

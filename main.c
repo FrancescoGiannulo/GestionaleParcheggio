@@ -1,8 +1,10 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include "StrutturaDati.h"
+
 
 int main()
 {
-    printf("Hello world!\n");
-    return 0;
+   costruisciAlberoCSV("parcheggio.csv");
+
 }
