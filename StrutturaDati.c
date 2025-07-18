@@ -7,7 +7,7 @@
 #include "utils.h"
 
 
-Nodo* costruisciAlberoDaCSV(const char* nomeFileCSV) {
+Nodo* costruisciAlberoCSV(const char* nomeFileCSV) {
     if (nomeFileCSV == NULL) {
         fprintf(stderr, "Errore: nome del file CSV nullo.\n");
         return NULL;

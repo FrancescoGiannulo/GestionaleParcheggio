@@ -5,7 +5,7 @@
 #include "string.h"
 #include "ctype.h"
 
-static void copiaStringaDifensiva(char* dest, const char* src, size_t maxLen) {
+void copiaStringaDifensiva(char* dest, const char* src, size_t maxLen) {
     strncpy(dest, src, maxLen);
     dest[maxLen - 1] = '\0';
 }

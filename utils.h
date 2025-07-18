@@ -24,7 +24,7 @@
  *
  * @see strncpy, gestione sicura delle stringhe in C.
  */
-static void copiaStringaDifensiva(char* dest, const char* src, size_t maxLen);
+void copiaStringaDifensiva(char* dest, const char* src, size_t maxLen);
 
 /**
  * @brief Libera la memoria allocata da `leggiRigheCSV`.

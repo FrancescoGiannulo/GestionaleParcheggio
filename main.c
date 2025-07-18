@@ -5,6 +5,6 @@
 
 int main()
 {
-   costruisciAlberoCSV("parcheggio.csv");
-
+   Nodo *radice=costruisciAlberoCSV("parcheggio.csv");
+    printf("tutto ok");
 }

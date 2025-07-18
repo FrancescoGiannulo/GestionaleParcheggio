@@ -4,6 +4,9 @@
 #include "managementVeicoli.h"
 #include "ctype.h"
 #include "string.h"
+#include "utils.h"
+#include "IOfun.h"
+#include "StrutturaDati.h"
 
 
 Veicolo costruisciVeicoloDaRigaCSV(const char* rigaCSV, int* esito) {
