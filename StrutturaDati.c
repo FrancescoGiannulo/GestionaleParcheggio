@@ -1,9 +1,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "strutturaDati.h"
+#include "StrutturaDati.h"
 #include "managementVeicoli.h"
 #include "IOfun.h"
+#include "utils.h"
 
 
 Nodo* costruisciAlberoDaCSV(const char* nomeFileCSV) {
@@ -47,17 +48,17 @@ Nodo* inserisciNodo(Nodo* radice, Veicolo veicolo) {
             fprintf(stderr, "Errore di allocazione memoria in inserisciNodo.\n");
             return NULL;
         }
-        nuovo->veicolo = veicolo;
-        nuovo->sinistro = nuovo->destro = NULL;
+        nuovo->dato = veicolo;
+        nuovo->sinistra = nuovo->destra = NULL;
         return nuovo;
     }
 
-    int cmp = confrontaVeicoliPerTarga(&veicolo, &(radice->veicolo));
+    int cmp = confrontaVeicoliPerTarga(&veicolo, &(radice->dato));
 
     if (cmp < 0) {
-        radice->sinistro = inserisciNodo(radice->sinistro, veicolo);
+        radice->sinistro = inserisciNodo(radice->sinistra, veicolo);
     } else if (cmp > 0) {
-        radice->destro = inserisciNodo(radice->destro, veicolo);
+        radice->destro = inserisciNodo(radice->destra, veicolo);
     } else {
         fprintf(stderr, "Targa duplicata: (inserimento ignorato)\n");
     }
