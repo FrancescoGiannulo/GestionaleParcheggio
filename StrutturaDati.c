@@ -48,7 +48,7 @@ Nodo* inserisciNodo(Nodo* radice, Veicolo veicolo) {
             fprintf(stderr, "Errore di allocazione memoria in inserisciNodo.\n");
             return NULL;
         }
-        nuovo->dato = veicolo;
+        nuovo->dato = &veicolo;
         nuovo->sinistra = nuovo->destra = NULL;
         return nuovo;
     }
@@ -56,9 +56,9 @@ Nodo* inserisciNodo(Nodo* radice, Veicolo veicolo) {
     int cmp = confrontaVeicoliPerTarga(&veicolo, &(radice->dato));
 
     if (cmp < 0) {
-        radice->sinistro = inserisciNodo(radice->sinistra, veicolo);
+        radice->sinistra = inserisciNodo(radice->sinistra, veicolo);
     } else if (cmp > 0) {
-        radice->destro = inserisciNodo(radice->destra, veicolo);
+        radice->destra = inserisciNodo(radice->destra, veicolo);
     } else {
         fprintf(stderr, "Targa duplicata: (inserimento ignorato)\n");
     }
