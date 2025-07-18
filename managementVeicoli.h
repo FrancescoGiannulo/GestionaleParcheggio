@@ -1,6 +1,22 @@
 #ifndef MANAGEMENTVEICOLI_H_INCLUDED
 #define MANAGEMENTVEICOLI_H_INCLUDED
 
+/**
+ * @struct Veicolo
+ * @brief Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.
+ *
+ * Questa struttura contiene tutte le informazioni rilevanti relative a un veicolo che ha effettuato
+ * l’ingresso nel parcheggio. È utilizzata come nodo informativo nell’architettura ad albero binario (BST),
+ * dove la chiave primaria per il confronto tra nodi è la targa.
+ *
+ * I dati memorizzati sono sufficienti per tracciare posizione, tipo e orario d'ingresso del veicolo.
+ *
+ * - `targa` è l’identificatore univoco del veicolo, usato come chiave primaria nel BST.
+ * - `tipo` rappresenta la tipologia del veicolo (es. “Auto”, “Moto”, “Furgone”).
+ * - `oraIngresso` indica l’orario in cui il veicolo è entrato, nel formato "HH:MM".
+ * - `posto` è il numero del posto assegnato al veicolo all’interno del parcheggio.
+ * - `piano` rappresenta il piano su cui si trova il veicolo.
+ */
 typedef struct {
     char targa[8];          // es: "AB123CD" – chiave primaria
     char tipo[10];          // es: "Auto", "Moto", "Furgone"
@@ -9,7 +25,19 @@ typedef struct {
     int piano;
 } Veicolo;
 
-
+/**
+ * @struct RegistroUscita
+ * @brief Struttura dati che rappresenta le informazioni relative all’uscita di un veicolo dal parcheggio.
+ *
+ * Questa struttura contiene i dati necessari per registrare un'uscita avvenuta,
+ * utile per generare ricevute, statistiche, e per esportazioni in file CSV o simili.
+ * Ogni campo è rappresentato come una stringa o un valore numerico compatibile con la stampa e il confronto.
+ *
+ * - `targa` rappresenta la targa del veicolo, usata come identificatore univoco.
+ * - `oraIngresso` è una stringa nel formato HH:MM che indica l’orario di entrata.
+ * - `oraUscita` è una stringa nel formato HH:MM che indica l’orario di uscita.
+ * - `tariffa` rappresenta il costo totale calcolato in base alla permanenza e alla tariffa oraria.
+ */
 typedef struct {
     char targa[8];
     char oraIngresso[6];
@@ -66,5 +94,33 @@ Veicolo costruisciVeicoloDaRigaCSV(const char* rigaCSV, int* esito);
  * @return Un intero negativo se v1 < v2, positivo se v1 > v2, 0 se le targhe sono uguali.
  */
 int confrontaVeicoliPerTarga(const Veicolo* v1, const Veicolo* v2);
+
+/**
+ * @brief Acquisisce in modo difensivo un veicolo da tastiera, con validazioni inline.
+ *
+ * La funzione guida l'utente nell'inserimento dei campi e verifica:
+ * - Targa: esattamente 7 caratteri nel formato LLNNNLL
+ * - Tipo: solo "Auto", "Moto", "Furgone"
+ * - Ora: nel formato HH:MM con valori validi
+ * - Posto: una lettera seguita da numero tra 1 e 55 (max 4 caratteri)
+ * - Piano: intero tra 0 e 4
+ *
+ * @return Oggetto Veicolo costruito correttamente.
+ */
+ Veicolo acquisisciVeicoloDaTastiera(void);
+
+/**
+ * @brief Stampa i dati di un veicolo in formato leggibile.
+ *
+ * I dati stampati includono:
+ * - Targa
+ * - Tipo
+ * - Orario di ingresso
+ * - Posto assegnato
+ * - Piano
+ *
+ * @param v Oggetto di tipo Veicolo da stampare.
+ */
+ void stampaVeicolo(Veicolo *v);
 
 #endif // MANAGEMENTVEICOLI_H_INCLUDED

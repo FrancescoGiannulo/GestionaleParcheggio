@@ -65,3 +65,28 @@ Nodo* inserisciNodo(Nodo* radice, Veicolo veicolo) {
 
     return radice;
 }
+
+Nodo* ricercaVeicolo(Nodo* radice) {
+    char targa[8];
+    printf("Inserisci la targa da cercare: ");
+    scanf("%7s", targa);
+    while (getchar() != '\n');
+
+    Nodo* corrente = radice;
+
+    while (corrente != NULL) {
+        int cmp = confrontaVeicoliPerTarga(targa, corrente->dato);
+        if (cmp == 0) {
+            printf("Veicolo trovato:\n");
+            stampaVeicolo(corrente->dato);
+            return corrente;
+        } else if (cmp < 0) {
+            corrente = corrente->sinistra;
+        } else {
+            corrente = corrente->destra;
+        }
+    }
+
+    printf("Nessun veicolo trovato con la targa \"%s\".\n", targa);
+    return NULL;
+}

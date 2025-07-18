@@ -43,4 +43,14 @@ void copiaStringaDifensiva(char* dest, const char* src, size_t maxLen);
  */
 void liberaRigheCSV(char** righe, int numRighe);
 
+/**
+ * @brief Formattta una stringa in modo che ogni parola inizi con lettera maiuscola seguita da lettere minuscole.
+ *
+ * Scorre ogni carattere della stringa ricevuta, identificando l'inizio di una parola (se preceduta da uno spazio o carattere non alfabetico),
+ * e converte il primo carattere alfabetico in maiuscolo e i successivi in minuscolo.
+ * Ignora i caratteri non alfabetici ma li usa per delimitare le parole.
+ *
+ * @param str Puntatore alla stringa da formattare. Viene modificata direttamente.
+ */
+void formattaStringa(char *str);
 #endif // UTILS_H_INCLUDED

@@ -74,3 +74,114 @@ int confrontaVeicoliPerTarga(const Veicolo* v1, const Veicolo* v2) {
     if (!v1 || !v2) return 0; // fallback difensivo
     return strcmp(v1->targa, v2->targa);
 }
+
+
+Veicolo acquisisciVeicoloDaTastiera(void) {
+    Veicolo v;
+    char buffer[32];
+
+    // TARGA: LLNNNLL
+    int valida = 0;
+    do {
+        printf("Inserisci la targa (formato LLNNNLL, es. AB123CD): ");
+        scanf("%7s", buffer);
+        while (getchar() != '\n');
+
+        if (strlen(buffer) == 7 &&
+            isalpha(buffer[0]) && isalpha(buffer[1]) &&
+            isdigit(buffer[2]) && isdigit(buffer[3]) && isdigit(buffer[4]) &&
+            isalpha(buffer[5]) && isalpha(buffer[6])) {
+            valida = 1;
+        } else {
+            printf("Formato targa non valido. Riprova.\n");
+        }
+    } while (!valida);
+    strcpy(v.targa, buffer);
+
+    // TIPO: Auto, Moto, Furgone
+    valida = 0;
+    do {
+        printf("Inserisci il tipo di veicolo (Auto, Moto, Furgone): ");
+        scanf("%9s", buffer);
+        while (getchar() != '\n');
+        formattaStringa(buffer);
+        if (strcmp(buffer, "Auto") == 0 || strcmp(buffer, "Moto") == 0 || strcmp(buffer, "Furgone") == 0) {
+            valida = 1;
+        } else {
+            printf("Tipo non valido. Ammessi: Auto, Moto, Furgone.\n");
+        }
+    } while (!valida);
+    strcpy(v.tipo, buffer);
+
+    // ORA INGRESSO: HH:MM
+    valida = 0;
+    do {
+        printf("Inserisci l'orario di ingresso (formato HH:MM): ");
+        scanf("%5s", buffer);
+        while (getchar() != '\n');
+
+        if (strlen(buffer) == 5 && buffer[2] == ':') {
+            char hh[3], mm[3];
+            strncpy(hh, buffer, 2); hh[2] = '\0';
+            strncpy(mm, buffer + 3, 2); mm[2] = '\0';
+
+            int h = atoi(hh);
+            int m = atoi(mm);
+
+            if (h >= 0 && h <= 23 && m >= 0 && m <= 59) {
+                valida = 1;
+            } else {
+                printf("Valori ora non validi. Ore 0–23, minuti 0–59.\n");
+            }
+        } else {
+            printf("Formato ora non corretto. Riprova.\n");
+        }
+    } while (!valida);
+    strcpy(v.oraIngresso, buffer);
+
+    // POSTO: es. A12 (lettera + 1-55)
+    valida = 0;
+    do {
+        printf("Inserisci il numero del posto (es. A12): ");
+        scanf("%4s", buffer);
+        while (getchar() != '\n');
+
+        if (strlen(buffer) >= 2 && strlen(buffer) <= 4 && isalpha(buffer[0])) {
+            int numero = atoi(buffer + 1);
+            if (numero >= 1 && numero <= 55) {
+                valida = 1;
+            } else {
+                printf("Numero posto fuori intervallo (1–55).\n");
+            }
+        } else {
+            printf("Formato posto non valido. Usa formato come A12.\n");
+        }
+    } while (!valida);
+    strcpy(v.posto, buffer);
+
+    // PIANO: 0–4
+    valida = 0;
+    do {
+        printf("Inserisci il piano (intero da 0 a 4): ");
+        if (scanf("%d", &v.piano) != 1) {
+            while (getchar() != '\n');
+            printf("Input non valido. Inserisci un numero intero.\n");
+        } else if (v.piano < 0 || v.piano > 4) {
+            printf("Valore piano fuori intervallo (0–4).\n");
+        } else {
+            valida = 1;
+        }
+    } while (!valida);
+    while (getchar() != '\n');
+
+    return v;
+}
+
+void stampaVeicolo(Veicolo *v) {
+    printf("Targa:           %s\n", v->targa);
+    printf("Tipo:            %s\n", v->tipo);
+    printf("Ora ingresso:    %s\n", v->oraIngresso);
+    printf("Posto assegnato: %s\n", v->posto);
+    printf("Piano:           %d\n", v->piano);
+}
+
