@@ -196,3 +196,24 @@ Nodo* eliminaVeicolo(Nodo* radice) {
     printf("Veicolo con targa \"%s\" eliminato correttamente.\n", targa);
     return radice;
 }
+
+void visitaInOrdine(Nodo* radice) {
+    if (radice == NULL) return;
+    visitaInOrdine(radice->sinistra);
+    stampaVeicolo(radice->dato);
+    visitaInOrdine(radice->destra);
+}
+
+void visitaPreOrdine(Nodo* radice) {
+    if (radice == NULL) return;
+    stampaVeicolo(radice->dato);
+    visitaPreOrdine(radice->sinistra);
+    visitaPreOrdine(radice->destra);
+}
+
+void visitaPostOrdine(Nodo* radice) {
+    if (radice == NULL) return;
+    visitaPostOrdine(radice->sinistra);
+    visitaPostOrdine(radice->destra);
+    stampaVeicolo(radice->dato);
+}

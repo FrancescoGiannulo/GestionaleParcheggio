@@ -126,5 +126,53 @@ Nodo *inserisciNodo(Nodo *radice, Veicolo veicolo);
  * @return Puntatore alla radice aggiornata dopo l’eliminazione.
  */
  Nodo* eliminaVeicolo(Nodo* radice);
+
+ /**
+ * @brief Esegue una visita in ordine (in-order) dell’albero binario di ricerca.
+ *
+ * Questa funzione visita ricorsivamente l’albero secondo la strategia in-order:
+ * - visita il sottoalbero sinistro;
+ * - elabora (stampa) il nodo corrente;
+ * - visita il sottoalbero destro.
+ *
+ * L’ordine in cui i veicoli vengono stampati corrisponde all’ordinamento crescente
+ * della chiave di confronto (tipicamente la targa del veicolo). Questo rende
+ * la visita in-order ideale per ottenere una stampa ordinata dei dati nel BST.
+ *
+ * @param radice Puntatore alla radice dell’albero binario di ricerca.
+ */
+void visitaInOrdine(Nodo* radice);
+
+/**
+ * @brief Esegue una visita in pre-ordine (pre-order) dell’albero binario di ricerca.
+ *
+ * Questa funzione visita ricorsivamente l’albero secondo la strategia pre-order:
+ * - elabora (stampa) il nodo corrente;
+ * - visita il sottoalbero sinistro;
+ * - visita il sottoalbero destro.
+ *
+ * La visita pre-order è utile, ad esempio, per esportare l’albero in una sequenza
+ * che possa essere successivamente ricostruita. Fornisce anche una panoramica immediata
+ * della struttura dell’albero partendo dalla radice.
+ *
+ * @param radice Puntatore alla radice dell’albero binario di ricerca.
+ */
+void visitaPreOrdine(Nodo* radice);
+
+/**
+ * @brief Esegue una visita in post-ordine (post-order) dell’albero binario di ricerca.
+ *
+ * Questa funzione visita ricorsivamente l’albero secondo la strategia post-order:
+ * - visita il sottoalbero sinistro;
+ * - visita il sottoalbero destro;
+ * - elabora (stampa) il nodo corrente.
+ *
+ * La visita post-order è particolarmente indicata quando si vuole
+ * deallocare l’intero albero in modo sicuro, oppure quando si devono
+ * gestire operazioni dipendenti dai figli (es. valutazioni ricorsive).
+ *
+ * @param radice Puntatore alla radice dell’albero binario di ricerca.
+ */
+void visitaPostOrdine(Nodo* radice);
 #endif // STRUTTURADATI_H_INCLUDED
 

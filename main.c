@@ -36,8 +36,41 @@ int main()
 
         switch (choice) {
             case 1:
-                // TODO: Visualizza veicoli presenti
-                break;
+                    {
+                        int visitaChoice;
+                        printf("Seleziona modalità di visita:\n");
+                        printf("1. Visita in-order\n");
+                        printf("2. Visita pre-order\n");
+                        printf("3. Visita post-order\n");
+                        printf("Scelta: ");
+
+                        if (scanf("%d", &visitaChoice) != 1) {
+                            printf("Input non valido. Inserire un numero tra 1 e 3.\n");
+                            while (getchar() != '\n');
+                            break;
+                        }
+                        while (getchar() != '\n');  // Pulizia buffer
+
+                        switch (visitaChoice) {
+                            case 1:
+                                printf("Avvio visita in-order:\n");
+                                visitaInOrdine(radice);
+                                break;
+                            case 2:
+                                printf("Avvio visita pre-order:\n");
+                                visitaPreOrdine(radice);
+                                break;
+                            case 3:
+                                printf("Avvio visita post-order:\n");
+                                visitaPostOrdine(radice);
+                                break;
+                            default:
+                                printf("Scelta non valida. Inserire un numero compreso tra 1 e 3.\n");
+                                break;
+                        }
+
+                        break;
+                    }
             case 2:
                 // TODO: Registra nuovo veicolo (aggiungiVeicolo)
                 break;
