@@ -45,3 +45,5 @@ void formattaStringa(char *str)
         }
     }
 }
+
+

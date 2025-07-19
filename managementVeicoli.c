@@ -75,7 +75,6 @@ int confrontaVeicoliPerTarga(const Veicolo* v1, const Veicolo* v2) {
     return strcmp(v1->targa, v2->targa);
 }
 
-
 Veicolo acquisisciVeicoloDaTastiera(void) {
     Veicolo v;
     char buffer[32];
@@ -183,5 +182,13 @@ void stampaVeicolo(Veicolo *v) {
     printf("Ora ingresso:    %s\n", v->oraIngresso);
     printf("Posto assegnato: %s\n", v->posto);
     printf("Piano:           %d\n", v->piano);
+}
+
+Veicolo costruisciVeicoloDaTarga(const char* targa) {
+    Veicolo v;
+    memset(&v, 0, sizeof(Veicolo));            // Azzeramento completo per sicurezza
+    strncpy(v.targa, targa, sizeof(v.targa) - 1);
+    v.targa[sizeof(v.targa) - 1] = '\0';        // Null-terminate forzata
+    return v;
 }
 

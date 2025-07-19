@@ -123,4 +123,21 @@ int confrontaVeicoliPerTarga(const Veicolo* v1, const Veicolo* v2);
  */
  void stampaVeicolo(Veicolo *v);
 
+ /**
+ * @brief Costruisce un oggetto `Veicolo` contenente esclusivamente il campo targa.
+ *
+ * Questa funzione è stata progettata appositamente per **rispettare il paradigma ADT** (Abstract Data Type)
+ * imposto dal progetto. Infatti, poiché la struttura interna di `Veicolo` è opaca per i moduli esterni,
+ * non è consentito accedere direttamente ai suoi membri (come `v.targa`) al di fuori del modulo
+ * `managementVeicoli.c`.
+ *
+ * L’uso principale di questa funzione è quello di costruire un oggetto `Veicolo` "fittizio" che contenga
+ * solo la targa, da utilizzare in operazioni di confronto tramite la funzione
+ * `confrontaVeicoliPerTarga()`. Questo approccio permette ad altri moduli (es. `utils.c`, `strutturaDati.c`)
+ * di eseguire ricerche o confronti senza violare l’incapsulamento dei dati.
+ *
+ * @param targa Puntatore a stringa null-terminata contenente la targa da copiare (massimo 7 caratteri).
+ * @return Oggetto `Veicolo` con la sola targa inizializzata. Gli altri campi sono azzerati.
+ */
+ Veicolo costruisciVeicoloDaTarga(const char* targa);
 #endif // MANAGEMENTVEICOLI_H_INCLUDED

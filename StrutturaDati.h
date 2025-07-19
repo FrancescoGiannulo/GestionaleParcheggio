@@ -98,4 +98,33 @@ Nodo *inserisciNodo(Nodo *radice, Veicolo veicolo);
  * @return Puntatore al nodo contenente il veicolo, oppure NULL se non trovato.
  */
  Nodo *ricercaVeicolo(Nodo* radice);
+
+ /**
+ * @brief Acquisisce un veicolo da tastiera e lo inserisce nel BST se non è già presente.
+ *
+ * Questa funzione rappresenta la logica di aggiunta di un nuovo veicolo al parcheggio.
+ * - Verifica che la targa non sia già presente nell’albero.
+ * - Se non presente, inserisce il veicolo e aggiorna l’albero.
+ *
+ * @param radice Puntatore alla radice dell’albero BST.
+ * @return Puntatore alla radice aggiornata dell’albero.
+ */
+ Nodo* aggiungiVeicolo(Nodo* radice, Veicolo v);
+
+ /**
+ * @brief Elimina un veicolo dall’albero BST a partire dalla targa inserita da tastiera.
+ *
+ * Questa funzione gestisce l’interazione con l’utente e la logica di eliminazione del veicolo
+ * nel pieno rispetto del paradigma **ADT**. Poiché i moduli di dominio non devono accedere
+ * direttamente ai membri della struttura `Veicolo`, la funzione utilizza un veicolo ausiliario
+ * costruito tramite `costruisciVeicoloDaTarga()`, che inizializza solo il campo targa.
+ *
+ * L’algoritmo segue la classica eliminazione da albero binario di ricerca (BST), gestendo
+ * tutti i casi: foglia, un figlio, due figli (successore in-order).
+ *
+ * @param radice Puntatore alla radice corrente del BST.
+ * @return Puntatore alla radice aggiornata dopo l’eliminazione.
+ */
+ Nodo* eliminaVeicolo(Nodo* radice);
 #endif // STRUTTURADATI_H_INCLUDED
+

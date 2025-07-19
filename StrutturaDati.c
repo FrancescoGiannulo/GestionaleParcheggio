@@ -90,3 +90,109 @@ Nodo* ricercaVeicolo(Nodo* radice) {
     printf("Nessun veicolo trovato con la targa \"%s\".\n", targa);
     return NULL;
 }
+
+Nodo* aggiungiVeicolo(Nodo* radice, Veicolo v) {
+
+    Nodo* corrente = radice;
+    while (corrente != NULL) {
+        int cmp = confrontaVeicoliPerTarga(&v, &corrente->dato);
+        if (cmp == 0) {
+            printf("Veicolo con targa \"%s\" già presente. Inserimento annullato.\n", v.targa);
+            return radice;
+        } else if (cmp < 0) {
+            corrente = corrente->sinistra;
+        } else {
+            corrente = corrente->destra;
+        }
+    }
+
+    radice = inserisciNodo(radice, v);
+    printf("Veicolo inserito correttamente:\n");
+    stampaVeicolo(&v);
+
+    return radice;
+}
+
+Nodo* eliminaVeicolo(Nodo* radice) {
+    char targa[8];
+
+    // Acquisizione della targa da parte dell'utente
+    printf("Inserire la targa del veicolo da eliminare: ");
+    scanf("%7s", targa);
+    while (getchar() != '\n');  // pulizia del buffer di input
+
+    // Creazione di un Veicolo temporaneo con sola targa valorizzata
+    Veicolo veicoloChiave = costruisciVeicoloDaTarga(targa);
+
+    Nodo* corrente = radice;
+    Nodo* padre = NULL;
+
+    // Ricerca del nodo da eliminare
+    while (corrente != NULL) {
+        int cmp = confrontaVeicoliPerTarga(&veicoloChiave, &corrente->dato);
+        if (cmp == 0) {
+            break;  // nodo trovato
+        }
+        padre = corrente;
+        corrente = (cmp < 0) ? corrente->sinistra : corrente->destra;
+    }
+
+    // Nodo non trovato
+    if (corrente == NULL) {
+        printf("Nessun veicolo trovato con la targa \"%s\".\n", targa);
+        return radice;
+    }
+
+    // Eliminazione del nodo trovato
+
+    // Caso 1: nodo con al più un figlio
+    Nodo* nuovoSottoalbero = NULL;
+    if (corrente->sinistra == NULL) {
+        nuovoSottoalbero = corrente->destra;
+    } else if (corrente->destra == NULL) {
+        nuovoSottoalbero = corrente->sinistra;
+    } else {
+        // Caso 2: nodo con due figli
+        // Si cerca il successore in-order (minimo nel sottoalbero destro)
+        Nodo* successore = corrente->destra;
+        Nodo* padreSuccessore = corrente;
+
+        while (successore->sinistra != NULL) {
+            padreSuccessore = successore;
+            successore = successore->sinistra;
+        }
+
+        // Sostituzione del contenuto del nodo corrente con quello del successore
+        corrente->dato = successore->dato;
+
+        // Eliminazione fisica del successore
+        if (padreSuccessore->sinistra == successore) {
+            padreSuccessore->sinistra = successore->destra;
+        } else {
+            padreSuccessore->destra = successore->destra;
+        }
+
+        free(successore);
+
+        printf("Veicolo con targa \"%s\" eliminato correttamente.\n", targa);
+        return radice;
+    }
+
+    // Collegamento del nuovo sottoalbero al padre
+    if (padre == NULL) {
+        // Il nodo eliminato era la radice
+        free(corrente);
+        printf("Veicolo con targa \"%s\" eliminato correttamente (era la radice).\n", targa);
+        return nuovoSottoalbero;
+    }
+
+    if (padre->sinistra == corrente) {
+        padre->sinistra = nuovoSottoalbero;
+    } else {
+        padre->destra = nuovoSottoalbero;
+    }
+
+    free(corrente);
+    printf("Veicolo con targa \"%s\" eliminato correttamente.\n", targa);
+    return radice;
+}
