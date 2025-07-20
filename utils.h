@@ -2,6 +2,7 @@
 #define UTILS_H_INCLUDED
 #include "stdio.h"
 #include "stdlib.h"
+#include <stdbool.h>
 
 /**
  * @brief Copia in modo sicuro una stringa in un buffer di destinazione con terminatore esplicito.

@@ -95,7 +95,7 @@ Nodo* aggiungiVeicolo(Nodo* radice, Veicolo v) {
 
     Nodo* corrente = radice;
     while (corrente != NULL) {
-        int cmp = confrontaVeicoliPerTarga(&v, &corrente->dato);
+        int cmp = confrontaVeicoliPerTarga(&v, corrente->dato);
         if (cmp == 0) {
             printf("Veicolo con targa \"%s\" già presente. Inserimento annullato.\n", v.targa);
             return radice;

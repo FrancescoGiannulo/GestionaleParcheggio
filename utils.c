@@ -10,7 +10,7 @@
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <limits.h>
-#include <ftw.h>
+//#include <ftw.h>
 #include <errno.h>
 
 char newest[PATH_MAX];
@@ -78,7 +78,7 @@ bool checkLogDir()
         // directory inesistente percio la creo
         // il valore numerico in argomento e la modalita di creazione della cartella
         // https://linux.die.net/man/2/mkdir
-        mkdir("./log", 0777);
+        mkdir("./log");
         return true;
     }
     else
@@ -143,7 +143,7 @@ char *createLogFile()
     bool isEmpty = isDirectoryEmpty(logDir);
     if (flag)
     {
-        char *data_corrente = ottieni_data_formattata();
+        char *data_corrente = getLocalTimeForLog;
         static char risultato[200]; // Statico cos� non viene deallocato al termine della funzione
         snprintf(risultato, sizeof(risultato), "%s%s%s%s", "./log/", "log_", data_corrente, ".log");
         if (isEmpty)
@@ -169,7 +169,7 @@ char *createLogFile()
 void writeLogFile(const char *severity, const char *logName, const char *message)
 {
     FILE *file = fopen(logName, "a"); // "a" per append, non sovrascrive
-    char *data_corrente = ottieni_data_formattata();
+    char *data_corrente = getLocalTimeForLog();
     if (file == NULL)
     {
         perror("Errore nell'apertura del file di log");
