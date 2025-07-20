@@ -60,7 +60,7 @@ Nodo* inserisciNodo(Nodo* radice, Veicolo veicolo) {
         return nuovo;
     }
 
-    int cmp = confrontaVeicoliPerTarga(&veicolo, &(radice->dato));
+    int cmp = confrontaVeicoliPerTarga(&veicolo, radice->dato);
 
     if (cmp < 0) {
         radice->sinistra = inserisciNodo(radice->sinistra, veicolo);
@@ -80,9 +80,9 @@ Nodo* ricercaVeicolo(Nodo* radice) {
     while (getchar() != '\n');
 
     Nodo* corrente = radice;
-
+    Veicolo temp=costruisciVeicoloDaTarga(targa);
     while (corrente != NULL) {
-        int cmp = confrontaVeicoliPerTarga(targa, corrente->dato);
+        int cmp = confrontaVeicoliPerTarga(&temp, corrente->dato);
         if (cmp == 0) {
             printf("Veicolo trovato:\n");
             stampaVeicolo(corrente->dato);
@@ -136,7 +136,7 @@ Nodo* eliminaVeicolo(Nodo* radice) {
 
     // Ricerca del nodo da eliminare
     while (corrente != NULL) {
-        int cmp = confrontaVeicoliPerTarga(&veicoloChiave, &corrente->dato);
+        int cmp = confrontaVeicoliPerTarga(&veicoloChiave, corrente->dato);
         if (cmp == 0) {
             break;  // nodo trovato
         }
