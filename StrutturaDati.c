@@ -9,7 +9,7 @@
 
 Nodo* costruisciAlberoCSV(const char* nomeFileCSV) {
     if (nomeFileCSV == NULL) {
-        fprintf(stderr, "Errore: nome del file CSV nullo.\n");
+        fprintf(stderr, "Errore: nome del file CSV passato a costruisciAlberoCSV nullo.\n");
         return NULL;
     }
 
@@ -48,7 +48,14 @@ Nodo* inserisciNodo(Nodo* radice, Veicolo veicolo) {
             fprintf(stderr, "Errore di allocazione memoria in inserisciNodo.\n");
             return NULL;
         }
-        nuovo->dato = &veicolo;
+        Veicolo* copia = malloc(sizeof(Veicolo));
+        if (!copia) {
+            fprintf(stderr, "Errore di allocazione per Veicolo.\n");
+            free(nuovo);
+            return NULL;
+        }
+    *copia = veicolo;  // Copia effettiva del contenuto
+    nuovo->dato = copia;
         nuovo->sinistra = nuovo->destra = NULL;
         return nuovo;
     }
@@ -97,7 +104,7 @@ Nodo* aggiungiVeicolo(Nodo* radice, Veicolo v) {
     while (corrente != NULL) {
         int cmp = confrontaVeicoliPerTarga(&v, corrente->dato);
         if (cmp == 0) {
-            printf("Veicolo con targa \"%s\" già presente. Inserimento annullato.\n", v.targa);
+            printf("Veicolo con targa \"%s\" giï¿½ presente. Inserimento annullato.\n", v.targa);
             return radice;
         } else if (cmp < 0) {
             corrente = corrente->sinistra;
@@ -145,7 +152,7 @@ Nodo* eliminaVeicolo(Nodo* radice) {
 
     // Eliminazione del nodo trovato
 
-    // Caso 1: nodo con al più un figlio
+    // Caso 1: nodo con al piï¿½ un figlio
     Nodo* nuovoSottoalbero = NULL;
     if (corrente->sinistra == NULL) {
         nuovoSottoalbero = corrente->destra;

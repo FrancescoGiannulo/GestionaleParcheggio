@@ -65,7 +65,6 @@ bool checkLogDir()
     /* controlliamo che la directory log
     nella quale andremo ad inserire i file .log
     */
-    bool flag = false; // istanzio una flag di ricerca a false.
     DIR *dir = opendir("./log/");
     if (dir)
     {
@@ -78,7 +77,7 @@ bool checkLogDir()
         // directory inesistente percio la creo
         // il valore numerico in argomento e la modalita di creazione della cartella
         // https://linux.die.net/man/2/mkdir
-        mkdir("./log");
+        mkdir("./log", 0777);
         return true;
     }
     else

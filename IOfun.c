@@ -15,26 +15,26 @@ char** leggiRigheCSV(const char* nomeFileCSV, int* numRighe) {
 
     // Validazione parametro di input
     if (nomeFileCSV == NULL) {
-        fprintf(stderr, "Errore: nome file CSV nullo.\n");
+        fprintf(stderr, "Errore: nome file CSV nullo passato a leggiRigheCSV.\n");
         return NULL;
     }
 
-    // Apertura file in modalità lettura
+    // Apertura file in modalitï¿½ lettura
     fp = fopen(nomeFileCSV, "r");
     if (!fp) {
-        perror("Errore apertura file");
+        perror("Errore apertura file di gestione in leggiRigheCSV");
         return NULL;
     }
 
     // Allocazione array di puntatori alle righe
     righe = malloc(sizeof(char*) * MAX_RIGHE);
     if (!righe) {
-        fprintf(stderr, "Errore di allocazione memoria per array righe.\n");
+        fprintf(stderr, "Errore di allocazione memoria per array righe in leggiRigheCSV.\n");
         fclose(fp);
         return NULL;
     }
 
-    // Salta l’intestazione
+    // Salta lï¿½intestazione
     if (!fgets(buffer, sizeof(buffer), fp)) {
         // File vuoto o errore
         fclose(fp);

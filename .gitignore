@@ -1,4 +1,4 @@
-﻿# Esclude cartelle di build
+﻿# Cartelle di build
 bin/
 obj/
 
@@ -16,10 +16,17 @@ obj/
 .DS_Store
 Thumbs.db
 
-# File eseguibili (per sicurezza)
+# File eseguibili e oggetti
 *.exe
 *.o
 *.out
 *.a
 *.so
 *.dll
+
+# Configurazioni locali di Visual Studio Code
+.vscode/
+gestionale
+
+# File di build manuale
+Makefile
