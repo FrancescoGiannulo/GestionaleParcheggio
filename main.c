@@ -11,11 +11,12 @@
  */
 int main()
 {
-    Nodo *radice=costruisciAlberoCSV("parcheggio.csv");
+    Nodo *radice = costruisciAlberoCSV("parcheggio.csv");
     printf("Benvenuto nel programma gestionale parcheggio multipiano.\n");
     printf("Albero di gestione costruito con successo.\n");
     int choice;
-    do {
+    do
+    {
         printf("\n===== Menu =====\n");
         printf("1. Visualizza veicoli presenti\n");
         printf("2. Registra nuovo veicolo\n");
@@ -25,71 +26,79 @@ int main()
         printf("6. Esci (salva le modifiche)\n");
         printf("Scelta: ");
 
-        if (scanf("%d", &choice) != 1) {
+        if (scanf("%d", &choice) != 1)
+        {
             // Input non numerico → errore
             printf("Input non valido. Inserire un numero compreso tra 1 e 6.\n");
-            while (getchar() != '\n'); // pulizia buffer
+            while (getchar() != '\n')
+                ; // pulizia buffer
             continue;
         }
 
-        while (getchar() != '\n'); // pulizia eventuale extra caratteri
+        while (getchar() != '\n')
+            ; // pulizia eventuale extra caratteri
 
-        switch (choice) {
+        switch (choice)
+        {
+        case 1:
+        {
+            int visitaChoice;
+            printf("Seleziona modalità di visita:\n");
+            printf("1. Visita in-order\n");
+            printf("2. Visita pre-order\n");
+            printf("3. Visita post-order\n");
+            printf("Scelta: ");
+
+            if (scanf("%d", &visitaChoice) != 1)
+            {
+                printf("Input non valido. Inserire un numero tra 1 e 3.\n");
+                while (getchar() != '\n')
+                    ;
+                break;
+            }
+            while (getchar() != '\n')
+                ; // Pulizia buffer
+
+            switch (visitaChoice)
+            {
             case 1:
-                    {
-                        int visitaChoice;
-                        printf("Seleziona modalità di visita:\n");
-                        printf("1. Visita in-order\n");
-                        printf("2. Visita pre-order\n");
-                        printf("3. Visita post-order\n");
-                        printf("Scelta: ");
-
-                        if (scanf("%d", &visitaChoice) != 1) {
-                            printf("Input non valido. Inserire un numero tra 1 e 3.\n");
-                            while (getchar() != '\n');
-                            break;
-                        }
-                        while (getchar() != '\n');  // Pulizia buffer
-
-                        switch (visitaChoice) {
-                            case 1:
-                                printf("Avvio visita in-order:\n");
-                                visitaInOrdine(radice);
-                                break;
-                            case 2:
-                                printf("Avvio visita pre-order:\n");
-                                visitaPreOrdine(radice);
-                                break;
-                            case 3:
-                                printf("Avvio visita post-order:\n");
-                                visitaPostOrdine(radice);
-                                break;
-                            default:
-                                printf("Scelta non valida. Inserire un numero compreso tra 1 e 3.\n");
-                                break;
-                        }
-
-                        break;
-                    }
+                printf("Avvio visita in-order:\n");
+                visitaInOrdine(radice);
+                break;
             case 2:
-                // TODO: Registra nuovo veicolo (aggiungiVeicolo)
+                printf("Avvio visita pre-order:\n");
+                visitaPreOrdine(radice);
                 break;
             case 3:
-                // TODO: Registra uscita veicolo (eliminaVeicolo e salva su file)
-                break;
-            case 4:
-                // TODO: Cerca veicolo
-                break;
-            case 5:
-                // TODO: Visualizza statistiche sessione
-                break;
-            case 6:
-                printf("Uscita dal programma. Salvataggio in corso...\n");
-                // TODO: Salva CSV aggiornato se necessario
+                printf("Avvio visita post-order:\n");
+                visitaPostOrdine(radice);
                 break;
             default:
-                printf("Scelta non valida. Inserire un numero tra 1 e 6.\n");
+                printf("Scelta non valida. Inserire un numero compreso tra 1 e 3.\n");
                 break;
+            }
+
+            break;
+        }
+        case 2:
+            // TODO: Registra nuovo veicolo (aggiungiVeicolo)
+            break;
+        case 3:
+            // TODO: Registra uscita veicolo (eliminaVeicolo e salva su file)
+            break;
+        case 4:
+            // TODO: Cerca veicolo
+            break;
+        case 5:
+            // TODO: Visualizza statistiche sessione
+            break;
+        case 6:
+            printf("Uscita dal programma. Salvataggio in corso...\n");
+            // TODO: Salva CSV aggiornato se necessario
+            break;
+        default:
+            printf("Scelta non valida. Inserire un numero tra 1 e 6.\n");
+            break;
         }
 
     } while (choice != 6);
@@ -97,4 +106,3 @@ int main()
     // TODO: Dealloca l’albero prima di uscire
     return 0;
 }
-
