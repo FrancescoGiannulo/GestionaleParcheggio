@@ -10,7 +10,6 @@
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <limits.h>
-//#include <ftw.h>
 #include <errno.h>
 
 
@@ -102,36 +101,6 @@ bool checkLogDir()
     }
 }
 
-bool isDirectoryEmpty(const char *path)
-{
-    bool flag = checkLogDir();
-    if (flag)
-    {
-        struct dirent *entry;
-        DIR *dir = opendir(path);
-        if (dir == NULL)
-        {
-            perror("Impossibile aprire la directory");
-            return false;
-        }
-
-        // ritorna 0 anche se la directory e vuota
-        while ((entry = readdir(dir)) != NULL)
-        {
-            // Ignora "." e ".."
-            if (strcmp(entry->d_name, ".") != 0 && strcmp(entry->d_name, "..") != 0)
-            {
-                closedir(dir);
-                return false; // C'� almeno un file o una sottodirectory
-            }
-            else
-            {
-                return true;
-            }
-        }
-        closedir(dir);
-    }
-}
 
 // Funzione che restituisce la data corrente come stringa formattata
 char *getLocalTimeForLog()
@@ -149,25 +118,16 @@ char *createLogFile()
 {
     const char *logDir = "./log/";
     bool flag = checkLogDir();
-    bool isEmpty = isDirectoryEmpty(logDir);
     if (flag)
     {
         char *data_corrente = getLocalTimeForLog;
         static char risultato[200]; // Statico cos� non viene deallocato al termine della funzione
         snprintf(risultato, sizeof(risultato), "%s%s%s%s", "./log/", "log_", data_corrente, ".log");
-        if (isEmpty)
-        {
-            printf("Procedo alla creazione del file %s", risultato);
-            FILE *fptr = NULL;
-            fptr = fopen(risultato, "w");
-            fclose(fptr);
-            return risultato;
-        }
-        else
-        {
-            printf("File .log gia esistente, verra utilizzato il file %s", risultato);
-            return risultato;
-        }
+        printf("Procedo alla creazione del file %s", risultato);
+        FILE *fptr = NULL;
+        fptr = fopen(risultato, "w");
+        fclose(fptr);
+        return risultato;
     }
     else
     {

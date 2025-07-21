@@ -84,21 +84,6 @@ bool checkLogDir();
  */
 char *getLocalTimeForLog(void);
 
-/**
- * @brief Verifica se la directory di log è vuota.
- *
- * Questa funzione controlla se la directory specificata da `path` contiene
- * file o sottodirectory, ignorando le voci speciali `"."` e `".."`.
- * Prima di eseguire il controllo, chiama la funzione `checkLogDir()` per
- * verificare che la directory esista o sia accessibile.
- *
- * @note Se `opendir()` fallisce, la funzione stampa un messaggio di errore
- * utilizzando `perror()` e restituisce `false`.
- *
- * @return `true` se la directory è vuota (contiene solo `"."` e `".."`),
- * `false` se contiene altri file o se ci sono errori nell'accesso.
- */
-bool isDirectoryEmpty(const char *path);
 
 /**
  * @brief Crea (o riutilizza) un file di log basato sulla data corrente.
