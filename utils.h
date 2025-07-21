@@ -126,26 +126,5 @@ char *createLogFile(void);
  *
  * @return Nessun valore restituito; la funzione ha effetto collaterale sul file di log.
  */
-void writeLogFile(const char* severity, const char* logName, const char* message);
-
-/**
- * @brief Verifica se una stringa rappresenta una targa valida nel formato LLNNNLL.
- *
- * Il formato accettato è composto da 2 lettere maiuscole, seguite da 3 cifre numeriche,
- * seguite infine da 2 lettere maiuscole (es. "AB123CD").
- *
- * @param targa Stringa contenente la targa da validare.
- * @return true se il formato è valido, false altrimenti.
- */
-bool isTargaValida(const char *targa);
-
-/**
- * @brief Mescola casualmente un array di puntatori a Veicolo.
- *
- * @param array Array da mescolare.
- * @param n Numero di elementi nell'array.
- */
-void mescolaVeicoli(Veicolo** array, int n);
-
-
+//void writeLogFile(const char* severity, const char* logName, const char* message);
 #endif // UTILS_H_INCLUDED

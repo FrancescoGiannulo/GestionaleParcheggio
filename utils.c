@@ -22,6 +22,12 @@
     #include <sys/types.h>
 #endif
 
+#ifdef _ WIN32
+    #define PATH_SEP "\\"
+#else
+    #define PATH_SEP "\\"
+#endif
+
 void copiaStringaDifensiva(char *dest, const char *src, size_t maxLen)
 {
     strncpy(dest, src, maxLen);
@@ -111,22 +117,26 @@ char *getLocalTimeForLog()
     struct tm *tempo_formattato;
     time(&ora_corrente);                                                                 // Ottieni il tempo attuale
     tempo_formattato = localtime(&ora_corrente);                                         // Converti in struct tm
-    strftime(stringa_data, sizeof(stringa_data), "%Y-%m-%d_%H:%M:%S", tempo_formattato); // Formatto
+    strftime(stringa_data, sizeof(stringa_data), "%Y_%m_%d_%H_%M_%S", tempo_formattato); // Formatto
     return stringa_data;                                                                 // Restituisco la stringa
 }
 
 char *createLogFile()
 {
-    const char *logDir = "./log/";
     bool flag = checkLogDir();
     if (flag)
     {
+        FILE *fptr;
         char *data_corrente = getLocalTimeForLog();
-        static char risultato[200]; // Statico cos� non viene deallocato al termine della funzione
+        static char risultato[200]; // Statico cosi non viene deallocato al termine della funzione
         snprintf(risultato, sizeof(risultato), "%s%s%s%s", "./log/", "log_", data_corrente, ".log");
-        printf("Procedo alla creazione del file %s", risultato);
-        FILE *fptr = NULL;
+//        snprintf(risultato,sizeof(risultato), ".%slog%slog_%s.log", PATH_SEP, PATH_SEP, data_corrente);
+        printf("Procedo alla creazione del file %s \n", risultato);
         fptr = fopen(risultato, "w");
+        if (!fptr){
+            perror("Errore apertura file ");
+            exit(EXIT_FAILURE);
+        }
         fclose(fptr);
         return risultato;
     }
@@ -136,58 +146,33 @@ char *createLogFile()
     }
 }
 
-char *createBodyLogJsonCompatible(const char *severity, const char *logName, const char *message){
-    // Calcola la lunghezza massima della stringa JSON
-    size_t size = strlen(severity) + strlen(timestamp) + strlen(message) + 100;
-    // Alloca memoria
-    char* json = (char*)malloc(size);
-    if (!json){
-        return NULL;
-    }
-    // Costruisce la stringa JSON
-    snprintf(json, size,
-    "{ \"severity\": \"%s\", \"timestamp\": \"%s\", \"message\": \"%s\" }", severity, timestamp, message);
-    return json;
-}
-
-void writeLogFile(const char *severity, const char *logName, const char *message)
-{
-    size_t size = strlen(severity) + strlen(timestamp) + strlen(message) + 100;
-    char jsonBody[size] = *createBodyLogJsonCompatible(severity, data_corrente, message);
-    FILE *file = fopen(logName, "a"); // "a" per append, non sovrascrive
-    char *data_corrente = getLocalTimeForLog();
-    if (file == NULL)
-    {
-        perror("Errore nell'apertura del file di log");
-        return;
-    }
-    fprintf(file, jsonBody, "\n");
-    fclose(file);
-}
-
-bool isTargaValida(const char *targa)
-{
-    if (!targa || strlen(targa) != 7)
-        return false;
-
-    for (int i = 0; i < 7; i++)
-    {
-        if ((i < 2 || i > 4) && !isupper(targa[i]))
-            return false;
-        if (i >= 2 && i <= 4 && !isdigit(targa[i]))
-            return false;
-    }
-
-    return true;
-}
-
-void mescolaVeicoli(Veicolo** array, int n) {
-    if (!array || n <= 1) return;
-    srand(time(NULL));
-    for (int i = n - 1; i > 0; i--) {
-        int j = rand() % (i + 1);
-        Veicolo* temp = array[i];
-        array[i] = array[j];
-        array[j] = temp;
-    }
-}
+//char *createBodyLogJsonCompatible(const char *severity, const char *timestamp, const char *message){
+//    // Calcola la lunghezza massima della stringa JSON
+//    size_t size = strlen(severity) + strlen(timestamp) + strlen(message) + 100;
+//    // Alloca memoria
+//    char* json = (char*)malloc(size);
+//    if (!json){
+//        return NULL;
+//    }
+//    // Costruisce la stringa JSON
+//    snprintf(json, size,
+//    "{ \"severity\": \"%s\", \"timestamp\": \"%s\", \"message\": \"%s\" }", severity, timestamp, message);
+//    return json;
+//}
+//
+//void writeLogFile(const char *severity, const char *logName, const char *message)
+//{
+//    char *data_corrente = getLocalTimeForLog();
+//    char* jsonBody = createBodyLogJsonCompatible(severity, data_corrente, message);
+//    FILE *file = fopen(logName, "a"); // "a" per append, non sovrascrive
+//    if (file == NULL)
+//    {
+//        perror("Errore nell'apertura del file di log");
+//        return;
+//    }
+//    fprintf(file, jsonBody, "\n");
+//    fclose(file);
+//        if(jsonBody){
+//        free(jsonBody);
+//    }
+//}

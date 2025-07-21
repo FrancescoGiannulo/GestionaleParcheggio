@@ -32,6 +32,7 @@ int main()
         printf("4. Cerca veicolo\n");
         printf("5. Visualizza statistiche sessione\n");
         printf("6. Esci (salva le modifiche)\n");
+        printf("7. Crea JSON\n");
         printf("Scelta: ");
 
         if (scanf("%d", &choice) != 1)
@@ -154,7 +155,7 @@ int main()
             scriviCSV("parcheggio.csv", veicoli, nVeicoli); // salvataggio tramite file temporaneo
             break;}
         default:
-            printf("Scelta non valida. Inserire un numero tra 1 e 6.\n");
+            printf("Scelta non valida. Inserire un numero tra 1 e 7.\n");
             break;
         }
 
