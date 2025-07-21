@@ -80,7 +80,7 @@ bool checkLogDir()
     else if (ENOENT == errno)
     {
         #ifdef _WIN32
-            mkdir("./log");
+            mkdir("./log", 0777);
         #else
             mkdir("./log", 0777);
         #endif
@@ -120,7 +120,7 @@ char *createLogFile()
     bool flag = checkLogDir();
     if (flag)
     {
-        char *data_corrente = getLocalTimeForLog;
+        char *data_corrente = getLocalTimeForLog();
         static char risultato[200]; // Statico cos� non viene deallocato al termine della funzione
         snprintf(risultato, sizeof(risultato), "%s%s%s%s", "./log/", "log_", data_corrente, ".log");
         printf("Procedo alla creazione del file %s", risultato);
