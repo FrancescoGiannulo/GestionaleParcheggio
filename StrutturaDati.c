@@ -120,18 +120,11 @@ Nodo* aggiungiVeicolo(Nodo* radice, Veicolo v) {
     return radice;
 }
 
-Nodo* eliminaVeicolo(Nodo* radice) {
-    char targa[8];
-
-    // Acquisizione della targa da parte dell'utente
-    printf("Inserire la targa del veicolo da eliminare: ");
-    scanf("%7s", targa);
-    while (getchar() != '\n');  // pulizia del buffer di input
-
+RegistroUscita* eliminaVeicolo(Nodo** radice, const char *targa) {
     // Creazione di un Veicolo temporaneo con sola targa valorizzata
     Veicolo veicoloChiave = costruisciVeicoloDaTarga(targa);
 
-    Nodo* corrente = radice;
+    Nodo* corrente = *radice;
     Nodo* padre = NULL;
 
     // Ricerca del nodo da eliminare
@@ -147,8 +140,12 @@ Nodo* eliminaVeicolo(Nodo* radice) {
     // Nodo non trovato
     if (corrente == NULL) {
         printf("Nessun veicolo trovato con la targa \"%s\".\n", targa);
-        return radice;
+        return NULL;
     }
+
+    printf("Veicolo trovato:\n");
+    stampaVeicolo(corrente->dato);
+    RegistroUscita* registro = registraUscita(*(corrente->dato));
 
     // Eliminazione del nodo trovato
 
@@ -182,15 +179,16 @@ Nodo* eliminaVeicolo(Nodo* radice) {
         free(successore);
 
         printf("Veicolo con targa \"%s\" eliminato correttamente.\n", targa);
-        return radice;
+        return registro;
     }
 
     // Collegamento del nuovo sottoalbero al padre
     if (padre == NULL) {
         // Il nodo eliminato era la radice
         free(corrente);
+        *radice = nuovoSottoalbero;
         printf("Veicolo con targa \"%s\" eliminato correttamente (era la radice).\n", targa);
-        return nuovoSottoalbero;
+        return registro;
     }
 
     if (padre->sinistra == corrente) {
@@ -201,7 +199,7 @@ Nodo* eliminaVeicolo(Nodo* radice) {
 
     free(corrente);
     printf("Veicolo con targa \"%s\" eliminato correttamente.\n", targa);
-    return radice;
+    return registro;
 }
 
 void visitaInOrdine(Nodo* radice) {
@@ -224,3 +222,27 @@ void visitaPostOrdine(Nodo* radice) {
     visitaPostOrdine(radice->destra);
     stampaVeicolo(radice->dato);
 }
+
+bool postoOccupato(Nodo* radice, const char* postoRicercato) {
+    if (radice == NULL || postoRicercato == NULL) return false;
+
+    Veicolo veicoloFittizio = costruisciVeicoloDaPosto(postoRicercato);
+
+    if (confrontaPosti(radice->dato, &veicoloFittizio)) {
+        return true;
+    }
+
+    return postoOccupato(radice->sinistra, postoRicercato) ||
+           postoOccupato(radice->destra, postoRicercato);
+}
+
+void raccogliVeicoli(Nodo* radice, Veicolo** array, int* indice) {
+    if (radice == NULL || array == NULL || indice == NULL) return;
+
+    array[*indice] = radice->dato;
+    (*indice)++;
+
+    raccogliVeicoli(radice->sinistra, array, indice);
+    raccogliVeicoli(radice->destra, array, indice);
+}
+

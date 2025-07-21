@@ -52,7 +52,7 @@ Veicolo costruisciVeicoloDaRigaCSV(const char* rigaCSV, int* esito) {
     if (hh < 0 || hh > 23 || mm < 0 || mm > 59) return v;
     copiaStringaDifensiva(v.oraIngresso, campi[2], sizeof(v.oraIngresso));
 
-    // ---------- Validazione campo 4: Posto (formato A1–E55) ----------
+    // ---------- Validazione campo 4: Posto (formato A1ï¿½E55) ----------
     size_t lenPosto = strlen(campi[3]);
     if (lenPosto < 2 || lenPosto > 4) return v;
     if (campi[3][0] < 'A' || campi[3][0] > 'E') return v;
@@ -65,7 +65,7 @@ Veicolo costruisciVeicoloDaRigaCSV(const char* rigaCSV, int* esito) {
     if (piano < 0 || piano > 4) return v;
     v.piano = piano;
 
-    // Se siamo arrivati fin qui, la struct è valida
+    // Se siamo arrivati fin qui, la struct ï¿½ valida
     *esito = 1;
     return v;
 }
@@ -130,7 +130,7 @@ Veicolo acquisisciVeicoloDaTastiera(void) {
             if (h >= 0 && h <= 23 && m >= 0 && m <= 59) {
                 valida = 1;
             } else {
-                printf("Valori ora non validi. Ore 0–23, minuti 0–59.\n");
+                printf("Valori ora non validi. Ore 0ï¿½23, minuti 0ï¿½59.\n");
             }
         } else {
             printf("Formato ora non corretto. Riprova.\n");
@@ -150,7 +150,7 @@ Veicolo acquisisciVeicoloDaTastiera(void) {
             if (numero >= 1 && numero <= 55) {
                 valida = 1;
             } else {
-                printf("Numero posto fuori intervallo (1–55).\n");
+                printf("Numero posto fuori intervallo (1â€“55).\n");
             }
         } else {
             printf("Formato posto non valido. Usa formato come A12.\n");
@@ -158,7 +158,7 @@ Veicolo acquisisciVeicoloDaTastiera(void) {
     } while (!valida);
     strcpy(v.posto, buffer);
 
-    // PIANO: 0–4
+    // PIANO: 0ï¿½4
     valida = 0;
     do {
         printf("Inserisci il piano (intero da 0 a 4): ");
@@ -166,7 +166,7 @@ Veicolo acquisisciVeicoloDaTastiera(void) {
             while (getchar() != '\n');
             printf("Input non valido. Inserisci un numero intero.\n");
         } else if (v.piano < 0 || v.piano > 4) {
-            printf("Valore piano fuori intervallo (0–4).\n");
+            printf("Valore piano fuori intervallo (0ï¿½4).\n");
         } else {
             valida = 1;
         }
@@ -192,3 +192,149 @@ Veicolo costruisciVeicoloDaTarga(const char* targa) {
     return v;
 }
 
+RegistroUscita *registraUscita(Veicolo v){
+    RegistroUscita *registro = malloc(sizeof(RegistroUscita));
+    if (registro == NULL) {
+        fprintf(stderr, "Errore di allocazione memoria per RegistroUscita.\n");
+        return NULL;
+    }
+
+    strncpy(registro->targa, v.targa, sizeof(registro->targa));
+    registro->targa[sizeof(registro->targa) - 1] = '\0';
+
+    strncpy(registro->oraIngresso, v.oraIngresso, sizeof(registro->oraIngresso));
+    registro->oraIngresso[sizeof(registro->oraIngresso) - 1] = '\0';
+
+    // I campi oraUscita e tariffa verranno completati successivamente
+    char input[6];
+    bool orarioValido = false;
+
+    while (!orarioValido) {
+        printf("Inserisci orario di uscita (formato HH:MM): ");
+        if (scanf("%5s", input) != 1) {
+            printf("Errore lettura input. Riprova.\n");
+            while (getchar() != '\n');
+            continue;
+        }
+        while (getchar() != '\n');
+
+        if (strlen(input) != 5 || input[2] != ':' ||
+            !isdigit(input[0]) || !isdigit(input[1]) ||
+            !isdigit(input[3]) || !isdigit(input[4])) {
+            printf("Formato non valido. Usa HH:MM.\n");
+            continue;
+        }
+
+        int hh = (input[0] - '0') * 10 + (input[1] - '0');
+        int mm = (input[3] - '0') * 10 + (input[4] - '0');
+
+        if (hh < 0 || hh > 23 || mm < 0 || mm > 59) {
+            printf("Orario non valido. Ore [0-23], minuti [0-59].\n");
+            continue;
+        }
+
+        orarioValido = true;
+        strncpy(registro->oraUscita, input, sizeof(registro->oraUscita));
+        registro->oraUscita[sizeof(registro->oraUscita) - 1] = '\0';
+    }
+        // Calcolo durata del parcheggio in minuti
+    int h_in, m_in, h_out, m_out;
+    sscanf(v.oraIngresso, "%2d:%2d", &h_in, &m_in);
+    sscanf(registro->oraUscita, "%2d:%2d", &h_out, &m_out);
+
+    int minutiIngresso = h_in * 60 + m_in;
+    int minutiUscita = h_out * 60 + m_out;
+    int durataMinuti = minutiUscita - minutiIngresso;
+
+    while (durataMinuti < 0) {
+        printf("Errore: orario di uscita precedente all'ingresso.\n");
+        printf("Reinserisci orario di uscita (formato HH:MM): ");
+        if (scanf("%5s", input) != 1) {
+            printf("Errore lettura input. Riprova.\n");
+            while (getchar() != '\n');
+            continue;
+        }
+        while (getchar() != '\n');
+
+        if (strlen(input) != 5 || input[2] != ':' ||
+            !isdigit(input[0]) || !isdigit(input[1]) ||
+            !isdigit(input[3]) || !isdigit(input[4])) {
+            printf("Formato non valido. Usa HH:MM.\n");
+            continue;
+        }
+
+        int hh = (input[0] - '0') * 10 + (input[1] - '0');
+        int mm = (input[3] - '0') * 10 + (input[4] - '0');
+
+        if (hh < 0 || hh > 23 || mm < 0 || mm > 59) {
+            printf("Orario non valido. Ore [0-23], minuti [0-59].\n");
+            continue;
+        }
+
+        strncpy(registro->oraUscita, input, sizeof(registro->oraUscita));
+        registro->oraUscita[sizeof(registro->oraUscita) - 1] = '\0';
+
+        sscanf(registro->oraUscita, "%2d:%2d", &h_out, &m_out);
+        minutiUscita = h_out * 60 + m_out;
+        durataMinuti = minutiUscita - minutiIngresso;
+    }
+
+    int quartiOra = (durataMinuti + 14) / 15;
+
+    float tariffaPerQuarto = 0.0f;
+
+    if (strcmp(v.tipo, "Auto") == 0)
+        tariffaPerQuarto = 0.375f;
+    else if (strcmp(v.tipo, "Moto") == 0)
+        tariffaPerQuarto = 0.25f;
+    else if (strcmp(v.tipo, "Furgone") == 0)
+        tariffaPerQuarto = 0.50f;
+    else {
+        printf("Tipo veicolo sconosciuto. Tariffa base applicata: 0.375 â‚¬ per 15min.\n");
+        tariffaPerQuarto = 0.375f;
+    }
+
+    registro->tariffa = quartiOra * tariffaPerQuarto;
+
+    // Stampa riepilogo
+    printf("\n--- Riepilogo Uscita Veicolo ---\n");
+    printf("Targa:          %s\n", registro->targa);
+    printf("Tipo veicolo:   %s\n", v.tipo);
+    printf("Ingresso:       %s\n", registro->oraIngresso);
+    printf("Uscita:         %s\n", registro->oraUscita);
+    printf("Durata:         %d minuti (%d quarti dâ€™ora)\n", durataMinuti, quartiOra);
+    printf("Tariffa:        â‚¬%.2f\n", registro->tariffa);
+    printf("-------------------------------\n");
+
+    return registro;
+}
+
+bool confrontaPosti(const Veicolo* v1, const Veicolo* v2) {
+    if (!v1 || !v2) return false;
+    return strcasecmp(v1->posto, v2->posto) == 0; // confronto case-insensitive
+}
+
+Veicolo costruisciVeicoloDaPosto(const char* posto) {
+    Veicolo v;
+    memset(&v, 0, sizeof(Veicolo));
+    if (posto) {
+        strncpy(v.posto, posto, sizeof(v.posto));
+        v.posto[sizeof(v.posto) - 1] = '\0';
+    }
+    return v;
+}
+
+void salvaVeicoloCSV(FILE* fp, const Veicolo* v) {
+    if (!fp || !v) return;
+    fprintf(fp, "%s,%s,%s,%s,%d\n",
+            v->targa,
+            v->tipo,
+            v->oraIngresso,
+            v->posto,
+            v->piano);
+}
+
+const char* estraiPosto(const Veicolo* v) {
+    if (!v) return NULL;
+    return v->posto;
+}

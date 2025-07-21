@@ -31,3 +31,29 @@ Nel codice C, il posto viene memorizzato come stringa:
 char posto[5];  // Esempio: "C27", "A3"
 ```
 Questa codifica compatta e leggibile permette un accesso diretto e una gestione semplificata all'interno del programma, oltre a rendere i file CSV facilmente interpretabili.
+
+---
+
+### 💰 Calcolo delle Tariffe
+
+Il sistema calcola la tariffa di sosta al momento dell'uscita del veicolo, in base al tipo e alla durata della sosta.  
+La durata è determinata come differenza tra orario di ingresso e orario di uscita, arrotondata **per eccesso al quarto d’ora** (15 minuti).
+
+#### 📊 Tariffe applicate per tipo veicolo:
+| Tipo     | Tariffa oraria | Tariffa ogni 15 minuti |
+|----------|----------------|------------------------|
+| Auto     | €1.50          | €0.375                 |
+| Moto     | €1.00          | €0.25                  |
+| Furgone  | €2.00          | €0.50                  |
+| Altro    | €1.50 (default)| €0.375                 |
+
+#### 🧠 Esempio di calcolo
+- Ingresso: `08:10`  
+- Uscita: `09:00`  
+- Durata effettiva: 50 minuti  
+- Quarti d’ora: 4 →  
+  - Auto: €1.50  
+  - Moto: €1.00  
+  - Furgone: €2.00
+
+La logica è implementata in modo difensivo, con validazione dell’orario di uscita e protezione contro input incoerenti (es. uscita prima dell’ingresso).

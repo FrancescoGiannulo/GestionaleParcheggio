@@ -2,6 +2,12 @@
 #include <stdlib.h>
 #include "StrutturaDati.h"
 #include "testing.h"
+#include "utils.h"
+#include <stdbool.h>
+#include "IOfun.h"
+#include "managementVeicoli.h"
+#include <string.h>
+
 
 /**
  * @brief Entry point del programma gestionale parcheggio.
@@ -12,6 +18,8 @@
 int main()
 {
     Nodo *radice = costruisciAlberoCSV("parcheggio.csv");
+    RegistroUscita *registroUscite[100];  // Array statico di puntatori a uscite
+    int numUscite = 0;
     printf("Benvenuto nel programma gestionale parcheggio multipiano.\n");
     printf("Albero di gestione costruito con successo.\n");
     int choice;
@@ -80,22 +88,71 @@ int main()
 
             break;
         }
-        case 2:
-            // TODO: Registra nuovo veicolo (aggiungiVeicolo)
-            break;
+        case 2:{
+            Veicolo agg;
+            char posto[5];
+            do {
+                agg = acquisisciVeicoloDaTastiera();
+                strcpy(posto, estraiPosto(&agg));
+                if (postoOccupato(radice, posto)) {
+                    printf("Posto già occupato. Riprova con un altro posto.\n");
+                }
+            } while (postoOccupato(radice, posto));
+            
+            radice=aggiungiVeicolo(radice, agg);
+            break;}
         case 3:
-            // TODO: Registra uscita veicolo (eliminaVeicolo e salva su file)
+        {
+            char targa[8];
+            bool targaValida = false;
+
+            while (!targaValida)
+            {
+                printf("Inserisci targa del veicolo in uscita (formato LLNNNLL):\n");
+
+                if (scanf("%7s", targa) != 1)
+                {
+                    printf("Errore nella lettura della targa.\n");
+                    while (getchar() != '\n')
+                        ;
+                    continue;
+                }
+
+                while (getchar() != '\n')
+                    ;
+
+                if (!isTargaValida(targa))
+                {
+                    printf("Formato targa non valido. Deve essere nel formato LLNNNLL (es. AB123CD).\n");
+                    continue;
+                }
+
+                targaValida = true;
+            }
+
+            printf("Targa valida. Proseguo con la registrazione dell’uscita...\n");
+            registroUscite[numUscite] = eliminaVeicolo(&radice, targa);
+            numUscite++;
             break;
-        case 4:
-            // TODO: Cerca veicolo
+        }
+        case 4:{
+            Nodo *cerc=NULL;
+            cerc=ricercaVeicolo(radice);
             break;
+        }
         case 5:
             // TODO: Visualizza statistiche sessione
             break;
-        case 6:
+        case 6:{
             printf("Uscita dal programma. Salvataggio in corso...\n");
-            // TODO: Salva CSV aggiornato se necessario
-            break;
+            // --- Aggiornamento CSV con ordine casuale ---
+            Veicolo* veicoli[512];  // Array statico di puntatori a Veicolo
+            int nVeicoli = 0;
+
+            raccogliVeicoli(radice, veicoli, &nVeicoli);   // raccoglie tutti i veicoli dal BST
+            mescolaVeicoli(veicoli, nVeicoli);             // shuffle casuale
+            scriviCSV("parcheggio.csv", veicoli, nVeicoli); // salvataggio tramite file temporaneo
+            break;}
         default:
             printf("Scelta non valida. Inserire un numero tra 1 e 6.\n");
             break;

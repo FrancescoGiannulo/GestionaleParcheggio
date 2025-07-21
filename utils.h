@@ -3,14 +3,15 @@
 #include "stdio.h"
 #include "stdlib.h"
 #include <stdbool.h>
+#include "managementVeicoli.h"
 
 /**
  * @brief Copia in modo sicuro una stringa in un buffer di destinazione con terminatore esplicito.
  *
- * Questa funzione rappresenta una versione difensiva di `strncpy` ed è progettata per garantire:
+ * Questa funzione rappresenta una versione difensiva di `strncpy` ed ï¿½ progettata per garantire:
  * - la copia di una stringa da `src` a `dest` entro un limite massimo di `maxLen` caratteri;
  * - la scrittura esplicita del carattere terminatore `'\0'` nell'ultima posizione del buffer di destinazione,
- *   anche nel caso in cui la stringa sorgente sia più lunga del buffer disponibile;
+ *   anche nel caso in cui la stringa sorgente sia piï¿½ lunga del buffer disponibile;
  * - l'evitare sovrascritture di memoria e comportamenti indefiniti tipici di `strcpy` o `strncpy` mal utilizzati;
  * - una protezione essenziale contro buffer overrun e stringhe non terminate correttamente.
  *
@@ -19,9 +20,9 @@
  * @param[in]  maxLen Dimensione massima del buffer `dest`, inclusivo del terminatore `'\0'`.
  *
  * @note Se la stringa `src` ha lunghezza >= `maxLen`, solo i primi `maxLen - 1` caratteri saranno copiati.
- *       Il carattere `'\0'` sarà sempre scritto in `dest[maxLen - 1]`, garantendo la terminazione della stringa.
+ *       Il carattere `'\0'` sarï¿½ sempre scritto in `dest[maxLen - 1]`, garantendo la terminazione della stringa.
  *
- * @warning Non usare questa funzione con `maxLen == 0`, poiché non può scrivere il terminatore e potrebbe accedere memoria non valida.
+ * @warning Non usare questa funzione con `maxLen == 0`, poichï¿½ non puï¿½ scrivere il terminatore e potrebbe accedere memoria non valida.
  *
  * @see strncpy, gestione sicura delle stringhe in C.
  */
@@ -33,7 +34,7 @@ void copiaStringaDifensiva(char* dest, const char* src, size_t maxLen);
  * Questa funzione si occupa di deallocare correttamente la memoria riservata
  * durante la lettura del file CSV. Viene liberata:
  * - ogni stringa contenente una riga;
- * - l’array di puntatori alle righe.
+ * - lï¿½array di puntatori alle righe.
  *
  * @param[in] righe Array di stringhe restituito da `leggiRigheCSV`.
  * @param[in] numRighe Numero di righe da liberare.
@@ -65,7 +66,7 @@ void formattaStringa(char *str);
  * - Se si verifica un errore imprevisto nell'accesso o nella creazione della directory,
  *   la funzione restituisce `false`.
  *
- * @return `true` se la directory esiste o è stata creata correttamente, `false` in caso di errore.
+ * @return `true` se la directory esiste o ï¿½ stata creata correttamente, `false` in caso di errore.
  */
 bool checkLogDir();
 
@@ -74,11 +75,11 @@ bool checkLogDir();
  *
  * Questa funzione ottiene il tempo corrente del sistema, lo converte
  * in formato locale (struct tm), e lo formatta in una stringa leggibile
- * nel formato "YYYY-MM-DD_HH:MM:SS". La stringa è memorizzata in una
+ * nel formato "YYYY-MM-DD_HH:MM:SS". La stringa ï¿½ memorizzata in una
  * variabile statica interna, quindi non deve essere deallocata dal chiamante.
  *
- * @note Poiché la stringa è statica, successive chiamate alla funzione
- * sovrascriveranno il valore precedente. Non è thread-safe.
+ * @note Poichï¿½ la stringa ï¿½ statica, successive chiamate alla funzione
+ * sovrascriveranno il valore precedente. Non ï¿½ thread-safe.
  *
  * @return Un puntatore a una stringa statica contenente la data e ora corrente.
  */
@@ -89,41 +90,62 @@ char *getLocalTimeForLog(void);
  * @brief Crea (o riutilizza) un file di log basato sulla data corrente.
  *
  * Questa funzione controlla l'esistenza e lo stato della directory di log (`"./log/"`)
- * tramite `checkLogDir()` e verifica se è vuota con `isDirectoryEmpty()`.
- * Se la directory è accessibile, viene generato un nome di file nel formato:
+ * tramite `checkLogDir()` e verifica se ï¿½ vuota con `isDirectoryEmpty()`.
+ * Se la directory ï¿½ accessibile, viene generato un nome di file nel formato:
  * `"./log/log_YYYY-MM-DD_HH:MM:SS.log"`, utilizzando la data ottenuta da
  * `ottieni_data_formattata()`.
  *
- * - Se la directory è vuota, il file viene creato con modalità `"w"`.
- * - Se la directory contiene già file, il file viene riutilizzato (non viene sovrascritto).
+ * - Se la directory ï¿½ vuota, il file viene creato con modalitï¿½ `"w"`.
+ * - Se la directory contiene giï¿½ file, il file viene riutilizzato (non viene sovrascritto).
  *
  * @note Il nome del file viene scritto in una variabile `static` interna,
  * quindi successive chiamate sovrascrivono il valore precedente. La funzione
- * non è thread-safe.
+ * non ï¿½ thread-safe.
  *
  * @param path Un percorso fisico della directory dove creare il file di log.
- * (il valore è hardcoded a `"./log/"`).
+ * (il valore ï¿½ hardcoded a `"./log/"`).
  *
  * @return Un puntatore alla stringa contenente il nome del file di log creato o utilizzato.
  */
 char *createLogFile(void);
 
 /**
- * @brief Scrive una riga di log nel file specificato, includendo livello di severità, timestamp e messaggio.
+ * @brief Scrive una riga di log nel file specificato, includendo livello di severitï¿½, timestamp e messaggio.
  *
- * Questa funzione apre (o crea) un file di log in modalità append (`"a"`), in modo da aggiungere nuove voci
- * senza sovrascrivere quelle esistenti. Ogni voce di log è formattata come:
+ * Questa funzione apre (o crea) un file di log in modalitï¿½ append (`"a"`), in modo da aggiungere nuove voci
+ * senza sovrascrivere quelle esistenti. Ogni voce di log ï¿½ formattata come:
  * `{ SEVERITY : <livello>, TIMESTAMP : <data e ora>, MESSAGE : <testo> }`.
  *
  * La data e l'ora vengono generate dinamicamente tramite `ottieni_data_formattata()` al momento della scrittura.
  *
  * @param logName Nome o percorso del file di log in cui scrivere.
- * @param severity Livello di severità del messaggio (es. `"INFO"`, `"ERROR"`, `"DEBUG"`).
+ * @param severity Livello di severitï¿½ del messaggio (es. `"INFO"`, `"ERROR"`, `"DEBUG"`).
  * @param message Il contenuto informativo o descrittivo da registrare nel log.
  *
- * @note Se il file non può essere aperto, la funzione stampa un messaggio di errore usando `perror()` e termina senza scrivere.
+ * @note Se il file non puï¿½ essere aperto, la funzione stampa un messaggio di errore usando `perror()` e termina senza scrivere.
  *
  * @return Nessun valore restituito; la funzione ha effetto collaterale sul file di log.
  */
 void writeLogFile(const char* severity, const char* logName, const char* message);
+
+/**
+ * @brief Verifica se una stringa rappresenta una targa valida nel formato LLNNNLL.
+ *
+ * Il formato accettato Ã¨ composto da 2 lettere maiuscole, seguite da 3 cifre numeriche,
+ * seguite infine da 2 lettere maiuscole (es. "AB123CD").
+ *
+ * @param targa Stringa contenente la targa da validare.
+ * @return true se il formato Ã¨ valido, false altrimenti.
+ */
+bool isTargaValida(const char *targa);
+
+/**
+ * @brief Mescola casualmente un array di puntatori a Veicolo.
+ *
+ * @param array Array da mescolare.
+ * @param n Numero di elementi nell'array.
+ */
+void mescolaVeicoli(Veicolo** array, int n);
+
+
 #endif // UTILS_H_INCLUDED

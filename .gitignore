@@ -24,7 +24,9 @@ Thumbs.db
 *.so
 *.dll
 
-# File di vscode 
-.vscode/c_cpp_properties.json
-.vscode/launch.json
-.vscode/settings.json
+# Configurazioni locali di Visual Studio Code
+.vscode/
+gestionale
+
+# File di build manuale
+Makefile

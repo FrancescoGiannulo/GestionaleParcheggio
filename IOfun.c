@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "IOfun.h"
+#include "managementVeicoli.h"
 
 #define MAX_RIGA   128      // Lunghezza massima di una riga CSV (incluso '\0')
 #define MAX_RIGHE  1000     // Numero massimo di righe gestibili (escludendo intestazione)
@@ -69,3 +70,30 @@ char** leggiRigheCSV(const char* nomeFileCSV, int* numRighe) {
     *numRighe = count;
     return righe;
 }
+
+void scriviCSV(const char* nomeFile, Veicolo** array, int n) {
+    const char* tempFile = "temp.csv";
+
+    FILE* fp = fopen(tempFile, "w");
+    if (!fp) {
+        fprintf(stderr, "Errore apertura file temporaneo %s per scrittura.\n", tempFile);
+        return;
+    }
+
+    for (int i = 0; i < n; i++) {
+        salvaVeicoloCSV(fp, array[i]);
+    }
+
+    fclose(fp);
+
+    if (remove(nomeFile) != 0) {
+        fprintf(stderr, "Errore eliminazione del vecchio file %s.\n", nomeFile);
+        return;
+    }
+
+    if (rename(tempFile, nomeFile) != 0) {
+        fprintf(stderr, "Errore rinomina file %s in %s.\n", tempFile, nomeFile);
+        return;
+    }
+}
+

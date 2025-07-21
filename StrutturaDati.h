@@ -17,27 +17,27 @@ typedef struct nodo {
  *
  * Il file CSV viene letto completamente tramite la funzione `leggiRigheCSV()` definita nel
  * modulo `IOfun.c`, la quale restituisce un array dinamico di stringhe (una per ogni riga valida,
- * esclusa l’intestazione). Ogni riga viene poi parsata attraverso `costruisciVeicoloDaRigaCSV()`,
+ * esclusa lï¿½intestazione). Ogni riga viene poi parsata attraverso `costruisciVeicoloDaRigaCSV()`,
  * e, se correttamente validata, il veicolo risultante viene inserito nell'albero mediante
  * `inserisciNodo()`.
  *
- * Dopo la costruzione dell’albero, tutta la memoria allocata per le righe CSV viene liberata
- * attraverso la funzione `liberaRigheCSV()`, anch’essa definita nel modulo I/O.
+ * Dopo la costruzione dellï¿½albero, tutta la memoria allocata per le righe CSV viene liberata
+ * attraverso la funzione `liberaRigheCSV()`, anchï¿½essa definita nel modulo I/O.
  *
  * @param[in] nomeFileCSV Percorso del file CSV da cui leggere i dati. Il file deve contenere
- *                        un’intestazione (che verrà ignorata) e una serie di righe nel formato:
+ *                        unï¿½intestazione (che verrï¿½ ignorata) e una serie di righe nel formato:
  *
  * ```
  * targa,tipo,oraIngresso,posto,piano
  * ```
  *
- * @return Puntatore alla radice dell’albero BST costruito, oppure `NULL` in caso di:
+ * @return Puntatore alla radice dellï¿½albero BST costruito, oppure `NULL` in caso di:
  *         - file mancante o non accessibile;
- *         - file contenente solo l’intestazione o righe malformate;
+ *         - file contenente solo lï¿½intestazione o righe malformate;
  *         - errori di allocazione memoria.
  *
  * @note Questa funzione rispetta rigorosamente il principio di separazione dei moduli:
- *       - la gestione dell’I/O e della memoria è interamente delegata a `IOfun.c`;
+ *       - la gestione dellï¿½I/O e della memoria ï¿½ interamente delegata a `IOfun.c`;
  *       - il parsing e la validazione della struct `Veicolo` sono incapsulati in `managementVeicoli.c`;
  *       - `strutturaDati.c` si occupa solo della costruzione logica della struttura dati.
  *
@@ -50,35 +50,35 @@ typedef struct nodo {
 Nodo *costruisciAlberoCSV(const char *filepath);
 
 /**
- * @brief Inserisce un nuovo veicolo nell’albero binario di ricerca (BST), ordinato per targa.
+ * @brief Inserisce un nuovo veicolo nellï¿½albero binario di ricerca (BST), ordinato per targa.
  *
  * Questa funzione implementa la logica di inserimento di un nuovo nodo all'interno di un albero
  * binario di ricerca, mantenendo l'ordinamento crescente in base alla **targa del veicolo**.
  *
- * Tuttavia, per rispettare la separazione dei moduli e l’incapsulamento dell’ADT `Veicolo`,
+ * Tuttavia, per rispettare la separazione dei moduli e lï¿½incapsulamento dellï¿½ADT `Veicolo`,
  * questa funzione **non accede direttamente ai campi della struct Veicolo**, ma delega
  * il confronto tra veicoli alla funzione `confrontaVeicoliPerTarga()` definita nel modulo
  * `managementVeicoli.c`.
  *
  * In particolare:
- * - Se l’albero è vuoto (`radice == NULL`), viene allocato un nuovo nodo contenente il veicolo;
- * - Se la targa del veicolo da inserire è **minore** di quella del nodo corrente, si procede nel sottoalbero sinistro;
- * - Se la targa è **maggiore**, si procede nel sottoalbero destro;
- * - Se le targhe sono **uguali**, l’inserimento viene ignorato per evitare duplicati (targa come chiave primaria).
+ * - Se lï¿½albero ï¿½ vuoto (`radice == NULL`), viene allocato un nuovo nodo contenente il veicolo;
+ * - Se la targa del veicolo da inserire ï¿½ **minore** di quella del nodo corrente, si procede nel sottoalbero sinistro;
+ * - Se la targa ï¿½ **maggiore**, si procede nel sottoalbero destro;
+ * - Se le targhe sono **uguali**, lï¿½inserimento viene ignorato per evitare duplicati (targa come chiave primaria).
  *
- * La funzione restituisce sempre il puntatore aggiornato alla radice dell’albero (utile in caso
+ * La funzione restituisce sempre il puntatore aggiornato alla radice dellï¿½albero (utile in caso
  * di inserimento alla radice stessa).
  *
- * @param[in] radice Puntatore alla radice dell’albero corrente (può essere NULL).
+ * @param[in] radice Puntatore alla radice dellï¿½albero corrente (puï¿½ essere NULL).
  * @param[in] veicolo Veicolo da inserire (si assume valido e completo).
  *
- * @return Puntatore aggiornato alla radice dell’albero dopo l’inserimento.
+ * @return Puntatore aggiornato alla radice dellï¿½albero dopo lï¿½inserimento.
  *
- * @warning La funzione non gestisce il bilanciamento dell’albero: un numero elevato
- *          di inserimenti in ordine può portare a una struttura degradata (lista).
+ * @warning La funzione non gestisce il bilanciamento dellï¿½albero: un numero elevato
+ *          di inserimenti in ordine puï¿½ portare a una struttura degradata (lista).
  *
- * @note Il confronto tra veicoli è completamente delegato al modulo `managementVeicoli`
- *       tramite la funzione `confrontaVeicoliPerTarga`, in accordo con l’astrazione dell’ADT.
+ * @note Il confronto tra veicoli ï¿½ completamente delegato al modulo `managementVeicoli`
+ *       tramite la funzione `confrontaVeicoliPerTarga`, in accordo con lï¿½astrazione dellï¿½ADT.
  *
  * @see Nodo, Veicolo, confrontaVeicoliPerTarga, costruisciAlberoDaCSV
  */
@@ -86,93 +86,134 @@ Nodo *inserisciNodo(Nodo *radice, Veicolo veicolo);
 
 
 /**
- * @brief Chiede all’utente una targa da cercare e restituisce il nodo corrispondente.
+ * @brief Chiede allï¿½utente una targa da cercare e restituisce il nodo corrispondente.
  *
  * La funzione combina:
  * - input da tastiera (targa);
- * - ricerca iterativa nell’albero BST;
+ * - ricerca iterativa nellï¿½albero BST;
  * - stampa a video del risultato (se trovato);
  * - restituzione del puntatore al nodo trovato.
  *
- * @param radice Puntatore alla radice dell’albero BST.
+ * @param radice Puntatore alla radice dellï¿½albero BST.
  * @return Puntatore al nodo contenente il veicolo, oppure NULL se non trovato.
  */
  Nodo *ricercaVeicolo(Nodo* radice);
 
  /**
- * @brief Acquisisce un veicolo da tastiera e lo inserisce nel BST se non è già presente.
+ * @brief Acquisisce un veicolo da tastiera e lo inserisce nel BST se non ï¿½ giï¿½ presente.
  *
  * Questa funzione rappresenta la logica di aggiunta di un nuovo veicolo al parcheggio.
- * - Verifica che la targa non sia già presente nell’albero.
- * - Se non presente, inserisce il veicolo e aggiorna l’albero.
+ * - Verifica che la targa non sia giï¿½ presente nellï¿½albero.
+ * - Se non presente, inserisce il veicolo e aggiorna lï¿½albero.
  *
- * @param radice Puntatore alla radice dell’albero BST.
- * @return Puntatore alla radice aggiornata dell’albero.
+ * @param radice Puntatore alla radice dellï¿½albero BST.
+ * @return Puntatore alla radice aggiornata dellï¿½albero.
  */
  Nodo* aggiungiVeicolo(Nodo* radice, Veicolo v);
 
- /**
- * @brief Elimina un veicolo dall’albero BST a partire dalla targa inserita da tastiera.
+/**
+ * @brief Elimina un veicolo dall'albero BST e registra la sua uscita.
  *
- * Questa funzione gestisce l’interazione con l’utente e la logica di eliminazione del veicolo
- * nel pieno rispetto del paradigma **ADT**. Poiché i moduli di dominio non devono accedere
- * direttamente ai membri della struttura `Veicolo`, la funzione utilizza un veicolo ausiliario
- * costruito tramite `costruisciVeicoloDaTarga()`, che inizializza solo il campo targa.
+ * La funzione cerca un nodo nell'albero binario di ricerca contenente un veicolo
+ * identificato dalla targa specificata. Se il veicolo Ã¨ presente:
+ * - ne stampa i dettagli a video,
+ * - ne registra lâ€™uscita tramite la funzione `registraUscita`,
+ * - e infine lo elimina correttamente dalla struttura dati ad albero.
  *
- * L’algoritmo segue la classica eliminazione da albero binario di ricerca (BST), gestendo
- * tutti i casi: foglia, un figlio, due figli (successore in-order).
+ * La funzione gestisce tre casi principali di eliminazione:
+ * - **Nodo foglia**: il nodo viene semplicemente deallocato.
+ * - **Nodo con un solo figlio**: il figlio prende il posto del nodo eliminato.
+ * - **Nodo con due figli**: il nodo viene sostituito con il proprio successore in-order
+ *   (minimo nel sottoalbero destro) e il successore viene fisicamente rimosso.
  *
- * @param radice Puntatore alla radice corrente del BST.
- * @return Puntatore alla radice aggiornata dopo l’eliminazione.
+ * La funzione aggiorna il puntatore alla radice in caso il nodo eliminato sia la radice stessa.
+ *
+ * @param[in,out] radice Puntatore al puntatore alla radice dellâ€™albero.
+ *                       Viene aggiornato se il nodo eliminato Ã¨ la radice.
+ * @param[in] targa La targa del veicolo da eliminare. Deve essere una stringa valida.
+ * @return Puntatore alla struttura `RegistroUscita` contenente i dettagli dell'uscita,
+ *         oppure `NULL` se nessun veicolo con quella targa Ã¨ stato trovato.
+ *
+ * @pre L'albero deve essere correttamente costruito e contenere nodi validi.
+ * @pre La targa deve essere una stringa C terminata da null (`\0`) lunga al massimo 7 caratteri.
+ * 
+ * @post Se il veicolo viene trovato ed eliminato, la memoria associata al nodo viene deallocata.
+ * @post Il chiamante Ã¨ responsabile della deallocazione del puntatore `RegistroUscita*` restituito.
+ *
+ * @note La funzione Ã¨ difensiva: se la targa non viene trovata, stampa un messaggio e restituisce NULL.
+ * @note La funzione stampa sempre i dettagli del veicolo trovato e un messaggio di conferma eliminazione.
+ *
+ * @see registraUscita, costruisciVeicoloDaTarga, confrontaVeicoliPerTarga, stampaVeicolo
  */
- Nodo* eliminaVeicolo(Nodo* radice);
+ RegistroUscita* eliminaVeicolo(Nodo** radice, const char* targa);
 
  /**
- * @brief Esegue una visita in ordine (in-order) dell’albero binario di ricerca.
+ * @brief Esegue una visita in ordine (in-order) dellï¿½albero binario di ricerca.
  *
- * Questa funzione visita ricorsivamente l’albero secondo la strategia in-order:
+ * Questa funzione visita ricorsivamente lï¿½albero secondo la strategia in-order:
  * - visita il sottoalbero sinistro;
  * - elabora (stampa) il nodo corrente;
  * - visita il sottoalbero destro.
  *
- * L’ordine in cui i veicoli vengono stampati corrisponde all’ordinamento crescente
+ * Lï¿½ordine in cui i veicoli vengono stampati corrisponde allï¿½ordinamento crescente
  * della chiave di confronto (tipicamente la targa del veicolo). Questo rende
  * la visita in-order ideale per ottenere una stampa ordinata dei dati nel BST.
  *
- * @param radice Puntatore alla radice dell’albero binario di ricerca.
+ * @param radice Puntatore alla radice dellï¿½albero binario di ricerca.
  */
 void visitaInOrdine(Nodo* radice);
 
 /**
- * @brief Esegue una visita in pre-ordine (pre-order) dell’albero binario di ricerca.
+ * @brief Esegue una visita in pre-ordine (pre-order) dellï¿½albero binario di ricerca.
  *
- * Questa funzione visita ricorsivamente l’albero secondo la strategia pre-order:
+ * Questa funzione visita ricorsivamente lï¿½albero secondo la strategia pre-order:
  * - elabora (stampa) il nodo corrente;
  * - visita il sottoalbero sinistro;
  * - visita il sottoalbero destro.
  *
- * La visita pre-order è utile, ad esempio, per esportare l’albero in una sequenza
+ * La visita pre-order ï¿½ utile, ad esempio, per esportare lï¿½albero in una sequenza
  * che possa essere successivamente ricostruita. Fornisce anche una panoramica immediata
- * della struttura dell’albero partendo dalla radice.
+ * della struttura dellï¿½albero partendo dalla radice.
  *
- * @param radice Puntatore alla radice dell’albero binario di ricerca.
+ * @param radice Puntatore alla radice dellï¿½albero binario di ricerca.
  */
 void visitaPreOrdine(Nodo* radice);
 
 /**
- * @brief Esegue una visita in post-ordine (post-order) dell’albero binario di ricerca.
+ * @brief Esegue una visita in post-ordine (post-order) dellï¿½albero binario di ricerca.
  *
- * Questa funzione visita ricorsivamente l’albero secondo la strategia post-order:
+ * Questa funzione visita ricorsivamente lï¿½albero secondo la strategia post-order:
  * - visita il sottoalbero sinistro;
  * - visita il sottoalbero destro;
  * - elabora (stampa) il nodo corrente.
  *
- * La visita post-order è particolarmente indicata quando si vuole
- * deallocare l’intero albero in modo sicuro, oppure quando si devono
+ * La visita post-order ï¿½ particolarmente indicata quando si vuole
+ * deallocare lï¿½intero albero in modo sicuro, oppure quando si devono
  * gestire operazioni dipendenti dai figli (es. valutazioni ricorsive).
  *
- * @param radice Puntatore alla radice dell’albero binario di ricerca.
+ * @param radice Puntatore alla radice dellï¿½albero binario di ricerca.
  */
 void visitaPostOrdine(Nodo* radice);
+
+/**
+ * @brief Verifica se un posto specifico risulta occupato nell'albero dei veicoli.
+ *
+ * La funzione scorre l'intero albero binario e confronta i posti assegnati
+ * per verificare se un veicolo occupa il posto dato in input.
+ *
+ * @param radice Radice dell'albero dei veicoli.
+ * @param postoRicercato Stringa che identifica il posto (formato: LNN).
+ * @return true se il posto Ã¨ giÃ  occupato, false se Ã¨ libero.
+ */
+bool postoOccupato(Nodo* radice, const char* postoRicercato);
+
+/**
+ * @brief Raccoglie ricorsivamente tutti i veicoli nell'albero in un array.
+ *
+ * @param radice Puntatore alla radice del BST.
+ * @param array Array di puntatori a Veicolo da riempire.
+ * @param indice Puntatore all'indice corrente dell'array.
+ */
+void raccogliVeicoli(Nodo* radice, Veicolo** array, int* indice);
 #endif // STRUTTURADATI_H_INCLUDED
 

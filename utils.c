@@ -11,6 +11,7 @@
 #include <sys/stat.h>
 #include <limits.h>
 #include <errno.h>
+#include "managementVeicoli.h"
 
 
 #ifdef _WIN32
@@ -162,4 +163,31 @@ void writeLogFile(const char *severity, const char *logName, const char *message
     }
     fprintf(file, jsonBody, "\n");
     fclose(file);
+}
+
+bool isTargaValida(const char *targa)
+{
+    if (!targa || strlen(targa) != 7)
+        return false;
+
+    for (int i = 0; i < 7; i++)
+    {
+        if ((i < 2 || i > 4) && !isupper(targa[i]))
+            return false;
+        if (i >= 2 && i <= 4 && !isdigit(targa[i]))
+            return false;
+    }
+
+    return true;
+}
+
+void mescolaVeicoli(Veicolo** array, int n) {
+    if (!array || n <= 1) return;
+    srand(time(NULL));
+    for (int i = n - 1; i > 0; i--) {
+        int j = rand() % (i + 1);
+        Veicolo* temp = array[i];
+        array[i] = array[j];
+        array[j] = temp;
+    }
 }
