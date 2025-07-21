@@ -135,8 +135,24 @@ char *createLogFile()
     }
 }
 
+char *createBodyLogJsonCompatible(const char *severity, const char *logName, const char *message){
+    // Calcola la lunghezza massima della stringa JSON
+    size_t size = strlen(severity) + strlen(timestamp) + strlen(message) + 100;
+    // Alloca memoria
+    char* json = (char*)malloc(size);
+    if (!json){
+        return NULL;
+    }
+    // Costruisce la stringa JSON
+    snprintf(json, size,
+    "{ \"severity\": \"%s\", \"timestamp\": \"%s\", \"message\": \"%s\" }", severity, timestamp, message);
+    return json;
+}
+
 void writeLogFile(const char *severity, const char *logName, const char *message)
 {
+    size_t size = strlen(severity) + strlen(timestamp) + strlen(message) + 100;
+    char jsonBody[size] = *createBodyLogJsonCompatible(severity, data_corrente, message);
     FILE *file = fopen(logName, "a"); // "a" per append, non sovrascrive
     char *data_corrente = getLocalTimeForLog();
     if (file == NULL)
@@ -144,6 +160,6 @@ void writeLogFile(const char *severity, const char *logName, const char *message
         perror("Errore nell'apertura del file di log");
         return;
     }
-    fprintf(file, " { SEVERITY : %s, TIMESTAMP : %s, MESSAGE : %s } \n", severity, data_corrente, message);
+    fprintf(file, jsonBody, "\n");
     fclose(file);
 }
