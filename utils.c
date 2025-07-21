@@ -13,8 +13,14 @@
 //#include <ftw.h>
 #include <errno.h>
 
-char newest[PATH_MAX];
-time_t mtime = 0;
+
+#ifdef _WIN32
+    #include <direct.h>
+    #define mkdir(path, mode) _mkdir(path)
+#else
+    #include <sys/stat.h>
+    #include <sys/types.h>
+#endif
 
 void copiaStringaDifensiva(char *dest, const char *src, size_t maxLen)
 {
@@ -74,10 +80,14 @@ bool checkLogDir()
     }
     else if (ENOENT == errno)
     {
+        #ifdef _WIN32
+            mkdir("./log");
+        #else
+            mkdir("./log", 0777);
+        #endif
         // directory inesistente percio la creo
         // il valore numerico in argomento e la modalita di creazione della cartella
         // https://linux.die.net/man/2/mkdir
-        mkdir("./log", 0777);
         return true;
     }
     else
