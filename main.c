@@ -99,7 +99,7 @@ int main()
                     printf("Posto già occupato. Riprova con un altro posto.\n");
                 }
             } while (postoOccupato(radice, posto));
-            
+
             radice=aggiungiVeicolo(radice, agg);
             break;}
         case 3:
@@ -153,7 +153,13 @@ int main()
             raccogliVeicoli(radice, veicoli, &nVeicoli);   // raccoglie tutti i veicoli dal BST
             mescolaVeicoli(veicoli, nVeicoli);             // shuffle casuale
             scriviCSV("parcheggio.csv", veicoli, nVeicoli); // salvataggio tramite file temporaneo
-            break;}
+            break;
+            }
+            case 7: {
+                char *logName = createLogFile();
+                break;
+            }
+
         default:
             printf("Scelta non valida. Inserire un numero tra 1 e 7.\n");
             break;
