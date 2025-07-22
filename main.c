@@ -1,13 +1,12 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
+#include <string.h>
 #include "StrutturaDati.h"
 #include "testing.h"
 #include "utils.h"
-#include <stdbool.h>
 #include "IOfun.h"
 #include "managementVeicoli.h"
-#include <string.h>
-
 
 /**
  * @brief Entry point del programma gestionale parcheggio.
@@ -18,9 +17,9 @@
 int main()
 {
     Nodo *radice = costruisciAlberoCSV("parcheggio.csv");
-    RegistroUscita *registroUscite[100];  // Array statico di puntatori a uscite
+    RegistroUscita *registroUscite[100]; // Array statico di puntatori a uscite
     int numUscite = 0;
-    Nodo *cerc=NULL;
+    Nodo *cerc = NULL;
     printf("Benvenuto nel programma gestionale parcheggio multipiano.\n");
     printf("Albero di gestione costruito con successo.\n");
     int choice;
@@ -92,19 +91,23 @@ int main()
 
             break;
         }
-        case 2:{
+        case 2:
+        {
             Veicolo agg;
             char posto[5];
-            do {
+            do
+            {
                 agg = acquisisciVeicoloDaTastiera();
                 strcpy(posto, estraiPosto(&agg));
-                if (postoOccupato(radice, posto)) {
+                if (postoOccupato(radice, posto))
+                {
                     printf("Posto già occupato. Riprova con un altro posto.\n");
                 }
             } while (postoOccupato(radice, posto));
 
-            radice=aggiungiVeicolo(radice, agg);
-            break;}
+            radice = aggiungiVeicolo(radice, agg);
+            break;
+        }
         case 3:
         {
             char targa[8];
@@ -139,11 +142,13 @@ int main()
             numUscite++;
             break;
         }
-        case 4:{
-            cerc=ricercaVeicolo(radice);
+        case 4:
+        {
+            cerc = ricercaVeicolo(radice);
             break;
         }
-        case 5:{
+        case 5:
+        {
             printf("Creazione statistiche per la sessione...\n");
             int numAuto, numMoto, numFurgoni;
             int totale = contaVeicoli(radice, &numAuto, &numMoto, &numFurgoni);
@@ -153,33 +158,40 @@ int main()
             printf(" - Auto: %d\n", numAuto);
             printf(" - Moto: %d\n", numMoto);
             printf(" - Furgoni: %d\n", numFurgoni);
-            if(numUscite==0){
+            if (numUscite == 0)
+            {
                 printf("Nessuna uscita registrata nella sessione attiva.\n");
-            } else{
-                calcolaStatisticheUscite(registroUscite);
-
             }
-            break;}
-        case 6:{
+            else
+            {
+                calcolaStatisticheUscite(registroUscite);
+            }
+            break;
+        }
+        case 6:
+        {
             printf("Uscita dal programma. Salvataggio in corso...\n");
             // --- Aggiornamento CSV con ordine casuale ---
-            Veicolo* veicoli[512];  // Array statico di puntatori a Veicolo
+            Veicolo *veicoli[512]; // Array statico di puntatori a Veicolo
             int nVeicoli = 0;
 
-            raccogliVeicoli(radice, veicoli, &nVeicoli);   // raccoglie tutti i veicoli dal BST
-            mescolaVeicoli(veicoli, nVeicoli);             // shuffle casuale
+            raccogliVeicoli(radice, veicoli, &nVeicoli);    // raccoglie tutti i veicoli dal BST
+            mescolaVeicoli(veicoli, nVeicoli);              // shuffle casuale
             scriviCSV("parcheggio.csv", veicoli, nVeicoli); // salvataggio tramite file temporaneo
             break;
-            }
-        case 7: {
+        }
+        case 7:
+        {
             char *logName = createLogFile();
             break;
         }
-        case 8:{
+        case 8:
+        {
             printf("Le modifiche effettuate nella sessione non verranno salvate.\nUscita...\n");
         }
-        case 9:{
-            cerc=ricercaVeicolo(radice);
+        case 9:
+        {
+            cerc = ricercaVeicolo(radice);
             modificaVeicolo(radice, cerc);
         }
         default:
@@ -187,7 +199,7 @@ int main()
             break;
         }
 
-    } while (choice != 6 && choice !=8);
+    } while (choice != 6 && choice != 8);
 
     deallocaAlbero(radice);
     return 0;

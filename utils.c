@@ -22,12 +22,6 @@
     #include <sys/types.h>
 #endif
 
-#ifdef _ WIN32
-    #define PATH_SEP "\\"
-#else
-    #define PATH_SEP "\\"
-#endif
-
 bool isTargaValida(const char *targa)
 {
     if (!targa || strlen(targa) != 7)
@@ -172,33 +166,33 @@ char *createLogFile()
     }
 }
 
-//char *createBodyLogJsonCompatible(const char *severity, const char *timestamp, const char *message){
-//    // Calcola la lunghezza massima della stringa JSON
-//    size_t size = strlen(severity) + strlen(timestamp) + strlen(message) + 100;
-//    // Alloca memoria
-//    char* json = (char*)malloc(size);
-//    if (!json){
-//        return NULL;
-//    }
-//    // Costruisce la stringa JSON
-//    snprintf(json, size,
-//    "{ \"severity\": \"%s\", \"timestamp\": \"%s\", \"message\": \"%s\" }", severity, timestamp, message);
-//    return json;
-//}
-//
-//void writeLogFile(const char *severity, const char *logName, const char *message)
-//{
-//    char *data_corrente = getLocalTimeForLog();
-//    char* jsonBody = createBodyLogJsonCompatible(severity, data_corrente, message);
-//    FILE *file = fopen(logName, "a"); // "a" per append, non sovrascrive
-//    if (file == NULL)
-//    {
-//        perror("Errore nell'apertura del file di log");
-//        return;
-//    }
-//    fprintf(file, jsonBody, "\n");
-//    fclose(file);
-//        if(jsonBody){
-//        free(jsonBody);
-//    }
-//}
+char *createBodyLogJsonCompatible(char *severity, char *timestamp, char *message){
+    // Calcola la lunghezza massima della stringa JSON
+    size_t size = strlen(severity) + strlen(timestamp) + strlen(message) + 100;
+    // Alloca memoria
+    char* json = (char*)malloc(size);
+    if (!json){
+        return NULL;
+    }
+    // Costruisce la stringa JSON
+    snprintf(json, size,
+    "{ \"severity\": \"%s\", \"timestamp\": \"%s\", \"message\": \"%s\" }\n", severity, timestamp, message);
+    return json;
+}
+
+void writeLogFile(const char *logName,char *severity, char *message)
+{
+    char *data_corrente = getLocalTimeForLog();
+    char* jsonBody = createBodyLogJsonCompatible(severity, data_corrente, message);
+    FILE *file = fopen(logName, "a"); // "a" per append, non sovrascrive
+    if (file == NULL)
+    {
+        perror("Errore nell'apertura del file di log");
+        return;
+    }
+    fprintf(file, jsonBody, "\n");
+    fclose(file);
+        if(jsonBody){
+        free(jsonBody);
+    }
+}

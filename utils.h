@@ -126,8 +126,7 @@ char *createLogFile(void);
  *
  * @return Nessun valore restituito; la funzione ha effetto collaterale sul file di log.
  */
-//void writeLogFile(const char* severity, const char* logName, const char* message);
-
+void writeLogFile(const char *logName,char *severity, char *message);
 
 /**
  * @brief Verifica se una stringa rappresenta una targa valida nel formato LLNNNLL.

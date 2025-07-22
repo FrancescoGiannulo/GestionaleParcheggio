@@ -1,11 +1,10 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "StrutturaDati.h"
-#include "managementVeicoli.h"
 #include "IOfun.h"
 #include "utils.h"
-
+#include "StrutturaDati.h"
+#include "managementVeicoli.h"
 
 Nodo* costruisciAlberoCSV(const char* nomeFileCSV) {
     if (nomeFileCSV == NULL) {
