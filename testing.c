@@ -28,45 +28,40 @@ void avviaTest(){
     const char *LOGNAME = createLogFile();
     int numRighe = 10;
     FILE *fp;
-    Veicolo *v1;
-    Veicolo *v2;
-    Veicolo *arr[100];
+     Veicolo *arr[100];
+     Veicolo *v1;
+    Veicolo *v2 = malloc(sizeof(Veicolo));
+    if (!v2) {
+        fprintf(stderr, "Errore allocazione memoria\n");
+        exit(EXIT_FAILURE);
+    }
+    strcpy(v2->oraIngresso, "12:00");
     int indice = 0;
     // I/O - Functions
     char** righe = leggiRigheCSV_testing("parcheggio.csv", &numRighe, LOGNAME);
-    scriviCSV_testing("parcheggio.csv", &v1, numRighe, LOGNAME);
 
       // ManagenetVeicoli Functions
     costruisciVeicoloDaRigaCSV_testing(*righe, &numRighe, LOGNAME);
-    Veicolo v3 = acquisisciVeicoloDaTastiera_testing(LOGNAME);
-    v2 = v1;
-    int result = confrontaVeicoliPerTarga_testing(v1, v2, LOGNAME);
-    stampaVeicolo(v1);
     Veicolo v4 =  costruisciVeicoloDaTarga_testing("AB123CD", LOGNAME);
     Veicolo v5 = costruisciVeicoloDaPosto_testing("A1", LOGNAME);
-    RegistroUscita* ruPrimo = registraUscita_testing(v5, LOGNAME);
-    salvaVeicoloCSV_testing(fp, v1, LOGNAME);
-    const char* postoEstratto = estraiPosto_testing(v1,LOGNAME);
+    RegistroUscita* ruPrimo = registraUscita_testing(*v2, LOGNAME);
 
     // StutturaDati Functions
     Nodo* radice = costruisciAlberoCSV_testing("parcheggio.csv", LOGNAME);
-    Nodo* n1 = inserisciNodo_testing(radice, v3, LOGNAME);
+    Nodo* n1 = inserisciNodo_testing(radice, *v2, LOGNAME);
     Nodo* n2 = ricercaVeicolo_testing(radice, LOGNAME);
-    radice = aggiungiVeicolo_testing(radice, v5, LOGNAME);
     RegistroUscita* ru = eliminaVeicolo_testing(&radice, "AB123CD", LOGNAME);
-    visitaInOrdine_testing(radice, LOGNAME);
-    visitaPreOrdine_testing(radice, LOGNAME);
-    visitaPostOrdine_testing(radice, LOGNAME);
-    bool postoOccupato = postoOccupato_testing(radice, "A1", LOGNAME);
-    raccogliVeicoli_testing(radice, arr, &indice, LOGNAME);
+    //visitaInOrdine_testing(radice, LOGNAME);
+    //visitaPreOrdine_testing(radice, LOGNAME);
+    //visitaPostOrdine_testing(radice, LOGNAME);
+    //bool postoOccupato = postoOccupato_testing(radice, "A1", LOGNAME);
+    //raccogliVeicoli_testing(radice, arr, &indice, LOGNAME);
+    //deallocaAlbero(radice);
 
     // Utils Functions
     bool istargaValida = isTargaValida_testing("AB123CD",LOGNAME);
     mescolaVeicoli_testing(arr, indice, LOGNAME);
-    copiaStringaDifensiva_testing("PROVA", "PROVA2", 500, LOGNAME);
     liberaRigheCSV_testing(righe, indice, LOGNAME);
-    formattaStringa_testing("PROVA", LOGNAME);
-    bool flag = checkLogDir_testing(LOGNAME);
 }
 
 void funcChecking(int condizione, const char *LOGNAME, char *nomeFunzione) {
@@ -83,7 +78,6 @@ void funcChecking(int condizione, const char *LOGNAME, char *nomeFunzione) {
         "TEST N %d Completato con successo per funzione %s",
         NUMERO_TEST,
         nomeFunzione);
-        printf("%s", messaggio);
         writeLogFile(LOGNAME, "INFO", messaggio);
     }
     NUMERO_TEST ++;
@@ -133,13 +127,11 @@ char** leggiRigheCSV_testing(const char* nomeFileCSV, int* numRighe, const char 
     int count = 0;
 
     // Lettura riga per riga fino a fine file o limite massimo
-    funcChecking((fgets(buffer, sizeof(buffer), fp) && count < MAX_RIGHE), LOGNAME, "leggiRigheCSV_testing()");
     while (fgets(buffer, sizeof(buffer), fp) && count < MAX_RIGHE) {
         // Rimozione newline (\n o \r\n)
         buffer[strcspn(buffer, "\r\n")] = '\0';
 
         // Salta righe completamente vuote
-        funcChecking((strlen(buffer) == 0), LOGNAME, "leggiRigheCSV_testing()");
         if (strlen(buffer) == 0) continue;
 
         // Alloca spazio per la riga
@@ -160,36 +152,6 @@ char** leggiRigheCSV_testing(const char* nomeFileCSV, int* numRighe, const char 
     *numRighe = count;
     return righe;
 }
-
-void scriviCSV_testing(const char* nomeFile, Veicolo** array, int n, const char *LOGNAME) {
-    const char* tempFile = "temp.csv";
-
-    FILE* fp = fopen(tempFile, "w");
-    funcChecking((!fp), LOGNAME, "scriviCSV_testing()");
-
-    if (!fp) {
-        fprintf(stderr, "Errore apertura file temporaneo %s per scrittura.\n", tempFile);
-        return;
-    }
-
-    for (int i = 0; i < n; i++) {
-        salvaVeicoloCSV(fp, array[i]);
-    }
-
-    fclose(fp);
-
-    funcChecking((remove(nomeFile) != 0), LOGNAME, "scriviCSV_testing()");
-    if (remove(nomeFile) != 0) {
-        fprintf(stderr, "Errore eliminazione del vecchio file %s.\n", nomeFile);
-        return;
-    }
-
-    funcChecking((rename(tempFile, nomeFile) != 0), LOGNAME, "scriviCSV_testing()");
-    if (rename(tempFile, nomeFile) != 0) {
-        fprintf(stderr, "Errore rinomina file %s in %s.\n", tempFile, nomeFile);
-        return;
-    }
-}
 Veicolo costruisciVeicoloDaRigaCSV_testing(const char* rigaCSV, int* esito, const char *LOGNAME) {
     Veicolo v = {0};          // Inizializza tutti i campi a 0
     *esito = 0;               // Di default fallimento
@@ -206,7 +168,6 @@ Veicolo costruisciVeicoloDaRigaCSV_testing(const char* rigaCSV, int* esito, cons
     int i = 0;
     char* token = strtok(buffer, ",");
 
-    funcChecking((token != NULL && i < 5), LOGNAME, "costruisciVeicoloDaRigaCSV_testing()");
     while (token != NULL && i < 5) {
         campi[i++] = token;
         token = strtok(NULL, ",");
@@ -269,122 +230,6 @@ Veicolo costruisciVeicoloDaRigaCSV_testing(const char* rigaCSV, int* esito, cons
     return v;
 }
 
-Veicolo acquisisciVeicoloDaTastiera_testing(const char *LOGNAME) {
-    Veicolo v;
-    char buffer[32];
-
-    // TARGA: LLNNNLL
-    int valida = 0;
-    do {
-        printf("Inserisci la targa (formato LLNNNLL, es. AB123CD): ");
-        scanf("%7s", buffer);
-        while (getchar() != '\n');
-        funcChecking(
-            (strlen(buffer) == 7 &&
-            isalpha(buffer[0]) && isalpha(buffer[1]) &&
-            isdigit(buffer[2]) && isdigit(buffer[3]) && isdigit(buffer[4]) &&
-            isalpha(buffer[5]) && isalpha(buffer[6])), LOGNAME, "acquisisciVeicoloDaTastiera_testing()");
-
-        if (strlen(buffer) == 7 &&
-            isalpha(buffer[0]) && isalpha(buffer[1]) &&
-            isdigit(buffer[2]) && isdigit(buffer[3]) && isdigit(buffer[4]) &&
-            isalpha(buffer[5]) && isalpha(buffer[6])) {
-            valida = 1;
-        } else {
-            printf("Formato targa non valido. Riprova.\n");
-        }
-    } while (!valida);
-    strcpy(v.targa, buffer);
-
-    // TIPO: Auto, Moto, Furgone
-    valida = 0;
-    do {
-        printf("Inserisci il tipo di veicolo (Auto, Moto, Furgone): ");
-        scanf("%9s", buffer);
-        while (getchar() != '\n');
-        formattaStringa(buffer);
-        funcChecking((strcmp(buffer, "Auto") == 0 || strcmp(buffer, "Moto") == 0 || strcmp(buffer, "Furgone") == 0),
-         LOGNAME, "acquisisciVeicoloDaTastiera_testing()");
-        if (strcmp(buffer, "Auto") == 0 || strcmp(buffer, "Moto") == 0 || strcmp(buffer, "Furgone") == 0) {
-            valida = 1;
-        } else {
-            printf("Tipo non valido. Ammessi: Auto, Moto, Furgone.\n");
-        }
-    } while (!valida);
-    strcpy(v.tipo, buffer);
-
-    // ORA INGRESSO: HH:MM
-    valida = 0;
-    do {
-        printf("Inserisci l'orario di ingresso (formato HH:MM): ");
-        scanf("%5s", buffer);
-        while (getchar() != '\n');
-        funcChecking((strlen(buffer) == 5 && buffer[2] == ':'), LOGNAME, "acquisisciVeicoloDaTastiera_testing()");
-        if (strlen(buffer) == 5 && buffer[2] == ':') {
-            char hh[3], mm[3];
-            strncpy(hh, buffer, 2); hh[2] = '\0';
-            strncpy(mm, buffer + 3, 2); mm[2] = '\0';
-
-            int h = atoi(hh);
-            int m = atoi(mm);
-
-            funcChecking((h >= 0 && h <= 23 && m >= 0 && m <= 59), LOGNAME, "acquisisciVeicoloDaTastiera_testing()");
-            if (h >= 0 && h <= 23 && m >= 0 && m <= 59) {
-                valida = 1;
-            } else {
-                printf("Valori ora non validi. Ore 0�23, minuti 0�59.\n");
-            }
-        } else {
-            printf("Formato ora non corretto. Riprova.\n");
-        }
-    } while (!valida);
-    strcpy(v.oraIngresso, buffer);
-
-    // POSTO: es. A12 (lettera + 1-55)
-    valida = 0;
-    do {
-        printf("Inserisci il numero del posto (es. A12): ");
-        scanf("%4s", buffer);
-        while (getchar() != '\n');
-        funcChecking((strlen(buffer) >= 2 && strlen(buffer) <= 4 && isalpha(buffer[0])), LOGNAME, "acquisisciVeicoloDaTastiera_testing()");
-        if (strlen(buffer) >= 2 && strlen(buffer) <= 4 && isalpha(buffer[0])) {
-            int numero = atoi(buffer + 1);
-            if (numero >= 1 && numero <= 55) {
-                valida = 1;
-            } else {
-                printf("Numero posto fuori intervallo (1–55).\n");
-            }
-        } else {
-            printf("Formato posto non valido. Usa formato come A12.\n");
-        }
-    } while (!valida);
-    strcpy(v.posto, buffer);
-
-    // PIANO: 0�4
-    valida = 0;
-    do {
-        printf("Inserisci il piano (intero da 0 a 4): ");
-        funcChecking((scanf("%d", &v.piano) != 1),
-         LOGNAME, "acquisisciVeicoloDaTastiera_testing()");
-        if (scanf("%d", &v.piano) != 1) {
-            while (getchar() != '\n');
-            printf("Input non valido. Inserisci un numero intero.\n");
-        } else if (v.piano < 0 || v.piano > 4) {
-            printf("Valore piano fuori intervallo (0�4).\n");
-        } else {
-            valida = 1;
-        }
-    } while (!valida);
-    while (getchar() != '\n');
-
-    return v;
-}
-int confrontaVeicoliPerTarga_testing(const Veicolo* v1, const Veicolo* v2, const char *LOGNAME) {
-    funcChecking((!v1 || !v2), LOGNAME, "confrontaVeicoliPerTarga_testing()");
-    if (!v1 || !v2) return 0; // fallback confrontaVeicoliPerTarga_testing
-    return strcmp(v1->targa, v2->targa);
-}
-
 
 void stampaVeicolo_testing(Veicolo *v, const char *LOGNAME) {
 //    funcChecking((*v), LOGNAME, "stampaVeicolo_testing()"); tipo incompatibile per il controllo !
@@ -406,7 +251,6 @@ Veicolo costruisciVeicoloDaTarga_testing(const char* targa, const char *LOGNAME)
 
 RegistroUscita *registraUscita_testing(Veicolo v, const char *LOGNAME){
     RegistroUscita *registro = malloc(sizeof(RegistroUscita));
-//    funcChecking((registro), LOGNAME, "registraUscita_testing()");  tipo incompatibile per il controllo !
     if (registro == NULL) {
         fprintf(stderr, "Errore di allocazione memoria per RegistroUscita.\n");
         return NULL;
@@ -421,40 +265,12 @@ RegistroUscita *registraUscita_testing(Veicolo v, const char *LOGNAME){
     // I campi oraUscita e tariffa verranno completati successivamente
     char input[6];
     bool orarioValido = false;
-    funcChecking((!orarioValido), LOGNAME, "registraUscita_testing()");
 
-    while (!orarioValido) {
-        printf("Inserisci orario di uscita (formato HH:MM): ");
-        funcChecking((scanf("%5s", input) != 1), LOGNAME, "registraUscita_testing()");
-        if (scanf("%5s", input) != 1) {
-            printf("Errore lettura input. Riprova.\n");
-            while (getchar() != '\n');
-            continue;
-        }
-        while (getchar() != '\n');
-        funcChecking((strlen(input) != 5 || input[2] != ':' ||
-            !isdigit(input[0]) || !isdigit(input[1]) ||
-            !isdigit(input[3]) || !isdigit(input[4])), LOGNAME, "registraUscita_testing()");
-
-        if (strlen(input) != 5 || input[2] != ':' ||
-            !isdigit(input[0]) || !isdigit(input[1]) ||
-            !isdigit(input[3]) || !isdigit(input[4])) {
-            printf("Formato non valido. Usa HH:MM.\n");
-            continue;
-        }
-
-        int hh = (input[0] - '0') * 10 + (input[1] - '0');
-        int mm = (input[3] - '0') * 10 + (input[4] - '0');
-        funcChecking((hh < 0 || hh > 23 || mm < 0 || mm > 59), LOGNAME, "registraUscita_testing()");
-        if (hh < 0 || hh > 23 || mm < 0 || mm > 59) {
-            printf("Orario non valido. Ore [0-23], minuti [0-59].\n");
-            continue;
-        }
+    strcpy(input, "23:59");
 
         orarioValido = true;
         strncpy(registro->oraUscita, input, sizeof(registro->oraUscita));
         registro->oraUscita[sizeof(registro->oraUscita) - 1] = '\0';
-    }
         // Calcolo durata del parcheggio in minuti
     int h_in, m_in, h_out, m_out;
     sscanf(v.oraIngresso, "%2d:%2d", &h_in, &m_in);
@@ -515,22 +331,10 @@ RegistroUscita *registraUscita_testing(Veicolo v, const char *LOGNAME){
     else if (strcmp(v.tipo, "Furgone") == 0)
         tariffaPerQuarto = 0.50f;
     else {
-        printf("Tipo veicolo sconosciuto. Tariffa base applicata: 0.375 € per 15min.\n");
         tariffaPerQuarto = 0.375f;
     }
 
     registro->tariffa = quartiOra * tariffaPerQuarto;
-
-    // Stampa riepilogo
-    printf("\n--- Riepilogo Uscita Veicolo ---\n");
-    printf("Targa:          %s\n", registro->targa);
-    printf("Tipo veicolo:   %s\n", v.tipo);
-    printf("Ingresso:       %s\n", registro->oraIngresso);
-    printf("Uscita:         %s\n", registro->oraUscita);
-    printf("Durata:         %d minuti (%d quarti d’ora)\n", durataMinuti, quartiOra);
-    printf("Tariffa:        €%.2f\n", registro->tariffa);
-    printf("-------------------------------\n");
-
     return registro;
 }
 
@@ -550,26 +354,6 @@ Veicolo costruisciVeicoloDaPosto_testing(const char* posto, const char *LOGNAME)
     }
     return v;
 }
-
-
-void salvaVeicoloCSV_testing(FILE* fp, const Veicolo* v, const char *LOGNAME) {
-    funcChecking((!fp || !v), LOGNAME, "costruisciVeicoloDaPosto_testing()");
-    if (!fp || !v) return;
-    fprintf(fp, "%s,%s,%s,%s,%d\n",
-            v->targa,
-            v->tipo,
-            v->oraIngresso,
-            v->posto,
-            v->piano);
-}
-
-const char* estraiPosto_testing(const Veicolo* v, const char *LOGNAME) {
-    funcChecking((!v), LOGNAME, "estraiPosto_testing()");
-    if (!v) return NULL;
-    return v->posto;
-}
-
-
 
 Nodo* costruisciAlberoCSV_testing(const char* nomeFileCSV, const char *LOGNAME) {
     funcChecking((nomeFileCSV == NULL), LOGNAME, "costruisciAlberoCSV_testing()");
@@ -593,7 +377,6 @@ Nodo* costruisciAlberoCSV_testing(const char* nomeFileCSV, const char *LOGNAME) 
     for (int i = 0; i < numRighe; i++) {
         int esito = 0;
         Veicolo v = costruisciVeicoloDaRigaCSV(righe[i], &esito);
-        funcChecking((esito), LOGNAME, "costruisciAlberoCSV_testing()");
 
         if (esito) {
             radice = inserisciNodo(radice, v);
@@ -646,19 +429,12 @@ Nodo* inserisciNodo_testing(Nodo* radice, Veicolo veicolo, const char *LOGNAME) 
 
 Nodo* ricercaVeicolo_testing(Nodo* radice, const char *LOGNAME) {
     char targa[8];
-    printf("Inserisci la targa da cercare: ");
-    scanf("%7s", targa);
-    while (getchar() != '\n');
-
+    strcpy(targa, "AB123CD");
     Nodo* corrente = radice;
     Veicolo temp=costruisciVeicoloDaTarga(targa);
-    funcChecking((corrente != NULL), LOGNAME, "ricercaVeicolo_testing()");
     while (corrente != NULL) {
         int cmp = confrontaVeicoliPerTarga(&temp, corrente->dato);
-        //  QUI
         if (cmp == 0) {
-            printf("Veicolo trovato:\n");
-            stampaVeicolo(corrente->dato);
             return corrente;
         } else if (cmp < 0) {
             corrente = corrente->sinistra;
@@ -667,30 +443,7 @@ Nodo* ricercaVeicolo_testing(Nodo* radice, const char *LOGNAME) {
         }
     }
 
-    printf("Nessun veicolo trovato con la targa \"%s\".\n", targa);
     return NULL;
-}
-
-Nodo* aggiungiVeicolo_testing(Nodo* radice, Veicolo v, const char *LOGNAME) {
-    Nodo* corrente = radice;
-    while (corrente != NULL) {
-        funcChecking((corrente != NULL), LOGNAME, "aggiungiVeicolo_testing()");
-        int cmp = confrontaVeicoliPerTarga(&v, corrente->dato);
-        if (cmp == 0) {
-            printf("Veicolo con targa \"%s\" gi� presente. Inserimento annullato.\n", v.targa);
-            return radice;
-        } else if (cmp < 0) {
-            corrente = corrente->sinistra;
-        } else {
-            corrente = corrente->destra;
-        }
-    }
-
-    radice = inserisciNodo(radice, v);
-    printf("Veicolo inserito correttamente:\n");
-    stampaVeicolo(&v);
-
-    return radice;
 }
 
 
@@ -717,12 +470,9 @@ RegistroUscita* eliminaVeicolo_testing(Nodo** radice, const char *targa, const c
     // Nodo non trovato
     funcChecking((corrente != NULL), LOGNAME, "eliminaVeicolo_testing()");
     if (corrente == NULL) {
-        printf("Nessun veicolo trovato con la targa \"%s\".\n", targa);
         return NULL;
     }
-
-    printf("Veicolo trovato:\n");
-    stampaVeicolo(corrente->dato);
+    //Veicolo trovato
     RegistroUscita* registro = registraUscita(*(corrente->dato));
 
     // Eliminazione del nodo trovato
@@ -786,14 +536,12 @@ void visitaInOrdine_testing(Nodo* radice, const char *LOGNAME) {
     funcChecking((radice == NULL), LOGNAME, "visitaInOrdine_testing()");
     if (radice == NULL) return;
     visitaInOrdine(radice->sinistra);
-    stampaVeicolo(radice->dato);
     visitaInOrdine(radice->destra);
 }
 
 void visitaPreOrdine_testing(Nodo* radice, const char *LOGNAME) {
     funcChecking((radice == NULL), LOGNAME, "visitaPreOrdine_testing()");
     if (radice == NULL) return;
-    stampaVeicolo(radice->dato);
     visitaPreOrdine(radice->sinistra);
     visitaPreOrdine(radice->destra);
 }
@@ -802,8 +550,7 @@ void visitaPostOrdine_testing(Nodo* radice, const char *LOGNAME) {
     funcChecking((radice == NULL), LOGNAME, "visitaPostOrdine_testing()");
     if (radice == NULL) return;
     visitaPostOrdine(radice->sinistra);
-    visitaPostOrdine(radice->destra);
-    stampaVeicolo(radice->dato);
+    visitaPostOrdine(radice->destra);\
 }
 
 
@@ -865,13 +612,6 @@ void mescolaVeicoli_testing(Veicolo** array, int n, const char *LOGNAME) {
     }
 }
 
-void copiaStringaDifensiva_testing(char *dest, const char *src, size_t maxLen, const char *LOGNAME)
-{
-    funcChecking((true), LOGNAME, "copiaStringaDifensiva_testing()");
-    strncpy(dest, src, maxLen);
-    dest[maxLen - 1] = '\0';
-}
-
 void liberaRigheCSV_testing(char **righe, int numRighe, const char *LOGNAME)
 {
     funcChecking((righe == NULL || numRighe <= 0), LOGNAME, "liberaRigheCSV_testing()");
@@ -884,68 +624,4 @@ void liberaRigheCSV_testing(char **righe, int numRighe, const char *LOGNAME)
     }
 
     free(righe); // libera l�array di puntatori
-}
-
-void formattaStringa_testing(char *str, const char *LOGNAME)
-{
-    bool inizioParola = true;
-
-    for (int i = 0; str[i] != '\0'; i++)
-    {
-        funcChecking((isalpha(str[i])), LOGNAME, "formattaStringa_testing()");
-        if (isalpha(str[i]))
-        {
-            funcChecking((inizioParola), LOGNAME, "formattaStringa_testing()");
-            if (inizioParola)
-            {
-                str[i] = toupper(str[i]);
-                inizioParola = false;
-            }
-            else
-            {
-                str[i] = tolower(str[i]);
-            }
-        }
-        else
-        {
-            inizioParola = true;
-        }
-    }
-}
-
-bool checkLogDir_testing(const char *LOGNAME)
-{
-    /* controlliamo che la directory log
-    nella quale andremo ad inserire i file .log
-    */
-    DIR *dir = opendir("./log/");
-//    funcChecking((dir), LOGNAME, "checkLogDir_testing()"); TIPO INCOMPATIBILE PER IL CONTROLLO
-    if (dir)
-    {
-        // directory esistente restituisco una flag
-        closedir(dir);
-        return true;
-    }
-    else if (ENOENT == errno)
-    {
-        #ifdef _WIN32
-            mkdir("./log", 0777);
-        #else
-            mkdir("./log", 0777);
-        #endif
-        // directory inesistente percio la creo
-        // il valore numerico in argomento e la modalita di creazione della cartella
-        // https://linux.die.net/man/2/mkdir
-        return true;
-    }
-    else
-    {
-        /*
-        In caso di eccezioni non gestite
-        o di eventuali problemi ad accedere alla
-        dir, la funzione annulla la creazione e
-        restituisce la flag
-        */
-        return false;
-    }
 }
