@@ -1,6 +1,38 @@
 #ifndef MANAGEMENTVEICOLI_H_INCLUDED
 #define MANAGEMENTVEICOLI_H_INCLUDED
 #include <stdbool.h>
+
+/**
+ * @file managementVeicoli.h
+ * @brief Interfaccia per la gestione del tipo di dato astratto Veicolo e del RegistroUscita.
+ *
+ * Questo modulo rappresenta l’unico punto dell’intero progetto autorizzato a conoscere e manipolare
+ * la struttura interna del tipo `Veicolo`. Espone un insieme di funzioni per costruire, confrontare, 
+ * stampare, modificare e serializzare oggetti `Veicolo`, nel rispetto del paradigma di astrazione 
+ * dei dati (ADT).
+ *
+ * Include anche la definizione e la gestione del tipo `RegistroUscita`, utilizzato per tracciare 
+ * e analizzare le informazioni relative all’uscita dei veicoli dal parcheggio.
+ *
+ * Le funzionalità principali includono:
+ * - Parsing da riga CSV per costruzione sicura del Veicolo
+ * - Acquisizione interattiva da tastiera
+ * - Confronti tra veicoli per targa o posto
+ * - Serializzazione verso file CSV
+ * - Funzioni ausiliarie per identificare il tipo di veicolo
+ * - Statistiche avanzate sulle uscite
+ *
+ * Tutti i moduli esterni (inclusi StrutturaDati, IOfun, utils) devono utilizzare esclusivamente 
+ * le funzioni di questa interfaccia pubblica e non accedere mai direttamente ai campi delle struct.
+ *
+ * @authors
+ * Francesco Giannulo - matricola 825071
+ * Filippo Colacicco - matricola 830947
+ *
+ * @date Luglio 2025
+ *
+ * @see Veicolo, RegistroUscita, strutturaDati.h, IOfun.h
+ */
 /**
  * @struct Veicolo
  * @brief Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.

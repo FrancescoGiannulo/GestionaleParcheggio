@@ -1,8 +1,64 @@
 #ifndef STRUTTURADATI_H_INCLUDED
 #define STRUTTURADATI_H_INCLUDED
 #include "managementVeicoli.h"
-/// @struct Nodo
-/// @brief Nodo dell'albero binario di ricerca contenente un Veicolo.
+
+/**
+ * @file StrutturaDati.h
+ * @brief Interfaccia per la struttura dati principale del progetto: albero binario di ricerca (BST).
+ *
+ * Questo modulo definisce la struttura dati `Nodo` utilizzata per rappresentare un albero binario
+ * di ricerca contenente veicoli, e fornisce tutte le funzioni necessarie per costruirlo, manipolarlo,
+ * percorrerlo e deallocarlo.
+ *
+ * L’albero è organizzato secondo la chiave primaria `targa` del veicolo. Le operazioni fornite includono:
+ * - costruzione dell’albero a partire da un file CSV
+ * - inserimento, ricerca, eliminazione e modifica di nodi
+ * - tre modalità di visita (in-order, pre-order, post-order)
+ * - conteggio per tipologia dei veicoli presenti
+ * - raccolta per esportazione
+ * - deallocazione sicura e completa
+ *
+ * Tutti i confronti tra veicoli (es. per targa o posto) sono delegati al modulo `managementVeicoli`,
+ * nel pieno rispetto del paradigma ADT. Il modulo non accede mai direttamente ai campi interni della struct `Veicolo`.
+ *
+ * È una componente centrale dell'architettura modulare del progetto Gestionale Parcheggio.
+ *
+ * @authors
+ * Francesco Giannulo - matricola 825071  
+ * Filippo Colacicco  - matricola 830947
+ *
+ * @date Luglio 2025
+ *
+ * @see Nodo, Veicolo, managementVeicoli.h, IOfun.h, utils.h
+ */
+
+/**
+ * @struct Nodo
+ * @brief Nodo dell'albero binario di ricerca (BST) utilizzato per rappresentare veicoli nel parcheggio.
+ *
+ * Ogni nodo rappresenta un veicolo attualmente presente nel parcheggio e fa parte della struttura dati 
+ * centrale del sistema: un albero binario di ricerca (BST), ordinato in base alla targa del veicolo.
+ *
+ * Il campo `dato` punta a una struttura di tipo `Veicolo`, allocata dinamicamente.
+ * I puntatori `sinistra` e `destra` rappresentano i figli sinistro e destro del nodo corrente,
+ * secondo le regole di ordinamento del BST:
+ * - il figlio sinistro contiene un veicolo con targa **minore** rispetto al nodo corrente,
+ * - il figlio destro contiene un veicolo con targa **maggiore**.
+ *
+ * Questa struttura è usata esclusivamente nei moduli che gestiscono la struttura dati (in particolare
+ * `StrutturaDati.h/.c`) e non deve essere manipolata direttamente da altri moduli.
+ *
+ * @var Nodo::dato
+ * Puntatore a un oggetto `Veicolo` associato a questo nodo.
+ *
+ * @var Nodo::sinistra
+ * Puntatore al nodo figlio sinistro (contenente veicolo con targa minore).
+ *
+ * @var Nodo::destra
+ * Puntatore al nodo figlio destro (contenente veicolo con targa maggiore).
+ *
+ * @see Veicolo, inserisciNodo, eliminaVeicolo, visitaInOrdine
+ */
 typedef struct nodo {
     Veicolo *dato;
     struct nodo *sinistra;

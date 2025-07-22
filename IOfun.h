@@ -1,6 +1,32 @@
 #ifndef IOFUN_H_INCLUDED
 #define IOFUN_H_INCLUDED
 #include "managementVeicoli.h"
+
+/**
+ * @file IOfun.h
+ * @brief Interfaccia per le operazioni di Input/Output del progetto Gestionale Parcheggio.
+ *
+ * Questo modulo definisce le funzioni per la gestione dell'I/O su file, 
+ * in particolare l'importazione dei dati iniziali da file CSV e l'esportazione 
+ * dei dati aggiornati a fine sessione. 
+ * È parte fondamentale del sistema per garantire persistenza e recupero dei dati.
+ *
+ * Le funzioni qui dichiarate non conoscono la struttura interna del tipo astratto Veicolo,
+ * e lavorano unicamente attraverso puntatori e interfacce pubbliche esposte dal modulo `managementVeicoli`.
+ *
+ * Funzionalità principali:
+ * - Lettura da file CSV: carica i dati in memoria come array di stringhe
+ * - Scrittura su file CSV: salva i dati veicolari aggiornati in un file, tramite file temporaneo
+ *
+ * @author 
+ * Francesco Giannulo - matricola 825071
+ * Filippo Colacicco - matricola 830947
+ * 
+ * @date Luglio 2025
+ *
+ * @see managementVeicoli.h
+ */
+
 /**
  * @brief Legge tutte le righe valide (non vuote) da un file CSV.
  *

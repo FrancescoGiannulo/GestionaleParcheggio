@@ -6,6 +6,39 @@
 #include "StrutturaDati.h"
 #include "managementVeicoli.h"
 
+/**
+ * @file StrutturaDati.c
+ * @brief Implementazione della struttura dati albero binario di ricerca (BST) per la gestione dei veicoli.
+ *
+ * Questo modulo implementa tutte le funzionalità relative alla costruzione, manipolazione e 
+ * attraversamento della struttura dati principale del sistema: un albero binario di ricerca (BST) 
+ * che memorizza oggetti `Veicolo` ordinati per targa.
+ * 
+ * Le principali operazioni offerte includono:
+ * - Costruzione dell’albero a partire da un file CSV
+ * - Inserimento, ricerca, eliminazione e modifica di veicoli
+ * - Visite in in-order, pre-order e post-order
+ * - Conteggio per tipologia (auto, moto, furgoni)
+ * - Raccolta veicoli in array per esportazione
+ * - Verifica dell’occupazione di un posto
+ * - Deallocazione completa della struttura
+ *
+ * Il modulo **rispetta rigorosamente il paradigma ADT**, delegando ogni accesso o confronto
+ * tra membri della struct `Veicolo` a funzioni definite in `managementVeicoli.c`. 
+ * Nessun campo della struct viene manipolato direttamente.
+ *
+ * Inoltre, la gestione dell’I/O e del parsing CSV è completamente demandata al modulo `IOfun.c`,
+ * favorendo una chiara separazione dei ruoli tra i moduli del progetto.
+ *
+ * @authors
+ * Francesco Giannulo - matricola 825071  
+ * Filippo Colacicco  - matricola 830947
+ *
+ * @date Luglio 2025
+ *
+ * @see managementVeicoli.h, IOfun.h, utils.h, StrutturaDati.h
+ */
+
 Nodo* costruisciAlberoCSV(const char* nomeFileCSV) {
     if (nomeFileCSV == NULL) {
         fprintf(stderr, "Errore: nome del file CSV passato a costruisciAlberoCSV nullo.\n");

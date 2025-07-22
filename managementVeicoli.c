@@ -7,6 +7,34 @@
 #include "StrutturaDati.h"
 #include "managementVeicoli.h"
 
+/**
+ * @file managementVeicoli.c
+ * @brief Implementazione delle funzionalità per la gestione del tipo di dato astratto Veicolo.
+ *
+ * Questo modulo contiene l’unica implementazione autorizzata a manipolare direttamente la struttura
+ * interna della struct `Veicolo`, rispettando il paradigma dell’incapsulamento imposto dall’ADT.
+ * 
+ * Le funzioni qui definite si occupano di:
+ * - Parsing da stringhe CSV verso oggetti `Veicolo`
+ * - Acquisizione interattiva da tastiera con validazione rigorosa dei campi
+ * - Confronti tra veicoli (per targa e per posto)
+ * - Estrazione di informazioni (targa, posto, tipo)
+ * - Costruzione di oggetti parziali (solo targa, solo posto)
+ * - Serializzazione su file CSV
+ * - Calcolo statistico sulle uscite veicolari (medie, moda, mediana, range)
+ *
+ * Questo modulo espone tutte le funzionalità che gli altri moduli devono usare per accedere o 
+ * manipolare i dati dei veicoli. Non deve mai essere aggirato o sostituito da accessi diretti.
+ * 
+ * @authors
+ * Francesco Giannulo - matricola 825071  
+ * Filippo Colacicco  - matricola 830947
+ * 
+ * @date Luglio 2025
+ *
+ * @see managementVeicoli.h, IOfun.c, strutturaDati.c, utils.c
+ */
+
 Veicolo costruisciVeicoloDaRigaCSV(const char *rigaCSV, int *esito)
 {
     Veicolo v = {0}; // Inizializza tutti i campi a 0

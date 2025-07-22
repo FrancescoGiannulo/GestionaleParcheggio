@@ -13,6 +13,37 @@
 #include <errno.h>
 #include "managementVeicoli.h"
 
+/**
+ * @file utils.c
+ * @brief Implementazione delle funzioni di utilità generiche per il progetto Gestionale Parcheggio.
+ *
+ * Questo modulo contiene funzioni ausiliarie indipendenti dalla logica di dominio del parcheggio,
+ * progettate per supportare le operazioni di I/O sicuro, manipolazione delle stringhe,
+ * gestione della memoria dinamica, logging su file, verifica di formato e operazioni randomiche.
+ *
+ * Le funzionalità includono:
+ * - Copia difensiva di stringhe (`copiaStringaDifensiva`)
+ * - Deallocazione sicura dell’array CSV (`liberaRigheCSV`)
+ * - Normalizzazione delle stringhe (`formattaStringa`)
+ * - Validazione del formato targa (`isTargaValida`)
+ * - Directory logging (`checkLogDir`, `createLogFile`)
+ * - Timestamp e messaggi strutturati (`getLocalTimeForLog`, `writeLogFile`)
+ * - Scrittura compatibile con formato JSON (`createBodyLogJsonCompatible`)
+ * - Mescolamento casuale di veicoli (`mescolaVeicoli`)
+ *
+ * Tutte le funzioni rispettano principi di programmazione difensiva e separazione dei moduli.
+ * Nessuna funzione accede direttamente ai campi della struct `Veicolo`, garantendo l’aderenza al paradigma ADT.
+ *
+ * Compatibilità garantita sia con sistemi UNIX-like che con Windows, tramite macro per `mkdir`.
+ *
+ * @authors
+ * Francesco Giannulo - matricola 825071  
+ * Filippo Colacicco  - matricola 830947
+ *
+ * @date Luglio 2025
+ *
+ * @see utils.h, managementVeicoli.h, IOfun.c
+ */
 
 #ifdef _WIN32
     #include <direct.h>

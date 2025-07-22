@@ -6,6 +6,37 @@
 #include "managementVeicoli.h"
 
 /**
+ * @file utils.h
+ * @brief Interfaccia delle funzioni ausiliarie e generiche utilizzate nel progetto Gestionale Parcheggio.
+ *
+ * Questo modulo raccoglie tutte le funzioni di utilità trasversali non legate alla logica del dominio,
+ * ma necessarie per supportare in modo sicuro, modulare e difensivo gli altri componenti del sistema.
+ *
+ * Le funzionalità offerte includono:
+ * - Copia sicura di stringhe (alternativa difensiva a `strcpy`/`strncpy`)
+ * - Gestione della memoria (liberazione delle righe CSV)
+ * - Normalizzazione del formato delle stringhe
+ * - Verifica e creazione della directory di log
+ * - Generazione di timestamp formattati
+ * - Creazione e scrittura di file di log
+ * - Validazione del formato delle targhe
+ * - Mescolamento casuale di array di veicoli
+ *
+ * Tutte le funzioni sono progettate secondo principi di robustezza, portabilità e separazione dei moduli.
+ * Nessuna funzione accede direttamente ai dettagli della struttura `Veicolo`, nel rispetto dell’architettura ADT.
+ *
+ * Questo modulo non contiene alcuna logica di dominio né operazioni specifiche sulla struttura dati dell’albero.
+ *
+ * @authors
+ * Francesco Giannulo - matricola 825071  
+ * Filippo Colacicco  - matricola 830947
+ *
+ * @date Luglio 2025
+ *
+ * @see managementVeicoli.h, IOfun.h, strutturaDati.h
+ */
+
+/**
  * @brief Copia in modo sicuro una stringa in un buffer di destinazione con terminatore esplicito.
  *
  * Questa funzione rappresenta una versione difensiva di `strncpy` ed � progettata per garantire:

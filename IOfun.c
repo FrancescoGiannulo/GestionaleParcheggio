@@ -6,6 +6,29 @@
 
 #define MAX_RIGA   128      // Lunghezza massima di una riga CSV (incluso '\0')
 #define MAX_RIGHE  1000     // Numero massimo di righe gestibili (escludendo intestazione)
+/**
+ * @file IOfun.c
+ * @brief Implementazione delle funzionalità di I/O per il progetto Gestionale Parcheggio.
+ *
+ * Questo modulo contiene l'implementazione delle operazioni di input/output su file,
+ * necessarie per il caricamento e il salvataggio dei dati del parcheggio multipiano.
+ *
+ * Le funzioni implementate gestiscono:
+ * - La lettura da file CSV di righe contenenti dati veicolari (senza conoscere l’implementazione del tipo Veicolo)
+ * - La scrittura sicura su file CSV, tramite utilizzo di un file temporaneo per evitare corruzione in caso di errore
+ *
+ * Il modulo è progettato in modo difensivo e indipendente, e interagisce con `managementVeicoli` solo attraverso funzioni pubbliche.
+ * Non effettua mai accessi diretti ai membri interni della struct Veicolo, rispettando l'astrazione dei dati.
+ *
+ * @author 
+ * Francesco Giannulo - matricola 825071
+ * Filippo Colacicco - matricola 830947
+ *
+ * @date Luglio 2025
+ *
+ * @see IOfun.h
+ * @see managementVeicoli.h
+ */
 
 char** leggiRigheCSV(const char* nomeFileCSV, int* numRighe) {
     FILE* fp = NULL;
