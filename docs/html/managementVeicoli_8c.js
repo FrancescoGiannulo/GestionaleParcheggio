@@ -1,0 +1,17 @@
+var managementVeicoli_8c =
+[
+    [ "acquisisciVeicoloDaTastiera", "managementVeicoli_8c.html#aef6db26fd193fe8afa4cb6f773cef8f9", null ],
+    [ "calcolaStatisticheUscite", "managementVeicoli_8c.html#a3c611649682b0577b2bb859fcbe88f99", null ],
+    [ "confrontaPosti", "managementVeicoli_8c.html#a94a38bb032826c6986f8d9ce007d76bd", null ],
+    [ "confrontaVeicoliPerTarga", "managementVeicoli_8c.html#a3bb9809a80ec24c6ee74ef6d8f3167b0", null ],
+    [ "costruisciVeicoloDaPosto", "managementVeicoli_8c.html#aca175dc976154c50c16f0ccaed325b18", null ],
+    [ "costruisciVeicoloDaRigaCSV", "managementVeicoli_8c.html#a42884d716454e00a9ed455a3b198d871", null ],
+    [ "costruisciVeicoloDaTarga", "managementVeicoli_8c.html#a638d94f6aab6f91448a5d0260c293bb0", null ],
+    [ "estraiPosto", "managementVeicoli_8c.html#abbef1b6f2301971d6b5773af5bf008f1", null ],
+    [ "isAuto", "managementVeicoli_8c.html#a670c2bd42d8a3ed7e13d18ca00ef89d7", null ],
+    [ "isFurgone", "managementVeicoli_8c.html#af8b54ea3d0b3cc3091d312953688bed5", null ],
+    [ "isMoto", "managementVeicoli_8c.html#a6f75b9b03c3c3bd5d124e723a2e27e86", null ],
+    [ "registraUscita", "managementVeicoli_8c.html#a5fd8d2db3334fb66693657fc9c099131", null ],
+    [ "salvaVeicoloCSV", "managementVeicoli_8c.html#a3f46780996aac0b096424e734fe6d4bc", null ],
+    [ "stampaVeicolo", "managementVeicoli_8c.html#a5af1a904e634b971a8003544b00eea4d", null ]
+];

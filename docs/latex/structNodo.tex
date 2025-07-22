@@ -1,0 +1,29 @@
+\doxysection{Nodo Struct Reference}
+\hypertarget{structNodo}{}\label{structNodo}\index{Nodo@{Nodo}}
+
+
+\doxylink{structNodo}{Nodo} dell\textquotesingle{}albero binario di ricerca (BST) utilizzato per rappresentare veicoli nel parcheggio.  
+
+
+
+
+{\ttfamily \#include $<$Struttura\+Dati.\+h$>$}
+
+
+
+\doxysubsection{Detailed Description}
+\doxylink{structNodo}{Nodo} dell\textquotesingle{}albero binario di ricerca (BST) utilizzato per rappresentare veicoli nel parcheggio. 
+
+Ogni nodo rappresenta un veicolo attualmente presente nel parcheggio e fa parte della struttura dati centrale del sistema\+: un albero binario di ricerca (BST), ordinato in base alla targa del veicolo.
+
+Il campo {\ttfamily dato} punta a una struttura di tipo {\ttfamily \doxylink{structVeicolo}{Veicolo}}, allocata dinamicamente. I puntatori {\ttfamily sinistra} e {\ttfamily destra} rappresentano i figli sinistro e destro del nodo corrente, secondo le regole di ordinamento del BST\+:
+\begin{DoxyItemize}
+\item il figlio sinistro contiene un veicolo con targa {\bfseries{minore}} rispetto al nodo corrente,
+\item il figlio destro contiene un veicolo con targa {\bfseries{maggiore}}.
+\end{DoxyItemize}
+
+Questa struttura è usata esclusivamente nei moduli che gestiscono la struttura dati (in particolare {\ttfamily \doxylink{StrutturaDati_8h}{Struttura\+Dati.\+h}/.c}) e non deve essere manipolata direttamente da altri moduli. 
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{StrutturaDati_8h}{Struttura\+Dati.\+h}}\end{DoxyCompactItemize}

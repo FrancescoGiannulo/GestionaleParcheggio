@@ -1,0 +1,273 @@
+\doxysection{testing.\+c File Reference}
+\hypertarget{testing_8c}{}\label{testing_8c}\index{testing.c@{testing.c}}
+
+
+Implementazione delle funzioni di testing automatico e logging per il progetto Gestionale Parcheggio.  
+
+
+{\ttfamily \#include $<$assert.\+h$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include "{}ctype.\+h"{}}\newline
+{\ttfamily \#include $<$time.\+h$>$}\newline
+{\ttfamily \#include $<$dirent.\+h$>$}\newline
+{\ttfamily \#include $<$sys/types.\+h$>$}\newline
+{\ttfamily \#include $<$sys/stat.\+h$>$}\newline
+{\ttfamily \#include $<$limits.\+h$>$}\newline
+{\ttfamily \#include $<$errno.\+h$>$}\newline
+{\ttfamily \#include "{}Struttura\+Dati.\+h"{}}\newline
+{\ttfamily \#include "{}testing.\+h"{}}\newline
+{\ttfamily \#include "{}utils.\+h"{}}\newline
+{\ttfamily \#include "{}IOfun.\+h"{}}\newline
+{\ttfamily \#include "{}management\+Veicoli.\+h"{}}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{testing_8c_ad0ac33f167f4e12eb172a824fda65407}{MAX\+\_\+\+RIGA}}~128
+\item 
+\#define \mbox{\hyperlink{testing_8c_a5f2c898b04a27496ae292e830566e995}{MAX\+\_\+\+RIGHE}}~10
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{testing_8c_ade7411ae349a99063f3832b030a7f5b2}{avvia\+Test}} ()
+\item 
+void \mbox{\hyperlink{testing_8c_aad737be7f2db6f2d55b68c946486a297}{func\+Checking}} (int condizione, const char \texorpdfstring{$\ast$}{*}LOGNAME, char \texorpdfstring{$\ast$}{*}nome\+Funzione)
+\item 
+char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{testing_8c_a25075a3eb3dd64e1c888fcd94506fb6b}{leggi\+Righe\+CSV\+\_\+testing}} (const char \texorpdfstring{$\ast$}{*}nome\+File\+CSV, int \texorpdfstring{$\ast$}{*}num\+Righe, const char \texorpdfstring{$\ast$}{*}LOGNAME)
+\item 
+\mbox{\hyperlink{structVeicolo}{Veicolo}} \mbox{\hyperlink{testing_8c_a842b1b9544baa411b99859678d12127a}{costruisci\+Veicolo\+Da\+Riga\+CSV\+\_\+testing}} (const char \texorpdfstring{$\ast$}{*}riga\+CSV, int \texorpdfstring{$\ast$}{*}esito, const char \texorpdfstring{$\ast$}{*}LOGNAME)
+\item 
+void \mbox{\hyperlink{testing_8c_aa235e52227759b012d75d2dd705959a7}{stampa\+Veicolo\+\_\+testing}} (\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}v, const char \texorpdfstring{$\ast$}{*}LOGNAME)
+\item 
+\mbox{\hyperlink{structVeicolo}{Veicolo}} \mbox{\hyperlink{testing_8c_a9a4f07a922ba56baa44f519d11da4069}{costruisci\+Veicolo\+Da\+Targa\+\_\+testing}} (const char \texorpdfstring{$\ast$}{*}targa, const char \texorpdfstring{$\ast$}{*}LOGNAME)
+\item 
+\mbox{\hyperlink{structRegistroUscita}{Registro\+Uscita}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{testing_8c_a2fc02d87030c53db2e039cb862b9aba7}{registra\+Uscita\+\_\+testing}} (\mbox{\hyperlink{structVeicolo}{Veicolo}} v, const char \texorpdfstring{$\ast$}{*}LOGNAME)
+\item 
+bool \mbox{\hyperlink{testing_8c_ae44b2ab4e119cab4a2a802c93eb99eda}{confronta\+Posti\+\_\+testing}} (const \mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}v1, const \mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}v2, const char \texorpdfstring{$\ast$}{*}LOGNAME)
+\item 
+\mbox{\hyperlink{structVeicolo}{Veicolo}} \mbox{\hyperlink{testing_8c_ac7dca37fc7cc159590affc8fa63d4954}{costruisci\+Veicolo\+Da\+Posto\+\_\+testing}} (const char \texorpdfstring{$\ast$}{*}posto, const char \texorpdfstring{$\ast$}{*}LOGNAME)
+\item 
+\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{testing_8c_a1d36a6e81358c05f387942d7e1d83ce1}{costruisci\+Albero\+CSV\+\_\+testing}} (const char \texorpdfstring{$\ast$}{*}nome\+File\+CSV, const char \texorpdfstring{$\ast$}{*}LOGNAME)
+\item 
+\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{testing_8c_a0515d8087c7e0c5a94dfa1c41421686d}{inserisci\+Nodo\+\_\+testing}} (\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}radice, \mbox{\hyperlink{structVeicolo}{Veicolo}} veicolo, const char \texorpdfstring{$\ast$}{*}LOGNAME)
+\item 
+\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{testing_8c_a827e970bd3b2b43118a985301431e227}{ricerca\+Veicolo\+\_\+testing}} (\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}radice, const char \texorpdfstring{$\ast$}{*}LOGNAME)
+\item 
+\mbox{\hyperlink{structRegistroUscita}{Registro\+Uscita}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{testing_8c_a3820efe78e2e6134071e25faf917fa16}{elimina\+Veicolo\+\_\+testing}} (\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}radice, const char \texorpdfstring{$\ast$}{*}targa, const char \texorpdfstring{$\ast$}{*}LOGNAME)
+\item 
+void \mbox{\hyperlink{testing_8c_a219412d38591872c75bd149d2d2848dc}{visita\+In\+Ordine\+\_\+testing}} (\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}radice, const char \texorpdfstring{$\ast$}{*}LOGNAME)
+\item 
+void \mbox{\hyperlink{testing_8c_af757adbdb49712df8b2a55f0a8b87179}{visita\+Pre\+Ordine\+\_\+testing}} (\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}radice, const char \texorpdfstring{$\ast$}{*}LOGNAME)
+\item 
+void \mbox{\hyperlink{testing_8c_af33758970fec27c5eb9045addbd6d1d7}{visita\+Post\+Ordine\+\_\+testing}} (\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}radice, const char \texorpdfstring{$\ast$}{*}LOGNAME)
+\item 
+bool \mbox{\hyperlink{testing_8c_a9a1a1c911245fab61e1e93b835acfa52}{posto\+Occupato\+\_\+testing}} (\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}radice, const char \texorpdfstring{$\ast$}{*}posto\+Ricercato, const char \texorpdfstring{$\ast$}{*}LOGNAME)
+\item 
+bool \mbox{\hyperlink{testing_8c_ac37ea30ee2af244768a46a0742245aaf}{is\+Targa\+Valida\+\_\+testing}} (const char \texorpdfstring{$\ast$}{*}targa, const char \texorpdfstring{$\ast$}{*}LOGNAME)
+\item 
+void \mbox{\hyperlink{testing_8c_aa737218abd0a9235d64e44c29a643faa}{mescola\+Veicoli\+\_\+testing}} (\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}array, int n, const char \texorpdfstring{$\ast$}{*}LOGNAME)
+\item 
+void \mbox{\hyperlink{testing_8c_ad81cf515f6ab6dab46bbd09f054e8bdc}{libera\+Righe\+CSV\+\_\+testing}} (char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}righe, int num\+Righe, const char \texorpdfstring{$\ast$}{*}LOGNAME)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{testing_8c_a5c082f684d159ec56805ce03548e74cd}{NUMERO\+\_\+\+TEST}} = 0
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implementazione delle funzioni di testing automatico e logging per il progetto Gestionale Parcheggio. 
+
+Questo modulo definisce e implementa una suite di test sistematici per tutte le principali funzioni del progetto, inclusi i moduli {\ttfamily IOfun}, {\ttfamily utils}, {\ttfamily Struttura\+Dati} e {\ttfamily management\+Veicoli}. I test vengono eseguiti automaticamente tramite la funzione {\ttfamily \doxylink{testing_8c_ade7411ae349a99063f3832b030a7f5b2}{avvia\+Test()}}, che\+:
+\begin{DoxyItemize}
+\item crea un file di log personalizzato (JSON compatibile);
+\item verifica i risultati di ogni funzione tramite {\ttfamily assert} difensivi;
+\item scrive messaggi di successo o fallimento nel file di log;
+\item isola e identifica comportamenti anomali con dettagliata tracciabilità.
+\end{DoxyItemize}
+
+Il modulo include\+:
+\begin{DoxyItemize}
+\item Test robusti per le operazioni di I/O su file CSV
+\item Test sulla costruzione e validazione di struct {\ttfamily \doxylink{structVeicolo}{Veicolo}} e {\ttfamily \doxylink{structRegistroUscita}{Registro\+Uscita}}
+\item Test sulle operazioni dell\textquotesingle{}albero BST (inserimento, ricerca, eliminazione, visite)
+\item Test sulla gestione dei posti, delle targhe, e delle statistiche
+\item Test sulla correttezza e sicurezza delle utility generiche
+\end{DoxyItemize}
+
+Tutte le funzioni di test sono denominate con suffisso {\ttfamily \+\_\+testing} per distinguerle chiaramente da quelle di produzione. Ogni test è corredato da controlli tramite {\ttfamily \doxylink{testing_8c_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()}}, che registra nel log sia i successi che i fallimenti.
+
+La funzione {\ttfamily \doxylink{testing_8c_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()}} fornisce un\textquotesingle{}interfaccia uniforme per scrivere messaggi di log strutturati e attivare {\ttfamily assert} mirati.
+
+\begin{DoxyNote}{Note}
+Le funzioni di test sono progettate per essere modulari, espandibili e isolate, in modo da poter essere eseguite anche singolarmente o integrate in un framework di test più ampio.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+Alcuni test (es. {\ttfamily registra\+Uscita\+\_\+testing}) usano input simulati e possono saltare l’interazione utente. Assicurarsi che i file richiesti esistano (es. {\ttfamily parcheggio.\+csv}) prima di avviare i test.
+\end{DoxyWarning}
+\begin{DoxyAuthor}{Authors}
+Francesco Giannulo -\/ matricola 825071 Filippo Colacicco -\/ matricola 830947
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+Luglio 2025
+\end{DoxyDate}
+\begin{DoxySeeAlso}{See also}
+\doxylink{StrutturaDati_8h}{Struttura\+Dati.\+h}, \doxylink{managementVeicoli_8h}{management\+Veicoli.\+h}, \doxylink{IOfun_8h}{IOfun.\+h}, \doxylink{utils_8h}{utils.\+h} 
+\end{DoxySeeAlso}
+
+
+\label{doc-define-members}
+\Hypertarget{testing_8c_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{testing_8c_ad0ac33f167f4e12eb172a824fda65407}\index{testing.c@{testing.c}!MAX\_RIGA@{MAX\_RIGA}}
+\index{MAX\_RIGA@{MAX\_RIGA}!testing.c@{testing.c}}
+\doxysubsubsection{\texorpdfstring{MAX\_RIGA}{MAX\_RIGA}}
+{\footnotesize\ttfamily \label{testing_8c_ad0ac33f167f4e12eb172a824fda65407} 
+\#define MAX\+\_\+\+RIGA~128}
+
+\Hypertarget{testing_8c_a5f2c898b04a27496ae292e830566e995}\index{testing.c@{testing.c}!MAX\_RIGHE@{MAX\_RIGHE}}
+\index{MAX\_RIGHE@{MAX\_RIGHE}!testing.c@{testing.c}}
+\doxysubsubsection{\texorpdfstring{MAX\_RIGHE}{MAX\_RIGHE}}
+{\footnotesize\ttfamily \label{testing_8c_a5f2c898b04a27496ae292e830566e995} 
+\#define MAX\+\_\+\+RIGHE~10}
+
+
+
+\label{doc-func-members}
+\Hypertarget{testing_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{testing_8c_ade7411ae349a99063f3832b030a7f5b2}\index{testing.c@{testing.c}!avviaTest@{avviaTest}}
+\index{avviaTest@{avviaTest}!testing.c@{testing.c}}
+\doxysubsubsection{\texorpdfstring{avviaTest()}{avviaTest()}}
+{\footnotesize\ttfamily \label{testing_8c_ade7411ae349a99063f3832b030a7f5b2} 
+void avvia\+Test (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{testing_8c_ae44b2ab4e119cab4a2a802c93eb99eda}\index{testing.c@{testing.c}!confrontaPosti\_testing@{confrontaPosti\_testing}}
+\index{confrontaPosti\_testing@{confrontaPosti\_testing}!testing.c@{testing.c}}
+\doxysubsubsection{\texorpdfstring{confrontaPosti\_testing()}{confrontaPosti\_testing()}}
+{\footnotesize\ttfamily \label{testing_8c_ae44b2ab4e119cab4a2a802c93eb99eda} 
+bool confronta\+Posti\+\_\+testing (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}}]{v1}{, }\item[{const \mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}}]{v2}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+
+\Hypertarget{testing_8c_a1d36a6e81358c05f387942d7e1d83ce1}\index{testing.c@{testing.c}!costruisciAlberoCSV\_testing@{costruisciAlberoCSV\_testing}}
+\index{costruisciAlberoCSV\_testing@{costruisciAlberoCSV\_testing}!testing.c@{testing.c}}
+\doxysubsubsection{\texorpdfstring{costruisciAlberoCSV\_testing()}{costruisciAlberoCSV\_testing()}}
+{\footnotesize\ttfamily \label{testing_8c_a1d36a6e81358c05f387942d7e1d83ce1} 
+\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*} costruisci\+Albero\+CSV\+\_\+testing (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{nome\+File\+CSV}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+
+\Hypertarget{testing_8c_ac7dca37fc7cc159590affc8fa63d4954}\index{testing.c@{testing.c}!costruisciVeicoloDaPosto\_testing@{costruisciVeicoloDaPosto\_testing}}
+\index{costruisciVeicoloDaPosto\_testing@{costruisciVeicoloDaPosto\_testing}!testing.c@{testing.c}}
+\doxysubsubsection{\texorpdfstring{costruisciVeicoloDaPosto\_testing()}{costruisciVeicoloDaPosto\_testing()}}
+{\footnotesize\ttfamily \label{testing_8c_ac7dca37fc7cc159590affc8fa63d4954} 
+\mbox{\hyperlink{structVeicolo}{Veicolo}} costruisci\+Veicolo\+Da\+Posto\+\_\+testing (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{posto}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+
+\Hypertarget{testing_8c_a842b1b9544baa411b99859678d12127a}\index{testing.c@{testing.c}!costruisciVeicoloDaRigaCSV\_testing@{costruisciVeicoloDaRigaCSV\_testing}}
+\index{costruisciVeicoloDaRigaCSV\_testing@{costruisciVeicoloDaRigaCSV\_testing}!testing.c@{testing.c}}
+\doxysubsubsection{\texorpdfstring{costruisciVeicoloDaRigaCSV\_testing()}{costruisciVeicoloDaRigaCSV\_testing()}}
+{\footnotesize\ttfamily \label{testing_8c_a842b1b9544baa411b99859678d12127a} 
+\mbox{\hyperlink{structVeicolo}{Veicolo}} costruisci\+Veicolo\+Da\+Riga\+CSV\+\_\+testing (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{riga\+CSV}{, }\item[{int \texorpdfstring{$\ast$}{*}}]{esito}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+
+\Hypertarget{testing_8c_a9a4f07a922ba56baa44f519d11da4069}\index{testing.c@{testing.c}!costruisciVeicoloDaTarga\_testing@{costruisciVeicoloDaTarga\_testing}}
+\index{costruisciVeicoloDaTarga\_testing@{costruisciVeicoloDaTarga\_testing}!testing.c@{testing.c}}
+\doxysubsubsection{\texorpdfstring{costruisciVeicoloDaTarga\_testing()}{costruisciVeicoloDaTarga\_testing()}}
+{\footnotesize\ttfamily \label{testing_8c_a9a4f07a922ba56baa44f519d11da4069} 
+\mbox{\hyperlink{structVeicolo}{Veicolo}} costruisci\+Veicolo\+Da\+Targa\+\_\+testing (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{targa}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+
+\Hypertarget{testing_8c_a3820efe78e2e6134071e25faf917fa16}\index{testing.c@{testing.c}!eliminaVeicolo\_testing@{eliminaVeicolo\_testing}}
+\index{eliminaVeicolo\_testing@{eliminaVeicolo\_testing}!testing.c@{testing.c}}
+\doxysubsubsection{\texorpdfstring{eliminaVeicolo\_testing()}{eliminaVeicolo\_testing()}}
+{\footnotesize\ttfamily \label{testing_8c_a3820efe78e2e6134071e25faf917fa16} 
+\mbox{\hyperlink{structRegistroUscita}{Registro\+Uscita}} \texorpdfstring{$\ast$}{*} elimina\+Veicolo\+\_\+testing (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{radice}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{targa}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+
+\Hypertarget{testing_8c_aad737be7f2db6f2d55b68c946486a297}\index{testing.c@{testing.c}!funcChecking@{funcChecking}}
+\index{funcChecking@{funcChecking}!testing.c@{testing.c}}
+\doxysubsubsection{\texorpdfstring{funcChecking()}{funcChecking()}}
+{\footnotesize\ttfamily \label{testing_8c_aad737be7f2db6f2d55b68c946486a297} 
+void func\+Checking (\begin{DoxyParamCaption}\item[{int}]{condizione}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{nome\+Funzione}{}\end{DoxyParamCaption})}
+
+\Hypertarget{testing_8c_a0515d8087c7e0c5a94dfa1c41421686d}\index{testing.c@{testing.c}!inserisciNodo\_testing@{inserisciNodo\_testing}}
+\index{inserisciNodo\_testing@{inserisciNodo\_testing}!testing.c@{testing.c}}
+\doxysubsubsection{\texorpdfstring{inserisciNodo\_testing()}{inserisciNodo\_testing()}}
+{\footnotesize\ttfamily \label{testing_8c_a0515d8087c7e0c5a94dfa1c41421686d} 
+\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*} inserisci\+Nodo\+\_\+testing (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}}]{radice}{, }\item[{\mbox{\hyperlink{structVeicolo}{Veicolo}}}]{veicolo}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+
+\Hypertarget{testing_8c_ac37ea30ee2af244768a46a0742245aaf}\index{testing.c@{testing.c}!isTargaValida\_testing@{isTargaValida\_testing}}
+\index{isTargaValida\_testing@{isTargaValida\_testing}!testing.c@{testing.c}}
+\doxysubsubsection{\texorpdfstring{isTargaValida\_testing()}{isTargaValida\_testing()}}
+{\footnotesize\ttfamily \label{testing_8c_ac37ea30ee2af244768a46a0742245aaf} 
+bool is\+Targa\+Valida\+\_\+testing (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{targa}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+
+\Hypertarget{testing_8c_a25075a3eb3dd64e1c888fcd94506fb6b}\index{testing.c@{testing.c}!leggiRigheCSV\_testing@{leggiRigheCSV\_testing}}
+\index{leggiRigheCSV\_testing@{leggiRigheCSV\_testing}!testing.c@{testing.c}}
+\doxysubsubsection{\texorpdfstring{leggiRigheCSV\_testing()}{leggiRigheCSV\_testing()}}
+{\footnotesize\ttfamily \label{testing_8c_a25075a3eb3dd64e1c888fcd94506fb6b} 
+char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} leggi\+Righe\+CSV\+\_\+testing (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{nome\+File\+CSV}{, }\item[{int \texorpdfstring{$\ast$}{*}}]{num\+Righe}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+
+\Hypertarget{testing_8c_ad81cf515f6ab6dab46bbd09f054e8bdc}\index{testing.c@{testing.c}!liberaRigheCSV\_testing@{liberaRigheCSV\_testing}}
+\index{liberaRigheCSV\_testing@{liberaRigheCSV\_testing}!testing.c@{testing.c}}
+\doxysubsubsection{\texorpdfstring{liberaRigheCSV\_testing()}{liberaRigheCSV\_testing()}}
+{\footnotesize\ttfamily \label{testing_8c_ad81cf515f6ab6dab46bbd09f054e8bdc} 
+void libera\+Righe\+CSV\+\_\+testing (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{righe}{, }\item[{int}]{num\+Righe}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+
+\Hypertarget{testing_8c_aa737218abd0a9235d64e44c29a643faa}\index{testing.c@{testing.c}!mescolaVeicoli\_testing@{mescolaVeicoli\_testing}}
+\index{mescolaVeicoli\_testing@{mescolaVeicoli\_testing}!testing.c@{testing.c}}
+\doxysubsubsection{\texorpdfstring{mescolaVeicoli\_testing()}{mescolaVeicoli\_testing()}}
+{\footnotesize\ttfamily \label{testing_8c_aa737218abd0a9235d64e44c29a643faa} 
+void mescola\+Veicoli\+\_\+testing (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{array}{, }\item[{int}]{n}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+
+\Hypertarget{testing_8c_a9a1a1c911245fab61e1e93b835acfa52}\index{testing.c@{testing.c}!postoOccupato\_testing@{postoOccupato\_testing}}
+\index{postoOccupato\_testing@{postoOccupato\_testing}!testing.c@{testing.c}}
+\doxysubsubsection{\texorpdfstring{postoOccupato\_testing()}{postoOccupato\_testing()}}
+{\footnotesize\ttfamily \label{testing_8c_a9a1a1c911245fab61e1e93b835acfa52} 
+bool posto\+Occupato\+\_\+testing (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}}]{radice}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{posto\+Ricercato}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+
+\Hypertarget{testing_8c_a2fc02d87030c53db2e039cb862b9aba7}\index{testing.c@{testing.c}!registraUscita\_testing@{registraUscita\_testing}}
+\index{registraUscita\_testing@{registraUscita\_testing}!testing.c@{testing.c}}
+\doxysubsubsection{\texorpdfstring{registraUscita\_testing()}{registraUscita\_testing()}}
+{\footnotesize\ttfamily \label{testing_8c_a2fc02d87030c53db2e039cb862b9aba7} 
+\mbox{\hyperlink{structRegistroUscita}{Registro\+Uscita}} \texorpdfstring{$\ast$}{*} registra\+Uscita\+\_\+testing (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structVeicolo}{Veicolo}}}]{v}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+
+\Hypertarget{testing_8c_a827e970bd3b2b43118a985301431e227}\index{testing.c@{testing.c}!ricercaVeicolo\_testing@{ricercaVeicolo\_testing}}
+\index{ricercaVeicolo\_testing@{ricercaVeicolo\_testing}!testing.c@{testing.c}}
+\doxysubsubsection{\texorpdfstring{ricercaVeicolo\_testing()}{ricercaVeicolo\_testing()}}
+{\footnotesize\ttfamily \label{testing_8c_a827e970bd3b2b43118a985301431e227} 
+\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*} ricerca\+Veicolo\+\_\+testing (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}}]{radice}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+
+\Hypertarget{testing_8c_aa235e52227759b012d75d2dd705959a7}\index{testing.c@{testing.c}!stampaVeicolo\_testing@{stampaVeicolo\_testing}}
+\index{stampaVeicolo\_testing@{stampaVeicolo\_testing}!testing.c@{testing.c}}
+\doxysubsubsection{\texorpdfstring{stampaVeicolo\_testing()}{stampaVeicolo\_testing()}}
+{\footnotesize\ttfamily \label{testing_8c_aa235e52227759b012d75d2dd705959a7} 
+void stampa\+Veicolo\+\_\+testing (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}}]{v}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+
+\Hypertarget{testing_8c_a219412d38591872c75bd149d2d2848dc}\index{testing.c@{testing.c}!visitaInOrdine\_testing@{visitaInOrdine\_testing}}
+\index{visitaInOrdine\_testing@{visitaInOrdine\_testing}!testing.c@{testing.c}}
+\doxysubsubsection{\texorpdfstring{visitaInOrdine\_testing()}{visitaInOrdine\_testing()}}
+{\footnotesize\ttfamily \label{testing_8c_a219412d38591872c75bd149d2d2848dc} 
+void visita\+In\+Ordine\+\_\+testing (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}}]{radice}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+
+\Hypertarget{testing_8c_af33758970fec27c5eb9045addbd6d1d7}\index{testing.c@{testing.c}!visitaPostOrdine\_testing@{visitaPostOrdine\_testing}}
+\index{visitaPostOrdine\_testing@{visitaPostOrdine\_testing}!testing.c@{testing.c}}
+\doxysubsubsection{\texorpdfstring{visitaPostOrdine\_testing()}{visitaPostOrdine\_testing()}}
+{\footnotesize\ttfamily \label{testing_8c_af33758970fec27c5eb9045addbd6d1d7} 
+void visita\+Post\+Ordine\+\_\+testing (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}}]{radice}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+
+\Hypertarget{testing_8c_af757adbdb49712df8b2a55f0a8b87179}\index{testing.c@{testing.c}!visitaPreOrdine\_testing@{visitaPreOrdine\_testing}}
+\index{visitaPreOrdine\_testing@{visitaPreOrdine\_testing}!testing.c@{testing.c}}
+\doxysubsubsection{\texorpdfstring{visitaPreOrdine\_testing()}{visitaPreOrdine\_testing()}}
+{\footnotesize\ttfamily \label{testing_8c_af757adbdb49712df8b2a55f0a8b87179} 
+void visita\+Pre\+Ordine\+\_\+testing (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}}]{radice}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+
+
+
+\label{doc-var-members}
+\Hypertarget{testing_8c_doc-var-members}
+\doxysubsection{Variable Documentation}
+\Hypertarget{testing_8c_a5c082f684d159ec56805ce03548e74cd}\index{testing.c@{testing.c}!NUMERO\_TEST@{NUMERO\_TEST}}
+\index{NUMERO\_TEST@{NUMERO\_TEST}!testing.c@{testing.c}}
+\doxysubsubsection{\texorpdfstring{NUMERO\_TEST}{NUMERO\_TEST}}
+{\footnotesize\ttfamily \label{testing_8c_a5c082f684d159ec56805ce03548e74cd} 
+int NUMERO\+\_\+\+TEST = 0}
+

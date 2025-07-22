@@ -1,0 +1,31 @@
+\doxysection{testing.\+h}
+\hypertarget{testing_8h_source}{}\label{testing_8h_source}\mbox{\hyperlink{testing_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ TESTING\_H\_INCLUDED}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ TESTING\_H\_INCLUDED}}
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{testing_8h_ade7411ae349a99063f3832b030a7f5b2}{avviaTest}}();}
+\DoxyCodeLine{00039\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{funcChecking}}(\textcolor{keywordtype}{int}\ condizione,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *LOGNAME,\ \textcolor{keywordtype}{char}\ *nomeFunzione);}
+\DoxyCodeLine{00040\ \textcolor{keywordtype}{char}**\ \mbox{\hyperlink{testing_8h_a25075a3eb3dd64e1c888fcd94506fb6b}{leggiRigheCSV\_testing}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ nomeFileCSV,\ \textcolor{keywordtype}{int}*\ numRighe,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *LOGNAME);}
+\DoxyCodeLine{00041\ \mbox{\hyperlink{structVeicolo}{Veicolo}}\ \mbox{\hyperlink{testing_8h_a842b1b9544baa411b99859678d12127a}{costruisciVeicoloDaRigaCSV\_testing}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ rigaCSV,\ \textcolor{keywordtype}{int}*\ esito,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *LOGNAME);}
+\DoxyCodeLine{00042\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{testing_8h_aa235e52227759b012d75d2dd705959a7}{stampaVeicolo\_testing}}(\mbox{\hyperlink{structVeicolo}{Veicolo}}\ *v,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *LOGNAME);}
+\DoxyCodeLine{00043\ \mbox{\hyperlink{structVeicolo}{Veicolo}}\ \mbox{\hyperlink{testing_8h_a9a4f07a922ba56baa44f519d11da4069}{costruisciVeicoloDaTarga\_testing}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ targa,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *LOGNAME);}
+\DoxyCodeLine{00044\ \mbox{\hyperlink{structRegistroUscita}{RegistroUscita}}\ *\mbox{\hyperlink{testing_8h_a2fc02d87030c53db2e039cb862b9aba7}{registraUscita\_testing}}(\mbox{\hyperlink{structVeicolo}{Veicolo}}\ v,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *LOGNAME);}
+\DoxyCodeLine{00045\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{testing_8h_ae44b2ab4e119cab4a2a802c93eb99eda}{confrontaPosti\_testing}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structVeicolo}{Veicolo}}*\ v1,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structVeicolo}{Veicolo}}*\ v2,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *LOGNAME);}
+\DoxyCodeLine{00046\ \mbox{\hyperlink{structVeicolo}{Veicolo}}\ \mbox{\hyperlink{testing_8h_ac7dca37fc7cc159590affc8fa63d4954}{costruisciVeicoloDaPosto\_testing}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ posto,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *LOGNAME);}
+\DoxyCodeLine{00047\ \mbox{\hyperlink{structNodo}{Nodo}}*\ \mbox{\hyperlink{testing_8h_a1d36a6e81358c05f387942d7e1d83ce1}{costruisciAlberoCSV\_testing}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ nomeFileCSV,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *LOGNAME);}
+\DoxyCodeLine{00048\ \mbox{\hyperlink{structNodo}{Nodo}}*\ \mbox{\hyperlink{testing_8h_a0515d8087c7e0c5a94dfa1c41421686d}{inserisciNodo\_testing}}(\mbox{\hyperlink{structNodo}{Nodo}}*\ radice,\ \mbox{\hyperlink{structVeicolo}{Veicolo}}\ veicolo,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *LOGNAME);}
+\DoxyCodeLine{00049\ \mbox{\hyperlink{structNodo}{Nodo}}*\ \mbox{\hyperlink{testing_8h_a827e970bd3b2b43118a985301431e227}{ricercaVeicolo\_testing}}(\mbox{\hyperlink{structNodo}{Nodo}}*\ radice,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *LOGNAME);}
+\DoxyCodeLine{00050\ \mbox{\hyperlink{structRegistroUscita}{RegistroUscita}}*\ \mbox{\hyperlink{testing_8h_a3820efe78e2e6134071e25faf917fa16}{eliminaVeicolo\_testing}}(\mbox{\hyperlink{structNodo}{Nodo}}**\ radice,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *targa,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *LOGNAME);}
+\DoxyCodeLine{00051\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{testing_8h_a219412d38591872c75bd149d2d2848dc}{visitaInOrdine\_testing}}(\mbox{\hyperlink{structNodo}{Nodo}}*\ radice,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *LOGNAME);}
+\DoxyCodeLine{00052\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{testing_8h_af757adbdb49712df8b2a55f0a8b87179}{visitaPreOrdine\_testing}}(\mbox{\hyperlink{structNodo}{Nodo}}*\ radice,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *LOGNAME);}
+\DoxyCodeLine{00053\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{testing_8h_af33758970fec27c5eb9045addbd6d1d7}{visitaPostOrdine\_testing}}(\mbox{\hyperlink{structNodo}{Nodo}}*\ radice,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *LOGNAME);}
+\DoxyCodeLine{00054\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{testing_8h_a9a1a1c911245fab61e1e93b835acfa52}{postoOccupato\_testing}}(\mbox{\hyperlink{structNodo}{Nodo}}*\ radice,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ postoRicercato,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *LOGNAME);}
+\DoxyCodeLine{00055\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{testing_8h_ac37ea30ee2af244768a46a0742245aaf}{isTargaValida\_testing}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *targa,\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *LOGNAME);}
+\DoxyCodeLine{00056\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{testing_8h_aa737218abd0a9235d64e44c29a643faa}{mescolaVeicoli\_testing}}(\mbox{\hyperlink{structVeicolo}{Veicolo}}**\ array,\ \textcolor{keywordtype}{int}\ n,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *LOGNAME);}
+\DoxyCodeLine{00057\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{testing_8h_ad81cf515f6ab6dab46bbd09f054e8bdc}{liberaRigheCSV\_testing}}(\textcolor{keywordtype}{char}\ **righe,\ \textcolor{keywordtype}{int}\ numRighe,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *LOGNAME);}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ TESTING\_H\_INCLUDED}}
+
+\end{DoxyCode}

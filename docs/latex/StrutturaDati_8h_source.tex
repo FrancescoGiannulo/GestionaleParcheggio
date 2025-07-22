@@ -1,0 +1,49 @@
+\doxysection{Struttura\+Dati.\+h}
+\hypertarget{StrutturaDati_8h_source}{}\label{StrutturaDati_8h_source}\mbox{\hyperlink{StrutturaDati_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ STRUTTURADATI\_H\_INCLUDED}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ STRUTTURADATI\_H\_INCLUDED}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{managementVeicoli_8h}{managementVeicoli.h}}"{}}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00062\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structnodo}{nodo}}\ \{}
+\DoxyCodeLine{00063\ \ \ \ \ \mbox{\hyperlink{structVeicolo}{Veicolo}}\ *\mbox{\hyperlink{structnodo_a13202e22c04fa06093ea4f752a508123}{dato}};}
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structnodo}{nodo}}\ *\mbox{\hyperlink{structnodo_a1f20cb7c3c60c64fa73cbad098c1988a}{sinistra}};}
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structnodo}{nodo}}\ *\mbox{\hyperlink{structnodo_a28eaca5a6a29bcf18246b25613085d34}{destra}};}
+\DoxyCodeLine{00066\ \}\ \mbox{\hyperlink{structNodo}{Nodo}};}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00106\ \mbox{\hyperlink{structNodo}{Nodo}}\ *\mbox{\hyperlink{StrutturaDati_8h_aac546b1bda2696327962b4295ba7f246}{costruisciAlberoCSV}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *filepath);}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00141\ \mbox{\hyperlink{structNodo}{Nodo}}\ *\mbox{\hyperlink{StrutturaDati_8h_a72de56ef1803d456cb05df13dc5d92b6}{inserisciNodo}}(\mbox{\hyperlink{structNodo}{Nodo}}\ *radice,\ \mbox{\hyperlink{structVeicolo}{Veicolo}}\ veicolo);}
+\DoxyCodeLine{00142\ }
+\DoxyCodeLine{00143\ }
+\DoxyCodeLine{00156\ \ \mbox{\hyperlink{structNodo}{Nodo}}\ *\mbox{\hyperlink{StrutturaDati_8h_ae220dd3266f34f94c9312a5ca6fb244f}{ricercaVeicolo}}(\mbox{\hyperlink{structNodo}{Nodo}}*\ radice);}
+\DoxyCodeLine{00157\ }
+\DoxyCodeLine{00168\ \ \mbox{\hyperlink{structNodo}{Nodo}}*\ \mbox{\hyperlink{StrutturaDati_8h_a33f328ad0181da178d4085af4ba3b187}{aggiungiVeicolo}}(\mbox{\hyperlink{structNodo}{Nodo}}*\ radice,\ \mbox{\hyperlink{structVeicolo}{Veicolo}}\ v);}
+\DoxyCodeLine{00169\ }
+\DoxyCodeLine{00204\ \ \mbox{\hyperlink{structRegistroUscita}{RegistroUscita}}*\ \mbox{\hyperlink{StrutturaDati_8h_a43650ac16b521699ec2bb27db46e480f}{eliminaVeicolo}}(\mbox{\hyperlink{structNodo}{Nodo}}**\ radice,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ targa);}
+\DoxyCodeLine{00205\ }
+\DoxyCodeLine{00220\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{StrutturaDati_8h_a5e6e1d12128e03502ce803876ea5b1e1}{visitaInOrdine}}(\mbox{\hyperlink{structNodo}{Nodo}}*\ radice);}
+\DoxyCodeLine{00221\ }
+\DoxyCodeLine{00236\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{StrutturaDati_8h_a1d8f42ca9f5023ea71810e61b4129062}{visitaPreOrdine}}(\mbox{\hyperlink{structNodo}{Nodo}}*\ radice);}
+\DoxyCodeLine{00237\ }
+\DoxyCodeLine{00252\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{StrutturaDati_8h_a45cabd62bec9130fb563b4c99420ce1f}{visitaPostOrdine}}(\mbox{\hyperlink{structNodo}{Nodo}}*\ radice);}
+\DoxyCodeLine{00253\ }
+\DoxyCodeLine{00264\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{StrutturaDati_8h_a7c3ca1b317c1c20817abd0f5837cf243}{postoOccupato}}(\mbox{\hyperlink{structNodo}{Nodo}}*\ radice,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ postoRicercato);}
+\DoxyCodeLine{00265\ }
+\DoxyCodeLine{00273\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{StrutturaDati_8h_a14094fb678be715b11b4e510fe60937e}{raccogliVeicoli}}(\mbox{\hyperlink{structNodo}{Nodo}}*\ radice,\ \mbox{\hyperlink{structVeicolo}{Veicolo}}**\ array,\ \textcolor{keywordtype}{int}*\ indice);}
+\DoxyCodeLine{00274\ }
+\DoxyCodeLine{00292\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{StrutturaDati_8h_a8742a100a201872cef54c9cef2d0c14b}{contaVeicoli}}(\mbox{\hyperlink{structNodo}{Nodo}}*\ radice,\ \textcolor{keywordtype}{int}*\ numAuto,\ \textcolor{keywordtype}{int}*\ numMoto,\ \textcolor{keywordtype}{int}*\ numFurgoni);}
+\DoxyCodeLine{00293\ }
+\DoxyCodeLine{00304\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{StrutturaDati_8h_a81de0aa919479f19d6e99eb905b37422}{contaVeicoliRicorsiva}}(\mbox{\hyperlink{structNodo}{Nodo}}*\ \mbox{\hyperlink{structnodo}{nodo}},\ \textcolor{keywordtype}{int}*\ numAuto,\ \textcolor{keywordtype}{int}*\ numMoto,\ \textcolor{keywordtype}{int}*\ numFurgoni);}
+\DoxyCodeLine{00305\ }
+\DoxyCodeLine{00313\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{StrutturaDati_8h_ad680959f4a5dcaa793b7c56fd107bb11}{deallocaAlbero}}(\mbox{\hyperlink{structNodo}{Nodo}}*\ radice);}
+\DoxyCodeLine{00314\ }
+\DoxyCodeLine{00325\ \mbox{\hyperlink{structNodo}{Nodo}}*\ \mbox{\hyperlink{StrutturaDati_8h_adfb0b85a3c4cc5defccbe3044817f231}{modificaVeicolo}}(\mbox{\hyperlink{structNodo}{Nodo}}*\ radice,\ \mbox{\hyperlink{structNodo}{Nodo}}*\ \mbox{\hyperlink{structnodo}{nodo}});}
+\DoxyCodeLine{00326\ }
+\DoxyCodeLine{00342\ \mbox{\hyperlink{structNodo}{Nodo}}*\ \mbox{\hyperlink{StrutturaDati_8h_a1f891b5c92793796e6cc7a8a67515193}{eliminaNodoAUX}}(\mbox{\hyperlink{structNodo}{Nodo}}*\ radice,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structVeicolo}{Veicolo}}*\ v);}
+\DoxyCodeLine{00343\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ STRUTTURADATI\_H\_INCLUDED}}
+\DoxyCodeLine{00344\ }
+
+\end{DoxyCode}

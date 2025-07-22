@@ -1,0 +1,303 @@
+\doxysection{utils.\+c File Reference}
+\hypertarget{utils_8c}{}\label{utils_8c}\index{utils.c@{utils.c}}
+
+
+Implementazione delle funzioni di utilità generiche per il progetto Gestionale Parcheggio.  
+
+
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include "{}IOfun.\+h"{}}\newline
+{\ttfamily \#include "{}utils.\+h"{}}\newline
+{\ttfamily \#include "{}string.\+h"{}}\newline
+{\ttfamily \#include "{}ctype.\+h"{}}\newline
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \#include $<$time.\+h$>$}\newline
+{\ttfamily \#include $<$dirent.\+h$>$}\newline
+{\ttfamily \#include $<$sys/types.\+h$>$}\newline
+{\ttfamily \#include $<$sys/stat.\+h$>$}\newline
+{\ttfamily \#include $<$limits.\+h$>$}\newline
+{\ttfamily \#include $<$errno.\+h$>$}\newline
+{\ttfamily \#include "{}management\+Veicoli.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{utils_8c_a4e289b834c95065d78c4aa4b510e745b}{is\+Targa\+Valida}} (const char \texorpdfstring{$\ast$}{*}targa)
+\begin{DoxyCompactList}\small\item\em Verifica se una stringa rappresenta una targa valida nel formato LLNNNLL. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{utils_8c_af9bb4b5a05898bcfce9719766230ec21}{mescola\+Veicoli}} (\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}array, int n)
+\begin{DoxyCompactList}\small\item\em Mescola casualmente un array di puntatori a \doxylink{structVeicolo}{Veicolo}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{utils_8c_a60684db1cebddb6120db60d0bff3d19b}{copia\+Stringa\+Difensiva}} (char \texorpdfstring{$\ast$}{*}dest, const char \texorpdfstring{$\ast$}{*}src, size\+\_\+t max\+Len)
+\begin{DoxyCompactList}\small\item\em Copia in modo sicuro una stringa in un buffer di destinazione con terminatore esplicito. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{utils_8c_a4bdc02aeee5caae61e03f54a46a2f4eb}{libera\+Righe\+CSV}} (char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}righe, int num\+Righe)
+\begin{DoxyCompactList}\small\item\em Libera la memoria allocata da {\ttfamily leggi\+Righe\+CSV}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{utils_8c_a9fa53feb1282aba55d40f84a5a2609f9}{formatta\+Stringa}} (char \texorpdfstring{$\ast$}{*}str)
+\begin{DoxyCompactList}\small\item\em Formattta una stringa in modo che ogni parola inizi con lettera maiuscola seguita da lettere minuscole. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{utils_8c_a0618a4209d8510cf691c3107c54b10b3}{check\+Log\+Dir}} ()
+\begin{DoxyCompactList}\small\item\em Controlla l\textquotesingle{}esistenza della directory "{}log"{} e la crea se non presente. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{utils_8c_a9cd5b8f5280f0df666503ce36469e2a8}{get\+Local\+Time\+For\+Log}} ()
+\begin{DoxyCompactList}\small\item\em Restituisce una stringa contenente la data e l\textquotesingle{}ora locale corrente. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{utils_8c_ae085a5d19ae53bb0c42a7fdf6613596c}{create\+Log\+File}} ()
+\begin{DoxyCompactList}\small\item\em Crea (o riutilizza) un file di log basato sulla data corrente. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{utils_8c_a30a4e80ea23d6222a77b39b20ad7ba8d}{create\+Body\+Log\+Json\+Compatible}} (char \texorpdfstring{$\ast$}{*}severity, char \texorpdfstring{$\ast$}{*}timestamp, char \texorpdfstring{$\ast$}{*}message)
+\item 
+void \mbox{\hyperlink{utils_8c_ac57274aab4582cace9cd64d17c0d02fd}{write\+Log\+File}} (const char \texorpdfstring{$\ast$}{*}log\+Name, char \texorpdfstring{$\ast$}{*}severity, char \texorpdfstring{$\ast$}{*}message)
+\begin{DoxyCompactList}\small\item\em Scrive una riga di log nel file specificato, includendo livello di severit{\ucr}, timestamp e messaggio. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implementazione delle funzioni di utilità generiche per il progetto Gestionale Parcheggio. 
+
+Questo modulo contiene funzioni ausiliarie indipendenti dalla logica di dominio del parcheggio, progettate per supportare le operazioni di I/O sicuro, manipolazione delle stringhe, gestione della memoria dinamica, logging su file, verifica di formato e operazioni randomiche.
+
+Le funzionalità includono\+:
+\begin{DoxyItemize}
+\item Copia difensiva di stringhe ({\ttfamily copia\+Stringa\+Difensiva})
+\item Deallocazione sicura dell’array CSV ({\ttfamily libera\+Righe\+CSV})
+\item Normalizzazione delle stringhe ({\ttfamily formatta\+Stringa})
+\item Validazione del formato targa ({\ttfamily is\+Targa\+Valida})
+\item Directory logging ({\ttfamily check\+Log\+Dir}, {\ttfamily create\+Log\+File})
+\item Timestamp e messaggi strutturati ({\ttfamily get\+Local\+Time\+For\+Log}, {\ttfamily write\+Log\+File})
+\item Scrittura compatibile con formato JSON ({\ttfamily create\+Body\+Log\+Json\+Compatible})
+\item Mescolamento casuale di veicoli ({\ttfamily mescola\+Veicoli})
+\end{DoxyItemize}
+
+Tutte le funzioni rispettano principi di programmazione difensiva e separazione dei moduli. Nessuna funzione accede direttamente ai campi della struct {\ttfamily \doxylink{structVeicolo}{Veicolo}}, garantendo l’aderenza al paradigma ADT.
+
+Compatibilità garantita sia con sistemi UNIX-\/like che con Windows, tramite macro per {\ttfamily mkdir}.
+
+\begin{DoxyAuthor}{Authors}
+Francesco Giannulo -\/ matricola 825071 ~\newline
+ Filippo Colacicco -\/ matricola 830947
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+Luglio 2025
+\end{DoxyDate}
+\begin{DoxySeeAlso}{See also}
+\doxylink{utils_8h}{utils.\+h}, \doxylink{managementVeicoli_8h}{management\+Veicoli.\+h}, \doxylink{IOfun_8c}{IOfun.\+c} 
+\end{DoxySeeAlso}
+
+
+\label{doc-func-members}
+\Hypertarget{utils_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{utils_8c_a0618a4209d8510cf691c3107c54b10b3}\index{utils.c@{utils.c}!checkLogDir@{checkLogDir}}
+\index{checkLogDir@{checkLogDir}!utils.c@{utils.c}}
+\doxysubsubsection{\texorpdfstring{checkLogDir()}{checkLogDir()}}
+{\footnotesize\ttfamily \label{utils_8c_a0618a4209d8510cf691c3107c54b10b3} 
+bool check\+Log\+Dir (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+Controlla l\textquotesingle{}esistenza della directory "{}log"{} e la crea se non presente. 
+
+Questa funzione verifica se esiste una directory chiamata "{}./log"{} nella directory corrente.
+\begin{DoxyItemize}
+\item Se la directory esiste, la funzione restituisce {\ttfamily true}.
+\item Se la directory non esiste, tenta di crearla e restituisce {\ttfamily true} in caso di successo.
+\item Se si verifica un errore imprevisto nell\textquotesingle{}accesso o nella creazione della directory, la funzione restituisce {\ttfamily false}.
+\end{DoxyItemize}
+
+\begin{DoxyReturn}{Returns}
+{\ttfamily true} se la directory esiste o {\ucr} stata creata correttamente, {\ttfamily false} in caso di errore. 
+\end{DoxyReturn}
+\Hypertarget{utils_8c_a60684db1cebddb6120db60d0bff3d19b}\index{utils.c@{utils.c}!copiaStringaDifensiva@{copiaStringaDifensiva}}
+\index{copiaStringaDifensiva@{copiaStringaDifensiva}!utils.c@{utils.c}}
+\doxysubsubsection{\texorpdfstring{copiaStringaDifensiva()}{copiaStringaDifensiva()}}
+{\footnotesize\ttfamily \label{utils_8c_a60684db1cebddb6120db60d0bff3d19b} 
+void copia\+Stringa\+Difensiva (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{dest}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{src}{, }\item[{size\+\_\+t}]{max\+Len}{}\end{DoxyParamCaption})}
+
+
+
+Copia in modo sicuro una stringa in un buffer di destinazione con terminatore esplicito. 
+
+Questa funzione rappresenta una versione difensiva di {\ttfamily strncpy} ed {\ucr} progettata per garantire\+:
+\begin{DoxyItemize}
+\item la copia di una stringa da {\ttfamily src} a {\ttfamily dest} entro un limite massimo di {\ttfamily max\+Len} caratteri;
+\item la scrittura esplicita del carattere terminatore `'\textbackslash{}0\textquotesingle{}{\ttfamily  nell\textquotesingle{}ultima posizione del buffer di destinazione, anche nel caso in cui la stringa sorgente sia pi{\ucr} lunga del buffer disponibile;}
+\item {\ttfamily l\textquotesingle{}evitare sovrascritture di memoria e comportamenti indefiniti tipici di }strcpy{\ttfamily  o }strncpy\`{} mal utilizzati;
+\item una protezione essenziale contro buffer overrun e stringhe non terminate correttamente.
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{out}}  & {\em dest} & Buffer di destinazione in cui copiare la stringa (deve avere almeno {\ttfamily max\+Len} byte). \\
+\hline
+\mbox{\texttt{in}}  & {\em src} & Puntatore alla stringa sorgente da copiare. \\
+\hline
+\mbox{\texttt{in}}  & {\em max\+Len} & Dimensione massima del buffer {\ttfamily dest}, inclusivo del terminatore `'\textbackslash{}0\textquotesingle{}\`{}.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+Se la stringa {\ttfamily src} ha lunghezza \texorpdfstring{$>$}{>}= {\ttfamily max\+Len}, solo i primi {\ttfamily max\+Len -\/ 1} caratteri saranno copiati. Il carattere `'\textbackslash{}0\textquotesingle{}{\ttfamily  sar{\ucr} sempre scritto in }dest\mbox{[}max\+Len -\/ 1\mbox{]}\`{}, garantendo la terminazione della stringa.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+Non usare questa funzione con {\ttfamily max\+Len == 0}, poich{\ucr} non pu{\ucr} scrivere il terminatore e potrebbe accedere memoria non valida.
+\end{DoxyWarning}
+\begin{DoxySeeAlso}{See also}
+strncpy, gestione sicura delle stringhe in C. 
+\end{DoxySeeAlso}
+\Hypertarget{utils_8c_a30a4e80ea23d6222a77b39b20ad7ba8d}\index{utils.c@{utils.c}!createBodyLogJsonCompatible@{createBodyLogJsonCompatible}}
+\index{createBodyLogJsonCompatible@{createBodyLogJsonCompatible}!utils.c@{utils.c}}
+\doxysubsubsection{\texorpdfstring{createBodyLogJsonCompatible()}{createBodyLogJsonCompatible()}}
+{\footnotesize\ttfamily \label{utils_8c_a30a4e80ea23d6222a77b39b20ad7ba8d} 
+char \texorpdfstring{$\ast$}{*} create\+Body\+Log\+Json\+Compatible (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{severity}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{timestamp}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{message}{}\end{DoxyParamCaption})}
+
+\Hypertarget{utils_8c_ae085a5d19ae53bb0c42a7fdf6613596c}\index{utils.c@{utils.c}!createLogFile@{createLogFile}}
+\index{createLogFile@{createLogFile}!utils.c@{utils.c}}
+\doxysubsubsection{\texorpdfstring{createLogFile()}{createLogFile()}}
+{\footnotesize\ttfamily \label{utils_8c_ae085a5d19ae53bb0c42a7fdf6613596c} 
+char \texorpdfstring{$\ast$}{*} create\+Log\+File (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Crea (o riutilizza) un file di log basato sulla data corrente. 
+
+Questa funzione controlla l\textquotesingle{}esistenza e lo stato della directory di log ({\ttfamily "{}./log/"{}}) tramite {\ttfamily \doxylink{utils_8h_a0618a4209d8510cf691c3107c54b10b3}{check\+Log\+Dir()}} e verifica se {\ucr} vuota con {\ttfamily is\+Directory\+Empty()}. Se la directory {\ucr} accessibile, viene generato un nome di file nel formato\+: {\ttfamily "{}./log/log\+\_\+\+YYYY-\/\+MM-\/\+DD\+\_\+\+HH\+:\+MM\+:\+SS.\+log"{}}, utilizzando la data ottenuta da {\ttfamily ottieni\+\_\+data\+\_\+formattata()}.
+
+
+\begin{DoxyItemize}
+\item Se la directory {\ucr} vuota, il file viene creato con modalit{\ucr} {\ttfamily "{}w"{}}.
+\item Se la directory contiene gi{\ucr} file, il file viene riutilizzato (non viene sovrascritto).
+\end{DoxyItemize}
+
+\begin{DoxyNote}{Note}
+Il nome del file viene scritto in una variabile {\ttfamily static} interna, quindi successive chiamate sovrascrivono il valore precedente. La funzione non {\ucr} thread-\/safe.
+\end{DoxyNote}
+
+\begin{DoxyParams}{Parameters}
+{\em path} & Un percorso fisico della directory dove creare il file di log. (il valore {\ucr} hardcoded a {\ttfamily "{}./log/"{}}).\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Un puntatore alla stringa contenente il nome del file di log creato o utilizzato. 
+\end{DoxyReturn}
+\Hypertarget{utils_8c_a9fa53feb1282aba55d40f84a5a2609f9}\index{utils.c@{utils.c}!formattaStringa@{formattaStringa}}
+\index{formattaStringa@{formattaStringa}!utils.c@{utils.c}}
+\doxysubsubsection{\texorpdfstring{formattaStringa()}{formattaStringa()}}
+{\footnotesize\ttfamily \label{utils_8c_a9fa53feb1282aba55d40f84a5a2609f9} 
+void formatta\+Stringa (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{str}{}\end{DoxyParamCaption})}
+
+
+
+Formattta una stringa in modo che ogni parola inizi con lettera maiuscola seguita da lettere minuscole. 
+
+Scorre ogni carattere della stringa ricevuta, identificando l\textquotesingle{}inizio di una parola (se preceduta da uno spazio o carattere non alfabetico), e converte il primo carattere alfabetico in maiuscolo e i successivi in minuscolo. Ignora i caratteri non alfabetici ma li usa per delimitare le parole.
+
+
+\begin{DoxyParams}{Parameters}
+{\em str} & Puntatore alla stringa da formattare. Viene modificata direttamente. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{utils_8c_a9cd5b8f5280f0df666503ce36469e2a8}\index{utils.c@{utils.c}!getLocalTimeForLog@{getLocalTimeForLog}}
+\index{getLocalTimeForLog@{getLocalTimeForLog}!utils.c@{utils.c}}
+\doxysubsubsection{\texorpdfstring{getLocalTimeForLog()}{getLocalTimeForLog()}}
+{\footnotesize\ttfamily \label{utils_8c_a9cd5b8f5280f0df666503ce36469e2a8} 
+char \texorpdfstring{$\ast$}{*} get\+Local\+Time\+For\+Log (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Restituisce una stringa contenente la data e l\textquotesingle{}ora locale corrente. 
+
+Questa funzione ottiene il tempo corrente del sistema, lo converte in formato locale (struct tm), e lo formatta in una stringa leggibile nel formato "{}\+YYYY-\/\+MM-\/\+DD\+\_\+\+HH\+:\+MM\+:\+SS"{}. La stringa {\ucr} memorizzata in una variabile statica interna, quindi non deve essere deallocata dal chiamante.
+
+\begin{DoxyNote}{Note}
+Poich{\ucr} la stringa {\ucr} statica, successive chiamate alla funzione sovrascriveranno il valore precedente. Non {\ucr} thread-\/safe.
+\end{DoxyNote}
+\begin{DoxyReturn}{Returns}
+Un puntatore a una stringa statica contenente la data e ora corrente. 
+\end{DoxyReturn}
+\Hypertarget{utils_8c_a4e289b834c95065d78c4aa4b510e745b}\index{utils.c@{utils.c}!isTargaValida@{isTargaValida}}
+\index{isTargaValida@{isTargaValida}!utils.c@{utils.c}}
+\doxysubsubsection{\texorpdfstring{isTargaValida()}{isTargaValida()}}
+{\footnotesize\ttfamily \label{utils_8c_a4e289b834c95065d78c4aa4b510e745b} 
+bool is\+Targa\+Valida (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{targa}{}\end{DoxyParamCaption})}
+
+
+
+Verifica se una stringa rappresenta una targa valida nel formato LLNNNLL. 
+
+Il formato accettato è composto da 2 lettere maiuscole, seguite da 3 cifre numeriche, seguite infine da 2 lettere maiuscole (es. "{}\+AB123\+CD"{}).
+
+
+\begin{DoxyParams}{Parameters}
+{\em targa} & Stringa contenente la targa da validare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true se il formato è valido, false altrimenti. 
+\end{DoxyReturn}
+\Hypertarget{utils_8c_a4bdc02aeee5caae61e03f54a46a2f4eb}\index{utils.c@{utils.c}!liberaRigheCSV@{liberaRigheCSV}}
+\index{liberaRigheCSV@{liberaRigheCSV}!utils.c@{utils.c}}
+\doxysubsubsection{\texorpdfstring{liberaRigheCSV()}{liberaRigheCSV()}}
+{\footnotesize\ttfamily \label{utils_8c_a4bdc02aeee5caae61e03f54a46a2f4eb} 
+void libera\+Righe\+CSV (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{righe}{, }\item[{int}]{num\+Righe}{}\end{DoxyParamCaption})}
+
+
+
+Libera la memoria allocata da {\ttfamily leggi\+Righe\+CSV}. 
+
+Questa funzione si occupa di deallocare correttamente la memoria riservata durante la lettura del file CSV. Viene liberata\+:
+\begin{DoxyItemize}
+\item ogni stringa contenente una riga;
+\item l{\ucr}array di puntatori alle righe.
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em righe} & Array di stringhe restituito da {\ttfamily leggi\+Righe\+CSV}. \\
+\hline
+\mbox{\texttt{in}}  & {\em num\+Righe} & Numero di righe da liberare.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+In caso di array nullo o {\ttfamily num\+Righe \texorpdfstring{$<$}{<}= 0}, la funzione non esegue alcuna operazione.
+\end{DoxyNote}
+\begin{DoxySeeAlso}{See also}
+\doxylink{IOfun_8c_a681f8c87b010317f502e2314aa17941b}{leggi\+Righe\+CSV} 
+\end{DoxySeeAlso}
+\Hypertarget{utils_8c_af9bb4b5a05898bcfce9719766230ec21}\index{utils.c@{utils.c}!mescolaVeicoli@{mescolaVeicoli}}
+\index{mescolaVeicoli@{mescolaVeicoli}!utils.c@{utils.c}}
+\doxysubsubsection{\texorpdfstring{mescolaVeicoli()}{mescolaVeicoli()}}
+{\footnotesize\ttfamily \label{utils_8c_af9bb4b5a05898bcfce9719766230ec21} 
+void mescola\+Veicoli (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{array}{, }\item[{int}]{n}{}\end{DoxyParamCaption})}
+
+
+
+Mescola casualmente un array di puntatori a \doxylink{structVeicolo}{Veicolo}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em array} & Array da mescolare. \\
+\hline
+{\em n} & Numero di elementi nell\textquotesingle{}array. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{utils_8c_ac57274aab4582cace9cd64d17c0d02fd}\index{utils.c@{utils.c}!writeLogFile@{writeLogFile}}
+\index{writeLogFile@{writeLogFile}!utils.c@{utils.c}}
+\doxysubsubsection{\texorpdfstring{writeLogFile()}{writeLogFile()}}
+{\footnotesize\ttfamily \label{utils_8c_ac57274aab4582cace9cd64d17c0d02fd} 
+void write\+Log\+File (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{log\+Name}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{severity}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{message}{}\end{DoxyParamCaption})}
+
+
+
+Scrive una riga di log nel file specificato, includendo livello di severit{\ucr}, timestamp e messaggio. 
+
+Questa funzione apre (o crea) un file di log in modalit{\ucr} append ({\ttfamily "{}a"{}}), in modo da aggiungere nuove voci senza sovrascrivere quelle esistenti. Ogni voce di log {\ucr} formattata come\+: {\ttfamily \{ SEVERITY \+: \texorpdfstring{$<$}{<}livello\texorpdfstring{$>$}{>}, TIMESTAMP \+: \texorpdfstring{$<$}{<}data e ora\texorpdfstring{$>$}{>}, MESSAGE \+: \texorpdfstring{$<$}{<}testo\texorpdfstring{$>$}{>} \}}.
+
+La data e l\textquotesingle{}ora vengono generate dinamicamente tramite {\ttfamily ottieni\+\_\+data\+\_\+formattata()} al momento della scrittura.
+
+
+\begin{DoxyParams}{Parameters}
+{\em log\+Name} & Nome o percorso del file di log in cui scrivere. \\
+\hline
+{\em severity} & Livello di severit{\ucr} del messaggio (es. {\ttfamily "{}\+INFO"{}}, {\ttfamily "{}\+ERROR"{}}, {\ttfamily "{}\+DEBUG"{}}). \\
+\hline
+{\em message} & Il contenuto informativo o descrittivo da registrare nel log.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+Se il file non pu{\ucr} essere aperto, la funzione stampa un messaggio di errore usando {\ttfamily perror()} e termina senza scrivere.
+\end{DoxyNote}
+\begin{DoxyReturn}{Returns}
+Nessun valore restituito; la funzione ha effetto collaterale sul file di log. 
+\end{DoxyReturn}

@@ -1,0 +1,91 @@
+\doxysection{IOfun.\+h File Reference}
+\hypertarget{IOfun_8h}{}\label{IOfun_8h}\index{IOfun.h@{IOfun.h}}
+
+
+Interfaccia per le operazioni di Input/\+Output del progetto Gestionale Parcheggio.  
+
+
+{\ttfamily \#include "{}management\+Veicoli.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{IOfun_8h_a681f8c87b010317f502e2314aa17941b}{leggi\+Righe\+CSV}} (const char \texorpdfstring{$\ast$}{*}nome\+File\+CSV, int \texorpdfstring{$\ast$}{*}num\+Righe)
+\begin{DoxyCompactList}\small\item\em Legge tutte le righe valide (non vuote) da un file CSV. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{IOfun_8h_ac866dcfb7c4421fb14c5ab6540d828ba}{scrivi\+CSV}} (const char \texorpdfstring{$\ast$}{*}nome\+File, \mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}array, int n)
+\begin{DoxyCompactList}\small\item\em Scrive un array di veicoli su file CSV con salvataggio sicuro tramite file temporaneo. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Interfaccia per le operazioni di Input/\+Output del progetto Gestionale Parcheggio. 
+
+Questo modulo definisce le funzioni per la gestione dell\textquotesingle{}I/O su file, in particolare l\textquotesingle{}importazione dei dati iniziali da file CSV e l\textquotesingle{}esportazione dei dati aggiornati a fine sessione. È parte fondamentale del sistema per garantire persistenza e recupero dei dati.
+
+Le funzioni qui dichiarate non conoscono la struttura interna del tipo astratto \doxylink{structVeicolo}{Veicolo}, e lavorano unicamente attraverso puntatori e interfacce pubbliche esposte dal modulo {\ttfamily management\+Veicoli}.
+
+Funzionalità principali\+:
+\begin{DoxyItemize}
+\item Lettura da file CSV\+: carica i dati in memoria come array di stringhe
+\item Scrittura su file CSV\+: salva i dati veicolari aggiornati in un file, tramite file temporaneo
+\end{DoxyItemize}
+
+\begin{DoxyAuthor}{Author}
+Francesco Giannulo -\/ matricola 825071 Filippo Colacicco -\/ matricola 830947
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+Luglio 2025
+\end{DoxyDate}
+\begin{DoxySeeAlso}{See also}
+\doxylink{managementVeicoli_8h}{management\+Veicoli.\+h} 
+\end{DoxySeeAlso}
+
+
+\label{doc-func-members}
+\Hypertarget{IOfun_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{IOfun_8h_a681f8c87b010317f502e2314aa17941b}\index{IOfun.h@{IOfun.h}!leggiRigheCSV@{leggiRigheCSV}}
+\index{leggiRigheCSV@{leggiRigheCSV}!IOfun.h@{IOfun.h}}
+\doxysubsubsection{\texorpdfstring{leggiRigheCSV()}{leggiRigheCSV()}}
+{\footnotesize\ttfamily \label{IOfun_8h_a681f8c87b010317f502e2314aa17941b} 
+char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} leggi\+Righe\+CSV (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{nome\+File\+CSV}{, }\item[{int \texorpdfstring{$\ast$}{*}}]{num\+Righe}{}\end{DoxyParamCaption})}
+
+
+
+Legge tutte le righe valide (non vuote) da un file CSV. 
+
+Questa funzione apre il file CSV specificato, legge riga per riga, e memorizza ogni riga (esclusa l{\ucr}intestazione) in un array dinamico di stringhe. L{\ucr}intestazione viene ignorata automaticamente.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em nome\+File\+CSV} & Nome (o percorso) del file CSV da leggere. \\
+\hline
+\mbox{\texttt{out}}  & {\em num\+Righe} & Numero di righe lette (output). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Array dinamico di stringhe (una per riga), oppure NULL in caso di errore. Il chiamante {\ucr} responsabile della deallocazione delle stringhe e dell{\ucr}array.
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Le righe vengono private del newline finale ({\ttfamily \textbackslash{}n} o {\ttfamily \textbackslash{}r\textbackslash{}n}). 
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+In caso di errore di apertura file, restituisce NULL e num\+Righe = 0. 
+\end{DoxyWarning}
+\Hypertarget{IOfun_8h_ac866dcfb7c4421fb14c5ab6540d828ba}\index{IOfun.h@{IOfun.h}!scriviCSV@{scriviCSV}}
+\index{scriviCSV@{scriviCSV}!IOfun.h@{IOfun.h}}
+\doxysubsubsection{\texorpdfstring{scriviCSV()}{scriviCSV()}}
+{\footnotesize\ttfamily \label{IOfun_8h_ac866dcfb7c4421fb14c5ab6540d828ba} 
+void scrivi\+CSV (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{nome\+File}{, }\item[{\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{array}{, }\item[{int}]{n}{}\end{DoxyParamCaption})}
+
+
+
+Scrive un array di veicoli su file CSV con salvataggio sicuro tramite file temporaneo. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em nome\+File} & Nome del file CSV di destinazione. \\
+\hline
+{\em array} & Array di puntatori a \doxylink{structVeicolo}{Veicolo} da scrivere. \\
+\hline
+{\em n} & Numero di veicoli da scrivere. \\
+\hline
+\end{DoxyParams}

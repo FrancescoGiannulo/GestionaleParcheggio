@@ -1,0 +1,121 @@
+\doxysection{IOfun.\+c File Reference}
+\hypertarget{IOfun_8c}{}\label{IOfun_8c}\index{IOfun.c@{IOfun.c}}
+
+
+Implementazione delle funzionalità di I/O per il progetto Gestionale Parcheggio.  
+
+
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include "{}IOfun.\+h"{}}\newline
+{\ttfamily \#include "{}management\+Veicoli.\+h"{}}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{IOfun_8c_ad0ac33f167f4e12eb172a824fda65407}{MAX\+\_\+\+RIGA}}~128
+\item 
+\#define \mbox{\hyperlink{IOfun_8c_a5f2c898b04a27496ae292e830566e995}{MAX\+\_\+\+RIGHE}}~1000
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{IOfun_8c_a681f8c87b010317f502e2314aa17941b}{leggi\+Righe\+CSV}} (const char \texorpdfstring{$\ast$}{*}nome\+File\+CSV, int \texorpdfstring{$\ast$}{*}num\+Righe)
+\begin{DoxyCompactList}\small\item\em Legge tutte le righe valide (non vuote) da un file CSV. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{IOfun_8c_ac866dcfb7c4421fb14c5ab6540d828ba}{scrivi\+CSV}} (const char \texorpdfstring{$\ast$}{*}nome\+File, \mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}array, int n)
+\begin{DoxyCompactList}\small\item\em Scrive un array di veicoli su file CSV con salvataggio sicuro tramite file temporaneo. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implementazione delle funzionalità di I/O per il progetto Gestionale Parcheggio. 
+
+Questo modulo contiene l\textquotesingle{}implementazione delle operazioni di input/output su file, necessarie per il caricamento e il salvataggio dei dati del parcheggio multipiano.
+
+Le funzioni implementate gestiscono\+:
+\begin{DoxyItemize}
+\item La lettura da file CSV di righe contenenti dati veicolari (senza conoscere l’implementazione del tipo \doxylink{structVeicolo}{Veicolo})
+\item La scrittura sicura su file CSV, tramite utilizzo di un file temporaneo per evitare corruzione in caso di errore
+\end{DoxyItemize}
+
+Il modulo è progettato in modo difensivo e indipendente, e interagisce con {\ttfamily management\+Veicoli} solo attraverso funzioni pubbliche. Non effettua mai accessi diretti ai membri interni della struct \doxylink{structVeicolo}{Veicolo}, rispettando l\textquotesingle{}astrazione dei dati.
+
+\begin{DoxyAuthor}{Author}
+Francesco Giannulo -\/ matricola 825071 Filippo Colacicco -\/ matricola 830947
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+Luglio 2025
+\end{DoxyDate}
+\begin{DoxySeeAlso}{See also}
+\doxylink{IOfun_8h}{IOfun.\+h} 
+
+\doxylink{managementVeicoli_8h}{management\+Veicoli.\+h} 
+\end{DoxySeeAlso}
+
+
+\label{doc-define-members}
+\Hypertarget{IOfun_8c_doc-define-members}
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{IOfun_8c_ad0ac33f167f4e12eb172a824fda65407}\index{IOfun.c@{IOfun.c}!MAX\_RIGA@{MAX\_RIGA}}
+\index{MAX\_RIGA@{MAX\_RIGA}!IOfun.c@{IOfun.c}}
+\doxysubsubsection{\texorpdfstring{MAX\_RIGA}{MAX\_RIGA}}
+{\footnotesize\ttfamily \label{IOfun_8c_ad0ac33f167f4e12eb172a824fda65407} 
+\#define MAX\+\_\+\+RIGA~128}
+
+\Hypertarget{IOfun_8c_a5f2c898b04a27496ae292e830566e995}\index{IOfun.c@{IOfun.c}!MAX\_RIGHE@{MAX\_RIGHE}}
+\index{MAX\_RIGHE@{MAX\_RIGHE}!IOfun.c@{IOfun.c}}
+\doxysubsubsection{\texorpdfstring{MAX\_RIGHE}{MAX\_RIGHE}}
+{\footnotesize\ttfamily \label{IOfun_8c_a5f2c898b04a27496ae292e830566e995} 
+\#define MAX\+\_\+\+RIGHE~1000}
+
+
+
+\label{doc-func-members}
+\Hypertarget{IOfun_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{IOfun_8c_a681f8c87b010317f502e2314aa17941b}\index{IOfun.c@{IOfun.c}!leggiRigheCSV@{leggiRigheCSV}}
+\index{leggiRigheCSV@{leggiRigheCSV}!IOfun.c@{IOfun.c}}
+\doxysubsubsection{\texorpdfstring{leggiRigheCSV()}{leggiRigheCSV()}}
+{\footnotesize\ttfamily \label{IOfun_8c_a681f8c87b010317f502e2314aa17941b} 
+char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} leggi\+Righe\+CSV (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{nome\+File\+CSV}{, }\item[{int \texorpdfstring{$\ast$}{*}}]{num\+Righe}{}\end{DoxyParamCaption})}
+
+
+
+Legge tutte le righe valide (non vuote) da un file CSV. 
+
+Questa funzione apre il file CSV specificato, legge riga per riga, e memorizza ogni riga (esclusa l{\ucr}intestazione) in un array dinamico di stringhe. L{\ucr}intestazione viene ignorata automaticamente.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em nome\+File\+CSV} & Nome (o percorso) del file CSV da leggere. \\
+\hline
+\mbox{\texttt{out}}  & {\em num\+Righe} & Numero di righe lette (output). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Array dinamico di stringhe (una per riga), oppure NULL in caso di errore. Il chiamante {\ucr} responsabile della deallocazione delle stringhe e dell{\ucr}array.
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Le righe vengono private del newline finale ({\ttfamily \textbackslash{}n} o {\ttfamily \textbackslash{}r\textbackslash{}n}). 
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+In caso di errore di apertura file, restituisce NULL e num\+Righe = 0. 
+\end{DoxyWarning}
+\Hypertarget{IOfun_8c_ac866dcfb7c4421fb14c5ab6540d828ba}\index{IOfun.c@{IOfun.c}!scriviCSV@{scriviCSV}}
+\index{scriviCSV@{scriviCSV}!IOfun.c@{IOfun.c}}
+\doxysubsubsection{\texorpdfstring{scriviCSV()}{scriviCSV()}}
+{\footnotesize\ttfamily \label{IOfun_8c_ac866dcfb7c4421fb14c5ab6540d828ba} 
+void scrivi\+CSV (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{nome\+File}{, }\item[{\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{array}{, }\item[{int}]{n}{}\end{DoxyParamCaption})}
+
+
+
+Scrive un array di veicoli su file CSV con salvataggio sicuro tramite file temporaneo. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em nome\+File} & Nome del file CSV di destinazione. \\
+\hline
+{\em array} & Array di puntatori a \doxylink{structVeicolo}{Veicolo} da scrivere. \\
+\hline
+{\em n} & Numero di veicoli da scrivere. \\
+\hline
+\end{DoxyParams}

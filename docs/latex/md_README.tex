@@ -1,0 +1,101 @@
+\chapter{🚗 Gestionale Parcheggio Multipiano }
+\hypertarget{md_README}{}\label{md_README}\index{🚗 Gestionale Parcheggio Multipiano@{🚗 Gestionale Parcheggio Multipiano}}
+\label{md_README_autotoc_md0}%
+\Hypertarget{md_README_autotoc_md0}%
+
+
+Sistema gestionale modulare in linguaggio C per la gestione automatizzata di un parcheggio multipiano. ~\newline
+ Progetto sviluppato per l’esame di {\bfseries{Laboratorio di Informatica}} presso l’\+Università degli Studi di Bari Aldo Moro.
+
+\DoxyHorRuler{0}
+\hypertarget{md_README_autotoc_md2}{}\doxysection{\texorpdfstring{🧱 Architettura del progetto}{🧱 Architettura del progetto}}\label{md_README_autotoc_md2}
+Il progetto è suddiviso in {\bfseries{moduli indipendenti}} secondo il paradigma {\bfseries{ADT (Abstract Data Type)}} e segue le buone pratiche di {\bfseries{modularizzazione, testing e programmazione difensiva}}.
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{📦\ GestionaleParcheggio/}
+\DoxyCodeLine{├──\ main.c\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ →\ Entry\ point\ del\ programma}
+\DoxyCodeLine{├──\ managementVeicoli.c/.h\ \ \ \ \ →\ ADT\ per\ la\ struct\ Veicolo\ e\ RegistroUscita}
+\DoxyCodeLine{├──\ StrutturaDati.c/.h\ \ \ \ \ \ \ \ \ →\ Implementazione\ del\ BST}
+\DoxyCodeLine{├──\ IOfun.c/.h\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ →\ Gestione\ I/O\ su\ file\ (lettura/scrittura\ CSV)}
+\DoxyCodeLine{├──\ utils.c/.h\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ →\ Funzioni\ ausiliarie\ generiche\ (logging,\ stringhe,\ validazioni)}
+\DoxyCodeLine{├──\ testing.c/.h\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ →\ Suite\ di\ test\ automatizzati\ con\ log\ JSON}
+\DoxyCodeLine{├──\ parcheggio.csv\ \ \ \ \ \ \ \ \ \ \ \ \ →\ File\ CSV\ dei\ veicoli\ in\ ingresso}
+\DoxyCodeLine{└──\ log/\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ →\ Directory\ dei\ file\ di\ log\ generati}
+
+\end{DoxyCode}
+ \DoxyHorRuler{0}
+\hypertarget{md_README_autotoc_md4}{}\doxysection{\texorpdfstring{{\bfseries{⚙️ Funzionalità implementate}}}{{\bfseries{⚙️ Funzionalità implementate}}}}\label{md_README_autotoc_md4}
+
+\begin{DoxyItemize}
+\item ✅ Costruzione dell’albero BST a partire da file CSV
+\item ✅ Inserimento nuovo veicolo con validazione completa
+\item ✅ Registrazione uscita veicolo con calcolo tariffa
+\item ✅ Verifica posti occupati
+\item ✅ Ricerca veicolo tramite targa
+\item ✅ Visite dell’albero (in-\/order, pre-\/order, post-\/order)
+\item ✅ Calcolo statistiche sessione (totale, tipo, guadagni
+\item ✅ Salvataggio su CSV a fine sessione
+\item ✅ Logging automatico in formato JSON
+\item ✅ Suite di testing per ogni modulo
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md_README_autotoc_md6}{}\doxysection{\texorpdfstring{{\bfseries{🧪 Modalità testing}}}{{\bfseries{🧪 Modalità testing}}}}\label{md_README_autotoc_md6}
+La funzione \doxylink{testing_8c_ade7411ae349a99063f3832b030a7f5b2}{avvia\+Test()} avvia una suite di test completi.
+
+Ogni test\+:
+
+
+\begin{DoxyItemize}
+\item è numerato progressivamente (TEST N 0, TEST N 1, …)
+\item scrive il risultato su un file .log nella directory log/
+\item attiva un assert se fallisce, interrompendo l’esecuzione
+\end{DoxyItemize}
+
+\begin{quote}
+⚠️ I file .csv devono essere presenti nella directory radice del progetto. \end{quote}
+
+
+\DoxyHorRuler{0}
+ \hypertarget{md_README_autotoc_md8}{}\doxysection{\texorpdfstring{{\bfseries{🧠 Progettazione e ADT}}}{{\bfseries{🧠 Progettazione e ADT}}}}\label{md_README_autotoc_md8}
+Il progetto è realizzato secondo i principi della {\bfseries{separazione dei moduli}}\+:
+
+\tabulinesep=1mm
+\begin{longtabu}spread 0pt [c]{*{3}{|X[-1]}|}
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ {\bfseries{Modulo}}  }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ {\bfseries{Responsabilità}}  }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ {\bfseries{Conosce la struct}} Veicolo\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}?\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}  }\\\cline{1-3}
+\endfirsthead
+\hline
+\endfoot
+\hline
+\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ {\bfseries{Modulo}}  }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ {\bfseries{Responsabilità}}  }&\PBS\centering \cellcolor{\tableheadbgcolor}\textbf{ {\bfseries{Conosce la struct}} Veicolo\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}?\texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}  }\\\cline{1-3}
+\endhead
+management\+Veicoli  &✅ Costruzione, confronto, stampa e modifica del tipo \doxylink{structVeicolo}{Veicolo}  &✅ Sì (è il solo autorizzato)  \\\cline{1-3}
+Struttura\+Dati  &✅ Inserimento, rimozione, visita BST  &❌ No (usa solo funzioni pubbliche)  \\\cline{1-3}
+IOfun  &✅ Lettura e scrittura su file CSV  &❌ No  \\\cline{1-3}
+utils  &✅ Funzioni generiche (log, stringhe, sicurezza)  &❌ No  \\\cline{1-3}
+main  &✅ UI testuale, ciclo operativo, orchestrazione  &❌ No  \\\cline{1-3}
+testing  &✅ Suite di test con log automatico e assert  &✅ (indirettamente via management)  \\\cline{1-3}
+\end{longtabu}
+
+
+\DoxyHorRuler{0}
+ \hypertarget{md_README_autotoc_md10}{}\doxysection{\texorpdfstring{{\bfseries{🧾 Esempio di riga CSV accettata}}}{{\bfseries{🧾 Esempio di riga CSV accettata}}}}\label{md_README_autotoc_md10}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{AB123CD,Auto,08:15,A13,1}
+
+\end{DoxyCode}
+
+
+Formato\+:
+
+
+\begin{DoxyItemize}
+\item Targa\+: esattamente 7 caratteri alfanumerici (LLNNNLL)
+\item Tipo\+: “\+Auto”, “\+Moto”, “\+Furgone”
+\item Ora ingresso\+: formato “\+HH\+:MM”
+\item Posto\+: da A1 a E55
+\item Piano\+: intero 0-\/4 
+\end{DoxyItemize}

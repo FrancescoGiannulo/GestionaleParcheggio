@@ -1,0 +1,69 @@
+\doxysection{Registro\+Uscita Struct Reference}
+\hypertarget{structRegistroUscita}{}\label{structRegistroUscita}\index{RegistroUscita@{RegistroUscita}}
+
+
+Struttura dati che rappresenta le informazioni relative all{\ucr}uscita di un veicolo dal parcheggio.  
+
+
+
+
+{\ttfamily \#include $<$management\+Veicoli.\+h$>$}
+
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+char \mbox{\hyperlink{structRegistroUscita_a6f9fee749a238945c30998bc4f751212}{targa}} \mbox{[}8\mbox{]}
+\item 
+char \mbox{\hyperlink{structRegistroUscita_a806a350f79f2e3c131109f625bd3f1f2}{ora\+Ingresso}} \mbox{[}6\mbox{]}
+\item 
+char \mbox{\hyperlink{structRegistroUscita_a840bd4fff7d27a89bdb81324965d0b72}{ora\+Uscita}} \mbox{[}6\mbox{]}
+\item 
+float \mbox{\hyperlink{structRegistroUscita_a80a26cef94e5714bf477aca18f4644c3}{tariffa}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Struttura dati che rappresenta le informazioni relative all{\ucr}uscita di un veicolo dal parcheggio. 
+
+Questa struttura contiene i dati necessari per registrare un\textquotesingle{}uscita avvenuta, utile per generare ricevute, statistiche, e per esportazioni in file CSV o simili. Ogni campo {\ucr} rappresentato come una stringa o un valore numerico compatibile con la stampa e il confronto.
+
+
+\begin{DoxyItemize}
+\item {\ttfamily targa} rappresenta la targa del veicolo, usata come identificatore univoco.
+\item {\ttfamily ora\+Ingresso} {\ucr} una stringa nel formato HH\+:MM che indica l{\ucr}orario di entrata.
+\item {\ttfamily ora\+Uscita} {\ucr} una stringa nel formato HH\+:MM che indica l{\ucr}orario di uscita.
+\item {\ttfamily tariffa} rappresenta il costo totale calcolato in base alla permanenza e alla tariffa oraria. 
+\end{DoxyItemize}
+
+\label{doc-variable-members}
+\Hypertarget{structRegistroUscita_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structRegistroUscita_a806a350f79f2e3c131109f625bd3f1f2}\index{RegistroUscita@{RegistroUscita}!oraIngresso@{oraIngresso}}
+\index{oraIngresso@{oraIngresso}!RegistroUscita@{RegistroUscita}}
+\doxysubsubsection{\texorpdfstring{oraIngresso}{oraIngresso}}
+{\footnotesize\ttfamily \label{structRegistroUscita_a806a350f79f2e3c131109f625bd3f1f2} 
+char Registro\+Uscita\+::ora\+Ingresso\mbox{[}6\mbox{]}}
+
+\Hypertarget{structRegistroUscita_a840bd4fff7d27a89bdb81324965d0b72}\index{RegistroUscita@{RegistroUscita}!oraUscita@{oraUscita}}
+\index{oraUscita@{oraUscita}!RegistroUscita@{RegistroUscita}}
+\doxysubsubsection{\texorpdfstring{oraUscita}{oraUscita}}
+{\footnotesize\ttfamily \label{structRegistroUscita_a840bd4fff7d27a89bdb81324965d0b72} 
+char Registro\+Uscita\+::ora\+Uscita\mbox{[}6\mbox{]}}
+
+\Hypertarget{structRegistroUscita_a6f9fee749a238945c30998bc4f751212}\index{RegistroUscita@{RegistroUscita}!targa@{targa}}
+\index{targa@{targa}!RegistroUscita@{RegistroUscita}}
+\doxysubsubsection{\texorpdfstring{targa}{targa}}
+{\footnotesize\ttfamily \label{structRegistroUscita_a6f9fee749a238945c30998bc4f751212} 
+char Registro\+Uscita\+::targa\mbox{[}8\mbox{]}}
+
+\Hypertarget{structRegistroUscita_a80a26cef94e5714bf477aca18f4644c3}\index{RegistroUscita@{RegistroUscita}!tariffa@{tariffa}}
+\index{tariffa@{tariffa}!RegistroUscita@{RegistroUscita}}
+\doxysubsubsection{\texorpdfstring{tariffa}{tariffa}}
+{\footnotesize\ttfamily \label{structRegistroUscita_a80a26cef94e5714bf477aca18f4644c3} 
+float Registro\+Uscita\+::tariffa}
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{managementVeicoli_8h}{management\+Veicoli.\+h}}\end{DoxyCompactItemize}
