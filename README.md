@@ -1,59 +1,80 @@
-### 📌 Numerazione dei posti auto
+# 🚗 Gestionale Parcheggio Multipiano
 
-Nel gestionale parcheggi, ogni veicolo viene assegnato a un **posto numerato** in base al piano in cui si trova.
-Il **posto** è rappresentato da una stringa alfanumerica nel formato:
-
-```
-<LetteraPiano><NumeroPosto>
-```
-
-#### 🅿️ Formato
-- **Lettera del piano**:
-  - `A` → Piano 0 (piano terra)
-  - `B` → Piano 1
-  - `C` → Piano 2
-  - `D` → Piano 3
-  - `E` → Piano 4
-- **Numero del posto**: intero da `1` a `55`, rappresenta il posto specifico su quel piano
-
-#### ✅ Esempi
-| Piano | Posti disponibili         |
-|-------|---------------------------|
-| 0     | A1, A2, ..., A55          |
-| 1     | B1, B2, ..., B55          |
-| 2     | C1, C2, ..., C55          |
-| 3     | D1, D2, ..., D55          |
-| 4     | E1, E2, ..., E55          |
-
-#### 👨‍💻 Dettagli tecnici
-Nel codice C, il posto viene memorizzato come stringa:
-```c
-char posto[5];  // Esempio: "C27", "A3"
-```
-Questa codifica compatta e leggibile permette un accesso diretto e una gestione semplificata all'interno del programma, oltre a rendere i file CSV facilmente interpretabili.
+Sistema gestionale modulare in linguaggio C per la gestione automatizzata di un parcheggio multipiano.  
+Progetto sviluppato per l’esame di **Laboratorio di Informatica** presso l’Università degli Studi di Bari Aldo Moro.
 
 ---
 
-### 💰 Calcolo delle Tariffe
+## 🧱 Architettura del progetto
 
-Il sistema calcola la tariffa di sosta al momento dell'uscita del veicolo, in base al tipo e alla durata della sosta.  
-La durata è determinata come differenza tra orario di ingresso e orario di uscita, arrotondata **per eccesso al quarto d’ora** (15 minuti).
+Il progetto è suddiviso in **moduli indipendenti** secondo il paradigma **ADT (Abstract Data Type)** e segue le buone pratiche di **modularizzazione, testing e programmazione difensiva**.
 
-#### 📊 Tariffe applicate per tipo veicolo:
-| Tipo     | Tariffa oraria | Tariffa ogni 15 minuti |
-|----------|----------------|------------------------|
-| Auto     | €1.50          | €0.375                 |
-| Moto     | €1.00          | €0.25                  |
-| Furgone  | €2.00          | €0.50                  |
-| Altro    | €1.50 (default)| €0.375                 |
+```plaintext
+📦 GestionaleParcheggio/
+├── main.c                      → Entry point del programma
+├── managementVeicoli.c/.h     → ADT per la struct Veicolo e RegistroUscita
+├── StrutturaDati.c/.h         → Implementazione del BST
+├── IOfun.c/.h                 → Gestione I/O su file (lettura/scrittura CSV)
+├── utils.c/.h                 → Funzioni ausiliarie generiche (logging, stringhe, validazioni)
+├── testing.c/.h               → Suite di test automatizzati con log JSON
+├── parcheggio.csv             → File CSV dei veicoli in ingresso
+└── log/                       → Directory dei file di log generati
+```
+---
 
-#### 🧠 Esempio di calcolo
-- Ingresso: `08:10`  
-- Uscita: `09:00`  
-- Durata effettiva: 50 minuti  
-- Quarti d’ora: 4 →  
-  - Auto: €1.50  
-  - Moto: €1.00  
-  - Furgone: €2.00
+## **⚙️ Funzionalità implementate**
 
-La logica è implementata in modo difensivo, con validazione dell’orario di uscita e protezione contro input incoerenti (es. uscita prima dell’ingresso).
+- ✅ Costruzione dell’albero BST a partire da file CSV
+- ✅ Inserimento nuovo veicolo con validazione completa
+- ✅ Registrazione uscita veicolo con calcolo tariffa
+- ✅ Verifica posti occupati
+- ✅ Ricerca veicolo tramite targa
+- ✅ Visite dell’albero (in-order, pre-order, post-order)
+- ✅ Calcolo statistiche sessione (totale, tipo, guadagni
+- ✅ Salvataggio su CSV a fine sessione
+- ✅ Logging automatico in formato JSON
+- ✅ Suite di testing per ogni modulo
+
+---
+
+## **🧪 Modalità testing**
+
+La funzione avviaTest() avvia una suite di test completi.
+
+Ogni test:
+
+- è numerato progressivamente (TEST N 0, TEST N 1, …)
+- scrive il risultato su un file .log nella directory log/
+- attiva un assert se fallisce, interrompendo l’esecuzione
+
+> ⚠️ I file .csv devono essere presenti nella directory radice del progetto.
+
+---
+## **🧠 Progettazione e ADT**
+
+Il progetto è realizzato secondo i principi della **separazione dei moduli**:
+
+| **Modulo**        | **Responsabilità**                                           | **Conosce la struct** Veicolo**?** |
+| ----------------- | ------------------------------------------------------------ | ---------------------------------- |
+| managementVeicoli | ✅ Costruzione, confronto, stampa e modifica del tipo Veicolo | ✅ Sì (è il solo autorizzato)       |
+| StrutturaDati     | ✅ Inserimento, rimozione, visita BST                         | ❌ No (usa solo funzioni pubbliche) |
+| IOfun             | ✅ Lettura e scrittura su file CSV                            | ❌ No                               |
+| utils             | ✅ Funzioni generiche (log, stringhe, sicurezza)              | ❌ No                               |
+| main              | ✅ UI testuale, ciclo operativo, orchestrazione               | ❌ No                               |
+| testing           | ✅ Suite di test con log automatico e assert                  | ✅ (indirettamente via management)  |
+
+---
+## **🧾 Esempio di riga CSV accettata**
+
+```csv
+AB123CD,Auto,08:15,A13,1
+```
+
+Formato:
+
+- Targa: esattamente 7 caratteri alfanumerici (LLNNNLL)
+- Tipo: “Auto”, “Moto”, “Furgone”
+- Ora ingresso: formato “HH:MM”
+- Posto: da A1 a E55
+- Piano: intero 0-4
+
