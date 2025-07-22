@@ -7,4 +7,5 @@ void scriviCSV_testing(const char* nomeFile, Veicolo** array, int n, const char 
 Veicolo costruisciVeicoloDaRigaCSV_testing(const char* rigaCSV, int* esito, const char *LOGNAME);
 void avviaTest();
 
+
 #endif // TESTING_H_INCLUDED
