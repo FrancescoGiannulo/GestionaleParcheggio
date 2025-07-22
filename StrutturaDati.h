@@ -215,5 +215,74 @@ bool postoOccupato(Nodo* radice, const char* postoRicercato);
  * @param indice Puntatore all'indice corrente dell'array.
  */
 void raccogliVeicoli(Nodo* radice, Veicolo** array, int* indice);
+
+/**
+ * @brief Conta il numero totale di veicoli presenti nell'albero e classifica il totale per tipo.
+ *
+ * Questa funzione effettua una visita ricorsiva dell'albero binario di ricerca, partendo dalla radice,
+ * incrementando i contatori forniti per ogni veicolo incontrato in base al tipo: auto, moto o furgone.
+ * Utilizza le funzioni isAuto, isMoto, isFurgone definite nel modulo managementVeicoli.c, garantendo
+ * il rispetto dell'astrazione del tipo di dato (ADT).
+ *
+ * La funzione è progettata in modo difensivo: controlla la validità dei puntatori prima di procedere.
+ *
+ * @param[in] radice Puntatore alla radice dell'albero dei veicoli.
+ * @param[out] numAuto Puntatore a intero per il conteggio delle auto.
+ * @param[out] numMoto Puntatore a intero per il conteggio delle moto.
+ * @param[out] numFurgoni Puntatore a intero per il conteggio dei furgoni.
+ *
+ * @return Il numero totale di veicoli presenti nell'albero.
+ */
+int contaVeicoli(Nodo* radice, int* numAuto, int* numMoto, int* numFurgoni);
+
+/**
+ * @brief Funzione ausiliaria ricorsiva per scorrere l'albero e aggiornare i contatori.
+ *
+ * @param nodo Nodo corrente da visitare.
+ * @param numAuto Puntatore a intero per il conteggio delle auto.
+ * @param numMoto Puntatore a intero per il conteggio delle moto.
+ * @param numFurgoni Puntatore a intero per il conteggio dei furgoni.
+ *
+ * @return Numero di veicoli nel sottoalbero radicato in nodo.
+ */
+int contaVeicoliRicorsiva(Nodo* nodo, int* numAuto, int* numMoto, int* numFurgoni);
+
+/**
+ * @brief Dealloca ricorsivamente l'intero albero binario di veicoli.
+ *
+ * Libera tutta la memoria dinamica associata all'albero, inclusi i veicoli e i nodi.
+ *
+ * @param radice Puntatore alla radice dell'albero.
+ */
+void deallocaAlbero(Nodo* radice);
+
+/**
+ * @brief Modifica un veicolo presente nell'albero richiedendo all'utente di inserire nuovamente i dati.
+ *
+ * La funzione prende un nodo dell'albero contenente un veicolo, richiede un nuovo veicolo tramite
+ * inserimento interattivo da tastiera, elimina il vecchio veicolo e reinserisce quello aggiornato.
+ *
+ * @param radice Puntatore alla radice dell'albero.
+ * @param nodo Nodo contenente il veicolo da modificare.
+ * @return La nuova radice dell'albero (in caso il nodo modificato cambi posizione).
+ */
+Nodo* modificaVeicolo(Nodo* radice, Nodo* nodo);
+
+/**
+ * @brief Elimina un nodo dall'albero BST in modo ausiliario, senza aggiornare il registro delle uscite.
+ *
+ * Questa funzione ausiliaria rimuove un nodo dall'albero binario di ricerca (BST) cercando il nodo tramite
+ * la targa del veicolo. A differenza della funzione principale `eliminaVeicolo`, questa funzione non produce
+ * alcuna voce nel registro delle uscite, in quanto è pensata per operazioni interne al sistema, come ad esempio
+ * il reinserimento di un veicolo modificato. 
+ *
+ * È progettata per uso interno e non ha effetti collaterali esterni, rispettando così la separazione tra 
+ * funzionalità di dominio e ausiliarie.
+ *
+ * @param radice Puntatore alla radice dell'albero.
+ * @param v Puntatore al veicolo da eliminare (identificato univocamente dalla targa).
+ * @return Puntatore alla nuova radice dell'albero dopo l'eliminazione.
+ */
+Nodo* eliminaNodoAUX(Nodo* radice, const Veicolo* v);
 #endif // STRUTTURADATI_H_INCLUDED
 

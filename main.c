@@ -20,6 +20,7 @@ int main()
     Nodo *radice = costruisciAlberoCSV("parcheggio.csv");
     RegistroUscita *registroUscite[100];  // Array statico di puntatori a uscite
     int numUscite = 0;
+    Nodo *cerc=NULL;
     printf("Benvenuto nel programma gestionale parcheggio multipiano.\n");
     printf("Albero di gestione costruito con successo.\n");
     int choice;
@@ -33,6 +34,8 @@ int main()
         printf("5. Visualizza statistiche sessione\n");
         printf("6. Esci (salva le modifiche)\n");
         printf("7. Crea JSON\n");
+        printf("8. Esci senza salvare\n");
+        printf("9. Modifica veicolo già presente\n");
         printf("Scelta: ");
 
         if (scanf("%d", &choice) != 1)
@@ -137,13 +140,26 @@ int main()
             break;
         }
         case 4:{
-            Nodo *cerc=NULL;
             cerc=ricercaVeicolo(radice);
             break;
         }
-        case 5:
-            // TODO: Visualizza statistiche sessione
-            break;
+        case 5:{
+            printf("Creazione statistiche per la sessione...\n");
+            int numAuto, numMoto, numFurgoni;
+            int totale = contaVeicoli(radice, &numAuto, &numMoto, &numFurgoni);
+
+            printf("\nStatistiche attuali:\n");
+            printf("Totale veicoli: %d\n", totale);
+            printf(" - Auto: %d\n", numAuto);
+            printf(" - Moto: %d\n", numMoto);
+            printf(" - Furgoni: %d\n", numFurgoni);
+            if(numUscite==0){
+                printf("Nessuna uscita registrata nella sessione attiva.\n");
+            } else{
+                calcolaStatisticheUscite(registroUscite);
+
+            }
+            break;}
         case 6:{
             printf("Uscita dal programma. Salvataggio in corso...\n");
             // --- Aggiornamento CSV con ordine casuale ---
@@ -155,18 +171,24 @@ int main()
             scriviCSV("parcheggio.csv", veicoli, nVeicoli); // salvataggio tramite file temporaneo
             break;
             }
-            case 7: {
-                char *logName = createLogFile();
-                break;
-            }
-
+        case 7: {
+            char *logName = createLogFile();
+            break;
+        }
+        case 8:{
+            printf("Le modifiche effettuate nella sessione non verranno salvate.\nUscita...\n");
+        }
+        case 9:{
+            cerc=ricercaVeicolo(radice);
+            modificaVeicolo(radice, cerc);
+        }
         default:
             printf("Scelta non valida. Inserire un numero tra 1 e 7.\n");
             break;
         }
 
-    } while (choice != 6);
+    } while (choice != 6 && choice !=8);
 
-    // TODO: Dealloca l’albero prima di uscire
+    deallocaAlbero(radice);
     return 0;
 }

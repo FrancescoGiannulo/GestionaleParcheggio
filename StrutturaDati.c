@@ -246,3 +246,99 @@ void raccogliVeicoli(Nodo* radice, Veicolo** array, int* indice) {
     raccogliVeicoli(radice->destra, array, indice);
 }
 
+int contaVeicoli(Nodo* radice, int* numAuto, int* numMoto, int* numFurgoni) {
+    if (!numAuto || !numMoto || !numFurgoni) {
+        fprintf(stderr, "Errore: puntatori nulli passati a contaVeicoli.\n");
+        return 0;
+    }
+
+    *numAuto = *numMoto = *numFurgoni = 0;
+    return contaVeicoliRicorsiva(radice, numAuto, numMoto, numFurgoni);
+}
+
+int contaVeicoliRicorsiva(Nodo* nodo, int* numAuto, int* numMoto, int* numFurgoni) {
+    if (nodo == NULL) return 0;
+
+    int sinistra = contaVeicoliRicorsiva(nodo->sinistra, numAuto, numMoto, numFurgoni);
+    int destra = contaVeicoliRicorsiva(nodo->destra, numAuto, numMoto, numFurgoni);
+
+    if (isAuto(nodo->dato)) (*numAuto)++;
+    else if (isMoto(nodo->dato)) (*numMoto)++;
+    else if (isFurgone(nodo->dato)) (*numFurgoni)++;
+
+    return 1 + sinistra + destra;
+}
+
+void deallocaAlbero(Nodo* radice) {
+    if (radice == NULL)
+        return;
+
+    deallocaAlbero(radice->sinistra);
+    deallocaAlbero(radice->destra);
+
+    free(radice->dato); // il dato è un puntatore a Veicolo, allocato dinamicamente
+    free(radice);       // libera il nodo stesso
+}
+
+Nodo* modificaVeicolo(Nodo* radice, Nodo* nodo) {
+    if (!nodo || !nodo->dato) {
+        printf("Nodo non valido.\n");
+        return radice;
+    }
+
+    printf("\n--- Inserisci i nuovi dati per il veicolo selezionato ---\n");
+    Veicolo nuovo = acquisisciVeicoloDaTastiera();
+
+    // Rimuove il veicolo precedente e inserisce quello nuovo
+    radice = eliminaNodoAUX(radice, nodo->dato);
+    radice = aggiungiVeicolo(radice, nuovo);
+
+    printf("Veicolo aggiornato correttamente.\n");
+    return radice;
+}
+
+Nodo* eliminaNodoAUX(Nodo* radice, const Veicolo* v) {
+    if (!radice || !v) return radice;
+
+    int cmp = confrontaVeicoliPerTarga(v, radice->dato);
+
+    if (cmp < 0) {
+        radice->sinistra = eliminaNodoAUX(radice->sinistra, v);
+    } else if (cmp > 0) {
+        radice->destra = eliminaNodoAUX(radice->destra, v);
+    } else {
+        // Nodo corrispondente trovato
+        if (!radice->sinistra) {
+            Nodo* temp = radice->destra;
+            free(radice->dato);
+            free(radice);
+            return temp;
+        } else if (!radice->destra) {
+            Nodo* temp = radice->sinistra;
+            free(radice->dato);
+            free(radice);
+            return temp;
+        } else {
+            // Caso con due figli: trova successore in-order
+            Nodo* successore = radice->destra;
+            while (successore->sinistra != NULL) {
+                successore = successore->sinistra;
+            }
+
+            // Sostituisci il dato del nodo corrente con quello del successore
+            Veicolo* nuovoDato = malloc(sizeof(Veicolo));
+            if (!nuovoDato) {
+                fprintf(stderr, "Errore allocazione memoria per nuovo dato in eliminaNodoAUX.\n");
+                return radice; // lascio l'albero invariato
+            }
+            *nuovoDato = *(successore->dato);
+            free(radice->dato);
+            radice->dato = nuovoDato;
+
+            // Elimina il successore
+            radice->destra = eliminaNodoAUX(radice->destra, successore->dato);
+        }
+    }
+
+    return radice;
+}

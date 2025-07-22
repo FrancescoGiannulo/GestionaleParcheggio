@@ -224,4 +224,39 @@ void salvaVeicoloCSV(FILE* fp, const Veicolo* v);
  * @return Puntatore a stringa contenente il posto del veicolo.
  */
 const char* estraiPosto(const Veicolo* v);
+
+/**
+ * @brief Determina se il veicolo specificato è un'automobile.
+ *
+ * @param v Puntatore al veicolo da esaminare.
+ * @return true se il veicolo è un'auto, false altrimenti.
+ */
+bool isAuto(const Veicolo* v);
+
+/**
+ * @brief Determina se il veicolo specificato è una moto.
+ *
+ * @param v Puntatore al veicolo da esaminare.
+ * @return true se il veicolo è una moto, false altrimenti.
+ */
+bool isMoto(const Veicolo* v);
+
+/**
+ * @brief Determina se il veicolo specificato è un furgone.
+ *
+ * @param v Puntatore al veicolo da esaminare.
+ * @return true se il veicolo è un furgone, false altrimenti.
+ */
+bool isFurgone(const Veicolo* v);
+
+/**
+ * @brief Calcola statistiche sulle uscite registrate (guadagno totale, medio, massimo, minimo, moda e mediana).
+ *
+ * La funzione assume che l'array di puntatori a RegistroUscita contenga elementi validi consecutivi
+ * fino a quando non si incontra un puntatore NULL.
+ *
+ * @param registro Array di puntatori a RegistroUscita.
+ */
+void calcolaStatisticheUscite(RegistroUscita* registro[]);
+
 #endif // MANAGEMENTVEICOLI_H_INCLUDED
