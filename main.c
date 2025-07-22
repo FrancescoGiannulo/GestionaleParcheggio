@@ -213,7 +213,7 @@ int main()
         }
         case 7:
         {
-            char *logName = createLogFile();
+            avviaTest();
             break;
         }
         case 8:

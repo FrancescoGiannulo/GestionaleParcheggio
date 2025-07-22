@@ -21,52 +21,52 @@ int NUMERO_TEST = 0; // Incrementale per numerare i test effettuati
 #define MAX_RIGA   128    // Lunghezza massima di una riga CSV (incluso '\0')
 #define MAX_RIGHE  10     // Numero massimo di righe gestibili (escludendo intestazione)
 
-/// @brief 
+/// @brief
 void avviaTest(){
     printf("Avvio test.....\n");
     // Creazione di file di LOG + variabili di test
     const char *LOGNAME = createLogFile();
     int numRighe = 10;
-    Veicolo* v1;
-    Veicolo* v2;
     FILE *fp;
-
+    Veicolo *v1;
+    Veicolo *v2;
+    Veicolo *arr[100];
+    int indice = 0;
     // I/O - Functions
     char** righe = leggiRigheCSV_testing("parcheggio.csv", &numRighe, LOGNAME);
     scriviCSV_testing("parcheggio.csv", &v1, numRighe, LOGNAME);
 
       // ManagenetVeicoli Functions
-     costruisciVeicoloDaRigaCSV_testing(*righe, &numRighe, LOGNAME);
-      v1 = acquisisciVeicoloDaTastiera_testing(LOGNAME);
-      v2 = v1;
-      int result = confrontaVeicoliPerTarga_testing(v1, v2, LOGNAME);
-      stampaVeicolo(v1);
-      Veicolo costruisciVeicoloDaTarga_testing("AB123CD", LOGNAME);
-      RegistroUscita *registraUscita_testing(v1, LOGNAME);
-      Veicolo* v3 = Veicolo costruisciVeicoloDaPosto_testing("A1", LOGNAME);
-      salvaVeicoloCSV_testing(fp, v1, LOGNAME);
-      const char* postoEstratto = estraiPosto_testing(v1,LOGNAME);
+    costruisciVeicoloDaRigaCSV_testing(*righe, &numRighe, LOGNAME);
+    Veicolo v3 = acquisisciVeicoloDaTastiera_testing(LOGNAME);
+    v2 = v1;
+    int result = confrontaVeicoliPerTarga_testing(v1, v2, LOGNAME);
+    stampaVeicolo(v1);
+    Veicolo v4 =  costruisciVeicoloDaTarga_testing("AB123CD", LOGNAME);
+    Veicolo v5 = costruisciVeicoloDaPosto_testing("A1", LOGNAME);
+    RegistroUscita* ruPrimo = registraUscita_testing(v5, LOGNAME);
+    salvaVeicoloCSV_testing(fp, v1, LOGNAME);
+    const char* postoEstratto = estraiPosto_testing(v1,LOGNAME);
 
-      // StutturaDati Functions
-      Nodo* n = costruisciAlberoCSV_testing("parcheggio.csv", LOGNAME);
-      Nodo* n1 = inserisciNodo_testing(n, v1, LOGNAME);
-     Nodo* n2 = ricercaVeicolo_testing(n, LOGNAME);
-      Nodo* radice = aggiungiVeicolo_testing(n, v1, LOGNAME);
-     RegistroUscita* ru = eliminaVeicolo_testing(radice, "AB123CD", LOGNAME);
-      visitaInOrdine_testing(radice, LOGNAME);
-      visitaPreOrdine_testing(radice, LOGNAME);
-      visitaPostOrdine_testing(radice, LOGNAME);
-      bool postoOccupato = postoOccupato_testing(radice, "A1", LOGNAME);
-      raccogliVeicoli_testing(Nodo* radice, Veicolo** array, int* indice, LOGNAME);
+    // StutturaDati Functions
+    Nodo* radice = costruisciAlberoCSV_testing("parcheggio.csv", LOGNAME);
+    Nodo* n1 = inserisciNodo_testing(radice, v3, LOGNAME);
+    Nodo* n2 = ricercaVeicolo_testing(radice, LOGNAME);
+    radice = aggiungiVeicolo_testing(radice, v5, LOGNAME);
+    RegistroUscita* ru = eliminaVeicolo_testing(&radice, "AB123CD", LOGNAME);
+    visitaInOrdine_testing(radice, LOGNAME);
+    visitaPreOrdine_testing(radice, LOGNAME);
+    visitaPostOrdine_testing(radice, LOGNAME);
+    bool postoOccupato = postoOccupato_testing(radice, "A1", LOGNAME);
+    raccogliVeicoli_testing(radice, arr, &indice, LOGNAME);
 
-      // Utils Functions
-      bool istargaValida = isTargaValida_testing("AB123CD",LOGNAME);
-      mescolaVeicoli_testing(Veicolo** array, int n, LOGNAME);
-      void copiaStringaDifensiva_testing(char *dest, const char *src, size_t maxLen, LOGNAME);
-      void liberaRigheCSV_testing(char **righe, int numRighe, LOGNAME);
-      void formattaStringa_testing(char *str, LOGNAME);
-      bool checkLogDir_testing(LOGNAME);
-    // Sul serio dobbiamo testare anche le funzioni di LOG?!
+    // Utils Functions
+    bool istargaValida = isTargaValida_testing("AB123CD",LOGNAME);
+    mescolaVeicoli_testing(arr, indice, LOGNAME);
+    copiaStringaDifensiva_testing("PROVA", "PROVA2", 500, LOGNAME);
+    liberaRigheCSV_testing(righe, indice, LOGNAME);
+    formattaStringa_testing("PROVA", LOGNAME);
+    bool flag = checkLogDir_testing(LOGNAME);
 }
 
 void funcChecking(int condizione, const char *LOGNAME, char *nomeFunzione) {
