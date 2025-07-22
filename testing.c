@@ -15,6 +15,44 @@
 #include "utils.h"
 #include "IOfun.h"
 #include "managementVeicoli.h"
+/**
+ * @file testing.c
+ * @brief Implementazione delle funzioni di testing automatico e logging per il progetto Gestionale Parcheggio.
+ *
+ * Questo modulo definisce e implementa una suite di test sistematici per tutte le principali funzioni 
+ * del progetto, inclusi i moduli `IOfun`, `utils`, `StrutturaDati` e `managementVeicoli`. 
+ * I test vengono eseguiti automaticamente tramite la funzione `avviaTest()`, che:
+ * - crea un file di log personalizzato (JSON compatibile);
+ * - verifica i risultati di ogni funzione tramite `assert` difensivi;
+ * - scrive messaggi di successo o fallimento nel file di log;
+ * - isola e identifica comportamenti anomali con dettagliata tracciabilità.
+ *
+ * Il modulo include:
+ * - Test robusti per le operazioni di I/O su file CSV
+ * - Test sulla costruzione e validazione di struct `Veicolo` e `RegistroUscita`
+ * - Test sulle operazioni dell'albero BST (inserimento, ricerca, eliminazione, visite)
+ * - Test sulla gestione dei posti, delle targhe, e delle statistiche
+ * - Test sulla correttezza e sicurezza delle utility generiche
+ *
+ * Tutte le funzioni di test sono denominate con suffisso `_testing` per distinguerle chiaramente da quelle di produzione.
+ * Ogni test è corredato da controlli tramite `funcChecking()`, che registra nel log sia i successi che i fallimenti.
+ * 
+ * La funzione `funcChecking()` fornisce un'interfaccia uniforme per scrivere messaggi di log strutturati e attivare `assert` mirati.
+ *
+ * @note Le funzioni di test sono progettate per essere modulari, espandibili e isolate, in modo da poter essere
+ *       eseguite anche singolarmente o integrate in un framework di test più ampio.
+ *
+ * @warning Alcuni test (es. `registraUscita_testing`) usano input simulati e possono saltare l’interazione utente.
+ *          Assicurarsi che i file richiesti esistano (es. `parcheggio.csv`) prima di avviare i test.
+ *
+ * @authors
+ * Francesco Giannulo - matricola 825071  
+ * Filippo Colacicco  - matricola 830947
+ *
+ * @date Luglio 2025
+ *
+ * @see StrutturaDati.h, managementVeicoli.h, IOfun.h, utils.h
+ */
 
 int NUMERO_TEST = 0; // Incrementale per numerare i test effettuati
 
@@ -51,17 +89,17 @@ void avviaTest(){
     Nodo* n1 = inserisciNodo_testing(radice, *v2, LOGNAME);
     Nodo* n2 = ricercaVeicolo_testing(radice, LOGNAME);
     RegistroUscita* ru = eliminaVeicolo_testing(&radice, "AB123CD", LOGNAME);
-    //visitaInOrdine_testing(radice, LOGNAME);
-    //visitaPreOrdine_testing(radice, LOGNAME);
-    //visitaPostOrdine_testing(radice, LOGNAME);
-    //bool postoOccupato = postoOccupato_testing(radice, "A1", LOGNAME);
-    //raccogliVeicoli_testing(radice, arr, &indice, LOGNAME);
-    //deallocaAlbero(radice);
+    visitaInOrdine_testing(radice, LOGNAME);
+    visitaPreOrdine_testing(radice, LOGNAME);
+    visitaPostOrdine_testing(radice, LOGNAME);
+    bool postoOccupato = postoOccupato_testing(radice, "A1", LOGNAME);
+    deallocaAlbero(radice);
 
     // Utils Functions
     bool istargaValida = isTargaValida_testing("AB123CD",LOGNAME);
     mescolaVeicoli_testing(arr, indice, LOGNAME);
     liberaRigheCSV_testing(righe, indice, LOGNAME);
+    remove("temp.csv");
 }
 
 void funcChecking(int condizione, const char *LOGNAME, char *nomeFunzione) {
@@ -535,22 +573,22 @@ RegistroUscita* eliminaVeicolo_testing(Nodo** radice, const char *targa, const c
 void visitaInOrdine_testing(Nodo* radice, const char *LOGNAME) {
     funcChecking((radice == NULL), LOGNAME, "visitaInOrdine_testing()");
     if (radice == NULL) return;
-    visitaInOrdine(radice->sinistra);
-    visitaInOrdine(radice->destra);
+    visitaInOrdine_testing(radice->sinistra, LOGNAME);
+    visitaInOrdine_testing(radice->destra, LOGNAME);
 }
 
 void visitaPreOrdine_testing(Nodo* radice, const char *LOGNAME) {
     funcChecking((radice == NULL), LOGNAME, "visitaPreOrdine_testing()");
     if (radice == NULL) return;
-    visitaPreOrdine(radice->sinistra);
-    visitaPreOrdine(radice->destra);
+    visitaPreOrdine_testing(radice->sinistra, LOGNAME);
+    visitaPreOrdine_testing(radice->destra, LOGNAME);
 }
 
 void visitaPostOrdine_testing(Nodo* radice, const char *LOGNAME) {
     funcChecking((radice == NULL), LOGNAME, "visitaPostOrdine_testing()");
     if (radice == NULL) return;
-    visitaPostOrdine(radice->sinistra);
-    visitaPostOrdine(radice->destra);\
+    visitaPostOrdine_testing(radice->sinistra, LOGNAME);
+    visitaPostOrdine_testing(radice->destra, LOGNAME);
 }
 
 
@@ -567,18 +605,6 @@ bool postoOccupato_testing(Nodo* radice, const char* postoRicercato, const char 
 
     return postoOccupato(radice->sinistra, postoRicercato) ||
            postoOccupato(radice->destra, postoRicercato);
-}
-
-
-void raccogliVeicoli_testing(Nodo* radice, Veicolo** array, int* indice, const char *LOGNAME) {
-    funcChecking((radice == NULL || array == NULL || indice == NULL), LOGNAME, "raccogliVeicoli_testing()");
-    if (radice == NULL || array == NULL || indice == NULL) return;
-
-    array[*indice] = radice->dato;
-    (*indice)++;
-
-    raccogliVeicoli(radice->sinistra, array, indice);
-    raccogliVeicoli(radice->destra, array, indice);
 }
 
 

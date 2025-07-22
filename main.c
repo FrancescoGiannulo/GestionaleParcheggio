@@ -63,7 +63,7 @@ int main()
         printf("4. Cerca veicolo\n");
         printf("5. Visualizza statistiche sessione\n");
         printf("6. Esci (salva le modifiche)\n");
-        printf("7. Crea JSON\n");
+        printf("7. Effettua test (Consigliato)\n");
         printf("8. Esci senza salvare\n");
         printf("9. Modifica veicolo già presente\n");
         printf("Scelta: ");
