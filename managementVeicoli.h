@@ -1,6 +1,7 @@
 #ifndef MANAGEMENTVEICOLI_H_INCLUDED
 #define MANAGEMENTVEICOLI_H_INCLUDED
 #include <stdbool.h>
+#include <stdio.h>
 
 /**
  * @file managementVeicoli.h
@@ -280,15 +281,5 @@ bool isMoto(const Veicolo* v);
  * @return true se il veicolo è un furgone, false altrimenti.
  */
 bool isFurgone(const Veicolo* v);
-
-/**
- * @brief Calcola statistiche sulle uscite registrate (guadagno totale, medio, massimo, minimo, moda e mediana).
- *
- * La funzione assume che l'array di puntatori a RegistroUscita contenga elementi validi consecutivi
- * fino a quando non si incontra un puntatore NULL.
- *
- * @param registro Array di puntatori a RegistroUscita.
- */
-void calcolaStatisticheUscite(RegistroUscita* registro[]);
 
 #endif // MANAGEMENTVEICOLI_H_INCLUDED

@@ -7,6 +7,8 @@
 #include "utils.h"
 #include "IOfun.h"
 #include "managementVeicoli.h"
+#include "dominioVeicoli.h"
+#include "analisiUscite.h"
 
 /**
  * @file main.c

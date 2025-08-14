@@ -78,3 +78,10 @@ Formato:
 - Posto: da A1 a E55
 - Piano: intero 0-4
 
+---
+## TODO List
+
+- [x] Implementare i cambiamenti del primo punto richiesti dal docente
+- [ ] Completare le richieste del secondo punto
+- [ ] Aggiornare la logica della funzione di calcolo statistiche e ampliarla
+- [ ] Riscrivere completamente le funzioni di testing affinché siano più coerenti, complete e prive di qualsiasi warning
