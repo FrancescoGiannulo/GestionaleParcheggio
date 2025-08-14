@@ -42,6 +42,14 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="StrutturaDati.h" />
+		<Unit filename="analisiUscite.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="analisiUscite.h" />
+		<Unit filename="dominioVeicoli.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="dominioVeicoli.h" />
 		<Unit filename="main.c">
 			<Option compilerVar="CC" />
 		</Unit>
