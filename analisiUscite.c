@@ -2,9 +2,17 @@
 #include <stdio.h>
 #include "analisiUscite.h"
 #include <stdlib.h>
+#include <string.h>
+#include <ctype.h>
+#include <stdbool.h>
+#include "managementVeicoli.h"
+#include "utils.h"
+
+static LogUscita* registroUscite[512] = { NULL };
+static int nUscite = 0;
 
 
-void calcolaStatisticheUscite(RegistroUscita *registro[])
+void calcolaStatisticheUscite(void)
 {
     float somme = 0;
     float max = -1;
@@ -13,9 +21,10 @@ void calcolaStatisticheUscite(RegistroUscita *registro[])
     int n = 0;
 
     // Estrai valori validi e calcola somma, max, min
-    for (int i = 0; i < 100 && registro[i] != NULL; i++)
+    int limite = (nUscite < 100) ? nUscite : 100;
+    for (int i = 0; i < limite && registroUscite[i] != NULL; i++)
     {
-        float t = registro[i]->tariffa;
+        float t = registroUscite[i]->tariffa;
         valori[n] = t;
         somme += t;
         if (t > max)
@@ -81,4 +90,92 @@ void calcolaStatisticheUscite(RegistroUscita *registro[])
     printf("Guadagno minimo: %.2f\n", min);
     printf("Mediana tariffe: %.2f\n", mediana);
     printf("Moda tariffe: %.2f (frequenza %d)\n", valori[modaIndice], modaFrequenza);
+}
+
+void memorizzaUscita(Veicolo* v){
+    if (v == NULL) {
+        fprintf(stderr, "memorizzaUscita: veicolo nullo\n");
+        return;
+    }
+    if (nUscite >= 512) {
+        fprintf(stderr, "memorizzaUscita: registro pieno\n");
+        return;
+    }
+    //Memorizza tutti i dati necessari
+    LogUscita log;
+    snprintf(log.targa,        sizeof(log.targa),        "%s", getTarga(v));
+    snprintf(log.oraIngresso,  sizeof(log.oraIngresso),  "%s", getEntry(v));
+    snprintf(log.oraUscita,    sizeof(log.oraUscita),    "%s", ottieniExitTime(log.oraIngresso));
+    int tipo;
+    if (isAuto(v)) {
+        tipo = 0;
+    } else if (isMoto(v)) {
+        tipo = 1;
+    } else if (isFurgone(v)) {
+        tipo = 2;
+    } else {
+        fprintf(stderr, "memorizzaUscita: tipo del veicolo passato non valido\n");
+        return; // meglio uscire per evitare log incoerente
+    }
+    log.tariffa=calcolaTariffa(log, tipo);
+
+    // Stampa riepilogo
+    printf("\n--- Riepilogo Uscita Veicolo ---\n");
+    printf("Targa:          %s\n", log.targa);
+    const char* tipoStr;
+    switch (tipo) {
+        case 0:  tipoStr = "Auto";    break;
+        case 1:  tipoStr = "Moto";    break;
+        case 2:  tipoStr = "Furgone"; break;
+        default: tipoStr = "Sconosciuto"; break; // difensivo
+    }
+    printf("Tipo veicolo:   %s\n", tipoStr);
+    printf("Ingresso:       %s\n", log.oraIngresso);
+    printf("Uscita:         %s\n", log.oraUscita);
+    int durata = ottieniDurata(log.oraIngresso, log.oraUscita);
+    if (durata < 0) {
+        printf("Errore: durata non calcolabile.\n");
+    } else {
+        int quarti = (durata + 14) / 15; // arrotonda per eccesso
+        printf("Durata: %d minuti (%d quarti d'ora)\n", durata, quarti);
+    }
+    printf("Tariffa:        €%.2f\n", log.tariffa);
+    printf("-------------------------------\n");
+
+    // Alloca in heap e copia i dati per evitare dangling pointer
+    LogUscita* rec = (LogUscita*)malloc(sizeof(LogUscita));
+    if (rec == NULL) {
+        fprintf(stderr, "memorizzaUscita: allocazione fallita\n");
+        return;
+    }
+    *rec = log; // copia per valore
+
+    registroUscite[nUscite] = rec;
+    nUscite++;
+    return;
+}
+
+float calcolaTariffa(LogUscita log, const int tipo){
+    int durataMinuti=ottieniDurata(log.oraIngresso, log.oraUscita);
+    int quartiOra = (durataMinuti + 14) / 15;
+    float tariffaPerQuarto = 0.0f;
+    switch(tipo){
+        case 1:{
+            tariffaPerQuarto=0.375f;
+            break;
+        }
+        case 2:{
+            tariffaPerQuarto=0.25f;
+            break;
+        }
+        case 3:{
+            tariffaPerQuarto=0.50f;
+            break;
+        }
+        default:{
+            fprintf(stderr, "calcolaTariffa: invalid type passed");
+            return -1;
+        }
+    }
+    return quartiOra*tariffaPerQuarto;
 }

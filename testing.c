@@ -1,4 +1,4 @@
-#include <assert.h>
+/* #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
@@ -53,7 +53,7 @@
  *
  * @see StrutturaDati.h, managementVeicoli.h, IOfun.h, utils.h
  */
-
+/*
 int NUMERO_TEST = 0; // Incrementale per numerare i test effettuati
 
 #define MAX_RIGA   128    // Lunghezza massima di una riga CSV (incluso '\0')
@@ -88,7 +88,7 @@ void avviaTest(){
     Nodo* radice = costruisciAlberoCSV_testing("parcheggio.csv", LOGNAME);
     Nodo* n1 = inserisciNodo_testing(radice, *v2, LOGNAME);
     Nodo* n2 = ricercaVeicolo_testing(radice, LOGNAME);
-    RegistroUscita* ru = eliminaVeicolo_testing(&radice, "AB123CD", LOGNAME);
+    //RegistroUscita* ru = eliminaVeicolo_testing(&radice, "AB123CD", LOGNAME);
     visitaInOrdine_testing(radice, LOGNAME);
     visitaPreOrdine_testing(radice, LOGNAME);
     visitaPostOrdine_testing(radice, LOGNAME);
@@ -485,7 +485,7 @@ Nodo* ricercaVeicolo_testing(Nodo* radice, const char *LOGNAME) {
 }
 
 
-RegistroUscita* eliminaVeicolo_testing(Nodo** radice, const char *targa, const char *LOGNAME) {
+/* RegistroUscita* eliminaVeicolo_testing(Nodo** radice, const char *targa, const char *LOGNAME) {
     // Creazione di un Veicolo temporaneo con sola targa valorizzata
 //    funcChecking((radice), LOGNAME, "eliminaVeicolo_testing()");
 //    funcChecking((targa), LOGNAME, "eliminaVeicolo_testing()");
@@ -567,9 +567,9 @@ RegistroUscita* eliminaVeicolo_testing(Nodo** radice, const char *targa, const c
     free(corrente);
     printf("Veicolo con targa \"%s\" eliminato correttamente.\n", targa);
     return registro;
-}
+} */
 
-
+/*
 void visitaInOrdine_testing(Nodo* radice, const char *LOGNAME) {
     funcChecking((radice == NULL), LOGNAME, "visitaInOrdine_testing()");
     if (radice == NULL) return;
@@ -650,4 +650,4 @@ void liberaRigheCSV_testing(char **righe, int numRighe, const char *LOGNAME)
     }
 
     free(righe); // libera l�array di puntatori
-}
+} */

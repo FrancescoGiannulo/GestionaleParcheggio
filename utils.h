@@ -178,5 +178,7 @@ bool isTargaValida(const char *targa);
  */
 void mescolaVeicoli(Veicolo** array, int n);
 
+char *ottieniExitTime(const char *entryTime);
 
+int ottieniDurata(const char *oraIngresso, const char *oraUscita);
 #endif // UTILS_H_INCLUDED

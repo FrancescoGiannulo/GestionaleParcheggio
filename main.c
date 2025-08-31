@@ -50,8 +50,6 @@
 int main()
 {
     Nodo *radice = costruisciAlberoCSV("parcheggio.csv");
-    RegistroUscita *registroUscite[100]; // Array statico di puntatori a uscite
-    int numUscite = 0;
     Nodo *cerc = NULL;
     printf("Benvenuto nel programma gestionale parcheggio multipiano.\n");
     printf("Albero di gestione costruito con successo.\n");
@@ -143,36 +141,14 @@ int main()
         }
         case 3:
         {
-            char targa[8];
-            bool targaValida = false;
-
-            while (!targaValida)
-            {
-                printf("Inserisci targa del veicolo in uscita (formato LLNNNLL):\n");
-
-                if (scanf("%7s", targa) != 1)
-                {
-                    printf("Errore nella lettura della targa.\n");
-                    while (getchar() != '\n')
-                        ;
-                    continue;
-                }
-
-                while (getchar() != '\n')
-                    ;
-
-                if (!isTargaValida(targa))
-                {
-                    printf("Formato targa non valido. Deve essere nel formato LLNNNLL (es. AB123CD).\n");
-                    continue;
-                }
-
-                targaValida = true;
+            cerc = ricercaVeicolo(radice);
+            if(cerc==NULL){
+                break;
             }
-
-            printf("Targa valida. Proseguo con la registrazione dell’uscita...\n");
-            registroUscite[numUscite] = eliminaVeicolo(&radice, targa);
-            numUscite++;
+            memorizzaUscita(getVeicolo(cerc)); //La funzione ausiliaria getVeicolo ottieni il veicolo dal nodo cercato
+            // Rimuovi il veicolo dall'albero passando il nodo da eliminare
+            radice = eliminaNodo(radice, cerc);
+            
             break;
         }
         case 4:
@@ -182,23 +158,7 @@ int main()
         }
         case 5:
         {
-            printf("Creazione statistiche per la sessione...\n");
-            int numAuto, numMoto, numFurgoni;
-            int totale = contaVeicoli(radice, &numAuto, &numMoto, &numFurgoni);
-
-            printf("\nStatistiche attuali:\n");
-            printf("Totale veicoli: %d\n", totale);
-            printf(" - Auto: %d\n", numAuto);
-            printf(" - Moto: %d\n", numMoto);
-            printf(" - Furgoni: %d\n", numFurgoni);
-            if (numUscite == 0)
-            {
-                printf("Nessuna uscita registrata nella sessione attiva.\n");
-            }
-            else
-            {
-                calcolaStatisticheUscite(registroUscite);
-            }
+            calcolaStatisticheUscite();
             break;
         }
         case 6:
@@ -214,19 +174,16 @@ int main()
             break;
         }
         case 7:
-        {
+        /* {
             avviaTest();
             break;
-        }
+        }*/
         case 8:
         {
             printf("Le modifiche effettuate nella sessione non verranno salvate.\nUscita...\n");
         }
         case 9:
-        {
-            cerc = ricercaVeicolo(radice);
-            modificaVeicolo(radice, cerc);
-        }
+        //TODO
         default:
             printf("Scelta non valida. Inserire un numero tra 1 e 7.\n");
             break;

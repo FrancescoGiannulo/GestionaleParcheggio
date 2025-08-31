@@ -127,88 +127,6 @@ Nodo* aggiungiVeicolo(Nodo* radice, Veicolo v) {
     return radice;
 }
 
-RegistroUscita* eliminaVeicolo(Nodo** radice, const char *targa) {
-    // Creazione di un Veicolo temporaneo con sola targa valorizzata
-    Veicolo veicoloChiave = costruisciVeicoloDaTarga(targa);
-
-    Nodo* corrente = *radice;
-    Nodo* padre = NULL;
-
-    // Ricerca del nodo da eliminare
-    while (corrente != NULL) {
-        int cmp = confrontaVeicoliPerTarga(&veicoloChiave, corrente->dato);
-        if (cmp == 0) {
-            break;  // nodo trovato
-        }
-        padre = corrente;
-        corrente = (cmp < 0) ? corrente->sinistra : corrente->destra;
-    }
-
-    // Nodo non trovato
-    if (corrente == NULL) {
-        printf("Nessun veicolo trovato con la targa \"%s\".\n", targa);
-        return NULL;
-    }
-
-    printf("Veicolo trovato:\n");
-    stampaVeicolo(corrente->dato);
-    RegistroUscita* registro = registraUscita(*(corrente->dato));
-
-    // Eliminazione del nodo trovato
-
-    // Caso 1: nodo con al pi� un figlio
-    Nodo* nuovoSottoalbero = NULL;
-    if (corrente->sinistra == NULL) {
-        nuovoSottoalbero = corrente->destra;
-    } else if (corrente->destra == NULL) {
-        nuovoSottoalbero = corrente->sinistra;
-    } else {
-        // Caso 2: nodo con due figli
-        // Si cerca il successore in-order (minimo nel sottoalbero destro)
-        Nodo* successore = corrente->destra;
-        Nodo* padreSuccessore = corrente;
-
-        while (successore->sinistra != NULL) {
-            padreSuccessore = successore;
-            successore = successore->sinistra;
-        }
-
-        // Sostituzione del contenuto del nodo corrente con quello del successore
-        corrente->dato = successore->dato;
-
-        // Eliminazione fisica del successore
-        if (padreSuccessore->sinistra == successore) {
-            padreSuccessore->sinistra = successore->destra;
-        } else {
-            padreSuccessore->destra = successore->destra;
-        }
-
-        free(successore);
-
-        printf("Veicolo con targa \"%s\" eliminato correttamente.\n", targa);
-        return registro;
-    }
-
-    // Collegamento del nuovo sottoalbero al padre
-    if (padre == NULL) {
-        // Il nodo eliminato era la radice
-        free(corrente);
-        *radice = nuovoSottoalbero;
-        printf("Veicolo con targa \"%s\" eliminato correttamente (era la radice).\n", targa);
-        return registro;
-    }
-
-    if (padre->sinistra == corrente) {
-        padre->sinistra = nuovoSottoalbero;
-    } else {
-        padre->destra = nuovoSottoalbero;
-    }
-
-    free(corrente);
-    printf("Veicolo con targa \"%s\" eliminato correttamente.\n", targa);
-    return registro;
-}
-
 void visitaInOrdine(Nodo* radice) {
     if (radice == NULL) return;
     visitaInOrdine(radice->sinistra);
@@ -287,48 +205,132 @@ void deallocaAlbero(Nodo* radice) {
     free(radice);       // libera il nodo stesso
 }
 
-Nodo* eliminaNodoAUX(Nodo* radice, const Veicolo* v) {
-    if (!radice || !v) return radice;
+Veicolo* getVeicolo(Nodo* nodo) {
+    if (!nodo) {
+        return NULL;  // programmazione difensiva
+    }
+    return nodo->dato;
+}
 
-    int cmp = confrontaVeicoliPerTarga(v, radice->dato);
-
-    if (cmp < 0) {
-        radice->sinistra = eliminaNodoAUX(radice->sinistra, v);
-    } else if (cmp > 0) {
-        radice->destra = eliminaNodoAUX(radice->destra, v);
-    } else {
-        // Nodo corrispondente trovato
-        if (!radice->sinistra) {
-            Nodo* temp = radice->destra;
-            free(radice->dato);
-            free(radice);
-            return temp;
-        } else if (!radice->destra) {
-            Nodo* temp = radice->sinistra;
-            free(radice->dato);
-            free(radice);
-            return temp;
-        } else {
-            // Caso con due figli: trova successore in-order
-            Nodo* successore = radice->destra;
-            while (successore->sinistra != NULL) {
-                successore = successore->sinistra;
-            }
-
-            // Sostituisci il dato del nodo corrente con quello del successore
-            Veicolo* nuovoDato = malloc(sizeof(Veicolo));
-            if (!nuovoDato) {
-                fprintf(stderr, "Errore allocazione memoria per nuovo dato in eliminaNodoAUX.\n");
-                return radice; // lascio l'albero invariato
-            }
-            *nuovoDato = *(successore->dato);
-            free(radice->dato);
-            radice->dato = nuovoDato;
-
-            // Elimina il successore
-            radice->destra = eliminaNodoAUX(radice->destra, successore->dato);
-        }
+// Helper interno con reporting dello stato di "trovato"
+static Nodo* eliminaNodo_impl(Nodo* radice, Nodo* daEliminare, int* trovato) {
+    if (radice == NULL) {
+        return NULL;
     }
 
+    if (radice == daEliminare) {
+        // Validazioni sui puntatori ai figli e al dato
+        if (radice->dato == NULL) {
+            fprintf(stderr, "eliminaNodo: dato nullo nel nodo da eliminare\n");
+        }
+
+        // Caso 0 o 1 figlio
+        if (radice->sinistra == NULL) {
+            Nodo* destra = radice->destra;
+            if (radice->dato == NULL) {
+                fprintf(stderr, "eliminaNodo: invariante violata (dato NULL)\n");
+            }
+            free(radice->dato);
+            free(radice);
+            *trovato = 1;
+            return destra;
+        }
+        if (radice->destra == NULL) {
+            Nodo* sinistra = radice->sinistra;
+            if (radice->dato == NULL) {
+                fprintf(stderr, "eliminaNodo: invariante violata (dato NULL)\n");
+            }
+            free(radice->dato);
+            free(radice);
+            *trovato = 1;
+            return sinistra;
+        }
+
+        // Caso 2 figli: successore in-order (minimo del sottoalbero destro)
+        Nodo* padreSucc = radice;
+        Nodo* succ = radice->destra;
+        while (succ && succ->sinistra != NULL) {
+            padreSucc = succ;
+            succ = succ->sinistra;
+        }
+        if (succ == NULL) {
+            fprintf(stderr, "eliminaNodo: impossibile trovare il successore in-order\n");
+            return radice; // abbandona senza eliminare per non corrompere l'albero
+        }
+        if (succ->dato == NULL) {
+            fprintf(stderr, "eliminaNodo: successore senza dato (invariante violata)\n");
+            return radice; // non procedere allo swap
+        }
+
+        // Scambia i puntatori al dato tra radice e successore
+        Veicolo* tmp = radice->dato;
+        radice->dato = succ->dato;
+        succ->dato = tmp;
+
+        // Elimina ricorsivamente il successore nella posizione corretta
+        if (padreSucc == radice) {
+            padreSucc->destra = eliminaNodo_impl(padreSucc->destra, succ, trovato);
+        } else {
+            padreSucc->sinistra = eliminaNodo_impl(padreSucc->sinistra, succ, trovato);
+        }
+        // In questo percorso "trovato" deve essere impostato a 1 dal passo ricorsivo
+        if (!*trovato) {
+            fprintf(stderr, "eliminaNodo: fallita eliminazione del successore\n");
+        }
+        return radice;
+    }
+
+    // Validazioni sui dati per il confronto
+    if (daEliminare == NULL) {
+        fprintf(stderr, "eliminaNodo: nodo da eliminare nullo\n");
+        return radice;
+    }
+    if (daEliminare->dato == NULL) {
+        fprintf(stderr, "eliminaNodo: veicolo del nodo da eliminare nullo\n");
+        return radice;
+    }
+    if (radice->dato == NULL) {
+        fprintf(stderr, "eliminaNodo: dato nullo nel nodo corrente (invariante violata)\n");
+        // prova comunque a cercare ricorsivamente su entrambi i sottoalberi
+        radice->sinistra = eliminaNodo_impl(radice->sinistra, daEliminare, trovato);
+        if (!*trovato) {
+            radice->destra = eliminaNodo_impl(radice->destra, daEliminare, trovato);
+        }
+        return radice;
+    }
+
+    // Navigazione in base al confronto per targa; gestisce caso cmp==0 con pointer mismatch
+    int cmp = confrontaVeicoliPerTarga(daEliminare->dato, radice->dato);
+    if (cmp < 0) {
+        radice->sinistra = eliminaNodo_impl(radice->sinistra, daEliminare, trovato);
+    } else if (cmp > 0) {
+        radice->destra = eliminaNodo_impl(radice->destra, daEliminare, trovato);
+    } else {
+        // Stessa chiave ma non è lo stesso nodo: struttura anomala (duplicati) o puntatore non in albero
+        fprintf(stderr, "eliminaNodo: chiave duplicata o puntatore incoerente, ricerca completa in corso\n");
+        radice->sinistra = eliminaNodo_impl(radice->sinistra, daEliminare, trovato);
+        if (!*trovato) {
+            radice->destra = eliminaNodo_impl(radice->destra, daEliminare, trovato);
+        }
+    }
     return radice;
+}
+
+// Eliminazione di un nodo dato il puntatore al nodo da rimuovere, con error handling
+Nodo* eliminaNodo(Nodo* radice, Nodo* daEliminare) {
+    if (radice == NULL) {
+        fprintf(stderr, "eliminaNodo: radice nulla\n");
+        return NULL;
+    }
+    if (daEliminare == NULL) {
+        fprintf(stderr, "eliminaNodo: nodo da eliminare nullo\n");
+        return radice;
+    }
+
+    int trovato = 0;
+    Nodo* nuovaRadice = eliminaNodo_impl(radice, daEliminare, &trovato);
+    if (!trovato) {
+        fprintf(stderr, "eliminaNodo: nodo non trovato nell'albero\n");
+    }
+    return nuovaRadice;
 }

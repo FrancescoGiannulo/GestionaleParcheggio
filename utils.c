@@ -227,3 +227,100 @@ void writeLogFile(const char *logName,char *severity, char *message)
         free(jsonBody);
     }
 }
+
+char *ottieniExitTime(const char *entryTime){
+    static char input[6]; // buffer statico per restituire l’orario valido
+
+    // Validazione entryTime
+    if (!entryTime || strlen(entryTime) != 5 || entryTime[2] != ':' ||
+        !isdigit(entryTime[0]) || !isdigit(entryTime[1]) ||
+        !isdigit(entryTime[3]) || !isdigit(entryTime[4])) {
+        fprintf(stderr, "Errore: entryTime non valido.\n");
+        return "error";
+    }
+
+    int entryHH = (entryTime[0] - '0') * 10 + (entryTime[1] - '0');
+    int entryMM = (entryTime[3] - '0') * 10 + (entryTime[4] - '0');
+    int entryTotal = entryHH * 60 + entryMM;
+
+    while (1) {
+        printf("Inserisci orario di uscita (formato HH:MM): ");
+        if (scanf("%5s", input) != 1) {
+            printf("Errore lettura input. Riprova.\n");
+            while (getchar() != '\n'); // pulizia buffer
+            continue;
+        }
+        while (getchar() != '\n'); // pulizia extra
+
+        if (strlen(input) != 5 || input[2] != ':' ||
+            !isdigit(input[0]) || !isdigit(input[1]) ||
+            !isdigit(input[3]) || !isdigit(input[4])) {
+            printf("Formato non valido. Usa HH:MM.\n");
+            continue;
+        }
+
+        int hh = (input[0] - '0') * 10 + (input[1] - '0');
+        int mm = (input[3] - '0') * 10 + (input[4] - '0');
+        if (hh < 0 || hh > 23 || mm < 0 || mm > 59) {
+            printf("Orario non valido. Ore [0-23], minuti [0-59].\n");
+            continue;
+        }
+
+        int exitTotal = hh * 60 + mm;
+        if (exitTotal <= entryTotal) {
+            printf("L'orario di uscita deve essere successivo all'ingresso.\n");
+            continue;
+        }
+
+        // Tutto valido
+        break;
+    }
+
+    return input;
+}
+
+int ottieniDurata(const char *oraIngresso, const char *oraUscita){
+    if (!oraIngresso || !oraUscita) {
+        fprintf(stderr, "ottieniDurata: parametri NULL\n");
+        return -1;
+    }
+
+    // Validazione formato HH:MM
+    if (strlen(oraIngresso) != 5 || oraIngresso[2] != ':' ||
+        !isdigit(oraIngresso[0]) || !isdigit(oraIngresso[1]) ||
+        !isdigit(oraIngresso[3]) || !isdigit(oraIngresso[4])) {
+        fprintf(stderr, "ottieniDurata: formato oraIngresso non valido\n");
+        return -1;
+    }
+
+    if (strlen(oraUscita) != 5 || oraUscita[2] != ':' ||
+        !isdigit(oraUscita[0]) || !isdigit(oraUscita[1]) ||
+        !isdigit(oraUscita[3]) || !isdigit(oraUscita[4])) {
+        fprintf(stderr, "ottieniDurata: formato oraUscita non valido\n");
+        return -1;
+    }
+
+    // Conversione in ore e minuti
+    int inHH = (oraIngresso[0] - '0') * 10 + (oraIngresso[1] - '0');
+    int inMM = (oraIngresso[3] - '0') * 10 + (oraIngresso[4] - '0');
+    int outHH = (oraUscita[0] - '0') * 10 + (oraUscita[1] - '0');
+    int outMM = (oraUscita[3] - '0') * 10 + (oraUscita[4] - '0');
+
+    // Validazione range
+    if (inHH < 0 || inHH > 23 || inMM < 0 || inMM > 59 ||
+        outHH < 0 || outHH > 23 || outMM < 0 || outMM > 59) {
+        fprintf(stderr, "ottieniDurata: valori orari fuori range\n");
+        return -1;
+    }
+
+    // Conversione in minuti dall'inizio del giorno
+    int ingressoTot = inHH * 60 + inMM;
+    int uscitaTot   = outHH * 60 + outMM;
+
+    if (uscitaTot <= ingressoTot) {
+        fprintf(stderr, "ottieniDurata: oraUscita non successiva a oraIngresso\n");
+        return -1;
+    }
+
+    return uscitaTot - ingressoTot;
+}

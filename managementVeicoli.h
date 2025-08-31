@@ -59,26 +59,6 @@ typedef struct {
 } Veicolo;
 
 /**
- * @struct RegistroUscita
- * @brief Struttura dati che rappresenta le informazioni relative all�uscita di un veicolo dal parcheggio.
- *
- * Questa struttura contiene i dati necessari per registrare un'uscita avvenuta,
- * utile per generare ricevute, statistiche, e per esportazioni in file CSV o simili.
- * Ogni campo � rappresentato come una stringa o un valore numerico compatibile con la stampa e il confronto.
- *
- * - `targa` rappresenta la targa del veicolo, usata come identificatore univoco.
- * - `oraIngresso` � una stringa nel formato HH:MM che indica l�orario di entrata.
- * - `oraUscita` � una stringa nel formato HH:MM che indica l�orario di uscita.
- * - `tariffa` rappresenta il costo totale calcolato in base alla permanenza e alla tariffa oraria.
- */
-typedef struct {
-    char targa[8];
-    char oraIngresso[6];
-    char oraUscita[6];
-    float tariffa;
-} RegistroUscita;
-
-/**
  * @brief Costruisce e restituisce una struttura Veicolo a partire da una riga CSV.
  *
  * Questa funzione � l�unico punto del programma autorizzato a conoscere la struttura interna del tipo
@@ -187,42 +167,6 @@ int confrontaVeicoliPerTarga(const Veicolo* v1, const Veicolo* v2);
  */
  Veicolo costruisciVeicoloDaTarga(const char* targa);
 
- /**
- * @brief Registra l'uscita di un veicolo dal parcheggio e calcola la tariffa dovuta.
- *
- * Questa funzione si occupa di:
- * - Allocare dinamicamente una struttura `RegistroUscita`
- * - Copiare al suo interno i dati di ingresso (targa e oraIngresso) dal veicolo passato in input
- * - Richiedere all'utente l'orario di uscita in formato "HH:MM" con validazione rigorosa
- * - Calcolare la durata della sosta in minuti e convertirla in numero di "quarti d’ora"
- * - Applicare una tariffazione differenziata in base al tipo di veicolo
- * - Stampare un riepilogo completo dell’operazione
- *
- * Le tariffe applicate sono:
- * - Auto: €0.375 per ogni 15 minuti (equivalente a €1.50/h)
- * - Moto: €0.25 per ogni 15 minuti (equivalente a €1.00/h)
- * - Furgone: €0.50 per ogni 15 minuti (equivalente a €2.00/h)
- * - Altri tipi: default €0.375 per 15 minuti
- *
- * Il calcolo della durata è effettuato in minuti, e viene effettuato un arrotondamento per eccesso
- * al quarto d’ora più vicino. Esempio: 17 minuti → 2 quarti d’ora.
- *
- * @warning Se l'orario di uscita è precedente all'ingresso, la durata viene considerata invalida
- *          e la tariffa è posta a 0.0.
- *
- * @param[in] v Oggetto di tipo `Veicolo` contenente almeno i campi `targa`, `oraIngresso` e `tipo`.
- *
- * @return Puntatore a una struttura `RegistroUscita` allocata dinamicamente e popolata, oppure
- *         `NULL` in caso di errore di allocazione.
- *
- * @note L’orario di uscita viene richiesto interattivamente via `scanf` e validato sul formato e sui valori.
- * @note La funzione stampa a schermo il riepilogo dettagliato, ma non effettua operazioni su file.
- *       Il chiamante può usare il dato ritornato per persistenziare l’informazione (es. CSV, log, ecc.).
- *
- * @see Veicolo, RegistroUscita, gestione tariffe, parsing orari, programmazione difensiva.
- */
- RegistroUscita *registraUscita(Veicolo v);
-
 /**
  * @brief Confronta i campi "posto" di due veicoli.
  *
@@ -281,5 +225,20 @@ bool isMoto(const Veicolo* v);
  * @return true se il veicolo è un furgone, false altrimenti.
  */
 bool isFurgone(const Veicolo* v);
+
+/**
+ * @brief Restituisce un puntatore costante alla targa del veicolo.
+ *
+ * @details L'accessor non alloca nuova memoria e non restituisce una copia: ritorna
+ *          il puntatore al buffer interno della struct. Il puntatore resta valido
+ *          finché l'oggetto Veicolo rimane valido. In caso di puntatore NULL, viene
+ *          ritornato NULL e viene segnalato su stderr.
+ *
+ * @param v Puntatore costante a Veicolo; può essere NULL.
+ * @return Puntatore a stringa terminata da '\0' contenente la targa, oppure NULL se v è NULL.
+ */
+const char* getTarga(const Veicolo* v);
+
+const char* getEntry(const Veicolo* v);
 
 #endif // MANAGEMENTVEICOLI_H_INCLUDED

@@ -8,7 +8,6 @@ Nodo* ricercaVeicolo(Nodo* radice) {
     printf("Inserisci la targa da cercare: ");
     scanf("%7s", targa);
     while (getchar() != '\n');
-
     Nodo* corrente = radice;
     Veicolo temp=costruisciVeicoloDaTarga(targa);
     while (corrente != NULL) {
@@ -26,21 +25,4 @@ Nodo* ricercaVeicolo(Nodo* radice) {
 
     printf("Nessun veicolo trovato con la targa \"%s\".\n", targa);
     return NULL;
-}
-
-Nodo* modificaVeicolo(Nodo* radice, Nodo* nodo) {
-    if (!nodo || !nodo->dato) {
-        printf("Nodo non valido.\n");
-        return radice;
-    }
-
-    printf("\n--- Inserisci i nuovi dati per il veicolo selezionato ---\n");
-    Veicolo nuovo = acquisisciVeicoloDaTastiera();
-
-    // Rimuove il veicolo precedente e inserisce quello nuovo
-    radice = eliminaNodoAUX(radice, nodo->dato);
-    radice = aggiungiVeicolo(radice, nuovo);
-
-    printf("Veicolo aggiornato correttamente.\n");
-    return radice;
 }

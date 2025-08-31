@@ -153,40 +153,14 @@ Nodo *inserisciNodo(Nodo *radice, Veicolo veicolo);
  Nodo* aggiungiVeicolo(Nodo* radice, Veicolo v);
 
 /**
- * @brief Elimina un veicolo dall'albero BST e registra la sua uscita.
+ * Elimina un nodo dall'albero BST dato direttamente il puntatore al nodo.
+ * Funzione ausiliaria: non gestisce log o statistiche di uscita.
  *
- * La funzione cerca un nodo nell'albero binario di ricerca contenente un veicolo
- * identificato dalla targa specificata. Se il veicolo è presente:
- * - ne stampa i dettagli a video,
- * - ne registra l’uscita tramite la funzione `registraUscita`,
- * - e infine lo elimina correttamente dalla struttura dati ad albero.
- *
- * La funzione gestisce tre casi principali di eliminazione:
- * - **Nodo foglia**: il nodo viene semplicemente deallocato.
- * - **Nodo con un solo figlio**: il figlio prende il posto del nodo eliminato.
- * - **Nodo con due figli**: il nodo viene sostituito con il proprio successore in-order
- *   (minimo nel sottoalbero destro) e il successore viene fisicamente rimosso.
- *
- * La funzione aggiorna il puntatore alla radice in caso il nodo eliminato sia la radice stessa.
- *
- * @param[in,out] radice Puntatore al puntatore alla radice dell’albero.
- *                       Viene aggiornato se il nodo eliminato è la radice.
- * @param[in] targa La targa del veicolo da eliminare. Deve essere una stringa valida.
- * @return Puntatore alla struttura `RegistroUscita` contenente i dettagli dell'uscita,
- *         oppure `NULL` se nessun veicolo con quella targa è stato trovato.
- *
- * @pre L'albero deve essere correttamente costruito e contenere nodi validi.
- * @pre La targa deve essere una stringa C terminata da null (`\0`) lunga al massimo 7 caratteri.
- * 
- * @post Se il veicolo viene trovato ed eliminato, la memoria associata al nodo viene deallocata.
- * @post Il chiamante è responsabile della deallocazione del puntatore `RegistroUscita*` restituito.
- *
- * @note La funzione è difensiva: se la targa non viene trovata, stampa un messaggio e restituisce NULL.
- * @note La funzione stampa sempre i dettagli del veicolo trovato e un messaggio di conferma eliminazione.
- *
- * @see registraUscita, costruisciVeicoloDaTarga, confrontaVeicoliPerTarga, stampaVeicolo
+ * @param radice Puntatore alla radice corrente dell'albero.
+ * @param daEliminare Puntatore al nodo da eliminare (appartenente all'albero).
+ * @return Puntatore alla radice aggiornata dopo l'eliminazione.
  */
- RegistroUscita* eliminaVeicolo(Nodo** radice, const char* targa);
+Nodo* eliminaNodo(Nodo* radice, Nodo *daEliminare);
 
  /**
  * @brief Esegue una visita in ordine (in-order) dell�albero binario di ricerca.
@@ -297,21 +271,7 @@ int contaVeicoliRicorsiva(Nodo* nodo, int* numAuto, int* numMoto, int* numFurgon
  */
 void deallocaAlbero(Nodo* radice);
 
-/**
- * @brief Elimina un nodo dall'albero BST in modo ausiliario, senza aggiornare il registro delle uscite.
- *
- * Questa funzione ausiliaria rimuove un nodo dall'albero binario di ricerca (BST) cercando il nodo tramite
- * la targa del veicolo. A differenza della funzione principale `eliminaVeicolo`, questa funzione non produce
- * alcuna voce nel registro delle uscite, in quanto è pensata per operazioni interne al sistema, come ad esempio
- * il reinserimento di un veicolo modificato. 
- *
- * È progettata per uso interno e non ha effetti collaterali esterni, rispettando così la separazione tra 
- * funzionalità di dominio e ausiliarie.
- *
- * @param radice Puntatore alla radice dell'albero.
- * @param v Puntatore al veicolo da eliminare (identificato univocamente dalla targa).
- * @return Puntatore alla nuova radice dell'albero dopo l'eliminazione.
- */
-Nodo* eliminaNodoAUX(Nodo* radice, const Veicolo* v);
-#endif // STRUTTURADATI_H_INCLUDED
+Veicolo *getVeicolo(Nodo* nodo);
 
+
+#endif // STRUTTURADATI_H_INCLUDED
