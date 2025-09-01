@@ -181,4 +181,12 @@ void mescolaVeicoli(Veicolo** array, int n);
 char *ottieniExitTime(const char *entryTime);
 
 int ottieniDurata(const char *oraIngresso, const char *oraUscita);
+
+/*!
+ * \brief Confronto case-insensitive tra due stringhe ASCII.
+ * \param a Prima stringa (puo' essere NULL).
+ * \param b Seconda stringa (puo' essere NULL).
+ * \return <0 se a<b, >0 se a>b, 0 se uguali (NULL trattato come minimo).
+ */
+int str_casecmp(const char *a, const char *b);
 #endif // UTILS_H_INCLUDED

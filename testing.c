@@ -13,8 +13,24 @@
 #include <sys/stat.h>
 #include <limits.h>
 #include <errno.h>
-#include <unistd.h>
-#include <fcntl.h>
+#ifdef _WIN32
+  #include <io.h>
+  #include <fcntl.h>
+  #define DEVNULL "NUL"
+  #define DUP  _dup
+  #define DUP2 _dup2
+  #define OPEN _open
+  #define CLOSE _close
+  #define O_WRONLY _O_WRONLY
+#else
+  #include <unistd.h>
+  #include <fcntl.h>
+  #define DEVNULL "/dev/null"
+  #define DUP  dup
+  #define DUP2 dup2
+  #define OPEN open
+  #define CLOSE close
+#endif
 #include "StrutturaDati.h"
 #include "testing.h"
 #include "utils.h"
@@ -217,15 +233,15 @@ void avviaTest(){
     }
 
     // Silenzia stdout/stderr durante l'esecuzione dei test per ridurre il rumore
-    int saved_out = dup(1);
-    int saved_err = dup(2);
-    int devnull = open("/dev/null", O_WRONLY);
+    int saved_out = DUP(1);
+    int saved_err = DUP(2);
+    int devnull = OPEN(DEVNULL, O_WRONLY);
     if (devnull != -1) {
         fflush(stdout);
         fflush(stderr);
-        dup2(devnull, 1);
-        dup2(devnull, 2);
-        close(devnull);
+        DUP2(devnull, 1);
+        DUP2(devnull, 2);
+        CLOSE(devnull);
     }
 
     // 1) Lettura CSV
@@ -285,8 +301,8 @@ void avviaTest(){
     // Ripristina stdout/stderr prima del cleanup finale
     fflush(stdout);
     fflush(stderr);
-    if (saved_out != -1) { dup2(saved_out, 1); close(saved_out); }
-    if (saved_err != -1) { dup2(saved_err, 2); close(saved_err); }
+    if (saved_out != -1) { DUP2(saved_out, 1); CLOSE(saved_out); }
+    if (saved_err != -1) { DUP2(saved_err, 2); CLOSE(saved_err); }
 
     // Cleanup
     liberaRigheCSV_testing(righe, numRighe, LOGNAME);

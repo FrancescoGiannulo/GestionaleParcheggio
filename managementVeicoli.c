@@ -286,7 +286,7 @@ bool confrontaPosti(const Veicolo *v1, const Veicolo *v2)
 {
     if (!v1 || !v2)
         return false;
-    return strcasecmp(v1->posto, v2->posto) == 0; // confronto case-insensitive
+    return str_casecmp(v1->posto, v2->posto) == 0; // confronto case-insensitive portable
 }
 
 Veicolo costruisciVeicoloDaPosto(const char *posto)

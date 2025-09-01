@@ -6,9 +6,11 @@
 #include "ctype.h"
 #include <stdbool.h>
 #include <time.h>
-#include <dirent.h>
-#include <sys/types.h>
-#include <sys/stat.h>
+#ifndef _WIN32
+  #include <dirent.h>
+  #include <sys/types.h>
+  #include <sys/stat.h>
+#endif
 #include <limits.h>
 #include <errno.h>
 #include "managementVeicoli.h"
@@ -46,11 +48,10 @@
  */
 
 #ifdef _WIN32
-    #include <direct.h>
-    #define mkdir(path, mode) _mkdir(path)
+  #include <direct.h>
 #else
-    #include <sys/stat.h>
-    #include <sys/types.h>
+  #include <sys/stat.h>
+  #include <sys/types.h>
 #endif
 
 bool isTargaValida(const char *targa)
@@ -126,38 +127,18 @@ void formattaStringa(char *str)
 
 bool checkLogDir()
 {
-    /* controlliamo che la directory log
-    nella quale andremo ad inserire i file .log
-    */
-    DIR *dir = opendir("./log/");
-    if (dir)
-    {
-        // directory esistente restituisco una flag
-        closedir(dir);
-        return true;
-    }
-    else if (ENOENT == errno)
-    {
-        #ifdef _WIN32
-            mkdir("./log", 0777);
-        #else
-            mkdir("./log", 0777);
-        #endif
-        // directory inesistente percio la creo
-        // il valore numerico in argomento e la modalita di creazione della cartella
-        // https://linux.die.net/man/2/mkdir
-        return true;
-    }
-    else
-    {
-        /*
-        In caso di eccezioni non gestite
-        o di eventuali problemi ad accedere alla
-        dir, la funzione annulla la creazione e
-        restituisce la flag
-        */
-        return false;
-    }
+    const char *path = "./log";
+#ifdef _WIN32
+    // Prova a creare; se gia' esiste, va bene lo stesso
+    if (_mkdir(path) == 0) return true;
+    if (errno == EEXIST) return true;
+    return false;
+#else
+    struct stat st;
+    if (stat(path, &st) == 0 && S_ISDIR(st.st_mode)) return true;
+    if (mkdir(path, 0777) == 0) return true;
+    return false;
+#endif
 }
 
 
@@ -324,4 +305,19 @@ int ottieniDurata(const char *oraIngresso, const char *oraUscita){
     }
 
     return uscitaTot - ingressoTot;
+}
+
+int str_casecmp(const char *a, const char *b) {
+    if (a == b) return 0;
+    if (!a) return b ? -1 : 0;
+    if (!b) return 1;
+    while (*a && *b) {
+        unsigned char ca = (unsigned char)*a;
+        unsigned char cb = (unsigned char)*b;
+        int da = tolower(ca);
+        int db = tolower(cb);
+        if (da != db) return da - db;
+        ++a; ++b;
+    }
+    return (unsigned char)*a - (unsigned char)*b;
 }
