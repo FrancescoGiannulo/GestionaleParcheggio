@@ -4,15 +4,15 @@
 
 /**
  * @struct RegistroUscita
- * @brief Struttura dati che rappresenta le informazioni relative all�uscita di un veicolo dal parcheggio.
+ * @brief Struttura dati che rappresenta le informazioni relative all'uscita di un veicolo dal parcheggio.
  *
  * Questa struttura contiene i dati necessari per registrare un'uscita avvenuta,
  * utile per generare ricevute, statistiche, e per esportazioni in file CSV o simili.
- * Ogni campo � rappresentato come una stringa o un valore numerico compatibile con la stampa e il confronto.
+ * Ogni campo ' rappresentato come una stringa o un valore numerico compatibile con la stampa e il confronto.
  *
  * - `targa` rappresenta la targa del veicolo, usata come identificatore univoco.
- * - `oraIngresso` � una stringa nel formato HH:MM che indica l�orario di entrata.
- * - `oraUscita` � una stringa nel formato HH:MM che indica l�orario di uscita.
+ * - `oraIngresso` ' una stringa nel formato HH:MM che indica l'orario di entrata.
+ * - `oraUscita` ' una stringa nel formato HH:MM che indica l'orario di uscita.
  * - `tariffa` rappresenta il costo totale calcolato in base alla permanenza e alla tariffa oraria.
  */
 typedef struct {

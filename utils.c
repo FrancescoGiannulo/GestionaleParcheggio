@@ -15,15 +15,15 @@
 
 /**
  * @file utils.c
- * @brief Implementazione delle funzioni di utilità generiche per il progetto Gestionale Parcheggio.
+ * @brief Implementazione delle funzioni di utilita' generiche per il progetto Gestionale Parcheggio.
  *
  * Questo modulo contiene funzioni ausiliarie indipendenti dalla logica di dominio del parcheggio,
  * progettate per supportare le operazioni di I/O sicuro, manipolazione delle stringhe,
  * gestione della memoria dinamica, logging su file, verifica di formato e operazioni randomiche.
  *
- * Le funzionalità includono:
+ * Le funzionalita' includono:
  * - Copia difensiva di stringhe (`copiaStringaDifensiva`)
- * - Deallocazione sicura dell’array CSV (`liberaRigheCSV`)
+ * - Deallocazione sicura dell'array CSV (`liberaRigheCSV`)
  * - Normalizzazione delle stringhe (`formattaStringa`)
  * - Validazione del formato targa (`isTargaValida`)
  * - Directory logging (`checkLogDir`, `createLogFile`)
@@ -32,9 +32,9 @@
  * - Mescolamento casuale di veicoli (`mescolaVeicoli`)
  *
  * Tutte le funzioni rispettano principi di programmazione difensiva e separazione dei moduli.
- * Nessuna funzione accede direttamente ai campi della struct `Veicolo`, garantendo l’aderenza al paradigma ADT.
+ * Nessuna funzione accede direttamente ai campi della struct `Veicolo`, garantendo l'aderenza al paradigma ADT.
  *
- * Compatibilità garantita sia con sistemi UNIX-like che con Windows, tramite macro per `mkdir`.
+ * Compatibilita' garantita sia con sistemi UNIX-like che con Windows, tramite macro per `mkdir`.
  *
  * @authors
  * Francesco Giannulo - matricola 825071  
@@ -96,7 +96,7 @@ void liberaRigheCSV(char **righe, int numRighe)
         free(righe[i]); // libera ciascuna riga
     }
 
-    free(righe); // libera l�array di puntatori
+    free(righe); // libera l'array di puntatori
 }
 
 void formattaStringa(char *str)
@@ -164,7 +164,7 @@ bool checkLogDir()
 // Funzione che restituisce la data corrente come stringa formattata
 char *getLocalTimeForLog()
 {
-    static char stringa_data[100]; // Statico cos� non viene deallocato al termine della funzione
+    static char stringa_data[100]; // Statico cos' non viene deallocato al termine della funzione
     time_t ora_corrente;
     struct tm *tempo_formattato;
     time(&ora_corrente);                                                                 // Ottieni il tempo attuale
@@ -194,6 +194,7 @@ char *createLogFile()
     else
     {
         printf("Impossibile creare il file .log ");
+        return NULL;
     }
 }
 
@@ -219,17 +220,17 @@ void writeLogFile(const char *logName,char *severity, char *message)
     if (file == NULL)
     {
         perror("Errore nell'apertura del file di log");
+        if (jsonBody) free(jsonBody);
         return;
     }
-    fprintf(file, jsonBody, "\n");
+    // Scrive il corpo JSON gia' terminato da newline
+    fputs(jsonBody, file);
     fclose(file);
-        if(jsonBody){
-        free(jsonBody);
-    }
+    if (jsonBody) free(jsonBody);
 }
 
 char *ottieniExitTime(const char *entryTime){
-    static char input[6]; // buffer statico per restituire l’orario valido
+    static char input[6]; // buffer statico per restituire l'orario valido
 
     // Validazione entryTime
     if (!entryTime || strlen(entryTime) != 5 || entryTime[2] != ':' ||

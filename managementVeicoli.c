@@ -9,10 +9,10 @@
 
 /**
  * @file managementVeicoli.c
- * @brief Implementazione delle funzionalità per la gestione del tipo di dato astratto Veicolo.
+ * @brief Implementazione delle funzionalita' per la gestione del tipo di dato astratto Veicolo.
  *
- * Questo modulo contiene l’unica implementazione autorizzata a manipolare direttamente la struttura
- * interna della struct `Veicolo`, rispettando il paradigma dell’incapsulamento imposto dall’ADT.
+ * Questo modulo contiene l'unica implementazione autorizzata a manipolare direttamente la struttura
+ * interna della struct `Veicolo`, rispettando il paradigma dell'incapsulamento imposto dall'ADT.
  * 
  * Le funzioni qui definite si occupano di:
  * - Parsing da stringhe CSV verso oggetti `Veicolo`
@@ -23,7 +23,7 @@
  * - Serializzazione su file CSV
  * - Calcolo statistico sulle uscite veicolari (medie, moda, mediana, range)
  *
- * Questo modulo espone tutte le funzionalità che gli altri moduli devono usare per accedere o 
+ * Questo modulo espone tutte le funzionalita' che gli altri moduli devono usare per accedere o 
  * manipolare i dati dei veicoli. Non deve mai essere aggirato o sostituito da accessi diretti.
  * 
  * @authors
@@ -68,13 +68,18 @@ Veicolo costruisciVeicoloDaRigaCSV(const char *rigaCSV, int *esito)
     if (strlen(campi[0]) != 7)
         return v;
     copiaStringaDifensiva(v.targa, campi[0], sizeof(v.targa));
+    // Normalizzazione a monte: targa in maiuscolo (risolve case-sensitive a valle)
+    for (int k = 0; v.targa[k] != '\0'; ++k) v.targa[k] = (char)toupper((unsigned char)v.targa[k]);
 
-    // ---------- Validazione campo 2: Tipo ----------
-    if (strcmp(campi[1], "Auto") != 0 &&
-        strcmp(campi[1], "Moto") != 0 &&
-        strcmp(campi[1], "Furgone") != 0)
-        return v;
-    copiaStringaDifensiva(v.tipo, campi[1], sizeof(v.tipo));
+    // ---------- Validazione campo 2: Tipo (normalizzazione Title Case) ----------
+    {
+        char tipoBuf[16];
+        copiaStringaDifensiva(tipoBuf, campi[1], sizeof(tipoBuf));
+        formattaStringa(tipoBuf);
+        if (strcmp(tipoBuf, "Auto") != 0 && strcmp(tipoBuf, "Moto") != 0 && strcmp(tipoBuf, "Furgone") != 0)
+            return v;
+        copiaStringaDifensiva(v.tipo, tipoBuf, sizeof(v.tipo));
+    }
 
     // ---------- Validazione campo 3: Ora ingresso (HH:MM) ----------
     if (strlen(campi[2]) != 5 || campi[2][2] != ':')
@@ -85,16 +90,18 @@ Veicolo costruisciVeicoloDaRigaCSV(const char *rigaCSV, int *esito)
         return v;
     copiaStringaDifensiva(v.oraIngresso, campi[2], sizeof(v.oraIngresso));
 
-    // ---------- Validazione campo 4: Posto (formato A1�E55) ----------
+    // ---------- Validazione campo 4: Posto (formato A1-E55, normalizzazione lettera maiuscola) ----------
     size_t lenPosto = strlen(campi[3]);
     if (lenPosto < 2 || lenPosto > 4)
         return v;
-    if (campi[3][0] < 'A' || campi[3][0] > 'E')
+    char p0 = (char)toupper((unsigned char)campi[3][0]);
+    if (p0 < 'A' || p0 > 'E')
         return v;
     int numPosto = atoi(campi[3] + 1);
     if (numPosto < 1 || numPosto > 55)
         return v;
-    copiaStringaDifensiva(v.posto, campi[3], sizeof(v.posto));
+    v.posto[0] = p0;
+    copiaStringaDifensiva(v.posto + 1, campi[3] + 1, sizeof(v.posto) - 1);
 
     // ---------- Validazione campo 5: Piano ----------
     int piano = atoi(campi[4]);
@@ -102,7 +109,7 @@ Veicolo costruisciVeicoloDaRigaCSV(const char *rigaCSV, int *esito)
         return v;
     v.piano = piano;
 
-    // Se siamo arrivati fin qui, la struct � valida
+    // Se siamo arrivati fin qui, la struct ' valida
     *esito = 1;
     return v;
 }
@@ -140,6 +147,8 @@ Veicolo acquisisciVeicoloDaTastiera(void)
             printf("Formato targa non valido. Riprova.\n");
         }
     } while (!valida);
+    // Normalizzazione targa: sempre maiuscolo
+    for (int i = 0; buffer[i] != '\0'; ++i) buffer[i] = (char)toupper((unsigned char)buffer[i]);
     strcpy(v.targa, buffer);
 
     // TIPO: Auto, Moto, Furgone
@@ -188,7 +197,7 @@ Veicolo acquisisciVeicoloDaTastiera(void)
             }
             else
             {
-                printf("Valori ora non validi. Ore 0�23, minuti 0�59.\n");
+                printf("Valori ora non validi. Ore 0'23, minuti 0'59.\n");
             }
         }
         else
@@ -216,7 +225,7 @@ Veicolo acquisisciVeicoloDaTastiera(void)
             }
             else
             {
-                printf("Numero posto fuori intervallo (1–55).\n");
+                printf("Numero posto fuori intervallo (1-55).\n");
             }
         }
         else
@@ -224,9 +233,10 @@ Veicolo acquisisciVeicoloDaTastiera(void)
             printf("Formato posto non valido. Usa formato come A12.\n");
         }
     } while (!valida);
+    buffer[0] = (char)toupper((unsigned char)buffer[0]);
     strcpy(v.posto, buffer);
 
-    // PIANO: 0�4
+    // PIANO: 0'4
     valida = 0;
     do
     {
@@ -239,7 +249,7 @@ Veicolo acquisisciVeicoloDaTastiera(void)
         }
         else if (v.piano < 0 || v.piano > 4)
         {
-            printf("Valore piano fuori intervallo (0�4).\n");
+            printf("Valore piano fuori intervallo (0'4).\n");
         }
         else
         {
@@ -265,8 +275,10 @@ Veicolo costruisciVeicoloDaTarga(const char *targa)
 {
     Veicolo v;
     memset(&v, 0, sizeof(Veicolo)); // Azzeramento completo per sicurezza
+    // Copia e normalizza targa in maiuscolo
     strncpy(v.targa, targa, sizeof(v.targa) - 1);
     v.targa[sizeof(v.targa) - 1] = '\0'; // Null-terminate forzata
+    for (int i = 0; v.targa[i] != '\0'; ++i) v.targa[i] = (char)toupper((unsigned char)v.targa[i]);
     return v;
 }
 
@@ -285,6 +297,7 @@ Veicolo costruisciVeicoloDaPosto(const char *posto)
     {
         strncpy(v.posto, posto, sizeof(v.posto));
         v.posto[sizeof(v.posto) - 1] = '\0';
+        if (v.posto[0] != '\0') v.posto[0] = (char)toupper((unsigned char)v.posto[0]);
     }
     return v;
 }

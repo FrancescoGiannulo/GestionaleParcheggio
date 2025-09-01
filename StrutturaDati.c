@@ -10,24 +10,24 @@
  * @file StrutturaDati.c
  * @brief Implementazione della struttura dati albero binario di ricerca (BST) per la gestione dei veicoli.
  *
- * Questo modulo implementa tutte le funzionalità relative alla costruzione, manipolazione e 
+ * Questo modulo implementa tutte le funzionalita' relative alla costruzione, manipolazione e 
  * attraversamento della struttura dati principale del sistema: un albero binario di ricerca (BST) 
  * che memorizza oggetti `Veicolo` ordinati per targa.
  * 
  * Le principali operazioni offerte includono:
- * - Costruzione dell’albero a partire da un file CSV
+ * - Costruzione dell'albero a partire da un file CSV
  * - Inserimento, ricerca, eliminazione e modifica di veicoli
  * - Visite in in-order, pre-order e post-order
  * - Conteggio per tipologia (auto, moto, furgoni)
  * - Raccolta veicoli in array per esportazione
- * - Verifica dell’occupazione di un posto
+ * - Verifica dell'occupazione di un posto
  * - Deallocazione completa della struttura
  *
  * Il modulo **rispetta rigorosamente il paradigma ADT**, delegando ogni accesso o confronto
  * tra membri della struct `Veicolo` a funzioni definite in `managementVeicoli.c`. 
  * Nessun campo della struct viene manipolato direttamente.
  *
- * Inoltre, la gestione dell’I/O e del parsing CSV è completamente demandata al modulo `IOfun.c`,
+ * Inoltre, la gestione dell'I/O e del parsing CSV e' completamente demandata al modulo `IOfun.c`,
  * favorendo una chiara separazione dei ruoli tra i moduli del progetto.
  *
  * @authors
@@ -39,6 +39,22 @@
  * @see managementVeicoli.h, IOfun.h, utils.h, StrutturaDati.h
  */
 
+// --- Helper locali per costruzione bilanciata da CSV ---
+static int cmpVeicoloTarga_qsort(const void* a, const void* b) {
+    const Veicolo* va = (const Veicolo*)a;
+    const Veicolo* vb = (const Veicolo*)b;
+    return confrontaVeicoliPerTarga(va, vb);
+}
+
+static Nodo* inserisciDaArrayBilanciato(Nodo* radice, Veicolo* arr, int left, int right) {
+    if (left > right) return radice;
+    int mid = left + (right - left) / 2;
+    radice = inserisciNodo(radice, arr[mid]);
+    radice = inserisciDaArrayBilanciato(radice, arr, left, mid - 1);
+    radice = inserisciDaArrayBilanciato(radice, arr, mid + 1, right);
+    return radice;
+}
+
 Nodo* costruisciAlberoCSV(const char* nomeFileCSV) {
     if (nomeFileCSV == NULL) {
         fprintf(stderr, "Errore: nome del file CSV passato a costruisciAlberoCSV nullo.\n");
@@ -47,28 +63,69 @@ Nodo* costruisciAlberoCSV(const char* nomeFileCSV) {
 
     int numRighe = 0;
     char** righe = leggiRigheCSV(nomeFileCSV, &numRighe);
-
     if (!righe || numRighe == 0) {
         fprintf(stderr, "Errore: nessuna riga valida trovata in %s.\n", nomeFileCSV);
         return NULL;
     }
 
-    Nodo* radice = NULL;
+    // 1) Parsing righe CSV -> array di Veicolo validi
+    int validi = 0, malformate = 0;
+    Veicolo* buffer = malloc(sizeof(Veicolo) * numRighe);
+    if (!buffer) {
+        fprintf(stderr, "Errore di allocazione memoria per buffer veicoli.\n");
+        liberaRigheCSV(righe, numRighe);
+        return NULL;
+    }
 
-    // Ciclo principale: costruzione dell'albero nodo per nodo
     for (int i = 0; i < numRighe; i++) {
         int esito = 0;
         Veicolo v = costruisciVeicoloDaRigaCSV(righe[i], &esito);
-
         if (esito) {
-            radice = inserisciNodo(radice, v);
+            buffer[validi++] = v; // copia by-value
         } else {
+            malformate++;
             fprintf(stderr, "Riga malformata ignorata: \"%s\"\n", righe[i]);
         }
     }
 
-    // Deallocazione memoria delle righe lette
+    // Deallocazione memoria delle righe lette (non piu' necessarie)
     liberaRigheCSV(righe, numRighe);
+
+    if (validi == 0) {
+        free(buffer);
+        return NULL;
+    }
+
+    // 2) Ordina per targa e rimuovi duplicati per costruzione bilanciata stabile
+    qsort(buffer, validi, sizeof(Veicolo), cmpVeicoloTarga_qsort);
+
+    Veicolo* unici = malloc(sizeof(Veicolo) * validi);
+    if (!unici) {
+        fprintf(stderr, "Errore di allocazione memoria per array veicoli unici.\n");
+        free(buffer);
+        return NULL;
+    }
+
+    int nUnici = 0;
+    for (int i = 0; i < validi; i++) {
+        if (nUnici == 0 || confrontaVeicoliPerTarga(&buffer[i], &unici[nUnici - 1]) != 0) {
+            unici[nUnici++] = buffer[i];
+        }
+    }
+
+    int duplicati = validi - nUnici;
+
+    // 3) Inserimento in ordine bilanciato (median-first) per ridurre degenerazione del BST
+    Nodo* radice = NULL;
+    radice = inserisciDaArrayBilanciato(radice, unici, 0, nUnici - 1);
+
+    // 4) Cleanup buffer temporanei
+    free(buffer);
+    free(unici);
+
+    // 5) Messaggio riepilogativo
+    fprintf(stderr, "CSV: righe=%d, validi=%d, malformate=%d, duplicati=%d, inseriti=%d\n",
+            numRighe, validi, malformate, duplicati, nUnici);
 
     return radice;
 }
@@ -111,7 +168,8 @@ Nodo* aggiungiVeicolo(Nodo* radice, Veicolo v) {
     while (corrente != NULL) {
         int cmp = confrontaVeicoliPerTarga(&v, corrente->dato);
         if (cmp == 0) {
-            printf("Veicolo con targa \"%s\" gi� presente. Inserimento annullato.\n", v.targa);
+            const char* t = getTarga(&v);
+            printf("Veicolo con targa \"%s\" gia' presente. Inserimento annullato.\n", t ? t : "(sconosciuta)");
             return radice;
         } else if (cmp < 0) {
             corrente = corrente->sinistra;
@@ -201,7 +259,7 @@ void deallocaAlbero(Nodo* radice) {
     deallocaAlbero(radice->sinistra);
     deallocaAlbero(radice->destra);
 
-    free(radice->dato); // il dato è un puntatore a Veicolo, allocato dinamicamente
+    free(radice->dato); // il dato e' un puntatore a Veicolo, allocato dinamicamente
     free(radice);       // libera il nodo stesso
 }
 
@@ -306,7 +364,7 @@ static Nodo* eliminaNodo_impl(Nodo* radice, Nodo* daEliminare, int* trovato) {
     } else if (cmp > 0) {
         radice->destra = eliminaNodo_impl(radice->destra, daEliminare, trovato);
     } else {
-        // Stessa chiave ma non è lo stesso nodo: struttura anomala (duplicati) o puntatore non in albero
+        // Stessa chiave ma non e' lo stesso nodo: struttura anomala (duplicati) o puntatore non in albero
         fprintf(stderr, "eliminaNodo: chiave duplicata o puntatore incoerente, ricerca completa in corso\n");
         radice->sinistra = eliminaNodo_impl(radice->sinistra, daEliminare, trovato);
         if (!*trovato) {

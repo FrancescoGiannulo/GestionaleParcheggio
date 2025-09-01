@@ -139,7 +139,7 @@ void memorizzaUscita(Veicolo* v){
         int quarti = (durata + 14) / 15; // arrotonda per eccesso
         printf("Durata: %d minuti (%d quarti d'ora)\n", durata, quarti);
     }
-    printf("Tariffa:        €%.2f\n", log.tariffa);
+    printf("Tariffa:        EUR%.2f\n", log.tariffa);
     printf("-------------------------------\n");
 
     // Alloca in heap e copia i dati per evitare dangling pointer
@@ -156,26 +156,23 @@ void memorizzaUscita(Veicolo* v){
 }
 
 float calcolaTariffa(LogUscita log, const int tipo){
-    int durataMinuti=ottieniDurata(log.oraIngresso, log.oraUscita);
+    int durataMinuti = ottieniDurata(log.oraIngresso, log.oraUscita);
     int quartiOra = (durataMinuti + 14) / 15;
     float tariffaPerQuarto = 0.0f;
-    switch(tipo){
-        case 1:{
-            tariffaPerQuarto=0.375f;
+    // Mappatura coerente con memorizzaUscita(): 0=Auto, 1=Moto, 2=Furgone
+    switch (tipo) {
+        case 0: // Auto
+            tariffaPerQuarto = 0.50f;
             break;
-        }
-        case 2:{
-            tariffaPerQuarto=0.25f;
+        case 1: // Moto
+            tariffaPerQuarto = 0.25f;
             break;
-        }
-        case 3:{
-            tariffaPerQuarto=0.50f;
+        case 2: // Furgone
+            tariffaPerQuarto = 0.375f;
             break;
-        }
-        default:{
-            fprintf(stderr, "calcolaTariffa: invalid type passed");
-            return -1;
-        }
+        default:
+            fprintf(stderr, "calcolaTariffa: tipo veicolo non valido (%d)\n", tipo);
+            return -1.0f;
     }
-    return quartiOra*tariffaPerQuarto;
+    return quartiOra * tariffaPerQuarto;
 }

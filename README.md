@@ -1,87 +1,218 @@
-# 🚗 Gestionale Parcheggio Multipiano
+#  Gestionale Parcheggio Multipiano
 
 Sistema gestionale modulare in linguaggio C per la gestione automatizzata di un parcheggio multipiano.  
-Progetto sviluppato per l’esame di **Laboratorio di Informatica** presso l’Università degli Studi di Bari Aldo Moro.
+Progetto sviluppato per l'esame di Laboratorio di Informatica presso l'Universita' degli Studi di Bari Aldo Moro.
 
----
 
-## 🧱 Architettura del progetto
+## Architettura del progetto
 
-Il progetto è suddiviso in **moduli indipendenti** secondo il paradigma **ADT (Abstract Data Type)** e segue le buone pratiche di **modularizzazione, testing e programmazione difensiva**.
+Il progetto e' suddiviso in moduli indipendenti secondo il paradigma ADT (Abstract Data Type) e segue buone pratiche di modularizzazione, testing e programmazione difensiva.
 
-```plaintext
-📦 GestionaleParcheggio/
-├── main.c                      → Entry point del programma
-├── managementVeicoli.c/.h     → ADT per la struct Veicolo e RegistroUscita
-├── StrutturaDati.c/.h         → Implementazione del BST
-├── IOfun.c/.h                 → Gestione I/O su file (lettura/scrittura CSV)
-├── utils.c/.h                 → Funzioni ausiliarie generiche (logging, stringhe, validazioni)
-├── testing.c/.h               → Suite di test automatizzati con log JSON
-├── parcheggio.csv             → File CSV dei veicoli in ingresso
-└── log/                       → Directory dei file di log generati
-```
----
-
-## **⚙️ Funzionalità implementate**
-
-- ✅ Costruzione dell’albero BST a partire da file CSV
-- ✅ Inserimento nuovo veicolo con validazione completa
-- ✅ Registrazione uscita veicolo con calcolo tariffa
-- ✅ Verifica posti occupati
-- ✅ Ricerca veicolo tramite targa
-- ✅ Visite dell’albero (in-order, pre-order, post-order)
-- ✅ Calcolo statistiche sessione (totale, tipo, guadagni
-- ✅ Salvataggio su CSV a fine sessione
-- ✅ Logging automatico in formato JSON
-- ✅ Suite di testing per ogni modulo
-
----
-
-## **🧪 Modalità testing**
-
-La funzione avviaTest() avvia una suite di test completi.
-
-Ogni test:
-
-- è numerato progressivamente (TEST N 0, TEST N 1, …)
-- scrive il risultato su un file .log nella directory log/
-- attiva un assert se fallisce, interrompendo l’esecuzione
-
-> ⚠️ I file .csv devono essere presenti nella directory radice del progetto.
-
----
-## **🧠 Progettazione e ADT**
-
-Il progetto è realizzato secondo i principi della **separazione dei moduli**:
-
-| **Modulo**        | **Responsabilità**                                           | **Conosce la struct** Veicolo**?** |
-| ----------------- | ------------------------------------------------------------ | ---------------------------------- |
-| managementVeicoli | ✅ Costruzione, confronto, stampa e modifica del tipo Veicolo | ✅ Sì (è il solo autorizzato)       |
-| StrutturaDati     | ✅ Inserimento, rimozione, visita BST                         | ❌ No (usa solo funzioni pubbliche) |
-| IOfun             | ✅ Lettura e scrittura su file CSV                            | ❌ No                               |
-| utils             | ✅ Funzioni generiche (log, stringhe, sicurezza)              | ❌ No                               |
-| main              | ✅ UI testuale, ciclo operativo, orchestrazione               | ❌ No                               |
-| testing           | ✅ Suite di test con log automatico e assert                  | ✅ (indirettamente via management)  |
-
----
-## **🧾 Esempio di riga CSV accettata**
-
-```csv
-AB123CD,Auto,08:15,A13,1
+```text
+GestionaleParcheggio/
+|-- main.c                      -> Entry point del programma (UI testuale)
+|-- managementVeicoli.c/.h     -> ADT per la struct Veicolo
+|-- StrutturaDati.c/.h         -> Albero binario di ricerca (BST) per Veicolo
+|-- IOfun.c/.h                 -> I/O su file CSV (lettura/scrittura)
+|-- utils.c/.h                 -> Utility (logging, stringhe, validazioni, tempo)
+|-- testing.c/.h               -> Suite di test automatizzati con log JSON
+|-- parcheggio.csv             -> File CSV dei veicoli in ingresso
+|-- dominioVeicoli.c/.h        -> Funzioni di dominio per la srtruct Veicolo
+|-- analisiUscite.c/.h         -> ADT per la struct LogUscita
+`-- log/                       -> Directory per i file di log
 ```
 
-Formato:
 
-- Targa: esattamente 7 caratteri alfanumerici (LLNNNLL)
-- Tipo: “Auto”, “Moto”, “Furgone”
-- Ora ingresso: formato “HH:MM”
-- Posto: da A1 a E55
-- Piano: intero 0-4
+## Requisiti e build
 
----
-## TODO List
+- Compilatore C con supporto C11.
+- Sistema POSIX o compatibile. (Note Windows: vedere sezione Portabilita').
+- Build:
+  - Compilazione: `make`
+  - Esecuzione: `./gestionale`
+  - Pulizia: `make clean`
 
-- [x] Implementare i cambiamenti del primo punto richiesti dal docente
-- [ ] Completare le richieste del secondo punto
-- [ ] Aggiornare la logica della funzione di calcolo statistiche e ampliarla
-- [ ] Riscrivere completamente le funzioni di testing affinché siano più coerenti, complete e prive di qualsiasi warning
+
+## Flusso principale e funzioni chiave
+
+- Import CSV -> costruzione BST quasi bilanciato:
+  - Lettura righe con rilevazione automatica dell'header (riga di intestazione saltata solo se presente).
+  - Parsing robusto della riga in `Veicolo` con normalizzazioni a monte:
+    - Targa: sempre uppercase
+    - Tipo: TitleCase (Auto, Moto, Furgone)
+    - Posto: lettera uppercase, numero [1..55]
+  - Ordinamento per targa, deduplica e inserimento median-first per ottenere un albero vicino al bilanciamento.
+- Operazioni disponibili da menu:
+  - Stampa BST (in-order, pre-order, post-order)
+  - Aggiunta nuovo veicolo (con validazione completa)
+  - Ricerca per targa
+  - Registrazione uscita veicolo con calcolo tariffa (e riepilogo)
+  - Statistiche delle uscite (totale, medio, minimo, massimo, mediana, moda)
+  - Salvataggio su CSV a fine sessione (senza header, ordine casuale tramite shuffle)
+
+
+## Modello dati (ADT Veicolo)
+
+- Invarianti garantiti dal modulo `managementVeicoli`:
+  - `targa`: 7 caratteri alfanumerici, sempre uppercase
+  - `tipo`: una tra {Auto, Moto, Furgone} (TitleCase)
+  - `oraIngresso`: formato HH:MM
+  - `posto`: lettera A-E (uppercase) + numero 1..55
+  - `piano`: intero compreso tra 0..4
+- Accesso ai campi esclusivamente tramite funzioni pubbliche (getTarga, getEntry, estraiPosto, isAuto/isMoto/isFurgone, salvaVeicoloCSV, ...).  
+  Nessun modulo esterno deve accedere ai campi della struct direttamente.
+
+
+## CSV di input
+
+- Riga dati accettata (senza header):
+  ```csv
+  AB123CD,Auto,08:15,A13,1
+  ```
+- Se il file contiene un header (es. `targa,tipo,oraIngresso,posto,piano`), viene rilevato e ignorato automaticamente.
+- Righe malformate sono ignorate e segnalate su stderr; targhe duplicate sono deduplicate prima dell'inserimento nel BST.
+
+
+## Registrazione uscite e tariffe
+
+- Alla registrazione di un'uscita, il sistema richiede un orario di uscita valido (successivo all'ingresso), calcola la durata e applica la tariffa a quarti d'ora:
+  - Auto: 0.50 EUR per quarto d'ora
+  - Moto: 0.25 EUR per quarto d'ora
+  - Furgone: 0.375 EUR per quarto d'ora
+- Riepilogo a schermo e memorizzazione su registro interno per statistiche.
+
+
+## Salvataggio su CSV
+
+- Il salvataggio a fine sessione avviene su file `parcheggio.csv` senza intestazione.
+- Strategia sicura: scrittura su file temporaneo e rinomina finale; ordine delle righe casuale tramite shuffle.
+
+
+## Logging
+
+- I test e alcune operazioni scrivono log JSON-compatibili in `./log/log_YYYY_MM_DD_HH_MM_SS.log`.
+- Esempio di riga di log:
+  ```json
+  { "severity": "INFO", "timestamp": "2025_09_01_11_08_51", "message": "TEST N 3 Completato con successo per funzione contaVeicoli_testing()" }
+  ```
+
+
+## Testing
+
+- Avvio dalla UI: menu -> voce 7 (Effettua test).
+- Caratteristiche:
+  - Test silenziosi: durante l'esecuzione i messaggi a schermo sono soppressi, ad eccezione della notifica con il percorso del file di log.
+  - Copertura: I/O CSV, costruzione BST e conteggi, inserimenti/ricerche, posto occupato, validazioni, shuffle, eliminazione nodi (0/1/2 figli), raccolta+scrittura CSV di test.
+  - Log: risultati dei test con severita' INFO/ERROR e numerazione progressiva.
+- Nota: i test creano e rimuovono un file di prova `test_output.csv` nella directory corrente.
+
+## Note di design
+
+- Separazione dei moduli rigorosa (ADT): nessun accesso diretto ai campi di `Veicolo` fuori da `managementVeicoli`.
+- Normalizzazioni e validazioni a monte, per garantire confronti coerenti e deduplica affidabile.
+- Costruzione BST con strategia median-first per minimizzare l'altezza iniziale; inserimenti successivi non sono bilanciati (possibile evoluzione: AVL/RB-tree).
+- CSV robusto: header opzionale rilevato, righe vuote ignorate, newline rimossi.
+
+
+## TODO
+
+- [ ] API non interattive per ricerca/eliminazione per targa (es. cercaPerTarga, eliminaPerTarga)
+- [ ] Scrittura CSV atomica cross-platform (gestione differenze Windows)
+- [ ] Estendere test con casi limite su parsing e tariffe
+- [ ] Documentazione Doxygen: esempi di utilizzo per le API principali
+
+
+## Esempi di utilizzo (CLI)
+
+### Screenshot testuale del menu
+
+```text
+===== Menu =====
+1. Visualizza veicoli presenti
+2. Registra nuovo veicolo
+3. Registra uscita veicolo
+4. Cerca veicolo
+5. Visualizza statistiche sessione
+6. Esci (salva le modifiche)
+7. Effettua test (Consigliato)
+8. Esci senza salvare
+9. Modifica veicolo gia' presente
+Scelta: _
+```
+
+### Sessione di esempio (ricerca, inserimento, salvataggio)
+
+```text
+$ ./gestionale
+Benvenuto nel programma gestionale parcheggio multipiano.
+Albero di gestione costruito con successo.
+
+===== Menu =====
+1. Visualizza veicoli presenti
+2. Registra nuovo veicolo
+3. Registra uscita veicolo
+4. Cerca veicolo
+5. Visualizza statistiche sessione
+6. Esci (salva le modifiche)
+7. Effettua test (Consigliato)
+8. Esci senza salvare
+9. Modifica veicolo gia' presente
+Scelta: 4
+Inserisci la targa da cercare: AB123CD
+Nessun veicolo trovato con la targa "AB123CD".
+
+===== Menu =====
+Scelta: 2
+Inserisci la targa (formato LLNNNLL, es. AB123CD): AB123CD
+Inserisci il tipo di veicolo (Auto, Moto, Furgone): Auto
+Inserisci l'orario di ingresso (formato HH:MM): 08:15
+Inserisci il numero del posto (es. A12): A13
+Inserisci il piano (intero da 0 a 4): 1
+Veicolo inserito correttamente:
+Targa:           AB123CD
+Tipo:            Auto
+Ora ingresso:    08:15
+Posto assegnato: A13
+Piano:           1
+
+===== Menu =====
+Scelta: 4
+Inserisci la targa da cercare: AB123CD
+Veicolo trovato:
+Targa:           AB123CD
+Tipo:            Auto
+Ora ingresso:    08:15
+Posto assegnato: A13
+Piano:           1
+
+===== Menu =====
+Scelta: 6
+Uscita dal programma. Salvataggio in corso...
+```
+
+### Sessione di esempio (uscita veicolo e statistiche)
+
+```text
+===== Menu =====
+Scelta: 3
+Inserisci la targa da cercare: AB123CD
+--- Riepilogo Uscita Veicolo ---
+Targa:          AB123CD
+Tipo veicolo:   Auto
+Ingresso:       08:15
+Uscita:         10:05
+Durata: 110 minuti (8 quarti d'ora)
+Tariffa:        EUR4.00
+-------------------------------
+
+===== Menu =====
+Scelta: 5
+Statistiche Uscite:
+Numero uscite: 1
+Guadagno totale: 4.00
+Guadagno medio: 4.00
+Guadagno massimo: 4.00
+Guadagno minimo: 4.00
+Mediana tariffe: 4.00
+Moda tariffe: 4.00 (frequenza 1)
+```

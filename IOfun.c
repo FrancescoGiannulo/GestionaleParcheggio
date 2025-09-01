@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <ctype.h>
 #include "IOfun.h"
 #include "managementVeicoli.h"
 
@@ -8,16 +9,16 @@
 #define MAX_RIGHE  1000     // Numero massimo di righe gestibili (escludendo intestazione)
 /**
  * @file IOfun.c
- * @brief Implementazione delle funzionalità di I/O per il progetto Gestionale Parcheggio.
+ * @brief Implementazione delle funzionalita' di I/O per il progetto Gestionale Parcheggio.
  *
  * Questo modulo contiene l'implementazione delle operazioni di input/output su file,
  * necessarie per il caricamento e il salvataggio dei dati del parcheggio multipiano.
  *
  * Le funzioni implementate gestiscono:
- * - La lettura da file CSV di righe contenenti dati veicolari (senza conoscere l’implementazione del tipo Veicolo)
+ * - La lettura da file CSV di righe contenenti dati veicolari (senza conoscere l'implementazione del tipo Veicolo)
  * - La scrittura sicura su file CSV, tramite utilizzo di un file temporaneo per evitare corruzione in caso di errore
  *
- * Il modulo è progettato in modo difensivo e indipendente, e interagisce con `managementVeicoli` solo attraverso funzioni pubbliche.
+ * Il modulo e' progettato in modo difensivo e indipendente, e interagisce con `managementVeicoli` solo attraverso funzioni pubbliche.
  * Non effettua mai accessi diretti ai membri interni della struct Veicolo, rispettando l'astrazione dei dati.
  *
  * @author 
@@ -43,7 +44,7 @@ char** leggiRigheCSV(const char* nomeFileCSV, int* numRighe) {
         return NULL;
     }
 
-    // Apertura file in modalit� lettura
+    // Apertura file in modalit' lettura
     fp = fopen(nomeFileCSV, "r");
     if (!fp) {
         perror("Errore apertura file di gestione in leggiRigheCSV");
@@ -58,15 +59,41 @@ char** leggiRigheCSV(const char* nomeFileCSV, int* numRighe) {
         return NULL;
     }
 
-    // Salta l�intestazione
+    // Leggi potenziale intestazione o prima riga dati
     if (!fgets(buffer, sizeof(buffer), fp)) {
         // File vuoto o errore
         fclose(fp);
         free(righe);
         return NULL;
     }
-
     int count = 0;
+    // Rimuove newline
+    buffer[strcspn(buffer, "\r\n")] = '\0';
+
+    // Rilevazione header (case-insensitive): contiene i nomi dei campi?
+    char lower[MAX_RIGA];
+    size_t blen = strlen(buffer);
+    for (size_t i = 0; i < blen && i < sizeof(lower)-1; ++i) {
+        lower[i] = (char)tolower((unsigned char)buffer[i]);
+    }
+    lower[blen < sizeof(lower) ? blen : sizeof(lower)-1] = '\0';
+    bool isHeader = strstr(lower, "targa") && strstr(lower, "tipo") && strstr(lower, "ora") && strstr(lower, "posto") && strstr(lower, "piano");
+    if (!isHeader) {
+        // Considera questa come prima riga dati valida se non vuota
+        if (strlen(buffer) > 0) {
+            righe[count] = malloc(strlen(buffer) + 1);
+            if (!righe[count]) {
+                fprintf(stderr, "Errore di allocazione per la riga %d.\n", count);
+                fclose(fp);
+                // libera quanto allocato finora
+                for (int k = 0; k < count; ++k) free(righe[k]);
+                free(righe);
+                return NULL;
+            }
+            strcpy(righe[count], buffer);
+            count++;
+        }
+    }
 
     // Lettura riga per riga fino a fine file o limite massimo
     while (fgets(buffer, sizeof(buffer), fp) && count < MAX_RIGHE) {
@@ -119,4 +146,3 @@ void scriviCSV(const char* nomeFile, Veicolo** array, int n) {
         return;
     }
 }
-
