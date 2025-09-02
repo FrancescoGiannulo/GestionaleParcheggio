@@ -189,4 +189,10 @@ int ottieniDurata(const char *oraIngresso, const char *oraUscita);
  * \return <0 se a<b, >0 se a>b, 0 se uguali (NULL trattato come minimo).
  */
 int str_casecmp(const char *a, const char *b);
+
+/**
+ * Svuota l'input buffer fino al prossimo newline (incluso),
+ * utile dopo scanf per rimuovere residui dalla riga.
+ */
+void flushLine(void);
 #endif // UTILS_H_INCLUDED

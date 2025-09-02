@@ -54,6 +54,11 @@
   #include <sys/types.h>
 #endif
 
+void flushLine(void) {
+    int ch;
+    while ((ch = getchar()) != '\n' && ch != EOF) {}
+}
+
 bool isTargaValida(const char *targa)
 {
     if (!targa || strlen(targa) != 7)
@@ -229,10 +234,10 @@ char *ottieniExitTime(const char *entryTime){
         printf("Inserisci orario di uscita (formato HH:MM): ");
         if (scanf("%5s", input) != 1) {
             printf("Errore lettura input. Riprova.\n");
-            while (getchar() != '\n'); // pulizia buffer
+            flushLine(); // pulizia buffer
             continue;
         }
-        while (getchar() != '\n'); // pulizia extra
+        flushLine(); // pulizia extra
 
         if (strlen(input) != 5 || input[2] != ':' ||
             !isdigit(input[0]) || !isdigit(input[1]) ||

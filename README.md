@@ -43,12 +43,18 @@ GestionaleParcheggio/
     - Posto: lettera uppercase, numero [1..55]
   - Ordinamento per targa, deduplica e inserimento median-first per ottenere un albero vicino al bilanciamento.
 - Operazioni disponibili da menu:
-  - Stampa BST (in-order, pre-order, post-order)
+  - Stampa BST (in-order, pre-order, post-order) con modalità Dettaglio o Tabellare
+  - Ricerca filtrata (tipo, piano, posto, fascia oraria) con stampa tabellare
   - Aggiunta nuovo veicolo (con validazione completa)
   - Ricerca per targa
-  - Registrazione uscita veicolo con calcolo tariffa (e riepilogo)
+  - Registrazione uscita veicolo con conferma e calcolo tariffa
+  - Modifica veicolo con conferma sul cambio posto
   - Statistiche delle uscite (totale, medio, minimo, massimo, mediana, moda)
   - Salvataggio su CSV a fine sessione (senza header, ordine casuale tramite shuffle)
+
+### Novità UI/UX
+- Conferme: prompt per eliminazioni (uscite) e per cambio posto durante la modifica
+- Stampa tabellare: colonne allineate per visite e ricerche
 
 
 ## Modello dati (ADT Veicolo)
@@ -123,6 +129,37 @@ GestionaleParcheggio/
 
 
 ## Esempi di utilizzo (CLI)
+
+## Ricerca filtrata (esempio rapido)
+
+Esegue una visita filtrata scegliendo i criteri desiderati; stampa i risultati in forma tabellare.
+
+```text
+===== Menu =====
+1. Visualizza veicoli presenti
+...
+Scelta: 1
+Seleziona modalita' di visita:
+1. Visita in-order
+2. Visita pre-order
+3. Visita post-order
+4. Ricerca filtrata
+Scelta: 4
+
+=== Ricerca filtrata ===
+Vuoi filtrare per tipo (s/n)? s
+Inserisci tipo (Auto/Moto/Furgone): Auto
+Vuoi filtrare per piano (s/n)? s
+Inserisci piano (0-4): 1
+Vuoi filtrare per posto (s/n)? n
+Vuoi filtrare per intervallo orario ingresso (s/n)? n
+
+Targa    Tipo     Ora    Posto  Piano
+------   ----     ----   -----  -----
+AB123CD  Auto     08:15  A13    1
+CD456EF  Auto     09:40  A02    1
+Totale: 2
+```
 
 ### Screenshot testuale del menu
 

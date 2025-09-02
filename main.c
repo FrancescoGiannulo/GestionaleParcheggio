@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #include <string.h>
+#include <ctype.h>
 #include "StrutturaDati.h"
 #include "testing.h"
 #include "utils.h"
@@ -9,6 +10,7 @@
 #include "managementVeicoli.h"
 #include "dominioVeicoli.h"
 #include "analisiUscite.h"
+#include "ricercaFiltrata.h"
 
 /**
  * @file main.c
@@ -32,6 +34,7 @@
  * Il modulo non accede mai direttamente alla struttura interna del tipo Veicolo, rispettando il paradigma ADT.
  * Tutti gli accessi e modifiche ai membri della struttura sono effettuati tramite le funzioni esposte nel modulo `managementVeicoli.c`.
  * La funzione `main()` e' robusta e gestisce input errati con tecniche di programmazione difensiva.
+ * Migliorie UX: conferme su eliminazioni e cambio posto, sottomenù "Gestione veicoli" con scorciatoie, stampa tabellare.
  *
  * @authors
  * Francesco Giannulo - matricola 825071
@@ -71,14 +74,11 @@ int main()
         if (scanf("%d", &choice) != 1)
         {
             // Input non numerico -> errore
-            printf("Input non valido. Inserire un numero compreso tra 1 e 6.\n");
-            while (getchar() != '\n')
-                ; // pulizia buffer
+            printf("Input non valido. Inserire un numero compreso tra 1 e 9.\n");
+            flushLine();
             continue;
         }
-
-        while (getchar() != '\n')
-            ; // pulizia eventuale extra caratteri
+        flushLine();
 
         switch (choice)
         {
@@ -89,34 +89,42 @@ int main()
             printf("1. Visita in-order\n");
             printf("2. Visita pre-order\n");
             printf("3. Visita post-order\n");
+            printf("4. Ricerca filtrata\n");
             printf("Scelta: ");
 
             if (scanf("%d", &visitaChoice) != 1)
             {
                 printf("Input non valido. Inserire un numero tra 1 e 3.\n");
-                while (getchar() != '\n')
-                    ;
+                flushLine();
                 break;
             }
-            while (getchar() != '\n')
-                ; // Pulizia buffer
+            flushLine(); // Pulizia buffer
+
+            // Modalita' stampa: dettaglio vs tabella
+            char mode;
+            printf("Stampa (T)abellare o (D)ettaglio? ");
+            if (scanf(" %c", &mode) != 1) { flushLine(); mode = 'T'; }
+            flushLine();
 
             switch (visitaChoice)
             {
             case 1:
                 printf("Avvio visita in-order:\n");
-                visitaInOrdine(radice);
+                if (mode=='T' || mode=='t') stampaTabellaInOrdine(radice); else visitaInOrdine(radice);
                 break;
             case 2:
                 printf("Avvio visita pre-order:\n");
-                visitaPreOrdine(radice);
+                if (mode=='T' || mode=='t') stampaTabellaPreOrdine(radice); else visitaPreOrdine(radice);
                 break;
             case 3:
                 printf("Avvio visita post-order:\n");
-                visitaPostOrdine(radice);
+                if (mode=='T' || mode=='t') stampaTabellaPostOrdine(radice); else visitaPostOrdine(radice);
+                break;
+            case 4:
+                ricercaFiltrata(radice);
                 break;
             default:
-                printf("Scelta non valida. Inserire un numero compreso tra 1 e 3.\n");
+                printf("Scelta non valida. Inserire un numero compreso tra 1 e 4.\n");
                 break;
             }
 
@@ -145,9 +153,18 @@ int main()
             if(cerc==NULL){
                 break;
             }
-            memorizzaUscita(getVeicolo(cerc)); //La funzione ausiliaria getVeicolo ottieni il veicolo dal nodo cercato
-            // Rimuovi il veicolo dall'albero passando il nodo da eliminare
-            radice = eliminaNodo(radice, cerc);
+            // Conferma uscita
+            const char* t = getTarga(getVeicolo(cerc));
+            char conf;
+            printf("Confermi l'uscita del veicolo %s? (s/n): ", t ? t : "(sconosciuta)");
+            if (scanf(" %c", &conf) != 1) { flushLine(); break; }
+            flushLine();
+            if (conf=='s' || conf=='S') {
+                memorizzaUscita(getVeicolo(cerc));
+                radice = eliminaNodo(radice, cerc);
+            } else {
+                printf("Uscita annullata.\n");
+            }
             
             break;
         }

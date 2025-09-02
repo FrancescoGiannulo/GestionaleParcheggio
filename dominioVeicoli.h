@@ -18,4 +18,19 @@
  Nodo *ricercaVeicolo(Nodo* radice);
 
  void modificaVeicolo(Nodo *radice);
+
+ /**
+  * @brief Stampa tabellare dei veicoli con visita in-order.
+  */
+ void stampaTabellaInOrdine(Nodo* radice);
+
+ /**
+  * @brief Stampa tabellare dei veicoli con visita pre-order.
+  */
+ void stampaTabellaPreOrdine(Nodo* radice);
+
+ /**
+  * @brief Stampa tabellare dei veicoli con visita post-order.
+  */
+ void stampaTabellaPostOrdine(Nodo* radice);
 #endif // DOMINIOVEICOLI_H_INCLUDED

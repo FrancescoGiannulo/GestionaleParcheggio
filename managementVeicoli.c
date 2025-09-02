@@ -157,8 +157,7 @@ Veicolo acquisisciVeicoloDaTastiera(void)
     {
         printf("Inserisci il tipo di veicolo (Auto, Moto, Furgone): ");
         scanf("%9s", buffer);
-        while (getchar() != '\n')
-            ;
+        flushLine();
         formattaStringa(buffer);
         if (strcmp(buffer, "Auto") == 0 || strcmp(buffer, "Moto") == 0 || strcmp(buffer, "Furgone") == 0)
         {
@@ -177,8 +176,7 @@ Veicolo acquisisciVeicoloDaTastiera(void)
     {
         printf("Inserisci l'orario di ingresso (formato HH:MM): ");
         scanf("%5s", buffer);
-        while (getchar() != '\n')
-            ;
+        flushLine();
 
         if (strlen(buffer) == 5 && buffer[2] == ':')
         {
@@ -213,8 +211,7 @@ Veicolo acquisisciVeicoloDaTastiera(void)
     {
         printf("Inserisci il numero del posto (es. A12): ");
         scanf("%4s", buffer);
-        while (getchar() != '\n')
-            ;
+        flushLine();
 
         if (strlen(buffer) >= 2 && strlen(buffer) <= 4 && isalpha(buffer[0]))
         {
@@ -243,8 +240,7 @@ Veicolo acquisisciVeicoloDaTastiera(void)
         printf("Inserisci il piano (intero da 0 a 4): ");
         if (scanf("%d", &v.piano) != 1)
         {
-            while (getchar() != '\n')
-                ;
+            flushLine();
             printf("Input non valido. Inserisci un numero intero.\n");
         }
         else if (v.piano < 0 || v.piano > 4)
@@ -256,8 +252,7 @@ Veicolo acquisisciVeicoloDaTastiera(void)
             valida = 1;
         }
     } while (!valida);
-    while (getchar() != '\n')
-        ;
+    flushLine();
 
     return v;
 }
@@ -356,4 +351,20 @@ const char* getEntry(const Veicolo* v){
         return NULL;
     }
     return v->oraIngresso;
+}
+
+const char* getTipo(const Veicolo* v){
+    if(v==NULL){
+        fprintf(stderr, "getTipo: Veicolo NULL passato all'accessor.\n");
+        return NULL;
+    }
+    return v->tipo;
+}
+
+int getPiano(const Veicolo* v){
+    if(v==NULL){
+        fprintf(stderr, "getPiano: Veicolo NULL passato all'accessor.\n");
+        return -1;
+    }
+    return v->piano;
 }

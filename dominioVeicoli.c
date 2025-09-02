@@ -11,7 +11,7 @@ Nodo* ricercaVeicolo(Nodo* radice) {
     char targa[8];
     printf("Inserisci la targa da cercare: ");
     scanf("%7s", targa);
-    int ch; while ((ch = getchar()) != '\n' && ch != EOF) {}
+    flushLine();
     // Normalizzazione input: converti a maiuscolo per confronto case-insensitive a monte
     for (int i = 0; targa[i] != '\0'; ++i) targa[i] = (char)toupper((unsigned char)targa[i]);
     Nodo* corrente = radice;
@@ -51,7 +51,6 @@ void modificaVeicolo(Nodo *radice){
     }
 
     int scelta = 0;
-    int ch; // per pulizia buffer input
     do {
         const char* targa = getTarga(v);
         printf("\nModifica veicolo (targa: %s)\n", targa ? targa : "(sconosciuta)");
@@ -64,11 +63,11 @@ void modificaVeicolo(Nodo *radice){
         printf("Scelta: ");
 
         if (scanf("%d", &scelta) != 1) {
-            while ((ch = getchar()) != '\n' && ch != EOF) {}
+            flushLine();
             printf("Input non valido. Riprova.\n");
             continue;
         }
-        while ((ch = getchar()) != '\n' && ch != EOF) {} // pulizia buffer
+        flushLine(); // pulizia buffer
 
         switch (scelta) {
             case 1: {
@@ -76,8 +75,8 @@ void modificaVeicolo(Nodo *radice){
                 int valida = 0;
                 do {
                     printf("Nuovo tipo (Auto, Moto, Furgone): ");
-                    if (scanf("%15s", buffer) != 1) { while ((ch = getchar()) != '\n' && ch != EOF) {} continue; }
-                    while ((ch = getchar()) != '\n' && ch != EOF) {}
+                    if (scanf("%15s", buffer) != 1) { flushLine(); continue; }
+                    flushLine();
                     formattaStringa(buffer);
                     if (strcmp(buffer, "Auto") == 0 || strcmp(buffer, "Moto") == 0 || strcmp(buffer, "Furgone") == 0) {
                         valida = 1;
@@ -96,8 +95,8 @@ void modificaVeicolo(Nodo *radice){
                 int valida = 0;
                 do {
                     printf("Nuova ora ingresso (HH:MM): ");
-                    if (scanf("%7s", buffer) != 1) { while ((ch = getchar()) != '\n' && ch != EOF) {} continue; }
-                    while ((ch = getchar()) != '\n' && ch != EOF) {}
+                    if (scanf("%7s", buffer) != 1) { flushLine(); continue; }
+                    flushLine();
                     if (strlen(buffer) == 5 && buffer[2] == ':') {
                         int hh = atoi(buffer);
                         int mm = atoi(buffer + 3);
@@ -118,10 +117,11 @@ void modificaVeicolo(Nodo *radice){
             case 3: {
                 char buffer[8];
                 int valida = 0;
+                const char* vecchioPosto = estraiPosto(v);
                 do {
                     printf("Nuovo posto (es. A12): ");
-                    if (scanf("%7s", buffer) != 1) { while ((ch = getchar()) != '\n' && ch != EOF) {} continue; }
-                    while ((ch = getchar()) != '\n' && ch != EOF) {}
+                    if (scanf("%7s", buffer) != 1) { flushLine(); continue; }
+                    flushLine();
 
                     size_t len = strlen(buffer);
                     if (len < 2 || len > 4) { printf("Formato posto non valido.\n"); continue; }
@@ -139,7 +139,17 @@ void modificaVeicolo(Nodo *radice){
                         if (postoOccupato(radice, buffer)) {
                             printf("Posto gia' occupato. Riprova.\n");
                         } else {
-                            valida = 1;
+                            // Conferma modifica posto
+                            char conf;
+                            printf("Confermi modifica posto da %s a %s? (s/n): ", vecchioPosto ? vecchioPosto : "?", buffer);
+                            if (scanf(" %c", &conf) != 1) { flushLine(); continue; }
+                            flushLine();
+                            if (conf == 's' || conf == 'S') {
+                                valida = 1;
+                            } else {
+                                printf("Modifica posto annullata.\n");
+                                continue;
+                            }
                         }
                     }
                 } while (!valida);
@@ -154,11 +164,11 @@ void modificaVeicolo(Nodo *radice){
                 do {
                     printf("Nuovo piano (0-4): ");
                     if (scanf("%d", &nuovoPiano) != 1) {
-                        while ((ch = getchar()) != '\n' && ch != EOF) {}
+                        flushLine();
                         printf("Input non valido. Inserisci un intero.\n");
                         continue;
                     }
-                    while ((ch = getchar()) != '\n' && ch != EOF) {}
+                    flushLine();
                     if (nuovoPiano < 0 || nuovoPiano > 4) {
                         printf("Valore fuori intervallo (0-4).\n");
                     } else {
@@ -182,4 +192,61 @@ void modificaVeicolo(Nodo *radice){
                 break;
         }
     } while (scelta != 0);
+}
+
+// --- Stampa tabellare per visite ---
+static void stampaIntestazioneTabella(void) {
+    printf("\n%-8s %-8s %-6s %-6s %-5s\n", "Targa", "Tipo", "Ora", "Posto", "Piano");
+    printf("%-8s %-8s %-6s %-6s %-5s\n", "------", "----", "----", "-----", "-----");
+}
+
+static void stampaRigaTabella(const Veicolo* v) {
+    if (!v) return;
+    const char* targa = getTarga(v);
+    const char* tipo  = getTipo(v);
+    const char* ora   = getEntry(v);
+    const char* posto = estraiPosto(v);
+    int piano         = getPiano(v);
+    printf("%-8s %-8s %-6s %-6s %-5d\n",
+           targa ? targa : "?",
+           tipo ? tipo : "?",
+           ora ? ora : "?",
+           posto ? posto : "?",
+           piano);
+}
+
+static void visitaInOrdineTab_(Nodo* n) {
+    if (!n) return;
+    visitaInOrdineTab_(n->sinistra);
+    stampaRigaTabella(getVeicolo(n));
+    visitaInOrdineTab_(n->destra);
+}
+
+static void visitaPreOrdineTab_(Nodo* n) {
+    if (!n) return;
+    stampaRigaTabella(getVeicolo(n));
+    visitaPreOrdineTab_(n->sinistra);
+    visitaPreOrdineTab_(n->destra);
+}
+
+static void visitaPostOrdineTab_(Nodo* n) {
+    if (!n) return;
+    visitaPostOrdineTab_(n->sinistra);
+    visitaPostOrdineTab_(n->destra);
+    stampaRigaTabella(getVeicolo(n));
+}
+
+void stampaTabellaInOrdine(Nodo* radice) {
+    stampaIntestazioneTabella();
+    visitaInOrdineTab_(radice);
+}
+
+void stampaTabellaPreOrdine(Nodo* radice) {
+    stampaIntestazioneTabella();
+    visitaPreOrdineTab_(radice);
+}
+
+void stampaTabellaPostOrdine(Nodo* radice) {
+    stampaIntestazioneTabella();
+    visitaPostOrdineTab_(radice);
 }

@@ -197,4 +197,18 @@ const char* getTarga(const Veicolo* v);
  */
 const char* getEntry(const Veicolo* v);
 
+/*
+ * @brief Accessor per il tipo del veicolo (puntatore al buffer interno).
+ * @param v Puntatore costante a Veicolo; puo' essere NULL.
+ * @return Puntatore a stringa terminata da '\0' contenente il tipo, oppure NULL.
+ */
+const char* getTipo(const Veicolo* v);
+
+/**
+ * @brief Accessor per il piano del veicolo.
+ * @param v Puntatore costante a Veicolo; puo' essere NULL.
+ * @return Valore del piano [0..4]; -1 se v e' NULL.
+ */
+int getPiano(const Veicolo* v);
+
 #endif // MANAGEMENTVEICOLI_H_INCLUDED

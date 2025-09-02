@@ -54,4 +54,5 @@ char** leggiRigheCSV(const char* nomeFileCSV, int* numRighe);
  *          di destinazione (il temporaneo non viene rinominato).
  */
 void scriviCSV(const char* nomeFile, Veicolo** array, int n);
+
 #endif // IOFUN_H_INCLUDED
