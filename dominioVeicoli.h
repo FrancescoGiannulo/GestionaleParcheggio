@@ -16,4 +16,6 @@
  * @return Puntatore al nodo contenente il veicolo, oppure NULL se non trovato.
  */
  Nodo *ricercaVeicolo(Nodo* radice);
+
+ void modificaVeicolo(Nodo *radice);
 #endif // DOMINIOVEICOLI_H_INCLUDED

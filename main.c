@@ -184,9 +184,12 @@ int main()
             break;
         }
         case 9:
-        //TODO
+        {
+            modificaVeicolo(radice);
+            break;
+        }
         default:
-            printf("Scelta non valida. Inserire un numero tra 1 e 7.\n");
+            printf("Scelta non valida. Inserire un numero tra 1 e 9.\n");
             break;
         }
 
