@@ -5,8 +5,8 @@
 #include "IOfun.h"
 #include "managementVeicoli.h"
 
-#define MAX_RIGA   128      // Lunghezza massima di una riga CSV (incluso '\0')
-#define MAX_RIGHE  1000     // Numero massimo di righe gestibili (escludendo intestazione)
+#define MAX_RIGA 128   // Lunghezza massima di una riga CSV (incluso '\0')
+#define MAX_RIGHE 1000 // Numero massimo di righe gestibili (escludendo intestazione)
 /**
  * @file IOfun.c
  * @brief Implementazione delle funzionalita' di I/O per il progetto Gestionale Parcheggio.
@@ -21,7 +21,7 @@
  * Il modulo e' progettato in modo difensivo e indipendente, e interagisce con `managementVeicoli` solo attraverso funzioni pubbliche.
  * Non effettua mai accessi diretti ai membri interni della struct Veicolo, rispettando l'astrazione dei dati.
  *
- * @author 
+ * @author
  * Francesco Giannulo - matricola 825071
  * Filippo Colacicco - matricola 830947
  *
@@ -30,37 +30,57 @@
  * @see IOfun.h
  * @see managementVeicoli.h
  */
-
-char** leggiRigheCSV(const char* nomeFileCSV, int* numRighe) {
-    FILE* fp = NULL;
+/**
+ * @brief Legge tutte le righe di un file CSV in memoria.
+ *
+ * Questa funzione apre il file CSV specificato, legge riga per riga e le memorizza
+ * in un array dinamico di stringhe. Gestisce eventuali intestazioni (header) e
+ * ignora righe vuote. Alloca memoria separata per ciascuna riga.
+ *
+ * @param nomeFileCSV Nome del file CSV da leggere. Deve essere una stringa non nulla.
+ * @param numRighe Puntatore a intero in cui verrà memorizzato il numero di righe lette.
+ * @return Array dinamico di puntatori a stringhe (ogni stringa è una riga CSV),
+ *         oppure NULL in caso di errore. La memoria deve essere liberata con liberaRigheCSV().
+ *
+ * @note La funzione limita il numero massimo di righe a MAX_RIGHE e la lunghezza massima
+ *       di ciascuna riga a MAX_RIGA. Viene effettuata validazione dei parametri e gestione
+ *       dei possibili errori di apertura file o allocazione memoria.
+ */
+char **leggiRigheCSV(const char *nomeFileCSV, int *numRighe)
+{
+    FILE *fp = NULL;
     char buffer[MAX_RIGA];
-    char** righe = NULL;
+    char **righe = NULL;
 
     *numRighe = 0; // Inizializza a 0 in caso di errore
 
     // Validazione parametro di input
-    if (nomeFileCSV == NULL) {
+    if (nomeFileCSV == NULL)
+    {
         fprintf(stderr, "Errore: nome file CSV nullo passato a leggiRigheCSV.\n");
         return NULL;
     }
 
     // Apertura file in modalit' lettura
     fp = fopen(nomeFileCSV, "r");
-    if (!fp) {
+    if (!fp)
+    {
         perror("Errore apertura file di gestione in leggiRigheCSV");
         return NULL;
     }
 
     // Allocazione array di puntatori alle righe
-    righe = malloc(sizeof(char*) * MAX_RIGHE);
-    if (!righe) {
+    righe = malloc(sizeof(char *) * MAX_RIGHE);
+    if (!righe)
+    {
         fprintf(stderr, "Errore di allocazione memoria per array righe in leggiRigheCSV.\n");
         fclose(fp);
         return NULL;
     }
 
     // Leggi potenziale intestazione o prima riga dati
-    if (!fgets(buffer, sizeof(buffer), fp)) {
+    if (!fgets(buffer, sizeof(buffer), fp))
+    {
         // File vuoto o errore
         fclose(fp);
         free(righe);
@@ -73,20 +93,25 @@ char** leggiRigheCSV(const char* nomeFileCSV, int* numRighe) {
     // Rilevazione header (case-insensitive): contiene i nomi dei campi?
     char lower[MAX_RIGA];
     size_t blen = strlen(buffer);
-    for (size_t i = 0; i < blen && i < sizeof(lower)-1; ++i) {
+    for (size_t i = 0; i < blen && i < sizeof(lower) - 1; ++i)
+    {
         lower[i] = (char)tolower((unsigned char)buffer[i]);
     }
-    lower[blen < sizeof(lower) ? blen : sizeof(lower)-1] = '\0';
+    lower[blen < sizeof(lower) ? blen : sizeof(lower) - 1] = '\0';
     bool isHeader = strstr(lower, "targa") && strstr(lower, "tipo") && strstr(lower, "ora") && strstr(lower, "posto") && strstr(lower, "piano");
-    if (!isHeader) {
+    if (!isHeader)
+    {
         // Considera questa come prima riga dati valida se non vuota
-        if (strlen(buffer) > 0) {
+        if (strlen(buffer) > 0)
+        {
             righe[count] = malloc(strlen(buffer) + 1);
-            if (!righe[count]) {
+            if (!righe[count])
+            {
                 fprintf(stderr, "Errore di allocazione per la riga %d.\n", count);
                 fclose(fp);
                 // libera quanto allocato finora
-                for (int k = 0; k < count; ++k) free(righe[k]);
+                for (int k = 0; k < count; ++k)
+                    free(righe[k]);
                 free(righe);
                 return NULL;
             }
@@ -96,16 +121,19 @@ char** leggiRigheCSV(const char* nomeFileCSV, int* numRighe) {
     }
 
     // Lettura riga per riga fino a fine file o limite massimo
-    while (fgets(buffer, sizeof(buffer), fp) && count < MAX_RIGHE) {
+    while (fgets(buffer, sizeof(buffer), fp) && count < MAX_RIGHE)
+    {
         // Rimozione newline (\n o \r\n)
         buffer[strcspn(buffer, "\r\n")] = '\0';
 
         // Salta righe completamente vuote
-        if (strlen(buffer) == 0) continue;
+        if (strlen(buffer) == 0)
+            continue;
 
         // Alloca spazio per la riga
         righe[count] = malloc(strlen(buffer) + 1);
-        if (!righe[count]) {
+        if (!righe[count])
+        {
             fprintf(stderr, "Errore di allocazione per la riga %d.\n", count);
             break;
         }
@@ -121,27 +149,47 @@ char** leggiRigheCSV(const char* nomeFileCSV, int* numRighe) {
     return righe;
 }
 
-void scriviCSV(const char* nomeFile, Veicolo** array, int n) {
-    const char* tempFile = "temp.csv";
+/**
+ * @brief Scrive un array di veicoli su file CSV in modo sicuro usando un file temporaneo.
+ *
+ * La funzione salva tutti i veicoli presenti nell'array passato in memoria su un file CSV.
+ * Per garantire integrità dei dati, viene prima scritto un file temporaneo e solo successivamente
+ * il file originale viene sostituito dal file temporaneo. In caso di errore durante scrittura,
+ * rimozione o rinomina, viene stampato un messaggio su stderr.
+ *
+ * @param nomeFile Nome del file CSV di destinazione.
+ * @param array Array di puntatori a Veicolo da salvare.
+ * @param n Numero di veicoli presenti nell'array.
+ *
+ * @note La funzione utilizza il file temporaneo "temp.csv". Il file originale viene cancellato
+ *       solo se il file temporaneo è stato scritto correttamente.
+ */
+void scriviCSV(const char *nomeFile, Veicolo **array, int n)
+{
+    const char *tempFile = "temp.csv";
 
-    FILE* fp = fopen(tempFile, "w");
-    if (!fp) {
+    FILE *fp = fopen(tempFile, "w");
+    if (!fp)
+    {
         fprintf(stderr, "Errore apertura file temporaneo %s per scrittura.\n", tempFile);
         return;
     }
 
-    for (int i = 0; i < n; i++) {
+    for (int i = 0; i < n; i++)
+    {
         salvaVeicoloCSV(fp, array[i]);
     }
 
     fclose(fp);
 
-    if (remove(nomeFile) != 0) {
+    if (remove(nomeFile) != 0)
+    {
         fprintf(stderr, "Errore eliminazione del vecchio file %s.\n", nomeFile);
         return;
     }
 
-    if (rename(tempFile, nomeFile) != 0) {
+    if (rename(tempFile, nomeFile) != 0)
+    {
         fprintf(stderr, "Errore rinomina file %s in %s.\n", tempFile, nomeFile);
         return;
     }
