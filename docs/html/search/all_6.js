@@ -1,13 +1,11 @@
 var searchData=
 [
-  ['implementate_0',['&lt;b&gt;⚙️ Funzionalità implementate&lt;/b&gt;',['../md_README.html#autotoc_md4',1,'']]],
-  ['inseriscinodo_1',['inserisciNodo',['../StrutturaDati_8c.html#a72de56ef1803d456cb05df13dc5d92b6',1,'inserisciNodo(Nodo *radice, Veicolo veicolo):&#160;StrutturaDati.c'],['../StrutturaDati_8h.html#a72de56ef1803d456cb05df13dc5d92b6',1,'inserisciNodo(Nodo *radice, Veicolo veicolo):&#160;StrutturaDati.c']]],
-  ['inseriscinodo_5ftesting_2',['inserisciNodo_testing',['../testing_8c.html#a0515d8087c7e0c5a94dfa1c41421686d',1,'inserisciNodo_testing(Nodo *radice, Veicolo veicolo, const char *LOGNAME):&#160;testing.c'],['../testing_8h.html#a0515d8087c7e0c5a94dfa1c41421686d',1,'inserisciNodo_testing(Nodo *radice, Veicolo veicolo, const char *LOGNAME):&#160;testing.c']]],
-  ['iofun_2ec_3',['IOfun.c',['../IOfun_8c.html',1,'']]],
-  ['iofun_2eh_4',['IOfun.h',['../IOfun_8h.html',1,'']]],
-  ['isauto_5',['isAuto',['../managementVeicoli_8c.html#a670c2bd42d8a3ed7e13d18ca00ef89d7',1,'isAuto(const Veicolo *v):&#160;managementVeicoli.c'],['../managementVeicoli_8h.html#a670c2bd42d8a3ed7e13d18ca00ef89d7',1,'isAuto(const Veicolo *v):&#160;managementVeicoli.c']]],
-  ['isfurgone_6',['isFurgone',['../managementVeicoli_8c.html#af8b54ea3d0b3cc3091d312953688bed5',1,'isFurgone(const Veicolo *v):&#160;managementVeicoli.c'],['../managementVeicoli_8h.html#af8b54ea3d0b3cc3091d312953688bed5',1,'isFurgone(const Veicolo *v):&#160;managementVeicoli.c']]],
-  ['ismoto_7',['isMoto',['../managementVeicoli_8c.html#a6f75b9b03c3c3bd5d124e723a2e27e86',1,'isMoto(const Veicolo *v):&#160;managementVeicoli.c'],['../managementVeicoli_8h.html#a6f75b9b03c3c3bd5d124e723a2e27e86',1,'isMoto(const Veicolo *v):&#160;managementVeicoli.c']]],
-  ['istargavalida_8',['isTargaValida',['../utils_8c.html#a4e289b834c95065d78c4aa4b510e745b',1,'isTargaValida(const char *targa):&#160;utils.c'],['../utils_8h.html#a4e289b834c95065d78c4aa4b510e745b',1,'isTargaValida(const char *targa):&#160;utils.c']]],
-  ['istargavalida_5ftesting_9',['isTargaValida_testing',['../testing_8c.html#ac37ea30ee2af244768a46a0742245aaf',1,'isTargaValida_testing(const char *targa, const char *LOGNAME):&#160;testing.c'],['../testing_8h.html#ac37ea30ee2af244768a46a0742245aaf',1,'isTargaValida_testing(const char *targa, const char *LOGNAME):&#160;testing.c']]]
+  ['gestionale_20parcheggio_20multipiano_0',['Gestionale Parcheggio Multipiano',['../md_README.html',1,'']]],
+  ['getaccessors_5ftesting_1',['getAccessors_testing',['../testing_8c.html#ad73aab665c1edc2ca3185e0279fcebc7',1,'getAccessors_testing(const char *LOGNAME):&#160;testing.c'],['../testing_8h.html#ad73aab665c1edc2ca3185e0279fcebc7',1,'getAccessors_testing(const char *LOGNAME):&#160;testing.c']]],
+  ['getentry_2',['getEntry',['../managementVeicoli_8c.html#ad8fa6118f1a6f2b80d94eb1bc40905b7',1,'getEntry(const Veicolo *v):&#160;managementVeicoli.c'],['../managementVeicoli_8h.html#ad8fa6118f1a6f2b80d94eb1bc40905b7',1,'getEntry(const Veicolo *v):&#160;managementVeicoli.c']]],
+  ['getlocaltimeforlog_3',['getLocalTimeForLog',['../utils_8c.html#a9cd5b8f5280f0df666503ce36469e2a8',1,'getLocalTimeForLog():&#160;utils.c'],['../utils_8h.html#a2981ac409f743926dba59e944169800d',1,'getLocalTimeForLog(void):&#160;utils.c']]],
+  ['getpiano_4',['getPiano',['../managementVeicoli_8c.html#a439a8ab8b2da795ff56934210bdffc20',1,'getPiano(const Veicolo *v):&#160;managementVeicoli.c'],['../managementVeicoli_8h.html#a439a8ab8b2da795ff56934210bdffc20',1,'getPiano(const Veicolo *v):&#160;managementVeicoli.c']]],
+  ['gettarga_5',['getTarga',['../managementVeicoli_8c.html#ae671052733c5011843998691ac7c5e1c',1,'getTarga(const Veicolo *v):&#160;managementVeicoli.c'],['../managementVeicoli_8h.html#ae671052733c5011843998691ac7c5e1c',1,'getTarga(const Veicolo *v):&#160;managementVeicoli.c']]],
+  ['gettipo_6',['getTipo',['../managementVeicoli_8c.html#a356a3cfcd2d70a1ebccc7b2c01988d1a',1,'getTipo(const Veicolo *v):&#160;managementVeicoli.c'],['../managementVeicoli_8h.html#a356a3cfcd2d70a1ebccc7b2c01988d1a',1,'getTipo(const Veicolo *v):&#160;managementVeicoli.c']]],
+  ['getveicolo_7',['getVeicolo',['../StrutturaDati_8c.html#af77826771fad825f0a49531de532422b',1,'getVeicolo(Nodo *nodo):&#160;StrutturaDati.c'],['../StrutturaDati_8h.html#af77826771fad825f0a49531de532422b',1,'getVeicolo(Nodo *nodo):&#160;StrutturaDati.c']]]
 ];

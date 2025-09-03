@@ -1,0 +1,106 @@
+\doxysection{Filtro\+Veicoli Struct Reference}
+\hypertarget{structFiltroVeicoli}{}\label{structFiltroVeicoli}\index{FiltroVeicoli@{FiltroVeicoli}}
+
+
+Criteri selezionabili per la ricerca filtrata dei veicoli.  
+
+
+
+
+{\ttfamily \#include $<$ricerca\+Filtrata.\+h$>$}
+
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+int \mbox{\hyperlink{structFiltroVeicoli_a681dd3949dab22f7e826b89b6aa0dea3}{usa\+Tipo}}
+\item 
+char \mbox{\hyperlink{structFiltroVeicoli_ac301c247c014ddd94acdd0d654079f39}{tipo}} \mbox{[}10\mbox{]}
+\item 
+int \mbox{\hyperlink{structFiltroVeicoli_a91e4e10a37e0c8804829e2820dd13b07}{usa\+Piano}}
+\item 
+int \mbox{\hyperlink{structFiltroVeicoli_a3ac68961afef072f42838558c6a65b7a}{piano}}
+\item 
+int \mbox{\hyperlink{structFiltroVeicoli_acbede3512632b778566e75d4a8e8cbb4}{usa\+Posto}}
+\item 
+char \mbox{\hyperlink{structFiltroVeicoli_ae25108f3d6058ff5f5339929d8819d2b}{posto}} \mbox{[}5\mbox{]}
+\item 
+int \mbox{\hyperlink{structFiltroVeicoli_a6c102d121f3176def3934aa6958f841d}{usa\+Orario}}
+\item 
+char \mbox{\hyperlink{structFiltroVeicoli_a3b5be8d92a7451b9c79c667ac78b88e4}{da}} \mbox{[}6\mbox{]}
+\item 
+char \mbox{\hyperlink{structFiltroVeicoli_a9e0c426e2e27f362b22ad7aa9195ae5c}{a}} \mbox{[}6\mbox{]}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Criteri selezionabili per la ricerca filtrata dei veicoli. 
+
+Tutti i campi sono opzionali\+: l\textquotesingle{}applicazione dei flag {\ttfamily usa\texorpdfstring{$\ast$}{*}} indica quali criteri utilizzare durante il matching. I valori sono normalizzati come segue\+:
+\begin{DoxyItemize}
+\item {\ttfamily tipo}\+: Title\+Case ("{}\+Auto"{}, "{}\+Moto"{}, "{}\+Furgone"{})
+\item {\ttfamily posto}\+: iniziale maiuscola, numero nel range 1..55
+\item orari {\ttfamily da}/{\ttfamily a}\+: formato HH\+:MM 
+\end{DoxyItemize}
+
+\label{doc-variable-members}
+\Hypertarget{structFiltroVeicoli_doc-variable-members}
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structFiltroVeicoli_a9e0c426e2e27f362b22ad7aa9195ae5c}\index{FiltroVeicoli@{FiltroVeicoli}!a@{a}}
+\index{a@{a}!FiltroVeicoli@{FiltroVeicoli}}
+\doxysubsubsection{\texorpdfstring{a}{a}}
+{\footnotesize\ttfamily \label{structFiltroVeicoli_a9e0c426e2e27f362b22ad7aa9195ae5c} 
+char Filtro\+Veicoli\+::a\mbox{[}6\mbox{]}}
+
+\Hypertarget{structFiltroVeicoli_a3b5be8d92a7451b9c79c667ac78b88e4}\index{FiltroVeicoli@{FiltroVeicoli}!da@{da}}
+\index{da@{da}!FiltroVeicoli@{FiltroVeicoli}}
+\doxysubsubsection{\texorpdfstring{da}{da}}
+{\footnotesize\ttfamily \label{structFiltroVeicoli_a3b5be8d92a7451b9c79c667ac78b88e4} 
+char Filtro\+Veicoli\+::da\mbox{[}6\mbox{]}}
+
+\Hypertarget{structFiltroVeicoli_a3ac68961afef072f42838558c6a65b7a}\index{FiltroVeicoli@{FiltroVeicoli}!piano@{piano}}
+\index{piano@{piano}!FiltroVeicoli@{FiltroVeicoli}}
+\doxysubsubsection{\texorpdfstring{piano}{piano}}
+{\footnotesize\ttfamily \label{structFiltroVeicoli_a3ac68961afef072f42838558c6a65b7a} 
+int Filtro\+Veicoli\+::piano}
+
+\Hypertarget{structFiltroVeicoli_ae25108f3d6058ff5f5339929d8819d2b}\index{FiltroVeicoli@{FiltroVeicoli}!posto@{posto}}
+\index{posto@{posto}!FiltroVeicoli@{FiltroVeicoli}}
+\doxysubsubsection{\texorpdfstring{posto}{posto}}
+{\footnotesize\ttfamily \label{structFiltroVeicoli_ae25108f3d6058ff5f5339929d8819d2b} 
+char Filtro\+Veicoli\+::posto\mbox{[}5\mbox{]}}
+
+\Hypertarget{structFiltroVeicoli_ac301c247c014ddd94acdd0d654079f39}\index{FiltroVeicoli@{FiltroVeicoli}!tipo@{tipo}}
+\index{tipo@{tipo}!FiltroVeicoli@{FiltroVeicoli}}
+\doxysubsubsection{\texorpdfstring{tipo}{tipo}}
+{\footnotesize\ttfamily \label{structFiltroVeicoli_ac301c247c014ddd94acdd0d654079f39} 
+char Filtro\+Veicoli\+::tipo\mbox{[}10\mbox{]}}
+
+\Hypertarget{structFiltroVeicoli_a6c102d121f3176def3934aa6958f841d}\index{FiltroVeicoli@{FiltroVeicoli}!usaOrario@{usaOrario}}
+\index{usaOrario@{usaOrario}!FiltroVeicoli@{FiltroVeicoli}}
+\doxysubsubsection{\texorpdfstring{usaOrario}{usaOrario}}
+{\footnotesize\ttfamily \label{structFiltroVeicoli_a6c102d121f3176def3934aa6958f841d} 
+int Filtro\+Veicoli\+::usa\+Orario}
+
+\Hypertarget{structFiltroVeicoli_a91e4e10a37e0c8804829e2820dd13b07}\index{FiltroVeicoli@{FiltroVeicoli}!usaPiano@{usaPiano}}
+\index{usaPiano@{usaPiano}!FiltroVeicoli@{FiltroVeicoli}}
+\doxysubsubsection{\texorpdfstring{usaPiano}{usaPiano}}
+{\footnotesize\ttfamily \label{structFiltroVeicoli_a91e4e10a37e0c8804829e2820dd13b07} 
+int Filtro\+Veicoli\+::usa\+Piano}
+
+\Hypertarget{structFiltroVeicoli_acbede3512632b778566e75d4a8e8cbb4}\index{FiltroVeicoli@{FiltroVeicoli}!usaPosto@{usaPosto}}
+\index{usaPosto@{usaPosto}!FiltroVeicoli@{FiltroVeicoli}}
+\doxysubsubsection{\texorpdfstring{usaPosto}{usaPosto}}
+{\footnotesize\ttfamily \label{structFiltroVeicoli_acbede3512632b778566e75d4a8e8cbb4} 
+int Filtro\+Veicoli\+::usa\+Posto}
+
+\Hypertarget{structFiltroVeicoli_a681dd3949dab22f7e826b89b6aa0dea3}\index{FiltroVeicoli@{FiltroVeicoli}!usaTipo@{usaTipo}}
+\index{usaTipo@{usaTipo}!FiltroVeicoli@{FiltroVeicoli}}
+\doxysubsubsection{\texorpdfstring{usaTipo}{usaTipo}}
+{\footnotesize\ttfamily \label{structFiltroVeicoli_a681dd3949dab22f7e826b89b6aa0dea3} 
+int Filtro\+Veicoli\+::usa\+Tipo}
+
+
+
+The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{ricercaFiltrata_8h}{ricerca\+Filtrata.\+h}}\end{DoxyCompactItemize}

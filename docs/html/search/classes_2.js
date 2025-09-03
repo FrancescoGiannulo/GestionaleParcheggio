@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['veicolo_0',['Veicolo',['../structVeicolo.html',1,'']]]
+  ['nodo_0',['Nodo',['../structNodo.html',1,'']]],
+  ['nodo_1',['nodo',['../structnodo.html',1,'']]]
 ];

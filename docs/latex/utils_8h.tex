@@ -25,19 +25,27 @@ char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{utils_8h_a2981ac409f743926dba59
 char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{utils_8h_ac4a5c742d4672bbfe51c931b5a3a71b2}{create\+Log\+File}} (void)
 \begin{DoxyCompactList}\small\item\em Crea (o riutilizza) un file di log basato sulla data corrente. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{utils_8h_ac57274aab4582cace9cd64d17c0d02fd}{write\+Log\+File}} (const char \texorpdfstring{$\ast$}{*}log\+Name, char \texorpdfstring{$\ast$}{*}severity, char \texorpdfstring{$\ast$}{*}message)
-\begin{DoxyCompactList}\small\item\em Scrive una riga di log nel file specificato, includendo livello di severit{\ucr}, timestamp e messaggio. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Scrive una riga di log nel file specificato, includendo livello di severit\textquotesingle{}, timestamp e messaggio. \end{DoxyCompactList}\item 
 bool \mbox{\hyperlink{utils_8h_a4e289b834c95065d78c4aa4b510e745b}{is\+Targa\+Valida}} (const char \texorpdfstring{$\ast$}{*}targa)
 \begin{DoxyCompactList}\small\item\em Verifica se una stringa rappresenta una targa valida nel formato LLNNNLL. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{utils_8h_af9bb4b5a05898bcfce9719766230ec21}{mescola\+Veicoli}} (\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}array, int n)
-\begin{DoxyCompactList}\small\item\em Mescola casualmente un array di puntatori a \doxylink{structVeicolo}{Veicolo}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Mescola casualmente un array di puntatori a \doxylink{structVeicolo}{Veicolo}. \end{DoxyCompactList}\item 
+char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{utils_8h_a5b11f74ea8d13c50f52e443fd48e2f70}{ottieni\+Exit\+Time}} (const char \texorpdfstring{$\ast$}{*}entry\+Time)
+\begin{DoxyCompactList}\small\item\em Richiede all’utente un orario di uscita valido successivo a quello di ingresso. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{utils_8h_abd2f5d434c2089b02db1905be3cfaf63}{ottieni\+Durata}} (const char \texorpdfstring{$\ast$}{*}ora\+Ingresso, const char \texorpdfstring{$\ast$}{*}ora\+Uscita)
+\begin{DoxyCompactList}\small\item\em Calcola la durata in minuti tra un orario di ingresso e uno di uscita. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{utils_8h_af31f24ab72eb9178bd2339d1da328a44}{str\+\_\+casecmp}} (const char \texorpdfstring{$\ast$}{*}a, const char \texorpdfstring{$\ast$}{*}b)
+\begin{DoxyCompactList}\small\item\em Confronto case-\/insensitive tra due stringhe ASCII. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{utils_8h_a63fac8f267e6e14f2946959cfb11cc59}{flush\+Line}} (void)
+\begin{DoxyCompactList}\small\item\em Svuota il buffer di input fino al carattere di newline o EOF. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
 Interfaccia delle funzioni ausiliarie e generiche utilizzate nel progetto Gestionale Parcheggio. 
 
-Questo modulo raccoglie tutte le funzioni di utilità trasversali non legate alla logica del dominio, ma necessarie per supportare in modo sicuro, modulare e difensivo gli altri componenti del sistema.
+Questo modulo raccoglie tutte le funzioni di utilita\textquotesingle{} trasversali non legate alla logica del dominio, ma necessarie per supportare in modo sicuro, modulare e difensivo gli altri componenti del sistema.
 
-Le funzionalità offerte includono\+:
+Le funzionalita\textquotesingle{} offerte includono\+:
 \begin{DoxyItemize}
 \item Copia sicura di stringhe (alternativa difensiva a {\ttfamily strcpy}/{\ttfamily strncpy})
 \item Gestione della memoria (liberazione delle righe CSV)
@@ -49,9 +57,9 @@ Le funzionalità offerte includono\+:
 \item Mescolamento casuale di array di veicoli
 \end{DoxyItemize}
 
-Tutte le funzioni sono progettate secondo principi di robustezza, portabilità e separazione dei moduli. Nessuna funzione accede direttamente ai dettagli della struttura {\ttfamily \doxylink{structVeicolo}{Veicolo}}, nel rispetto dell’architettura ADT.
+Tutte le funzioni sono progettate secondo principi di robustezza, portabilita\textquotesingle{} e separazione dei moduli. Nessuna funzione accede direttamente ai dettagli della struttura {\ttfamily \doxylink{structVeicolo}{Veicolo}}, nel rispetto dell\textquotesingle{}architettura ADT.
 
-Questo modulo non contiene alcuna logica di dominio né operazioni specifiche sulla struttura dati dell’albero.
+Questo modulo non contiene alcuna logica di dominio ne\textquotesingle{} operazioni specifiche sulla struttura dati dell\textquotesingle{}albero.
 
 \begin{DoxyAuthor}{Authors}
 Francesco Giannulo -\/ matricola 825071 ~\newline
@@ -86,8 +94,27 @@ Questa funzione verifica se esiste una directory chiamata "{}./log"{} nella dire
 \end{DoxyItemize}
 
 \begin{DoxyReturn}{Returns}
-{\ttfamily true} se la directory esiste o {\ucr} stata creata correttamente, {\ttfamily false} in caso di errore. 
+{\ttfamily true} se la directory esiste o \textquotesingle{} stata creata correttamente, {\ttfamily false} in caso di errore.
 \end{DoxyReturn}
+Controlla l\textquotesingle{}esistenza della directory "{}log"{} e la crea se non presente.
+
+Controlla se la directory "{}./log"{} esiste. Se non esiste, tenta di crearla. Il comportamento dipende dal sistema operativo\+:
+\begin{DoxyItemize}
+\item Su Windows utilizza {\ttfamily \+\_\+mkdir} e gestisce {\ttfamily errno == EEXIST}.
+\item Su sistemi POSIX utilizza {\ttfamily stat} per controllare l’esistenza e {\ttfamily mkdir} per creare la directory.
+\end{DoxyItemize}
+
+La funzione ritorna {\ttfamily true} se la directory esiste già o se la creazione ha avuto successo; {\ttfamily false} altrimenti.
+
+\begin{DoxyReturn}{Returns}
+{\ttfamily true} se la directory "{}./log"{} è disponibile, {\ttfamily false} in caso di errore.
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+La funzione assume di avere i permessi necessari per creare la directory nel percorso corrente.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+L’uso su percorsi diversi da "{}./log"{} richiederebbe modifiche al codice. 
+\end{DoxyWarning}
 \Hypertarget{utils_8h_a60684db1cebddb6120db60d0bff3d19b}\index{utils.h@{utils.h}!copiaStringaDifensiva@{copiaStringaDifensiva}}
 \index{copiaStringaDifensiva@{copiaStringaDifensiva}!utils.h@{utils.h}}
 \doxysubsubsection{\texorpdfstring{copiaStringaDifensiva()}{copiaStringaDifensiva()}}
@@ -98,11 +125,11 @@ void copia\+Stringa\+Difensiva (\begin{DoxyParamCaption}\item[{char \texorpdfstr
 
 Copia in modo sicuro una stringa in un buffer di destinazione con terminatore esplicito. 
 
-Questa funzione rappresenta una versione difensiva di {\ttfamily strncpy} ed {\ucr} progettata per garantire\+:
+Questa funzione rappresenta una versione difensiva di {\ttfamily strncpy} ed \textquotesingle{} progettata per garantire\+:
 \begin{DoxyItemize}
 \item la copia di una stringa da {\ttfamily src} a {\ttfamily dest} entro un limite massimo di {\ttfamily max\+Len} caratteri;
-\item la scrittura esplicita del carattere terminatore `'\textbackslash{}0\textquotesingle{}{\ttfamily  nell\textquotesingle{}ultima posizione del buffer di destinazione, anche nel caso in cui la stringa sorgente sia pi{\ucr} lunga del buffer disponibile;}
-\item {\ttfamily l\textquotesingle{}evitare sovrascritture di memoria e comportamenti indefiniti tipici di }strcpy{\ttfamily  o }strncpy\`{} mal utilizzati;
+\item la scrittura esplicita del carattere terminatore `'\textbackslash{}0\textquotesingle{}` nell\textquotesingle{}ultima posizione del buffer di destinazione, anche nel caso in cui la stringa sorgente sia pi' lunga del buffer disponibile;
+\item l\textquotesingle{}evitare sovrascritture di memoria e comportamenti indefiniti tipici di {\ttfamily strcpy} o {\ttfamily strncpy} mal utilizzati;
 \item una protezione essenziale contro buffer overrun e stringhe non terminate correttamente.
 \end{DoxyItemize}
 
@@ -116,13 +143,35 @@ Questa funzione rappresenta una versione difensiva di {\ttfamily strncpy} ed {\u
 \hline
 \end{DoxyParams}
 \begin{DoxyNote}{Note}
-Se la stringa {\ttfamily src} ha lunghezza \texorpdfstring{$>$}{>}= {\ttfamily max\+Len}, solo i primi {\ttfamily max\+Len -\/ 1} caratteri saranno copiati. Il carattere `'\textbackslash{}0\textquotesingle{}{\ttfamily  sar{\ucr} sempre scritto in }dest\mbox{[}max\+Len -\/ 1\mbox{]}\`{}, garantendo la terminazione della stringa.
+Se la stringa {\ttfamily src} ha lunghezza \texorpdfstring{$>$}{>}= {\ttfamily max\+Len}, solo i primi {\ttfamily max\+Len -\/ 1} caratteri saranno copiati. Il carattere `'\textbackslash{}0\textquotesingle{}` sar' sempre scritto in {\ttfamily dest\mbox{[}max\+Len -\/ 1\mbox{]}}, garantendo la terminazione della stringa.
 \end{DoxyNote}
 \begin{DoxyWarning}{Warning}
-Non usare questa funzione con {\ttfamily max\+Len == 0}, poich{\ucr} non pu{\ucr} scrivere il terminatore e potrebbe accedere memoria non valida.
+Non usare questa funzione con {\ttfamily max\+Len == 0}, poich\textquotesingle{} non pu\textquotesingle{} scrivere il terminatore e potrebbe accedere memoria non valida.
 \end{DoxyWarning}
 \begin{DoxySeeAlso}{See also}
-strncpy, gestione sicura delle stringhe in C. 
+strncpy, gestione sicura delle stringhe in C.
+\end{DoxySeeAlso}
+Copia in modo sicuro una stringa in un buffer di destinazione con terminatore esplicito.
+
+Copia al massimo {\ttfamily max\+Len -\/ 1} caratteri da {\ttfamily src} a {\ttfamily dest} e garantisce sempre che la stringa di destinazione sia terminata con il carattere nullo `'\textbackslash{}0\textquotesingle{}{\ttfamily . Questo approccio riduce il rischio di buffer overflow rispetto a funzioni come }strcpy{\ttfamily , pur non essendo immune a troncamenti\+: se }src{\ttfamily  è più lunga di }max\+Len -\/ 1\`{}, la stringa copiata sarà tagliata.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{out}}  & {\em dest} & Puntatore al buffer di destinazione, che deve avere una dimensione di almeno {\ttfamily max\+Len} caratteri. \\
+\hline
+\mbox{\texttt{in}}  & {\em src} & Puntatore alla stringa sorgente da copiare. \\
+\hline
+\mbox{\texttt{in}}  & {\em max\+Len} & Dimensione massima del buffer {\ttfamily dest} (incluso il terminatore).\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+È responsabilità del chiamante fornire un buffer sufficientemente grande\+: se {\ttfamily max\+Len} è 0, l’accesso a {\ttfamily dest\mbox{[}max\+Len -\/ 1\mbox{]}} è indefinito.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+In caso di troncamento, la stringa copiata non conterrà tutti i caratteri di {\ttfamily src}. Se è necessario sapere se è avvenuto troncamento, conviene verificare la lunghezza di {\ttfamily src} con {\ttfamily strlen}.
+\end{DoxyWarning}
+\begin{DoxySeeAlso}{See also}
+strncpy() 
 \end{DoxySeeAlso}
 \Hypertarget{utils_8h_ac4a5c742d4672bbfe51c931b5a3a71b2}\index{utils.h@{utils.h}!createLogFile@{createLogFile}}
 \index{createLogFile@{createLogFile}!utils.h@{utils.h}}
@@ -134,25 +183,64 @@ char \texorpdfstring{$\ast$}{*} create\+Log\+File (\begin{DoxyParamCaption}\item
 
 Crea (o riutilizza) un file di log basato sulla data corrente. 
 
-Questa funzione controlla l\textquotesingle{}esistenza e lo stato della directory di log ({\ttfamily "{}./log/"{}}) tramite {\ttfamily \doxylink{utils_8h_a0618a4209d8510cf691c3107c54b10b3}{check\+Log\+Dir()}} e verifica se {\ucr} vuota con {\ttfamily is\+Directory\+Empty()}. Se la directory {\ucr} accessibile, viene generato un nome di file nel formato\+: {\ttfamily "{}./log/log\+\_\+\+YYYY-\/\+MM-\/\+DD\+\_\+\+HH\+:\+MM\+:\+SS.\+log"{}}, utilizzando la data ottenuta da {\ttfamily ottieni\+\_\+data\+\_\+formattata()}.
+Questa funzione controlla l\textquotesingle{}esistenza e lo stato della directory di log ({\ttfamily "{}./log/"{}}) tramite {\ttfamily \doxylink{utils_8h_a0618a4209d8510cf691c3107c54b10b3}{check\+Log\+Dir()}} e verifica se \textquotesingle{} vuota con {\ttfamily is\+Directory\+Empty()}. Se la directory \textquotesingle{} accessibile, viene generato un nome di file nel formato\+: {\ttfamily "{}./log/log\+\_\+\+YYYY-\/\+MM-\/\+DD\+\_\+\+HH\+:\+MM\+:\+SS.\+log"{}}, utilizzando la data ottenuta da {\ttfamily ottieni\+\_\+data\+\_\+formattata()}.
 
 
 \begin{DoxyItemize}
-\item Se la directory {\ucr} vuota, il file viene creato con modalit{\ucr} {\ttfamily "{}w"{}}.
-\item Se la directory contiene gi{\ucr} file, il file viene riutilizzato (non viene sovrascritto).
+\item Se la directory \textquotesingle{} vuota, il file viene creato con modalit\textquotesingle{} {\ttfamily "{}w"{}}.
+\item Se la directory contiene gi\textquotesingle{} file, il file viene riutilizzato (non viene sovrascritto).
 \end{DoxyItemize}
 
 \begin{DoxyNote}{Note}
-Il nome del file viene scritto in una variabile {\ttfamily static} interna, quindi successive chiamate sovrascrivono il valore precedente. La funzione non {\ucr} thread-\/safe.
+Il nome del file viene scritto in una variabile {\ttfamily static} interna, quindi successive chiamate sovrascrivono il valore precedente. La funzione non \textquotesingle{} thread-\/safe.
 \end{DoxyNote}
 
 \begin{DoxyParams}{Parameters}
-{\em path} & Un percorso fisico della directory dove creare il file di log. (il valore {\ucr} hardcoded a {\ttfamily "{}./log/"{}}).\\
+{\em path} & Un percorso fisico della directory dove creare il file di log. (il valore \textquotesingle{} hardcoded a {\ttfamily "{}./log/"{}}).\\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Returns}
-Un puntatore alla stringa contenente il nome del file di log creato o utilizzato. 
+Un puntatore alla stringa contenente il nome del file di log creato o utilizzato.
 \end{DoxyReturn}
+Crea (o riutilizza) un file di log basato sulla data corrente.
+
+La funzione verifica prima l’esistenza della directory "{}./log"{} tramite {\ttfamily \doxylink{utils_8h_a0618a4209d8510cf691c3107c54b10b3}{check\+Log\+Dir()}}. Se la directory esiste o viene creata correttamente, genera un nome file nel formato\+: "{}./log/log\+\_\+\+YYYY\+\_\+\+MM\+\_\+\+DD\+\_\+\+HH\+\_\+\+MM\+\_\+\+SS.\+log"{} usando {\ttfamily \doxylink{utils_8h_a2981ac409f743926dba59e944169800d}{get\+Local\+Time\+For\+Log()}}. Successivamente crea fisicamente il file con {\ttfamily fopen} in modalità scrittura e lo chiude subito. La funzione restituisce un puntatore statico alla stringa contenente il percorso completo del file.
+
+Se la directory non esiste e non può essere creata, la funzione restituisce {\ttfamily NULL}.
+
+\begin{DoxyReturn}{Returns}
+Puntatore a una stringa statica contenente il percorso del file di log appena creato, oppure {\ttfamily NULL} se non è stato possibile creare la directory.
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Il buffer restituito è statico\+: ogni chiamata successiva sovrascrive il contenuto. Pertanto, se si devono conservare più percorsi di log, copiare la stringa in un buffer separato.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+La funzione termina il programma ({\ttfamily exit(\+EXIT\+\_\+\+FAILURE)}) se non riesce ad aprire il file. Non è thread-\/safe a causa dell’uso di buffer statici e di {\ttfamily \doxylink{utils_8h_a2981ac409f743926dba59e944169800d}{get\+Local\+Time\+For\+Log()}}.
+\end{DoxyWarning}
+\begin{DoxySeeAlso}{See also}
+\doxylink{utils_8h_a0618a4209d8510cf691c3107c54b10b3}{check\+Log\+Dir()}, \doxylink{utils_8h_a2981ac409f743926dba59e944169800d}{get\+Local\+Time\+For\+Log()}, fopen(), snprintf() 
+\end{DoxySeeAlso}
+\Hypertarget{utils_8h_a63fac8f267e6e14f2946959cfb11cc59}\index{utils.h@{utils.h}!flushLine@{flushLine}}
+\index{flushLine@{flushLine}!utils.h@{utils.h}}
+\doxysubsubsection{\texorpdfstring{flushLine()}{flushLine()}}
+{\footnotesize\ttfamily \label{utils_8h_a63fac8f267e6e14f2946959cfb11cc59} 
+void flush\+Line (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Svuota il buffer di input fino al carattere di newline o EOF. 
+
+Svuota l\textquotesingle{}input buffer fino al prossimo newline (incluso), utile dopo scanf per rimuovere residui dalla riga.
+
+Legge caratteri da stdin e li scarta fino a incontrare \textquotesingle{}~\newline
+\textquotesingle{} oppure EOF. Utile per eliminare input indesiderati rimasti nel buffer dopo letture parziali o errate, evitando che interferiscano con quelle successive.
+
+\begin{DoxyNote}{Note}
+Non restituisce valori e non segnala eventuali errori\+: serve esclusivamente a "{}pulire"{} il buffer di input standard.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+L’uso su stream diversi da stdin potrebbe non produrre l’effetto desiderato. 
+\end{DoxyWarning}
 \Hypertarget{utils_8h_a9fa53feb1282aba55d40f84a5a2609f9}\index{utils.h@{utils.h}!formattaStringa@{formattaStringa}}
 \index{formattaStringa@{formattaStringa}!utils.h@{utils.h}}
 \doxysubsubsection{\texorpdfstring{formattaStringa()}{formattaStringa()}}
@@ -167,9 +255,26 @@ Scorre ogni carattere della stringa ricevuta, identificando l\textquotesingle{}i
 
 
 \begin{DoxyParams}{Parameters}
-{\em str} & Puntatore alla stringa da formattare. Viene modificata direttamente. \\
+{\em str} & Puntatore alla stringa da formattare. Viene modificata direttamente.\\
 \hline
 \end{DoxyParams}
+Formattta una stringa in modo che ogni parola inizi con lettera maiuscola seguita da lettere minuscole.
+
+Modifica la stringa passata in modo che ogni parola inizi con una lettera maiuscola e tutte le altre lettere siano minuscole. Una parola è definita come una sequenza di caratteri alfabetici separata da qualsiasi carattere non alfabetico.
+
+L’algoritmo scorre la stringa carattere per carattere, controllando se ci si trova all’inizio di una parola. Se sì, converte il carattere in maiuscolo, altrimenti in minuscolo.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in,out}}  & {\em str} & Puntatore alla stringa da formattare. La stringa viene modificata direttamente in loco.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+La funzione agisce solo sui caratteri alfabetici ({\ttfamily A}–{\ttfamily Z}, {\ttfamily a}–{\ttfamily z}). Tutti gli altri caratteri non vengono modificati.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+La stringa deve essere terminata correttamente con {\ttfamily \textbackslash{}0}. L’uso su stringhe non inizializzate o costanti (es. stringhe letterali) provoca comportamento indefinito. 
+\end{DoxyWarning}
 \Hypertarget{utils_8h_a2981ac409f743926dba59e944169800d}\index{utils.h@{utils.h}!getLocalTimeForLog@{getLocalTimeForLog}}
 \index{getLocalTimeForLog@{getLocalTimeForLog}!utils.h@{utils.h}}
 \doxysubsubsection{\texorpdfstring{getLocalTimeForLog()}{getLocalTimeForLog()}}
@@ -180,14 +285,30 @@ char \texorpdfstring{$\ast$}{*} get\+Local\+Time\+For\+Log (\begin{DoxyParamCapt
 
 Restituisce una stringa contenente la data e l\textquotesingle{}ora locale corrente. 
 
-Questa funzione ottiene il tempo corrente del sistema, lo converte in formato locale (struct tm), e lo formatta in una stringa leggibile nel formato "{}\+YYYY-\/\+MM-\/\+DD\+\_\+\+HH\+:\+MM\+:\+SS"{}. La stringa {\ucr} memorizzata in una variabile statica interna, quindi non deve essere deallocata dal chiamante.
+Questa funzione ottiene il tempo corrente del sistema, lo converte in formato locale (struct tm), e lo formatta in una stringa leggibile nel formato "{}\+YYYY-\/\+MM-\/\+DD\+\_\+\+HH\+:\+MM\+:\+SS"{}. La stringa \textquotesingle{} memorizzata in una variabile statica interna, quindi non deve essere deallocata dal chiamante.
 
 \begin{DoxyNote}{Note}
-Poich{\ucr} la stringa {\ucr} statica, successive chiamate alla funzione sovrascriveranno il valore precedente. Non {\ucr} thread-\/safe.
+Poich\textquotesingle{} la stringa \textquotesingle{} statica, successive chiamate alla funzione sovrascriveranno il valore precedente. Non \textquotesingle{} thread-\/safe.
 \end{DoxyNote}
 \begin{DoxyReturn}{Returns}
-Un puntatore a una stringa statica contenente la data e ora corrente. 
+Un puntatore a una stringa statica contenente la data e ora corrente.
 \end{DoxyReturn}
+Restituisce una stringa contenente la data e l\textquotesingle{}ora locale corrente.
+
+Ottiene l’orario corrente del sistema e lo converte in una stringa formattata secondo il pattern "{}\+YYYY\+\_\+\+MM\+\_\+\+DD\+\_\+\+HH\+\_\+\+MM\+\_\+\+SS"{}, adatto per essere utilizzato nei nomi di file di log o nelle voci di log stesso. La stringa viene memorizzata in un buffer statico, quindi il puntatore restituito rimane valido fino alla successiva chiamata della funzione.
+
+\begin{DoxyReturn}{Returns}
+Puntatore a una stringa statica contenente data e ora formattate.
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Poiché viene utilizzato un buffer statico, {\bfseries{ogni chiamata successiva sovrascrive il contenuto precedente}}. Se è necessario conservare più timestamp, copiare la stringa in un buffer separato.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+La funzione {\bfseries{non è thread-\/safe}}\+: in contesti multithread, più chiamate contemporanee possono sovrascrivere il buffer statico.
+\end{DoxyWarning}
+\begin{DoxySeeAlso}{See also}
+time(), localtime(), strftime() 
+\end{DoxySeeAlso}
 \Hypertarget{utils_8h_a4e289b834c95065d78c4aa4b510e745b}\index{utils.h@{utils.h}!isTargaValida@{isTargaValida}}
 \index{isTargaValida@{isTargaValida}!utils.h@{utils.h}}
 \doxysubsubsection{\texorpdfstring{isTargaValida()}{isTargaValida()}}
@@ -198,7 +319,7 @@ bool is\+Targa\+Valida (\begin{DoxyParamCaption}\item[{const char \texorpdfstrin
 
 Verifica se una stringa rappresenta una targa valida nel formato LLNNNLL. 
 
-Il formato accettato è composto da 2 lettere maiuscole, seguite da 3 cifre numeriche, seguite infine da 2 lettere maiuscole (es. "{}\+AB123\+CD"{}).
+Il formato accettato e\textquotesingle{} composto da 2 lettere maiuscole, seguite da 3 cifre numeriche, seguite infine da 2 lettere maiuscole (es. "{}\+AB123\+CD"{}).
 
 
 \begin{DoxyParams}{Parameters}
@@ -206,8 +327,33 @@ Il formato accettato è composto da 2 lettere maiuscole, seguite da 3 cifre nume
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Returns}
-true se il formato è valido, false altrimenti. 
+true se il formato e\textquotesingle{} valido, false altrimenti.
 \end{DoxyReturn}
+Verifica se una stringa rappresenta una targa valida nel formato LLNNNLL.
+
+Controlla che la stringa passata rispetti il formato di una targa italiana standard di 7 caratteri\+:
+\begin{DoxyItemize}
+\item I primi 2 caratteri devono essere lettere maiuscole (A–Z).
+\item I caratteri dal 3° al 5° devono essere cifre decimali (0–9).
+\item Gli ultimi 2 caratteri devono essere lettere maiuscole (A–Z).
+\end{DoxyItemize}
+
+La funzione ritorna {\ttfamily true} se la stringa rispetta il formato richiesto, {\ttfamily false} in caso contrario (anche se il puntatore è nullo o la lunghezza è diversa da 7).
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em targa} & Puntatore alla stringa contenente la targa da verificare.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+{\ttfamily true} se la targa è valida, {\ttfamily false} altrimenti.
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+La funzione non gestisce spazi, caratteri speciali o lettere minuscole\+: eventuali caratteri non conformi fanno fallire il controllo.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+Assicurarsi che la stringa sia terminata correttamente da {\ttfamily \textbackslash{}0} prima di passarla alla funzione, altrimenti il comportamento è indefinito. 
+\end{DoxyWarning}
 \Hypertarget{utils_8h_a4bdc02aeee5caae61e03f54a46a2f4eb}\index{utils.h@{utils.h}!liberaRigheCSV@{liberaRigheCSV}}
 \index{liberaRigheCSV@{liberaRigheCSV}!utils.h@{utils.h}}
 \doxysubsubsection{\texorpdfstring{liberaRigheCSV()}{liberaRigheCSV()}}
@@ -221,7 +367,7 @@ Libera la memoria allocata da {\ttfamily leggi\+Righe\+CSV}.
 Questa funzione si occupa di deallocare correttamente la memoria riservata durante la lettura del file CSV. Viene liberata\+:
 \begin{DoxyItemize}
 \item ogni stringa contenente una riga;
-\item l{\ucr}array di puntatori alle righe.
+\item l\textquotesingle{}array di puntatori alle righe.
 \end{DoxyItemize}
 
 
@@ -235,7 +381,29 @@ Questa funzione si occupa di deallocare correttamente la memoria riservata duran
 In caso di array nullo o {\ttfamily num\+Righe \texorpdfstring{$<$}{<}= 0}, la funzione non esegue alcuna operazione.
 \end{DoxyNote}
 \begin{DoxySeeAlso}{See also}
-\doxylink{IOfun_8c_a681f8c87b010317f502e2314aa17941b}{leggi\+Righe\+CSV} 
+\doxylink{IOfun_8c_a681f8c87b010317f502e2314aa17941b}{leggi\+Righe\+CSV}
+\end{DoxySeeAlso}
+Libera la memoria allocata da {\ttfamily leggi\+Righe\+CSV}.
+
+La funzione riceve un array di puntatori a stringhe, dove ogni elemento rappresenta una riga letta da un file CSV. Viene eseguito un ciclo che libera ciascuna riga con {\ttfamily free()}, dopodiché viene liberato anche l\textquotesingle{}array di puntatori stesso.
+
+Se il puntatore all’array è {\ttfamily NULL} o il numero di righe è minore o uguale a zero, la funzione termina senza eseguire alcuna operazione.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in,out}}  & {\em righe} & Puntatore all\textquotesingle{}array di stringhe da liberare. \\
+\hline
+\mbox{\texttt{in}}  & {\em num\+Righe} & Numero di righe contenute nell\textquotesingle{}array.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+Dopo l\textquotesingle{}esecuzione di questa funzione, il puntatore {\ttfamily righe} non è più valido\+: se si vuole riutilizzarlo, conviene azzerarlo a {\ttfamily NULL} nel chiamante.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+L\textquotesingle{}uso su array non allocati dinamicamente o già liberati porta a comportamento indefinito.
+\end{DoxyWarning}
+\begin{DoxySeeAlso}{See also}
+free() 
 \end{DoxySeeAlso}
 \Hypertarget{utils_8h_af9bb4b5a05898bcfce9719766230ec21}\index{utils.h@{utils.h}!mescolaVeicoli@{mescolaVeicoli}}
 \index{mescolaVeicoli@{mescolaVeicoli}!utils.h@{utils.h}}
@@ -251,9 +419,133 @@ Mescola casualmente un array di puntatori a \doxylink{structVeicolo}{Veicolo}.
 \begin{DoxyParams}{Parameters}
 {\em array} & Array da mescolare. \\
 \hline
-{\em n} & Numero di elementi nell\textquotesingle{}array. \\
+{\em n} & Numero di elementi nell\textquotesingle{}array.\\
 \hline
 \end{DoxyParams}
+Mescola casualmente un array di puntatori a \doxylink{structVeicolo}{Veicolo}.
+
+Applica l\textquotesingle{}algoritmo di Fisher–\+Yates (anche noto come Knuth shuffle) per rimescolare in modo uniforme gli elementi dell\textquotesingle{}array passato. Se l\textquotesingle{}array è nullo o contiene meno di due elementi, la funzione termina immediatamente senza eseguire alcuna operazione.
+
+L\textquotesingle{}inizializzazione del generatore di numeri casuali viene effettuata tramite {\ttfamily srand(time(\+NULL))}, quindi due chiamate successive in tempi ravvicinati possono produrre sequenze uguali.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in,out}}  & {\em array} & Puntatore all\textquotesingle{}array di puntatori a {\ttfamily \doxylink{structVeicolo}{Veicolo}} che verrà mescolato in loco. \\
+\hline
+\mbox{\texttt{in}}  & {\em n} & Numero di elementi contenuti nell\textquotesingle{}array.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+L\textquotesingle{}array viene modificato direttamente\+: non viene restituita alcuna copia.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+Non garantisce un ordine realmente imprevedibile se il seed di {\ttfamily srand} è inizializzato più volte nello stesso secondo.
+\end{DoxyWarning}
+\begin{DoxySeeAlso}{See also}
+srand(), rand(), time() 
+\end{DoxySeeAlso}
+\Hypertarget{utils_8h_abd2f5d434c2089b02db1905be3cfaf63}\index{utils.h@{utils.h}!ottieniDurata@{ottieniDurata}}
+\index{ottieniDurata@{ottieniDurata}!utils.h@{utils.h}}
+\doxysubsubsection{\texorpdfstring{ottieniDurata()}{ottieniDurata()}}
+{\footnotesize\ttfamily \label{utils_8h_abd2f5d434c2089b02db1905be3cfaf63} 
+int ottieni\+Durata (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{ora\+Ingresso}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{ora\+Uscita}{}\end{DoxyParamCaption})}
+
+
+
+Calcola la durata in minuti tra un orario di ingresso e uno di uscita. 
+
+La funzione riceve due stringhe nel formato "{}\+HH\+:\+MM"{}\+: {\ttfamily ora\+Ingresso} e {\ttfamily ora\+Uscita}. Controlla che entrambe le stringhe siano valide, che rispettino il formato corretto, e che i valori di ore e minuti siano compresi nei range \mbox{[}0-\/23\mbox{]} e \mbox{[}0-\/59\mbox{]}. Restituisce la differenza in minuti tra l’ora di uscita e l’ora di ingresso.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em ora\+Ingresso} & Orario di ingresso valido nel formato "{}\+HH\+:\+MM"{}. \\
+\hline
+\mbox{\texttt{in}}  & {\em ora\+Uscita} & Orario di uscita valido nel formato "{}\+HH\+:\+MM"{}.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Numero di minuti trascorsi tra ingresso e uscita, oppure -\/1 in caso di errore (puntatori NULL, formato non valido o ora\+Uscita non successiva a ora\+Ingresso).
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+La funzione considera solo orari nello stesso giorno e non gestisce casi di passaggio a giorno successivo.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+Restituisce -\/1 in caso di input non valido; il chiamante deve gestire questo valore per evitare comportamenti errati. 
+\end{DoxyWarning}
+\Hypertarget{utils_8h_a5b11f74ea8d13c50f52e443fd48e2f70}\index{utils.h@{utils.h}!ottieniExitTime@{ottieniExitTime}}
+\index{ottieniExitTime@{ottieniExitTime}!utils.h@{utils.h}}
+\doxysubsubsection{\texorpdfstring{ottieniExitTime()}{ottieniExitTime()}}
+{\footnotesize\ttfamily \label{utils_8h_a5b11f74ea8d13c50f52e443fd48e2f70} 
+char \texorpdfstring{$\ast$}{*} ottieni\+Exit\+Time (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{entry\+Time}{}\end{DoxyParamCaption})}
+
+
+
+Richiede all’utente un orario di uscita valido successivo a quello di ingresso. 
+
+La funzione riceve come parametro {\ttfamily entry\+Time}, una stringa nel formato "{}\+HH\+:\+MM"{}, e richiede all’utente di inserire un orario di uscita tramite stdin. Effettua controlli di validità sul formato e sui valori inseriti, assicurandosi che l’orario di uscita sia successivo all’ingresso. Il valore restituito è un puntatore a un buffer statico contenente l’orario valido in formato "{}\+HH\+:\+MM"{}.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em entry\+Time} & Orario di ingresso valido nel formato "{}\+HH\+:\+MM"{}.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Puntatore a una stringa statica contenente l’orario di uscita valido, oppure la stringa "{}error"{} se {\ttfamily entry\+Time} non è valida.
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+La funzione utilizza un buffer statico; ogni nuova chiamata sovrascrive il valore precedente. Non è thread-\/safe.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+Se {\ttfamily entry\+Time} non rispetta il formato "{}\+HH\+:\+MM"{}, viene restituita la stringa "{}error"{}. La funzione legge input da stdin e può bloccare l’esecuzione fino a un inserimento corretto.
+\end{DoxyWarning}
+\begin{DoxySeeAlso}{See also}
+\doxylink{utils_8c_a63fac8f267e6e14f2946959cfb11cc59}{flush\+Line()} 
+\end{DoxySeeAlso}
+\Hypertarget{utils_8h_af31f24ab72eb9178bd2339d1da328a44}\index{utils.h@{utils.h}!str\_casecmp@{str\_casecmp}}
+\index{str\_casecmp@{str\_casecmp}!utils.h@{utils.h}}
+\doxysubsubsection{\texorpdfstring{str\_casecmp()}{str\_casecmp()}}
+{\footnotesize\ttfamily \label{utils_8h_af31f24ab72eb9178bd2339d1da328a44} 
+int str\+\_\+casecmp (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{a}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{b}{}\end{DoxyParamCaption})}
+
+
+
+Confronto case-\/insensitive tra due stringhe ASCII. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em a} & Prima stringa (puo\textquotesingle{} essere NULL). \\
+\hline
+{\em b} & Seconda stringa (puo\textquotesingle{} essere NULL). \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+\texorpdfstring{$<$}{<}0 se a$<$b, $>$0 se a\texorpdfstring{$>$}{>}b, 0 se uguali (NULL trattato come minimo).
+\end{DoxyReturn}
+Confronto case-\/insensitive tra due stringhe ASCII.
+
+Funzione simile a {\ttfamily strcasecmp} disponibile su POSIX, confronta carattere per carattere due stringhe convertendo ogni carattere in minuscolo prima del confronto. Restituisce zero se le stringhe sono equivalenti indipendentemente dal caso, un valore negativo se la prima stringa è lessicograficamente minore, o un valore positivo se è maggiore.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em a} & Puntatore alla prima stringa da confrontare. \\
+\hline
+\mbox{\texttt{in}}  & {\em b} & Puntatore alla seconda stringa da confrontare.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+0 se le stringhe sono equivalenti ignorando il case, negativo se {\ttfamily a \texorpdfstring{$<$}{<} b}, positivo se {\ttfamily a \texorpdfstring{$>$}{>} b}.
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+La funzione gestisce anche puntatori NULL\+:
+\begin{DoxyItemize}
+\item Se entrambe sono NULL, ritorna 0.
+\item Se solo {\ttfamily a} è NULL, ritorna -\/1.
+\item Se solo {\ttfamily b} è NULL, ritorna 1.
+\end{DoxyItemize}
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+Non thread-\/unsafe; la funzione non modifica le stringhe originali. 
+\end{DoxyWarning}
 \Hypertarget{utils_8h_ac57274aab4582cace9cd64d17c0d02fd}\index{utils.h@{utils.h}!writeLogFile@{writeLogFile}}
 \index{writeLogFile@{writeLogFile}!utils.h@{utils.h}}
 \doxysubsubsection{\texorpdfstring{writeLogFile()}{writeLogFile()}}
@@ -262,9 +554,9 @@ void write\+Log\+File (\begin{DoxyParamCaption}\item[{const char \texorpdfstring
 
 
 
-Scrive una riga di log nel file specificato, includendo livello di severit{\ucr}, timestamp e messaggio. 
+Scrive una riga di log nel file specificato, includendo livello di severit\textquotesingle{}, timestamp e messaggio. 
 
-Questa funzione apre (o crea) un file di log in modalit{\ucr} append ({\ttfamily "{}a"{}}), in modo da aggiungere nuove voci senza sovrascrivere quelle esistenti. Ogni voce di log {\ucr} formattata come\+: {\ttfamily \{ SEVERITY \+: \texorpdfstring{$<$}{<}livello\texorpdfstring{$>$}{>}, TIMESTAMP \+: \texorpdfstring{$<$}{<}data e ora\texorpdfstring{$>$}{>}, MESSAGE \+: \texorpdfstring{$<$}{<}testo\texorpdfstring{$>$}{>} \}}.
+Questa funzione apre (o crea) un file di log in modalit\textquotesingle{} append ({\ttfamily "{}a"{}}), in modo da aggiungere nuove voci senza sovrascrivere quelle esistenti. Ogni voce di log \textquotesingle{} formattata come\+: {\ttfamily \{ SEVERITY \+: \texorpdfstring{$<$}{<}livello\texorpdfstring{$>$}{>}, TIMESTAMP \+: \texorpdfstring{$<$}{<}data e ora\texorpdfstring{$>$}{>}, MESSAGE \+: \texorpdfstring{$<$}{<}testo\texorpdfstring{$>$}{>} \}}.
 
 La data e l\textquotesingle{}ora vengono generate dinamicamente tramite {\ttfamily ottieni\+\_\+data\+\_\+formattata()} al momento della scrittura.
 
@@ -272,14 +564,36 @@ La data e l\textquotesingle{}ora vengono generate dinamicamente tramite {\ttfami
 \begin{DoxyParams}{Parameters}
 {\em log\+Name} & Nome o percorso del file di log in cui scrivere. \\
 \hline
-{\em severity} & Livello di severit{\ucr} del messaggio (es. {\ttfamily "{}\+INFO"{}}, {\ttfamily "{}\+ERROR"{}}, {\ttfamily "{}\+DEBUG"{}}). \\
+{\em severity} & Livello di severit\textquotesingle{} del messaggio (es. {\ttfamily "{}\+INFO"{}}, {\ttfamily "{}\+ERROR"{}}, {\ttfamily "{}\+DEBUG"{}}). \\
 \hline
 {\em message} & Il contenuto informativo o descrittivo da registrare nel log.\\
 \hline
 \end{DoxyParams}
 \begin{DoxyNote}{Note}
-Se il file non pu{\ucr} essere aperto, la funzione stampa un messaggio di errore usando {\ttfamily perror()} e termina senza scrivere.
+Se il file non pu\textquotesingle{} essere aperto, la funzione stampa un messaggio di errore usando {\ttfamily perror()} e termina senza scrivere.
 \end{DoxyNote}
 \begin{DoxyReturn}{Returns}
-Nessun valore restituito; la funzione ha effetto collaterale sul file di log. 
+Nessun valore restituito; la funzione ha effetto collaterale sul file di log.
 \end{DoxyReturn}
+Scrive una riga di log nel file specificato, includendo livello di severit\textquotesingle{}, timestamp e messaggio.
+
+La funzione genera un timestamp corrente tramite {\ttfamily \doxylink{utils_8h_a2981ac409f743926dba59e944169800d}{get\+Local\+Time\+For\+Log()}} e costruisce una stringa JSON compatibile usando {\ttfamily \doxylink{utils_8c_a30a4e80ea23d6222a77b39b20ad7ba8d}{create\+Body\+Log\+Json\+Compatible()}}, contenente i campi "{}severity"{}, "{}timestamp"{} e "{}message"{}. Apre il file specificato in modalità append ({\ttfamily "{}a"{}}), quindi aggiunge la voce JSON senza sovrascrivere il contenuto esistente. Dopo la scrittura, chiude il file e libera la memoria dinamica utilizzata per il corpo JSON.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em log\+Name} & Percorso del file di log dove scrivere la voce. \\
+\hline
+\mbox{\texttt{in}}  & {\em severity} & Livello di gravità del log (es. "{}\+INFO"{}, "{}\+ERROR"{}). \\
+\hline
+\mbox{\texttt{in}}  & {\em message} & Messaggio del log.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+Se il file non esiste, viene creato automaticamente. La funzione gestisce internamente la liberazione della memoria allocata per il JSON.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+Se il file non può essere aperto, la funzione stampa un errore su stderr e non scrive nulla. Non è thread-\/safe a causa dell’uso di {\ttfamily \doxylink{utils_8h_a2981ac409f743926dba59e944169800d}{get\+Local\+Time\+For\+Log()}}.
+\end{DoxyWarning}
+\begin{DoxySeeAlso}{See also}
+\doxylink{utils_8h_a2981ac409f743926dba59e944169800d}{get\+Local\+Time\+For\+Log()}, \doxylink{utils_8c_a30a4e80ea23d6222a77b39b20ad7ba8d}{create\+Body\+Log\+Json\+Compatible()}, fopen(), fputs() 
+\end{DoxySeeAlso}

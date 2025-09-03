@@ -92,9 +92,10 @@ $(function(){initNavTree('managementVeicoli_8h.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>Interfaccia per la gestione del tipo di dato astratto <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a> e del <a class="el" href="structRegistroUscita.html" title="Struttura dati che rappresenta le informazioni relative all�uscita di un veicolo dal parcheggio.">RegistroUscita</a>.  
+<p>Interfaccia per la gestione dell'ADT <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a>.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;stdbool.h&gt;</code><br />
+<code>#include &lt;stdio.h&gt;</code><br />
 </div>
 <p><a href="managementVeicoli_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
@@ -102,56 +103,51 @@ $(function(){initNavTree('managementVeicoli_8h.html','',''); });
 Classes</h2></td></tr>
 <tr class="memitem:Veicolo" id="r_Veicolo"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structVeicolo.html">Veicolo</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.  <a href="structVeicolo.html#details">More...</a><br /></td></tr>
-<tr class="memitem:RegistroUscita" id="r_RegistroUscita"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structRegistroUscita.html">RegistroUscita</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Struttura dati che rappresenta le informazioni relative all�uscita di un veicolo dal parcheggio.  <a href="structRegistroUscita.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a42884d716454e00a9ed455a3b198d871" id="r_a42884d716454e00a9ed455a3b198d871"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structVeicolo.html">Veicolo</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a42884d716454e00a9ed455a3b198d871">costruisciVeicoloDaRigaCSV</a> (const char *rigaCSV, int *esito)</td></tr>
 <tr class="memdesc:a42884d716454e00a9ed455a3b198d871"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce e restituisce una struttura <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a> a partire da una riga CSV.  <br /></td></tr>
 <tr class="memitem:a3bb9809a80ec24c6ee74ef6d8f3167b0" id="r_a3bb9809a80ec24c6ee74ef6d8f3167b0"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3bb9809a80ec24c6ee74ef6d8f3167b0">confrontaVeicoliPerTarga</a> (const <a class="el" href="structVeicolo.html">Veicolo</a> *v1, const <a class="el" href="structVeicolo.html">Veicolo</a> *v2)</td></tr>
-<tr class="memdesc:a3bb9809a80ec24c6ee74ef6d8f3167b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Confronta due veicoli in base alla loro targa.  <br /></td></tr>
+<tr class="memdesc:a3bb9809a80ec24c6ee74ef6d8f3167b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Confronto lexicografico per targa (chiave primaria).  <br /></td></tr>
 <tr class="memitem:aef6db26fd193fe8afa4cb6f773cef8f9" id="r_aef6db26fd193fe8afa4cb6f773cef8f9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structVeicolo.html">Veicolo</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aef6db26fd193fe8afa4cb6f773cef8f9">acquisisciVeicoloDaTastiera</a> (void)</td></tr>
-<tr class="memdesc:aef6db26fd193fe8afa4cb6f773cef8f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Acquisisce da tastiera le informazioni necessarie per creare un nuovo veicolo.  <br /></td></tr>
+<tr class="memdesc:aef6db26fd193fe8afa4cb6f773cef8f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Acquisisce da tastiera e valida un nuovo veicolo.  <br /></td></tr>
 <tr class="memitem:a5af1a904e634b971a8003544b00eea4d" id="r_a5af1a904e634b971a8003544b00eea4d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5af1a904e634b971a8003544b00eea4d">stampaVeicolo</a> (<a class="el" href="structVeicolo.html">Veicolo</a> *v)</td></tr>
 <tr class="memdesc:a5af1a904e634b971a8003544b00eea4d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stampa i dati di un veicolo in formato leggibile.  <br /></td></tr>
 <tr class="memitem:a638d94f6aab6f91448a5d0260c293bb0" id="r_a638d94f6aab6f91448a5d0260c293bb0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structVeicolo.html">Veicolo</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a638d94f6aab6f91448a5d0260c293bb0">costruisciVeicoloDaTarga</a> (const char *targa)</td></tr>
-<tr class="memdesc:a638d94f6aab6f91448a5d0260c293bb0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce un oggetto <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span> contenente esclusivamente il campo targa.  <br /></td></tr>
-<tr class="memitem:a5fd8d2db3334fb66693657fc9c099131" id="r_a5fd8d2db3334fb66693657fc9c099131"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structRegistroUscita.html">RegistroUscita</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5fd8d2db3334fb66693657fc9c099131">registraUscita</a> (<a class="el" href="structVeicolo.html">Veicolo</a> v)</td></tr>
-<tr class="memdesc:a5fd8d2db3334fb66693657fc9c099131"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registra l'uscita di un veicolo dal parcheggio e calcola la tariffa dovuta.  <br /></td></tr>
+<tr class="memdesc:a638d94f6aab6f91448a5d0260c293bb0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce un <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span> con sola targa (normalizzata uppercase).  <br /></td></tr>
 <tr class="memitem:a94a38bb032826c6986f8d9ce007d76bd" id="r_a94a38bb032826c6986f8d9ce007d76bd"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a94a38bb032826c6986f8d9ce007d76bd">confrontaPosti</a> (const <a class="el" href="structVeicolo.html">Veicolo</a> *v1, const <a class="el" href="structVeicolo.html">Veicolo</a> *v2)</td></tr>
-<tr class="memdesc:a94a38bb032826c6986f8d9ce007d76bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Confronta i campi "posto" di due veicoli.  <br /></td></tr>
+<tr class="memdesc:a94a38bb032826c6986f8d9ce007d76bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Confronta i campi "posto" di due veicoli (case-insensitive sulla parte letterale).  <br /></td></tr>
 <tr class="memitem:aca175dc976154c50c16f0ccaed325b18" id="r_aca175dc976154c50c16f0ccaed325b18"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structVeicolo.html">Veicolo</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aca175dc976154c50c16f0ccaed325b18">costruisciVeicoloDaPosto</a> (const char *posto)</td></tr>
-<tr class="memdesc:aca175dc976154c50c16f0ccaed325b18"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce un veicolo fittizio con solo il campo "posto" inizializzato.  <br /></td></tr>
+<tr class="memdesc:aca175dc976154c50c16f0ccaed325b18"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce un <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span> fittizio con solo il campo posto inizializzato.  <br /></td></tr>
 <tr class="memitem:a3f46780996aac0b096424e734fe6d4bc" id="r_a3f46780996aac0b096424e734fe6d4bc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3f46780996aac0b096424e734fe6d4bc">salvaVeicoloCSV</a> (FILE *fp, const <a class="el" href="structVeicolo.html">Veicolo</a> *v)</td></tr>
-<tr class="memdesc:a3f46780996aac0b096424e734fe6d4bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scrive un veicolo su file CSV.  <br /></td></tr>
+<tr class="memdesc:a3f46780996aac0b096424e734fe6d4bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Serializza un veicolo su una riga CSV (senza intestazione).  <br /></td></tr>
 <tr class="memitem:abbef1b6f2301971d6b5773af5bf008f1" id="r_abbef1b6f2301971d6b5773af5bf008f1"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abbef1b6f2301971d6b5773af5bf008f1">estraiPosto</a> (const <a class="el" href="structVeicolo.html">Veicolo</a> *v)</td></tr>
-<tr class="memdesc:abbef1b6f2301971d6b5773af5bf008f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce il posto del veicolo come stringa.  <br /></td></tr>
+<tr class="memdesc:abbef1b6f2301971d6b5773af5bf008f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accessor per il posto del veicolo (puntatore al buffer interno).  <br /></td></tr>
 <tr class="memitem:a670c2bd42d8a3ed7e13d18ca00ef89d7" id="r_a670c2bd42d8a3ed7e13d18ca00ef89d7"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a670c2bd42d8a3ed7e13d18ca00ef89d7">isAuto</a> (const <a class="el" href="structVeicolo.html">Veicolo</a> *v)</td></tr>
-<tr class="memdesc:a670c2bd42d8a3ed7e13d18ca00ef89d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Determina se il veicolo specificato è un'automobile.  <br /></td></tr>
+<tr class="memdesc:a670c2bd42d8a3ed7e13d18ca00ef89d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Determina se il veicolo specificato e' un'automobile.  <br /></td></tr>
 <tr class="memitem:a6f75b9b03c3c3bd5d124e723a2e27e86" id="r_a6f75b9b03c3c3bd5d124e723a2e27e86"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6f75b9b03c3c3bd5d124e723a2e27e86">isMoto</a> (const <a class="el" href="structVeicolo.html">Veicolo</a> *v)</td></tr>
-<tr class="memdesc:a6f75b9b03c3c3bd5d124e723a2e27e86"><td class="mdescLeft">&#160;</td><td class="mdescRight">Determina se il veicolo specificato è una moto.  <br /></td></tr>
+<tr class="memdesc:a6f75b9b03c3c3bd5d124e723a2e27e86"><td class="mdescLeft">&#160;</td><td class="mdescRight">Determina se il veicolo specificato e' una moto.  <br /></td></tr>
 <tr class="memitem:af8b54ea3d0b3cc3091d312953688bed5" id="r_af8b54ea3d0b3cc3091d312953688bed5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af8b54ea3d0b3cc3091d312953688bed5">isFurgone</a> (const <a class="el" href="structVeicolo.html">Veicolo</a> *v)</td></tr>
-<tr class="memdesc:af8b54ea3d0b3cc3091d312953688bed5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Determina se il veicolo specificato è un furgone.  <br /></td></tr>
-<tr class="memitem:a3c611649682b0577b2bb859fcbe88f99" id="r_a3c611649682b0577b2bb859fcbe88f99"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3c611649682b0577b2bb859fcbe88f99">calcolaStatisticheUscite</a> (<a class="el" href="structRegistroUscita.html">RegistroUscita</a> *registro[])</td></tr>
-<tr class="memdesc:a3c611649682b0577b2bb859fcbe88f99"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calcola statistiche sulle uscite registrate (guadagno totale, medio, massimo, minimo, moda e mediana).  <br /></td></tr>
+<tr class="memdesc:af8b54ea3d0b3cc3091d312953688bed5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Determina se il veicolo specificato e' un furgone.  <br /></td></tr>
+<tr class="memitem:ae671052733c5011843998691ac7c5e1c" id="r_ae671052733c5011843998691ac7c5e1c"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae671052733c5011843998691ac7c5e1c">getTarga</a> (const <a class="el" href="structVeicolo.html">Veicolo</a> *v)</td></tr>
+<tr class="memdesc:ae671052733c5011843998691ac7c5e1c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accessor per la targa (puntatore al buffer interno non allocato).  <br /></td></tr>
+<tr class="memitem:ad8fa6118f1a6f2b80d94eb1bc40905b7" id="r_ad8fa6118f1a6f2b80d94eb1bc40905b7"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad8fa6118f1a6f2b80d94eb1bc40905b7">getEntry</a> (const <a class="el" href="structVeicolo.html">Veicolo</a> *v)</td></tr>
+<tr class="memdesc:ad8fa6118f1a6f2b80d94eb1bc40905b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accessor per l'ora d'ingresso (HH:MM) - puntatore al buffer interno.  <br /></td></tr>
+<tr class="memitem:a356a3cfcd2d70a1ebccc7b2c01988d1a" id="r_a356a3cfcd2d70a1ebccc7b2c01988d1a"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a356a3cfcd2d70a1ebccc7b2c01988d1a">getTipo</a> (const <a class="el" href="structVeicolo.html">Veicolo</a> *v)</td></tr>
+<tr class="memdesc:a356a3cfcd2d70a1ebccc7b2c01988d1a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce il tipo di veicolo.  <br /></td></tr>
+<tr class="memitem:a439a8ab8b2da795ff56934210bdffc20" id="r_a439a8ab8b2da795ff56934210bdffc20"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a439a8ab8b2da795ff56934210bdffc20">getPiano</a> (const <a class="el" href="structVeicolo.html">Veicolo</a> *v)</td></tr>
+<tr class="memdesc:a439a8ab8b2da795ff56934210bdffc20"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accessor per il piano del veicolo.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Interfaccia per la gestione del tipo di dato astratto <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a> e del <a class="el" href="structRegistroUscita.html" title="Struttura dati che rappresenta le informazioni relative all�uscita di un veicolo dal parcheggio.">RegistroUscita</a>. </p>
-<p>Questo modulo rappresenta l’unico punto dell’intero progetto autorizzato a conoscere e manipolare la struttura interna del tipo <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span>. Espone un insieme di funzioni per costruire, confrontare, stampare, modificare e serializzare oggetti <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span>, nel rispetto del paradigma di astrazione dei dati (ADT).</p>
-<p>Include anche la definizione e la gestione del tipo <span class="tt"><a class="el" href="structRegistroUscita.html" title="Struttura dati che rappresenta le informazioni relative all�uscita di un veicolo dal parcheggio.">RegistroUscita</a></span>, utilizzato per tracciare e analizzare le informazioni relative all’uscita dei veicoli dal parcheggio.</p>
-<p>Le funzionalità principali includono:</p><ul>
-<li>Parsing da riga CSV per costruzione sicura del <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></li>
-<li>Acquisizione interattiva da tastiera</li>
-<li>Confronti tra veicoli per targa o posto</li>
-<li>Serializzazione verso file CSV</li>
-<li>Funzioni ausiliarie per identificare il tipo di veicolo</li>
-<li>Statistiche avanzate sulle uscite</li>
+<div class="textblock"><p>Interfaccia per la gestione dell'ADT <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a>. </p>
+<p>Questo modulo e' l'unico autorizzato a conoscere e manipolare la struttura interna del tipo <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span>. Espone funzioni di costruzione, confronto, stampa, accesso ai campi, e serializzazione, nel pieno rispetto del paradigma di astrazione dei dati (ADT).</p>
+<p>Note di normalizzazione applicate a monte:</p><ul>
+<li>Targa: sempre memorizzata in maiuscolo (uppercase).</li>
+<li>Tipo: normalizzato a TitleCase ("Auto", "Moto", "Furgone").</li>
+<li>Posto: prima lettera in maiuscolo (A-E), numero nel range 1-55.</li>
 </ul>
-<p>Tutti i moduli esterni (inclusi StrutturaDati, IOfun, utils) devono utilizzare esclusivamente le funzioni di questa interfaccia pubblica e non accedere mai direttamente ai campi delle struct.</p>
-<dl class="section author"><dt>Authors</dt><dd>Francesco Giannulo - matricola 825071 Filippo Colacicco - matricola 830947</dd></dl>
-<dl class="section date"><dt>Date</dt><dd>Luglio 2025</dd></dl>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a>, <a class="el" href="structRegistroUscita.html" title="Struttura dati che rappresenta le informazioni relative all�uscita di un veicolo dal parcheggio.">RegistroUscita</a>, strutturaDati.h, <a class="el" href="IOfun_8h.html" title="Interfaccia per le operazioni di Input/Output del progetto Gestionale Parcheggio.">IOfun.h</a> </dd></dl>
+<p>I moduli esterni (StrutturaDati, IOfun, utils, dominio) devono usare esclusivamente questa interfaccia pubblica e non accedere mai direttamente ai campi della struct. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="aef6db26fd193fe8afa4cb6f773cef8f9" name="aef6db26fd193fe8afa4cb6f773cef8f9"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aef6db26fd193fe8afa4cb6f773cef8f9">&#9670;&#160;</a></span>acquisisciVeicoloDaTastiera()</h2>
@@ -168,50 +164,19 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Acquisisce da tastiera le informazioni necessarie per creare un nuovo veicolo. </p>
-<p>La funzione guida l'utente attraverso una serie di input interattivi per costruire una struttura <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span> valida. Ogni campo è soggetto a validazione rigorosa per garantire la coerenza dei dati:</p>
-<ul>
-<li><b>Targa:</b> esattamente 7 caratteri nel formato LLNNNLL (lettere e numeri).</li>
-<li><b>Tipo:</b> deve essere una delle stringhe: "Auto", "Moto", "Furgone".</li>
-<li><b>Ora di ingresso:</b> formato <span class="tt">HH:MM</span>, con controllo dei valori numerici.</li>
-<li><b>Posto:</b> deve essere nel formato A1–E55. La funzione verifica che non sia già occupato usando <span class="tt">postoOccupato</span>, in base all'albero dei veicoli esistente.</li>
-<li><b>Piano:</b> intero compreso tra 0 e 4.</li>
+<p>Acquisisce da tastiera e valida un nuovo veicolo. </p>
+<p>La funzione guida l'utente attraverso input interattivi, applica normalizzazioni (targa upper, tipo TitleCase, posto con lettera upper) e valida rigorosamente i campi. Non verifica l'occupazione del posto: tale controllo va effettuato a valle (es. in <span class="tt">main</span>) tramite <span class="tt">postoOccupato</span> sul BST.</p>
+<dl class="section return"><dt>Returns</dt><dd>Una struttura <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span> popolata con valori validi e normalizzati.</dd></dl>
+<p>Acquisisce da tastiera e valida un nuovo veicolo.</p>
+<p>La funzione guida l'utente nell'inserimento dei campi obbligatori di un veicolo: targa, tipo, orario di ingresso, posto e piano. Ogni campo viene validato secondo regole specifiche:</p><ul>
+<li>Targa: formato LLNNNLL (lettere maiuscole e cifre)</li>
+<li>Tipo: Auto, Moto o Furgone (case-insensitive, normalizzato a TitleCase)</li>
+<li>Ora ingresso: formato HH:MM, valori validi per ore (0-23) e minuti (0-59)</li>
+<li>Posto: lettera + numero (A1-E55), numero valido 1-55</li>
+<li>Piano: intero compreso tra 0 e 4</li>
 </ul>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">radice</td><td>Puntatore alla radice dell'albero dei veicoli esistenti. Serve per verificare che il posto assegnato sia libero.</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Una struttura <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span> popolata con i valori acquisiti e validati.</dd></dl>
-<dl class="section note"><dt>Note</dt><dd>La funzione è interattiva e blocca l’esecuzione finché non vengono forniti dati validi per ciascun campo. Il controllo sul posto è effettuato tramite la funzione <span class="tt">postoOccupato</span>, che percorre l'albero.</dd></dl>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a>, <a class="el" href="StrutturaDati_8c.html#a7c3ca1b317c1c20817abd0f5837cf243" title="Verifica se un posto specifico risulta occupato nell&#39;albero dei veicoli.">postoOccupato</a>, <a class="el" href="utils_8c.html#a9fa53feb1282aba55d40f84a5a2609f9" title="Formattta una stringa in modo che ogni parola inizi con lettera maiuscola seguita da lettere minuscol...">formattaStringa</a> </dd></dl>
-
-</div>
-</div>
-<a id="a3c611649682b0577b2bb859fcbe88f99" name="a3c611649682b0577b2bb859fcbe88f99"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3c611649682b0577b2bb859fcbe88f99">&#9670;&#160;</a></span>calcolaStatisticheUscite()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void calcolaStatisticheUscite </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="structRegistroUscita.html">RegistroUscita</a> *</td>          <td class="paramname"><span class="paramname"><em>registro</em></span>[]</td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Calcola statistiche sulle uscite registrate (guadagno totale, medio, massimo, minimo, moda e mediana). </p>
-<p>La funzione assume che l'array di puntatori a <a class="el" href="structRegistroUscita.html" title="Struttura dati che rappresenta le informazioni relative all�uscita di un veicolo dal parcheggio.">RegistroUscita</a> contenga elementi validi consecutivi fino a quando non si incontra un puntatore NULL.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">registro</td><td>Array di puntatori a <a class="el" href="structRegistroUscita.html" title="Struttura dati che rappresenta le informazioni relative all�uscita di un veicolo dal parcheggio.">RegistroUscita</a>. </td></tr>
-  </table>
-  </dd>
-</dl>
+<p>La funzione esegue cicli di input fino a quando l'utente fornisce valori validi.</p>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a> Struttura <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a> popolata con i valori acquisiti dall'utente. </dd></dl>
 
 </div>
 </div>
@@ -234,7 +199,7 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Confronta i campi "posto" di due veicoli. </p>
+<p>Confronta i campi "posto" di due veicoli (case-insensitive sulla parte letterale). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">v1</td><td>Primo veicolo. </td></tr>
@@ -242,7 +207,17 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true se i posti coincidono (case insensitive), false altrimenti. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true se i posti coincidono, false altrimenti.</dd></dl>
+<p>Confronta i campi "posto" di due veicoli (case-insensitive sulla parte letterale).</p>
+<p>Effettua un confronto case-insensitive dei posti dei due veicoli. Restituisce true se i posti coincidono, false altrimenti.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">v1</td><td>Puntatore al primo veicolo. </td></tr>
+    <tr><td class="paramname">v2</td><td>Puntatore al secondo veicolo. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true se i posti sono equivalenti (ignorando maiuscole/minuscole), false altrimenti. </dd></dl>
 
 </div>
 </div>
@@ -265,7 +240,8 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Confronta due veicoli in base alla loro targa. </p>
+<p>Confronto lexicografico per targa (chiave primaria). </p>
+<p>Poiche' la targa e' normalizzata in maiuscolo a monte, il confronto risulta effettivamente case-insensitive rispetto alle sorgenti esterne.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">v1</td><td>Puntatore al primo veicolo. </td></tr>
@@ -273,7 +249,21 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Un intero negativo se v1 &lt; v2, positivo se v1 &gt; v2, 0 se le targhe sono uguali. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Intero &lt;0 se v1&lt;v2, &gt;0 se v1&gt;v2, 0 se uguali.</dd></dl>
+<p>Confronto lexicografico per targa (chiave primaria).</p>
+<p>La funzione effettua un confronto lessicografico tra le targhe dei due veicoli. Restituisce:</p><ul>
+<li>un valore &lt; 0 se v1 &lt; v2</li>
+<li>0 se le targhe sono uguali o se uno dei veicoli è NULL</li>
+<li>un valore &gt; 0 se v1 &gt; v2</li>
+</ul>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">v1</td><td>Puntatore al primo veicolo. </td></tr>
+    <tr><td class="paramname">v2</td><td>Puntatore al secondo veicolo. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>int Valore della comparazione della targa. </dd></dl>
 
 </div>
 </div>
@@ -292,14 +282,23 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Costruisce un veicolo fittizio con solo il campo "posto" inizializzato. </p>
+<p>Costruisce un <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span> fittizio con solo il campo posto inizializzato. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">posto</td><td>Stringa identificativa del posto (es: "a12"). </td></tr>
+    <tr><td class="paramname">posto</td><td>Stringa identificativa del posto (es: "a12"). La lettera iniziale viene uppercased. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a> con solo il campo "posto" impostato. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a> con solo il campo "posto" impostato.</dd></dl>
+<p>Costruisce un <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span> fittizio con solo il campo posto inizializzato.</p>
+<p>Questa funzione è utile per confronti basati esclusivamente sul posto, senza la necessità di popolare gli altri campi del veicolo. La lettera del posto viene normalizzata in maiuscolo.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">posto</td><td>Stringa rappresentante il posto (es. "A12"). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a> con il campo posto impostato e gli altri campi azzerati. </dd></dl>
 
 </div>
 </div>
@@ -323,12 +322,12 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Costruisce e restituisce una struttura <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a> a partire da una riga CSV. </p>
-<p>Questa funzione � l�unico punto del programma autorizzato a conoscere la struttura interna del tipo astratto <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span>. Riceve una riga CSV in formato testuale e si occupa di:</p><ul>
+<p>Questa funzione e' l'unico punto del programma autorizzato a conoscere la struttura interna del tipo astratto <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span>. Riceve una riga CSV in formato testuale e si occupa di:</p><ul>
 <li>eseguire il parsing dei singoli campi</li>
-<li>validare rigorosamente i dati secondo il dominio dell�applicazione</li>
+<li>validare rigorosamente i dati secondo il dominio dell'applicazione</li>
 <li>popolare in sicurezza la struttura <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span> (programmazione difensiva)</li>
 </ul>
-<p>Il formato atteso per la riga CSV �:</p>
+<p>Il formato atteso per la riga CSV e':</p>
 <div class="fragment"><div class="line">targa,tipo,oraIngresso,posto,piano</div>
 </div><!-- fragment --><p>Dove:</p><ul>
 <li><b>targa</b>: stringa di 7 caratteri alfanumerici (es: <span class="tt">"AB123CD"</span>)</li>
@@ -337,18 +336,35 @@ Functions</h2></td></tr>
 <li><b>posto</b>: codice alfanumerico da 2 a 4 caratteri che rappresenta il posto (es: <span class="tt">"B13"</span>)</li>
 <li><b>piano</b>: numero intero compreso tra 0 e 4 (in stringa)</li>
 </ul>
-<p>In caso di errore in uno qualsiasi dei campi, la funzione restituisce una struct vuota e imposta <span class="tt">*esito = 0</span>.</p>
+<p>In caso di errore in uno qualsiasi dei campi, la funzione restituisce una struct vuota e imposta <span class="tt">*esito = 0</span>. La funzione applica inoltre le normalizzazioni elencate nella sezione di file.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">rigaCSV</td><td>Puntatore a una stringa contenente una riga CSV da parsare. </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">esito</td><td>Puntatore a intero che sar� posto a 1 se la costruzione ha successo, 0 altrimenti.</td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">esito</td><td>Puntatore a intero che sara' posto a 1 se la costruzione ha successo, 0 altrimenti.</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Struct <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span> correttamente popolata in caso di parsing riuscito, oppure una struct vuota (tutti campi a zero) se la riga � malformata o invalida.</dd></dl>
-<dl class="section warning"><dt>Warning</dt><dd>Questa funzione assume che la riga sia ben formattata nel numero di campi. In caso di pi� di 5 campi (es. CSV corrotto), i campi in eccesso verranno ignorati, mentre in caso di meno di 5 campi il parsing fallir�.</dd></dl>
-<dl class="section note"><dt>Note</dt><dd>Questa funzione � pensata per essere utilizzata nei moduli I/O o nei moduli di costruzione dell'albero, i quali non devono conoscere l'implementazione interna di <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span>.</dd></dl>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a>, gestione file CSV, programmazione difensiva, parsing robusto. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Struct <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span> correttamente popolata in caso di parsing riuscito, oppure una struct vuota (tutti campi a zero) se la riga e' malformata o invalida.</dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>Questa funzione assume che la riga sia ben formattata nel numero di campi. In caso di piu' di 5 campi (es. CSV corrotto), i campi in eccesso verranno ignorati, mentre in caso di meno di 5 campi il parsing fallira'.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Questa funzione ' pensata per essere utilizzata nei moduli I/O o nei moduli di costruzione dell'albero, i quali non devono conoscere l'implementazione interna di <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span>.</dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a>, gestione file CSV, programmazione difensiva, parsing robusto.</dd></dl>
+<p>Costruisce e restituisce una struttura <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a> a partire da una riga CSV.</p>
+<p>La riga CSV deve contenere esattamente 5 campi separati da virgola: Targa, Tipo, OraIngresso, Posto, Piano.</p>
+<p>La funzione esegue:</p><ul>
+<li>Validazione di ciascun campo (lunghezza, formato, intervalli validi)</li>
+<li>Normalizzazione di targa (maiuscolo) e tipo (Title Case)</li>
+<li>Parsing di ora ingresso (HH:MM), piano e numero posto</li>
+<li>Creazione della struct <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a> con valori validi</li>
+</ul>
+<p>Se la riga non è valida (campi mancanti, formati errati o valori fuori intervallo), viene restituita una struct <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a> "vuota" e *esito è impostato a 0.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rigaCSV</td><td>La riga CSV da cui creare il veicolo. </td></tr>
+    <tr><td class="paramname">esito</td><td>Puntatore a intero in cui viene restituito lo stato: 1 = creazione avvenuta con successo, 0 = riga malformata o valori non validi. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a> Popolato se valido, altrimenti struct vuota. </dd></dl>
 
 </div>
 </div>
@@ -367,16 +383,23 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Costruisce un oggetto <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span> contenente esclusivamente il campo targa. </p>
-<p>Questa funzione � stata progettata appositamente per <b>rispettare il paradigma ADT</b> (Abstract Data Type) imposto dal progetto. Infatti, poich� la struttura interna di <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span> � opaca per i moduli esterni, non � consentito accedere direttamente ai suoi membri (come <span class="tt">v.targa</span>) al di fuori del modulo <span class="tt"><a class="el" href="managementVeicoli_8c.html" title="Implementazione delle funzionalità per la gestione del tipo di dato astratto Veicolo.">managementVeicoli.c</a></span>.</p>
-<p>L�uso principale di questa funzione � quello di costruire un oggetto <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span> "fittizio" che contenga solo la targa, da utilizzare in operazioni di confronto tramite la funzione <span class="tt"><a class="el" href="#a3bb9809a80ec24c6ee74ef6d8f3167b0" title="Confronta due veicoli in base alla loro targa.">confrontaVeicoliPerTarga()</a></span>. Questo approccio permette ad altri moduli (es. <span class="tt"><a class="el" href="utils_8c.html" title="Implementazione delle funzioni di utilità generiche per il progetto Gestionale Parcheggio.">utils.c</a></span>, <span class="tt">strutturaDati.c</span>) di eseguire ricerche o confronti senza violare l�incapsulamento dei dati.</p>
+<p>Costruisce un <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span> con sola targa (normalizzata uppercase). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">targa</td><td>Puntatore a stringa null-terminata contenente la targa da copiare (massimo 7 caratteri). </td></tr>
+    <tr><td class="paramname">targa</td><td>Stringa (max 7 char) da copiare. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Oggetto <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span> con la sola targa inizializzata. Gli altri campi sono azzerati. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Oggetto <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span> con sola targa valorizzata; altri campi azzerati.</dd></dl>
+<p>Costruisce un <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span> con sola targa (normalizzata uppercase).</p>
+<p>Questa funzione inizializza una struttura <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a> azzerando tutti i campi, copia la targa fornita e la normalizza in maiuscolo. Gli altri campi restano vuoti o a zero.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">targa</td><td>Puntatore a una stringa contenente la targa del veicolo. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a> La struttura <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a> con la targa impostata e tutti gli altri campi azzerati. </dd></dl>
 
 </div>
 </div>
@@ -395,15 +418,155 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Restituisce il posto del veicolo come stringa. </p>
-<p>Funzione utile per accedere al campo targa rispettando il principio di incapsulamento.</p>
+<p>Accessor per il posto del veicolo (puntatore al buffer interno). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">v</td><td>Oggetto di tipo <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a>. </td></tr>
+    <tr><td class="paramname">v</td><td><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a>. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Puntatore a stringa contenente il posto del veicolo. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Puntatore a stringa terminata da '\0' contenente il posto, oppure NULL.</dd></dl>
+<p>Accessor per il posto del veicolo (puntatore al buffer interno).</p>
+<p>Questa funzione fornisce un accesso sicuro al campo 'posto' della struttura <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a>. Se il puntatore passato è NULL, restituisce NULL.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">v</td><td>Puntatore al veicolo da cui estrarre il posto. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Puntatore a stringa contenente il posto, oppure NULL se v è NULL. </dd></dl>
+
+</div>
+</div>
+<a id="ad8fa6118f1a6f2b80d94eb1bc40905b7" name="ad8fa6118f1a6f2b80d94eb1bc40905b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad8fa6118f1a6f2b80d94eb1bc40905b7">&#9670;&#160;</a></span>getEntry()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * getEntry </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structVeicolo.html">Veicolo</a> *</td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Accessor per l'ora d'ingresso (HH:MM) - puntatore al buffer interno. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">v</td><td>Puntatore costante a <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a>; puo' essere NULL. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Puntatore a stringa terminata da '\0' contenente l'ora d'ingresso, oppure NULL.</dd></dl>
+<p>Accessor per l'ora d'ingresso (HH:MM) - puntatore al buffer interno.</p>
+<p>Funzione di accesso sicura al campo 'oraIngresso' della struttura <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a>. Se il puntatore passato è NULL, stampa un messaggio di errore e restituisce NULL.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">v</td><td>Puntatore al veicolo da cui ottenere l'orario di ingresso. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Puntatore alla stringa contenente l'orario (HH:MM), oppure NULL se v è NULL. </dd></dl>
+
+</div>
+</div>
+<a id="a439a8ab8b2da795ff56934210bdffc20" name="a439a8ab8b2da795ff56934210bdffc20"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a439a8ab8b2da795ff56934210bdffc20">&#9670;&#160;</a></span>getPiano()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int getPiano </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structVeicolo.html">Veicolo</a> *</td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Accessor per il piano del veicolo. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">v</td><td>Puntatore costante a <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a>; puo' essere NULL. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Valore del piano [0..4]; -1 se v e' NULL.</dd></dl>
+<p>Accessor per il piano del veicolo.</p>
+<p>Funzione di accesso sicura al campo 'piano' della struttura <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a>. Se il puntatore passato è NULL, stampa un messaggio di errore e restituisce -1.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">v</td><td>Puntatore al veicolo da cui ottenere il piano. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Intero corrispondente al piano del veicolo, oppure -1 se v è NULL. </dd></dl>
+
+</div>
+</div>
+<a id="ae671052733c5011843998691ac7c5e1c" name="ae671052733c5011843998691ac7c5e1c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae671052733c5011843998691ac7c5e1c">&#9670;&#160;</a></span>getTarga()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * getTarga </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structVeicolo.html">Veicolo</a> *</td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Accessor per la targa (puntatore al buffer interno non allocato). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">v</td><td>Puntatore costante a <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a>; puo' essere NULL. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Puntatore a stringa terminata da '\0' contenente la targa, oppure NULL.</dd></dl>
+<p>Accessor per la targa (puntatore al buffer interno non allocato).</p>
+<p>Funzione di accesso sicura al campo 'targa' della struttura <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a>. Se il puntatore passato è NULL, stampa un messaggio di errore e restituisce NULL.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">v</td><td>Puntatore al veicolo da cui ottenere la targa. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Puntatore alla stringa della targa, oppure NULL se v è NULL. </dd></dl>
+
+</div>
+</div>
+<a id="a356a3cfcd2d70a1ebccc7b2c01988d1a" name="a356a3cfcd2d70a1ebccc7b2c01988d1a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a356a3cfcd2d70a1ebccc7b2c01988d1a">&#9670;&#160;</a></span>getTipo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const char * getTipo </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structVeicolo.html">Veicolo</a> *</td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Restituisce il tipo di veicolo. </p>
+<p>Funzione di accesso sicura al campo 'tipo' della struttura <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a>. Se il puntatore passato è NULL, stampa un messaggio di errore e restituisce NULL.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">v</td><td>Puntatore al veicolo da cui ottenere il tipo. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Puntatore alla stringa contenente il tipo (es. "Auto", "Moto", "Furgone"), oppure NULL se v è NULL. </dd></dl>
 
 </div>
 </div>
@@ -422,14 +585,23 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Determina se il veicolo specificato è un'automobile. </p>
+<p>Determina se il veicolo specificato e' un'automobile. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">v</td><td>Puntatore al veicolo da esaminare. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true se il veicolo è un'auto, false altrimenti. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true se il veicolo e' un'auto, false altrimenti.</dd></dl>
+<p>Determina se il veicolo specificato e' un'automobile.</p>
+<p>Controlla il campo 'tipo' della struttura <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a> e restituisce true se corrisponde esattamente alla stringa "Auto". La funzione gestisce in modo sicuro anche puntatori NULL.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">v</td><td>Puntatore al veicolo da verificare. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true se il veicolo è un'Auto, false altrimenti o se v è NULL. </dd></dl>
 
 </div>
 </div>
@@ -448,14 +620,23 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Determina se il veicolo specificato è un furgone. </p>
+<p>Determina se il veicolo specificato e' un furgone. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">v</td><td>Puntatore al veicolo da esaminare. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true se il veicolo è un furgone, false altrimenti. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true se il veicolo e' un furgone, false altrimenti.</dd></dl>
+<p>Determina se il veicolo specificato e' un furgone.</p>
+<p>Controlla il campo 'tipo' della struttura <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a> e restituisce true se corrisponde esattamente alla stringa "Furgone". La funzione gestisce in modo sicuro anche puntatori NULL.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">v</td><td>Puntatore al veicolo da verificare. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true se il veicolo è un Furgone, false altrimenti o se v è NULL. </dd></dl>
 
 </div>
 </div>
@@ -474,60 +655,23 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Determina se il veicolo specificato è una moto. </p>
+<p>Determina se il veicolo specificato e' una moto. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">v</td><td>Puntatore al veicolo da esaminare. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true se il veicolo è una moto, false altrimenti. </dd></dl>
-
-</div>
-</div>
-<a id="a5fd8d2db3334fb66693657fc9c099131" name="a5fd8d2db3334fb66693657fc9c099131"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5fd8d2db3334fb66693657fc9c099131">&#9670;&#160;</a></span>registraUscita()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="structRegistroUscita.html">RegistroUscita</a> * registraUscita </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="structVeicolo.html">Veicolo</a></td>          <td class="paramname"><span class="paramname"><em>v</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Registra l'uscita di un veicolo dal parcheggio e calcola la tariffa dovuta. </p>
-<p>Questa funzione si occupa di:</p><ul>
-<li>Allocare dinamicamente una struttura <span class="tt"><a class="el" href="structRegistroUscita.html" title="Struttura dati che rappresenta le informazioni relative all�uscita di un veicolo dal parcheggio.">RegistroUscita</a></span></li>
-<li>Copiare al suo interno i dati di ingresso (targa e oraIngresso) dal veicolo passato in input</li>
-<li>Richiedere all'utente l'orario di uscita in formato "HH:MM" con validazione rigorosa</li>
-<li>Calcolare la durata della sosta in minuti e convertirla in numero di "quarti d’ora"</li>
-<li>Applicare una tariffazione differenziata in base al tipo di veicolo</li>
-<li>Stampare un riepilogo completo dell’operazione</li>
-</ul>
-<p>Le tariffe applicate sono:</p><ul>
-<li>Auto: €0.375 per ogni 15 minuti (equivalente a €1.50/h)</li>
-<li>Moto: €0.25 per ogni 15 minuti (equivalente a €1.00/h)</li>
-<li>Furgone: €0.50 per ogni 15 minuti (equivalente a €2.00/h)</li>
-<li>Altri tipi: default €0.375 per 15 minuti</li>
-</ul>
-<p>Il calcolo della durata è effettuato in minuti, e viene effettuato un arrotondamento per eccesso al quarto d’ora più vicino. Esempio: 17 minuti → 2 quarti d’ora.</p>
-<dl class="section warning"><dt>Warning</dt><dd>Se l'orario di uscita è precedente all'ingresso, la durata viene considerata invalida e la tariffa è posta a 0.0.</dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true se il veicolo e' una moto, false altrimenti.</dd></dl>
+<p>Determina se il veicolo specificato e' una moto.</p>
+<p>Controlla il campo 'tipo' della struttura <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a> e restituisce true se corrisponde esattamente alla stringa "Moto". La funzione gestisce in modo sicuro anche puntatori NULL.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">v</td><td>Oggetto di tipo <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span> contenente almeno i campi <span class="tt">targa</span>, <span class="tt">oraIngresso</span> e <span class="tt">tipo</span>.</td></tr>
+    <tr><td class="paramname">v</td><td>Puntatore al veicolo da verificare. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Puntatore a una struttura <span class="tt"><a class="el" href="structRegistroUscita.html" title="Struttura dati che rappresenta le informazioni relative all�uscita di un veicolo dal parcheggio.">RegistroUscita</a></span> allocata dinamicamente e popolata, oppure <span class="tt">NULL</span> in caso di errore di allocazione.</dd></dl>
-<dl class="section note"><dt>Note</dt><dd>L’orario di uscita viene richiesto interattivamente via <span class="tt">scanf</span> e validato sul formato e sui valori. </dd>
-<dd>
-La funzione stampa a schermo il riepilogo dettagliato, ma non effettua operazioni su file. Il chiamante può usare il dato ritornato per persistenziare l’informazione (es. CSV, log, ecc.).</dd></dl>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a>, <a class="el" href="structRegistroUscita.html" title="Struttura dati che rappresenta le informazioni relative all�uscita di un veicolo dal parcheggio.">RegistroUscita</a>, gestione tariffe, parsing orari, programmazione difensiva. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true se il veicolo è una Moto, false altrimenti o se v è NULL. </dd></dl>
 
 </div>
 </div>
@@ -550,11 +694,20 @@ La funzione stampa a schermo il riepilogo dettagliato, ma non effettua operazion
       </table>
 </div><div class="memdoc">
 
-<p>Scrive un veicolo su file CSV. </p>
+<p>Serializza un veicolo su una riga CSV (senza intestazione). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">fp</td><td>Puntatore al file aperto in scrittura. </td></tr>
-    <tr><td class="paramname">v</td><td>Puntatore al veicolo da scrivere. </td></tr>
+    <tr><td class="paramname">fp</td><td>File aperto in modalita' scrittura. </td></tr>
+    <tr><td class="paramname">v</td><td><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a> da serializzare.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Serializza un veicolo su una riga CSV (senza intestazione).</p>
+<p>La funzione stampa i campi del veicolo nel formato CSV: Targa,Tipo,OraIngresso,Posto,Piano. Non aggiunge controlli sui valori dei campi, quindi si assume che la struttura <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a> sia già valida.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">fp</td><td>Puntatore al FILE aperto in scrittura. </td></tr>
+    <tr><td class="paramname">v</td><td>Puntatore al veicolo da salvare. </td></tr>
   </table>
   </dd>
 </dl>
@@ -586,7 +739,22 @@ La funzione stampa a schermo il riepilogo dettagliato, ma non effettua operazion
 </ul>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">v</td><td>Oggetto di tipo <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a> da stampare. </td></tr>
+    <tr><td class="paramname">v</td><td>Oggetto di tipo <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a> da stampare.</td></tr>
+  </table>
+  </dd>
+</dl>
+<p>Stampa i dati di un veicolo in formato leggibile.</p>
+<p>La funzione visualizza tutti i campi di una struttura <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a>:</p><ul>
+<li>Targa</li>
+<li>Tipo (Auto, Moto, Furgone)</li>
+<li>Ora di ingresso</li>
+<li>Posto assegnato</li>
+<li>Piano</li>
+</ul>
+<p>I dati vengono stampati in formato leggibile, con etichette per ciascun campo.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">v</td><td>Puntatore al <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a> da stampare. Deve essere non NULL. </td></tr>
   </table>
   </dd>
 </dl>

@@ -25,12 +25,26 @@
 var NAVTREE =
 [
   [ "My Project", "index.html", [
-    [ "🚗 Gestionale Parcheggio Multipiano", "md_README.html", [
-      [ "🧱 Architettura del progetto", "md_README.html#autotoc_md2", null ],
-      [ "<b>⚙️ Funzionalità implementate</b>", "md_README.html#autotoc_md4", null ],
-      [ "<b>🧪 Modalità testing</b>", "md_README.html#autotoc_md6", null ],
-      [ "<b>🧠 Progettazione e ADT</b>", "md_README.html#autotoc_md8", null ],
-      [ "<b>🧾 Esempio di riga CSV accettata</b>", "md_README.html#autotoc_md10", null ]
+    [ "Gestionale Parcheggio Multipiano", "md_README.html", [
+      [ "Architettura del progetto", "md_README.html#autotoc_md1", null ],
+      [ "Requisiti e build", "md_README.html#autotoc_md2", null ],
+      [ "Flusso principale e funzioni chiave", "md_README.html#autotoc_md3", [
+        [ "Novità UI/UX", "md_README.html#autotoc_md4", null ]
+      ] ],
+      [ "Modello dati (ADT Veicolo)", "md_README.html#autotoc_md5", null ],
+      [ "CSV di input", "md_README.html#autotoc_md6", null ],
+      [ "Registrazione uscite e tariffe", "md_README.html#autotoc_md7", null ],
+      [ "Salvataggio su CSV", "md_README.html#autotoc_md8", null ],
+      [ "Logging", "md_README.html#autotoc_md9", null ],
+      [ "Testing", "md_README.html#autotoc_md10", null ],
+      [ "Note di design", "md_README.html#autotoc_md11", null ],
+      [ "TODO", "md_README.html#autotoc_md12", null ],
+      [ "Esempi di utilizzo (CLI)", "md_README.html#autotoc_md13", null ],
+      [ "Ricerca filtrata (esempio rapido)", "md_README.html#autotoc_md14", [
+        [ "Screenshot testuale del menu", "md_README.html#autotoc_md15", null ],
+        [ "Sessione di esempio (ricerca, inserimento, salvataggio)", "md_README.html#autotoc_md16", null ],
+        [ "Sessione di esempio (uscita veicolo e statistiche)", "md_README.html#autotoc_md17", null ]
+      ] ]
     ] ],
     [ "Classes", "annotated.html", [
       [ "Class List", "annotated.html", "annotated_dup" ],

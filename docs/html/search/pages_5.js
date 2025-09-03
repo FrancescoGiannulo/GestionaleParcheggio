@@ -1,4 +1,6 @@
 var searchData=
 [
-  ['gestionale_20parcheggio_20multipiano_0',['🚗 Gestionale Parcheggio Multipiano',['../md_README.html',1,'']]]
+  ['filtrata_20esempio_20rapido_0',['Ricerca filtrata (esempio rapido)',['../md_README.html#autotoc_md14',1,'']]],
+  ['flusso_20principale_20e_20funzioni_20chiave_1',['Flusso principale e funzioni chiave',['../md_README.html#autotoc_md3',1,'']]],
+  ['funzioni_20chiave_2',['Flusso principale e funzioni chiave',['../md_README.html#autotoc_md3',1,'']]]
 ];

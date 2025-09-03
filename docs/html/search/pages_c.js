@@ -1,4 +1,8 @@
 var searchData=
 [
-  ['🚗_20gestionale_20parcheggio_20multipiano_0',['🚗 Gestionale Parcheggio Multipiano',['../md_README.html',1,'']]]
+  ['rapido_0',['Ricerca filtrata (esempio rapido)',['../md_README.html#autotoc_md14',1,'']]],
+  ['registrazione_20uscite_20e_20tariffe_1',['Registrazione uscite e tariffe',['../md_README.html#autotoc_md7',1,'']]],
+  ['requisiti_20e_20build_2',['Requisiti e build',['../md_README.html#autotoc_md2',1,'']]],
+  ['ricerca_20filtrata_20esempio_20rapido_3',['Ricerca filtrata (esempio rapido)',['../md_README.html#autotoc_md14',1,'']]],
+  ['ricerca_20inserimento_20salvataggio_4',['Sessione di esempio (ricerca, inserimento, salvataggio)',['../md_README.html#autotoc_md16',1,'']]]
 ];

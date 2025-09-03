@@ -9,11 +9,15 @@ Entry point del progetto Gestionale Parcheggio.
 {\ttfamily \#include $<$stdlib.\+h$>$}\newline
 {\ttfamily \#include $<$stdbool.\+h$>$}\newline
 {\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include $<$ctype.\+h$>$}\newline
 {\ttfamily \#include "{}Struttura\+Dati.\+h"{}}\newline
 {\ttfamily \#include "{}testing.\+h"{}}\newline
 {\ttfamily \#include "{}utils.\+h"{}}\newline
 {\ttfamily \#include "{}IOfun.\+h"{}}\newline
 {\ttfamily \#include "{}management\+Veicoli.\+h"{}}\newline
+{\ttfamily \#include "{}dominio\+Veicoli.\+h"{}}\newline
+{\ttfamily \#include "{}analisi\+Uscite.\+h"{}}\newline
+{\ttfamily \#include "{}ricerca\+Filtrata.\+h"{}}\newline
 \doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
@@ -24,22 +28,22 @@ int \mbox{\hyperlink{main_8c_ae66f6b31b5ad750f1fe042a706a4e3d4}{main}} ()
 \doxysubsection{Detailed Description}
 Entry point del progetto Gestionale Parcheggio. 
 
-Questo modulo rappresenta il punto di ingresso del programma gestionale per un parcheggio multipiano. Il programma carica i dati iniziali da un file CSV utilizzando un albero binario di ricerca (BST) come struttura dati principale, ed espone un’interfaccia testuale che consente all’utente di eseguire diverse operazioni gestionali.
+Questo modulo rappresenta il punto di ingresso del programma gestionale per un parcheggio multipiano. Il programma carica i dati iniziali da un file CSV utilizzando un albero binario di ricerca (BST) come struttura dati principale, ed espone un\textquotesingle{}interfaccia testuale che consente all\textquotesingle{}utente di eseguire diverse operazioni gestionali.
 
 Le operazioni disponibili includono\+:
 \begin{DoxyItemize}
-\item Visualizzazione dei veicoli presenti nel parcheggio con diverse modalità di visita dell\textquotesingle{}albero (in-\/order, pre-\/order, post-\/order)
-\item Registrazione di nuovi veicoli, con verifica difensiva di disponibilità del posto
+\item Visualizzazione dei veicoli presenti nel parcheggio con diverse modalita\textquotesingle{} di visita dell\textquotesingle{}albero (in-\/order, pre-\/order, post-\/order)
+\item Registrazione di nuovi veicoli, con verifica difensiva di disponibilita\textquotesingle{} del posto
 \item Registrazione delle uscite dei veicoli, con aggiornamento del registro uscite
 \item Ricerca di un veicolo tramite targa
-\item Modifica delle informazioni relative a un veicolo già registrato
+\item Modifica delle informazioni relative a un veicolo gia\textquotesingle{} registrato
 \item Generazione di un file JSON di log
 \item Visualizzazione delle statistiche della sessione corrente (sia per veicoli presenti che per uscite)
 \item Salvataggio su file CSV al termine della sessione, con mescolamento casuale dell\textquotesingle{}ordine
 \item Uscita senza salvataggio
 \end{DoxyItemize}
 
-Il modulo non accede mai direttamente alla struttura interna del tipo \doxylink{structVeicolo}{Veicolo}, rispettando il paradigma ADT. Tutti gli accessi e modifiche ai membri della struttura sono effettuati tramite le funzioni esposte nel modulo {\ttfamily \doxylink{managementVeicoli_8c}{management\+Veicoli.\+c}}. La funzione {\ttfamily \doxylink{main_8c_ae66f6b31b5ad750f1fe042a706a4e3d4}{main()}} è robusta e gestisce input errati con tecniche di programmazione difensiva.
+Il modulo non accede mai direttamente alla struttura interna del tipo \doxylink{structVeicolo}{Veicolo}, rispettando il paradigma ADT. Tutti gli accessi e modifiche ai membri della struttura sono effettuati tramite le funzioni esposte nel modulo {\ttfamily \doxylink{managementVeicoli_8c}{management\+Veicoli.\+c}}. La funzione {\ttfamily \doxylink{main_8c_ae66f6b31b5ad750f1fe042a706a4e3d4}{main()}} e\textquotesingle{} robusta e gestisce input errati con tecniche di programmazione difensiva. Migliorie UX\+: conferme su eliminazioni e cambio posto, sottomenù "{}\+Gestione veicoli"{} con scorciatoie, stampa tabellare.
 
 \begin{DoxyAuthor}{Authors}
 Francesco Giannulo -\/ matricola 825071 Filippo Colacicco -\/ matricola 830947

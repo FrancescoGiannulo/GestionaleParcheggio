@@ -4,50 +4,53 @@
 \DoxyCodeLine{00001\ \textcolor{preprocessor}{\#ifndef\ MANAGEMENTVEICOLI\_H\_INCLUDED}}
 \DoxyCodeLine{00002\ \textcolor{preprocessor}{\#define\ MANAGEMENTVEICOLI\_H\_INCLUDED}}
 \DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <stdbool.h>}}
-\DoxyCodeLine{00004\ }
-\DoxyCodeLine{00052\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
-\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structVeicolo_a4bea925ed50e028851734cd6126d992e}{targa}}[8];\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ es:\ "{}AB123CD"{}\ {\ucr}\ chiave\ primaria}}
-\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structVeicolo_aa259dc074f8b6c4e6686ae7e16847c90}{tipo}}[10];\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ es:\ "{}Auto"{},\ "{}Moto"{},\ "{}Furgone"{}}}
-\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structVeicolo_abd36ec1e11a3a468821b5d64785232a1}{oraIngresso}}[6];\ \ \ \ \textcolor{comment}{//\ formato:\ "{}HH:MM"{}}}
-\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structVeicolo_adbdadda0c8cbd7740fb9b8c3f999562b}{posto}}[5];\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ numero\ del\ posto\ assegnato}}
-\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structVeicolo_adb1d9b411d07e7f42079fbf3da89e898}{piano}};}
-\DoxyCodeLine{00058\ \}\ \mbox{\hyperlink{structVeicolo}{Veicolo}};}
-\DoxyCodeLine{00059\ }
-\DoxyCodeLine{00073\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
-\DoxyCodeLine{00074\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structRegistroUscita_a6f9fee749a238945c30998bc4f751212}{targa}}[8];}
-\DoxyCodeLine{00075\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structRegistroUscita_a806a350f79f2e3c131109f625bd3f1f2}{oraIngresso}}[6];}
-\DoxyCodeLine{00076\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structRegistroUscita_a840bd4fff7d27a89bdb81324965d0b72}{oraUscita}}[6];}
-\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structRegistroUscita_a80a26cef94e5714bf477aca18f4644c3}{tariffa}};}
-\DoxyCodeLine{00078\ \}\ \mbox{\hyperlink{structRegistroUscita}{RegistroUscita}};}
-\DoxyCodeLine{00079\ }
-\DoxyCodeLine{00119\ }
-\DoxyCodeLine{00120\ \mbox{\hyperlink{structVeicolo}{Veicolo}}\ \mbox{\hyperlink{managementVeicoli_8h_a42884d716454e00a9ed455a3b198d871}{costruisciVeicoloDaRigaCSV}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ rigaCSV,\ \textcolor{keywordtype}{int}*\ esito);}
-\DoxyCodeLine{00128\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{managementVeicoli_8h_a3bb9809a80ec24c6ee74ef6d8f3167b0}{confrontaVeicoliPerTarga}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structVeicolo}{Veicolo}}*\ v1,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structVeicolo}{Veicolo}}*\ v2);}
-\DoxyCodeLine{00129\ }
-\DoxyCodeLine{00155\ \ \mbox{\hyperlink{structVeicolo}{Veicolo}}\ \mbox{\hyperlink{managementVeicoli_8h_aef6db26fd193fe8afa4cb6f773cef8f9}{acquisisciVeicoloDaTastiera}}(\textcolor{keywordtype}{void});}
-\DoxyCodeLine{00156\ }
-\DoxyCodeLine{00169\ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{managementVeicoli_8h_a5af1a904e634b971a8003544b00eea4d}{stampaVeicolo}}(\mbox{\hyperlink{structVeicolo}{Veicolo}}\ *v);}
-\DoxyCodeLine{00170\ }
-\DoxyCodeLine{00187\ \ \mbox{\hyperlink{structVeicolo}{Veicolo}}\ \mbox{\hyperlink{managementVeicoli_8h_a638d94f6aab6f91448a5d0260c293bb0}{costruisciVeicoloDaTarga}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ targa);}
-\DoxyCodeLine{00188\ }
-\DoxyCodeLine{00223\ \ \mbox{\hyperlink{structRegistroUscita}{RegistroUscita}}\ *\mbox{\hyperlink{managementVeicoli_8h_a5fd8d2db3334fb66693657fc9c099131}{registraUscita}}(\mbox{\hyperlink{structVeicolo}{Veicolo}}\ v);}
-\DoxyCodeLine{00224\ }
-\DoxyCodeLine{00232\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{managementVeicoli_8h_a94a38bb032826c6986f8d9ce007d76bd}{confrontaPosti}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structVeicolo}{Veicolo}}*\ v1,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structVeicolo}{Veicolo}}*\ v2);}
-\DoxyCodeLine{00233\ }
-\DoxyCodeLine{00240\ \mbox{\hyperlink{structVeicolo}{Veicolo}}\ \mbox{\hyperlink{managementVeicoli_8h_aca175dc976154c50c16f0ccaed325b18}{costruisciVeicoloDaPosto}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ posto);}
-\DoxyCodeLine{00241\ }
-\DoxyCodeLine{00248\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{managementVeicoli_8h_a3f46780996aac0b096424e734fe6d4bc}{salvaVeicoloCSV}}(FILE*\ fp,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structVeicolo}{Veicolo}}*\ v);}
-\DoxyCodeLine{00249\ }
-\DoxyCodeLine{00258\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{managementVeicoli_8h_abbef1b6f2301971d6b5773af5bf008f1}{estraiPosto}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structVeicolo}{Veicolo}}*\ v);}
-\DoxyCodeLine{00259\ }
-\DoxyCodeLine{00266\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{managementVeicoli_8h_a670c2bd42d8a3ed7e13d18ca00ef89d7}{isAuto}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structVeicolo}{Veicolo}}*\ v);}
-\DoxyCodeLine{00267\ }
-\DoxyCodeLine{00274\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{managementVeicoli_8h_a6f75b9b03c3c3bd5d124e723a2e27e86}{isMoto}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structVeicolo}{Veicolo}}*\ v);}
-\DoxyCodeLine{00275\ }
-\DoxyCodeLine{00282\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{managementVeicoli_8h_af8b54ea3d0b3cc3091d312953688bed5}{isFurgone}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structVeicolo}{Veicolo}}*\ v);}
-\DoxyCodeLine{00283\ }
-\DoxyCodeLine{00292\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{managementVeicoli_8h_a3c611649682b0577b2bb859fcbe88f99}{calcolaStatisticheUscite}}(\mbox{\hyperlink{structRegistroUscita}{RegistroUscita}}*\ registro[]);}
-\DoxyCodeLine{00293\ }
-\DoxyCodeLine{00294\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ MANAGEMENTVEICOLI\_H\_INCLUDED}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <stdio.h>}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00038\ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structVeicolo_a4bea925ed50e028851734cd6126d992e}{targa}}[8];\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ es:\ "{}AB123CD"{}\ -\/\ chiave\ primaria}}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structVeicolo_aa259dc074f8b6c4e6686ae7e16847c90}{tipo}}[10];\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ es:\ "{}Auto"{},\ "{}Moto"{},\ "{}Furgone"{}}}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structVeicolo_abd36ec1e11a3a468821b5d64785232a1}{oraIngresso}}[6];\ \ \ \ \textcolor{comment}{//\ formato:\ "{}HH:MM"{}}}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{structVeicolo_adbdadda0c8cbd7740fb9b8c3f999562b}{posto}}[5];\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ numero\ del\ posto\ assegnato}}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{structVeicolo_adb1d9b411d07e7f42079fbf3da89e898}{piano}};}
+\DoxyCodeLine{00044\ \}\ \mbox{\hyperlink{structVeicolo}{Veicolo}};}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00087\ \mbox{\hyperlink{structVeicolo}{Veicolo}}\ \mbox{\hyperlink{managementVeicoli_8h_a42884d716454e00a9ed455a3b198d871}{costruisciVeicoloDaRigaCSV}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ rigaCSV,\ \textcolor{keywordtype}{int}*\ esito);}
+\DoxyCodeLine{00098\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{managementVeicoli_8h_a3bb9809a80ec24c6ee74ef6d8f3167b0}{confrontaVeicoliPerTarga}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structVeicolo}{Veicolo}}*\ v1,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structVeicolo}{Veicolo}}*\ v2);}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00110\ \ \mbox{\hyperlink{structVeicolo}{Veicolo}}\ \mbox{\hyperlink{managementVeicoli_8h_aef6db26fd193fe8afa4cb6f773cef8f9}{acquisisciVeicoloDaTastiera}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00124\ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{managementVeicoli_8h_a5af1a904e634b971a8003544b00eea4d}{stampaVeicolo}}(\mbox{\hyperlink{structVeicolo}{Veicolo}}\ *v);}
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00131\ \ \mbox{\hyperlink{structVeicolo}{Veicolo}}\ \mbox{\hyperlink{managementVeicoli_8h_a638d94f6aab6f91448a5d0260c293bb0}{costruisciVeicoloDaTarga}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ targa);}
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00139\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{managementVeicoli_8h_a94a38bb032826c6986f8d9ce007d76bd}{confrontaPosti}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structVeicolo}{Veicolo}}*\ v1,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structVeicolo}{Veicolo}}*\ v2);}
+\DoxyCodeLine{00140\ }
+\DoxyCodeLine{00146\ \mbox{\hyperlink{structVeicolo}{Veicolo}}\ \mbox{\hyperlink{managementVeicoli_8h_aca175dc976154c50c16f0ccaed325b18}{costruisciVeicoloDaPosto}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ posto);}
+\DoxyCodeLine{00147\ }
+\DoxyCodeLine{00153\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{managementVeicoli_8h_a3f46780996aac0b096424e734fe6d4bc}{salvaVeicoloCSV}}(FILE*\ fp,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{structVeicolo}{Veicolo}}*\ v);}
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00160\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{managementVeicoli_8h_abbef1b6f2301971d6b5773af5bf008f1}{estraiPosto}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structVeicolo}{Veicolo}}*\ v);}
+\DoxyCodeLine{00161\ }
+\DoxyCodeLine{00168\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{managementVeicoli_8h_a670c2bd42d8a3ed7e13d18ca00ef89d7}{isAuto}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structVeicolo}{Veicolo}}*\ v);}
+\DoxyCodeLine{00169\ }
+\DoxyCodeLine{00176\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{managementVeicoli_8h_a6f75b9b03c3c3bd5d124e723a2e27e86}{isMoto}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structVeicolo}{Veicolo}}*\ v);}
+\DoxyCodeLine{00177\ }
+\DoxyCodeLine{00184\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{managementVeicoli_8h_af8b54ea3d0b3cc3091d312953688bed5}{isFurgone}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structVeicolo}{Veicolo}}*\ v);}
+\DoxyCodeLine{00185\ }
+\DoxyCodeLine{00191\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{managementVeicoli_8h_ae671052733c5011843998691ac7c5e1c}{getTarga}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structVeicolo}{Veicolo}}*\ v);}
+\DoxyCodeLine{00192\ }
+\DoxyCodeLine{00198\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{managementVeicoli_8h_ad8fa6118f1a6f2b80d94eb1bc40905b7}{getEntry}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structVeicolo}{Veicolo}}*\ v);}
+\DoxyCodeLine{00199\ }
+\DoxyCodeLine{00200\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00201\ \textcolor{comment}{\ *\ @brief\ Accessor\ per\ il\ tipo\ del\ veicolo\ (puntatore\ al\ buffer\ interno).}}
+\DoxyCodeLine{00202\ \textcolor{comment}{\ *\ @param\ v\ Puntatore\ costante\ a\ Veicolo;\ puo'\ essere\ NULL.}}
+\DoxyCodeLine{00203\ \textcolor{comment}{\ *\ @return\ Puntatore\ a\ stringa\ terminata\ da\ '\(\backslash\)0'\ contenente\ il\ tipo,\ oppure\ NULL.}}
+\DoxyCodeLine{00204\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00205\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{managementVeicoli_8h_a356a3cfcd2d70a1ebccc7b2c01988d1a}{getTipo}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structVeicolo}{Veicolo}}*\ v);}
+\DoxyCodeLine{00206\ }
+\DoxyCodeLine{00212\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{managementVeicoli_8h_a439a8ab8b2da795ff56934210bdffc20}{getPiano}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{structVeicolo}{Veicolo}}*\ v);}
+\DoxyCodeLine{00213\ }
+\DoxyCodeLine{00214\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ MANAGEMENTVEICOLI\_H\_INCLUDED}}
 
 \end{DoxyCode}

@@ -116,16 +116,24 @@ Functions</h2></td></tr>
 <tr class="memitem:ac4a5c742d4672bbfe51c931b5a3a71b2" id="r_ac4a5c742d4672bbfe51c931b5a3a71b2"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac4a5c742d4672bbfe51c931b5a3a71b2">createLogFile</a> (void)</td></tr>
 <tr class="memdesc:ac4a5c742d4672bbfe51c931b5a3a71b2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Crea (o riutilizza) un file di log basato sulla data corrente.  <br /></td></tr>
 <tr class="memitem:ac57274aab4582cace9cd64d17c0d02fd" id="r_ac57274aab4582cace9cd64d17c0d02fd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac57274aab4582cace9cd64d17c0d02fd">writeLogFile</a> (const char *logName, char *severity, char *message)</td></tr>
-<tr class="memdesc:ac57274aab4582cace9cd64d17c0d02fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scrive una riga di log nel file specificato, includendo livello di severit�, timestamp e messaggio.  <br /></td></tr>
+<tr class="memdesc:ac57274aab4582cace9cd64d17c0d02fd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scrive una riga di log nel file specificato, includendo livello di severit', timestamp e messaggio.  <br /></td></tr>
 <tr class="memitem:a4e289b834c95065d78c4aa4b510e745b" id="r_a4e289b834c95065d78c4aa4b510e745b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4e289b834c95065d78c4aa4b510e745b">isTargaValida</a> (const char *targa)</td></tr>
 <tr class="memdesc:a4e289b834c95065d78c4aa4b510e745b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se una stringa rappresenta una targa valida nel formato LLNNNLL.  <br /></td></tr>
 <tr class="memitem:af9bb4b5a05898bcfce9719766230ec21" id="r_af9bb4b5a05898bcfce9719766230ec21"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af9bb4b5a05898bcfce9719766230ec21">mescolaVeicoli</a> (<a class="el" href="structVeicolo.html">Veicolo</a> **array, int n)</td></tr>
 <tr class="memdesc:af9bb4b5a05898bcfce9719766230ec21"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mescola casualmente un array di puntatori a <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a>.  <br /></td></tr>
+<tr class="memitem:a5b11f74ea8d13c50f52e443fd48e2f70" id="r_a5b11f74ea8d13c50f52e443fd48e2f70"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5b11f74ea8d13c50f52e443fd48e2f70">ottieniExitTime</a> (const char *entryTime)</td></tr>
+<tr class="memdesc:a5b11f74ea8d13c50f52e443fd48e2f70"><td class="mdescLeft">&#160;</td><td class="mdescRight">Richiede all’utente un orario di uscita valido successivo a quello di ingresso.  <br /></td></tr>
+<tr class="memitem:abd2f5d434c2089b02db1905be3cfaf63" id="r_abd2f5d434c2089b02db1905be3cfaf63"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abd2f5d434c2089b02db1905be3cfaf63">ottieniDurata</a> (const char *oraIngresso, const char *oraUscita)</td></tr>
+<tr class="memdesc:abd2f5d434c2089b02db1905be3cfaf63"><td class="mdescLeft">&#160;</td><td class="mdescRight">Calcola la durata in minuti tra un orario di ingresso e uno di uscita.  <br /></td></tr>
+<tr class="memitem:af31f24ab72eb9178bd2339d1da328a44" id="r_af31f24ab72eb9178bd2339d1da328a44"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af31f24ab72eb9178bd2339d1da328a44">str_casecmp</a> (const char *a, const char *b)</td></tr>
+<tr class="memdesc:af31f24ab72eb9178bd2339d1da328a44"><td class="mdescLeft">&#160;</td><td class="mdescRight">Confronto case-insensitive tra due stringhe ASCII.  <br /></td></tr>
+<tr class="memitem:a63fac8f267e6e14f2946959cfb11cc59" id="r_a63fac8f267e6e14f2946959cfb11cc59"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a63fac8f267e6e14f2946959cfb11cc59">flushLine</a> (void)</td></tr>
+<tr class="memdesc:a63fac8f267e6e14f2946959cfb11cc59"><td class="mdescLeft">&#160;</td><td class="mdescRight">Svuota il buffer di input fino al carattere di newline o EOF.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Interfaccia delle funzioni ausiliarie e generiche utilizzate nel progetto Gestionale Parcheggio. </p>
-<p>Questo modulo raccoglie tutte le funzioni di utilità trasversali non legate alla logica del dominio, ma necessarie per supportare in modo sicuro, modulare e difensivo gli altri componenti del sistema.</p>
-<p>Le funzionalità offerte includono:</p><ul>
+<p>Questo modulo raccoglie tutte le funzioni di utilita' trasversali non legate alla logica del dominio, ma necessarie per supportare in modo sicuro, modulare e difensivo gli altri componenti del sistema.</p>
+<p>Le funzionalita' offerte includono:</p><ul>
 <li>Copia sicura di stringhe (alternativa difensiva a <span class="tt">strcpy</span>/<span class="tt">strncpy</span>)</li>
 <li>Gestione della memoria (liberazione delle righe CSV)</li>
 <li>Normalizzazione del formato delle stringhe</li>
@@ -135,12 +143,12 @@ Functions</h2></td></tr>
 <li>Validazione del formato delle targhe</li>
 <li>Mescolamento casuale di array di veicoli</li>
 </ul>
-<p>Tutte le funzioni sono progettate secondo principi di robustezza, portabilità e separazione dei moduli. Nessuna funzione accede direttamente ai dettagli della struttura <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span>, nel rispetto dell’architettura ADT.</p>
-<p>Questo modulo non contiene alcuna logica di dominio né operazioni specifiche sulla struttura dati dell’albero.</p>
+<p>Tutte le funzioni sono progettate secondo principi di robustezza, portabilita' e separazione dei moduli. Nessuna funzione accede direttamente ai dettagli della struttura <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span>, nel rispetto dell'architettura ADT.</p>
+<p>Questo modulo non contiene alcuna logica di dominio ne' operazioni specifiche sulla struttura dati dell'albero.</p>
 <dl class="section author"><dt>Authors</dt><dd>Francesco Giannulo - matricola 825071 <br  />
  Filippo Colacicco - matricola 830947</dd></dl>
 <dl class="section date"><dt>Date</dt><dd>Luglio 2025</dd></dl>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="managementVeicoli_8h.html" title="Interfaccia per la gestione del tipo di dato astratto Veicolo e del RegistroUscita.">managementVeicoli.h</a>, <a class="el" href="IOfun_8h.html" title="Interfaccia per le operazioni di Input/Output del progetto Gestionale Parcheggio.">IOfun.h</a>, strutturaDati.h </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="managementVeicoli_8h.html" title="Interfaccia per la gestione dell&#39;ADT Veicolo.">managementVeicoli.h</a>, <a class="el" href="IOfun_8h.html" title="Interfaccia per le operazioni di Input/Output su CSV.">IOfun.h</a>, strutturaDati.h </dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="a0618a4209d8510cf691c3107c54b10b3" name="a0618a4209d8510cf691c3107c54b10b3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0618a4209d8510cf691c3107c54b10b3">&#9670;&#160;</a></span>checkLogDir()</h2>
@@ -163,7 +171,16 @@ Functions</h2></td></tr>
 <li>Se la directory non esiste, tenta di crearla e restituisce <span class="tt">true</span> in caso di successo.</li>
 <li>Se si verifica un errore imprevisto nell'accesso o nella creazione della directory, la funzione restituisce <span class="tt">false</span>.</li>
 </ul>
-<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> se la directory esiste o � stata creata correttamente, <span class="tt">false</span> in caso di errore. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> se la directory esiste o ' stata creata correttamente, <span class="tt">false</span> in caso di errore.</dd></dl>
+<p>Controlla l'esistenza della directory "log" e la crea se non presente.</p>
+<p>Controlla se la directory "./log" esiste. Se non esiste, tenta di crearla. Il comportamento dipende dal sistema operativo:</p><ul>
+<li>Su Windows utilizza <span class="tt">_mkdir</span> e gestisce <span class="tt">errno == EEXIST</span>.</li>
+<li>Su sistemi POSIX utilizza <span class="tt">stat</span> per controllare l’esistenza e <span class="tt">mkdir</span> per creare la directory.</li>
+</ul>
+<p>La funzione ritorna <span class="tt">true</span> se la directory esiste già o se la creazione ha avuto successo; <span class="tt">false</span> altrimenti.</p>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> se la directory "./log" è disponibile, <span class="tt">false</span> in caso di errore.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>La funzione assume di avere i permessi necessari per creare la directory nel percorso corrente.</dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>L’uso su percorsi diversi da "./log" richiederebbe modifiche al codice. </dd></dl>
 
 </div>
 </div>
@@ -192,11 +209,10 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Copia in modo sicuro una stringa in un buffer di destinazione con terminatore esplicito. </p>
-<p>Questa funzione rappresenta una versione difensiva di <span class="tt">strncpy</span> ed � progettata per garantire:</p><ul>
+<p>Questa funzione rappresenta una versione difensiva di <span class="tt">strncpy</span> ed ' progettata per garantire:</p><ul>
 <li>la copia di una stringa da <span class="tt">src</span> a <span class="tt">dest</span> entro un limite massimo di <span class="tt">maxLen</span> caratteri;</li>
-<li>la scrittura esplicita del carattere terminatore &lsquo;&rsquo;\0'<span class="tt"> nell'ultima posizione del buffer di destinazione,
-  anche nel caso in cui la stringa sorgente sia pi� lunga del buffer disponibile;</span></li>
-<li><span class="tt">l'evitare sovrascritture di memoria e comportamenti indefiniti tipici di </span>strcpy<span class="tt"> o </span>strncpy` mal utilizzati;</li>
+<li>la scrittura esplicita del carattere terminatore &lsquo;&rsquo;\0'&lsquo; nell'ultima posizione del buffer di destinazione, anche nel caso in cui la stringa sorgente sia pi&rsquo; lunga del buffer disponibile;</li>
+<li>l'evitare sovrascritture di memoria e comportamenti indefiniti tipici di <span class="tt">strcpy</span> o <span class="tt">strncpy</span> mal utilizzati;</li>
 <li>una protezione essenziale contro buffer overrun e stringhe non terminate correttamente.</li>
 </ul>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -207,9 +223,25 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section note"><dt>Note</dt><dd>Se la stringa <span class="tt">src</span> ha lunghezza &gt;= <span class="tt">maxLen</span>, solo i primi <span class="tt">maxLen - 1</span> caratteri saranno copiati. Il carattere &lsquo;&rsquo;\0'<span class="tt"> sar� sempre scritto in </span>dest[maxLen - 1]`, garantendo la terminazione della stringa.</dd></dl>
-<dl class="section warning"><dt>Warning</dt><dd>Non usare questa funzione con <span class="tt">maxLen == 0</span>, poich� non pu� scrivere il terminatore e potrebbe accedere memoria non valida.</dd></dl>
-<dl class="section see"><dt>See also</dt><dd>strncpy, gestione sicura delle stringhe in C. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Se la stringa <span class="tt">src</span> ha lunghezza &gt;= <span class="tt">maxLen</span>, solo i primi <span class="tt">maxLen - 1</span> caratteri saranno copiati. Il carattere &lsquo;&rsquo;\0'&lsquo; sar&rsquo; sempre scritto in <span class="tt">dest[maxLen - 1]</span>, garantendo la terminazione della stringa.</dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>Non usare questa funzione con <span class="tt">maxLen == 0</span>, poich' non pu' scrivere il terminatore e potrebbe accedere memoria non valida.</dd></dl>
+<dl class="section see"><dt>See also</dt><dd>strncpy, gestione sicura delle stringhe in C.</dd></dl>
+<p>Copia in modo sicuro una stringa in un buffer di destinazione con terminatore esplicito.</p>
+<p>Copia al massimo <span class="tt">maxLen - 1</span> caratteri da <span class="tt">src</span> a <span class="tt">dest</span> e garantisce sempre che la stringa di destinazione sia terminata con il carattere nullo &lsquo;&rsquo;\0'<span class="tt">.
+Questo approccio riduce il rischio di buffer overflow rispetto
+a funzioni come </span>strcpy<span class="tt">, pur non essendo immune a troncamenti:
+se </span>src<span class="tt"> è più lunga di </span>maxLen - 1`, la stringa copiata sarà tagliata.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">dest</td><td>Puntatore al buffer di destinazione, che deve avere una dimensione di almeno <span class="tt">maxLen</span> caratteri. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">src</td><td>Puntatore alla stringa sorgente da copiare. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">maxLen</td><td>Dimensione massima del buffer <span class="tt">dest</span> (incluso il terminatore).</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>È responsabilità del chiamante fornire un buffer sufficientemente grande: se <span class="tt">maxLen</span> è 0, l’accesso a <span class="tt">dest[maxLen - 1]</span> è indefinito.</dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>In caso di troncamento, la stringa copiata non conterrà tutti i caratteri di <span class="tt">src</span>. Se è necessario sapere se è avvenuto troncamento, conviene verificare la lunghezza di <span class="tt">src</span> con <span class="tt">strlen</span>.</dd></dl>
+<dl class="section see"><dt>See also</dt><dd>strncpy() </dd></dl>
 
 </div>
 </div>
@@ -229,19 +261,50 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Crea (o riutilizza) un file di log basato sulla data corrente. </p>
-<p>Questa funzione controlla l'esistenza e lo stato della directory di log (<span class="tt">"./log/"</span>) tramite <span class="tt"><a class="el" href="#a0618a4209d8510cf691c3107c54b10b3" title="Controlla l&#39;esistenza della directory &quot;log&quot; e la crea se non presente.">checkLogDir()</a></span> e verifica se � vuota con <span class="tt">isDirectoryEmpty()</span>. Se la directory � accessibile, viene generato un nome di file nel formato: <span class="tt">"./log/log_YYYY-MM-DD_HH:MM:SS.log"</span>, utilizzando la data ottenuta da <span class="tt">ottieni_data_formattata()</span>.</p>
+<p>Questa funzione controlla l'esistenza e lo stato della directory di log (<span class="tt">"./log/"</span>) tramite <span class="tt"><a class="el" href="#a0618a4209d8510cf691c3107c54b10b3" title="Controlla l&#39;esistenza della directory &quot;log&quot; e la crea se non presente.">checkLogDir()</a></span> e verifica se ' vuota con <span class="tt">isDirectoryEmpty()</span>. Se la directory ' accessibile, viene generato un nome di file nel formato: <span class="tt">"./log/log_YYYY-MM-DD_HH:MM:SS.log"</span>, utilizzando la data ottenuta da <span class="tt">ottieni_data_formattata()</span>.</p>
 <ul>
-<li>Se la directory � vuota, il file viene creato con modalit� <span class="tt">"w"</span>.</li>
-<li>Se la directory contiene gi� file, il file viene riutilizzato (non viene sovrascritto).</li>
+<li>Se la directory ' vuota, il file viene creato con modalit' <span class="tt">"w"</span>.</li>
+<li>Se la directory contiene gi' file, il file viene riutilizzato (non viene sovrascritto).</li>
 </ul>
-<dl class="section note"><dt>Note</dt><dd>Il nome del file viene scritto in una variabile <span class="tt">static</span> interna, quindi successive chiamate sovrascrivono il valore precedente. La funzione non � thread-safe.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Il nome del file viene scritto in una variabile <span class="tt">static</span> interna, quindi successive chiamate sovrascrivono il valore precedente. La funzione non ' thread-safe.</dd></dl>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">path</td><td>Un percorso fisico della directory dove creare il file di log. (il valore � hardcoded a <span class="tt">"./log/"</span>).</td></tr>
+    <tr><td class="paramname">path</td><td>Un percorso fisico della directory dove creare il file di log. (il valore ' hardcoded a <span class="tt">"./log/"</span>).</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Un puntatore alla stringa contenente il nome del file di log creato o utilizzato. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Un puntatore alla stringa contenente il nome del file di log creato o utilizzato.</dd></dl>
+<p>Crea (o riutilizza) un file di log basato sulla data corrente.</p>
+<p>La funzione verifica prima l’esistenza della directory "./log" tramite <span class="tt"><a class="el" href="#a0618a4209d8510cf691c3107c54b10b3" title="Controlla l&#39;esistenza della directory &quot;log&quot; e la crea se non presente.">checkLogDir()</a></span>. Se la directory esiste o viene creata correttamente, genera un nome file nel formato: "./log/log_YYYY_MM_DD_HH_MM_SS.log" usando <span class="tt"><a class="el" href="#a2981ac409f743926dba59e944169800d" title="Restituisce una stringa contenente la data e l&#39;ora locale corrente.">getLocalTimeForLog()</a></span>. Successivamente crea fisicamente il file con <span class="tt">fopen</span> in modalità scrittura e lo chiude subito. La funzione restituisce un puntatore statico alla stringa contenente il percorso completo del file.</p>
+<p>Se la directory non esiste e non può essere creata, la funzione restituisce <span class="tt">NULL</span>.</p>
+<dl class="section return"><dt>Returns</dt><dd>Puntatore a una stringa statica contenente il percorso del file di log appena creato, oppure <span class="tt">NULL</span> se non è stato possibile creare la directory.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Il buffer restituito è statico: ogni chiamata successiva sovrascrive il contenuto. Pertanto, se si devono conservare più percorsi di log, copiare la stringa in un buffer separato.</dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>La funzione termina il programma (<span class="tt">exit(EXIT_FAILURE)</span>) se non riesce ad aprire il file. Non è thread-safe a causa dell’uso di buffer statici e di <span class="tt"><a class="el" href="#a2981ac409f743926dba59e944169800d" title="Restituisce una stringa contenente la data e l&#39;ora locale corrente.">getLocalTimeForLog()</a></span>.</dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#a0618a4209d8510cf691c3107c54b10b3" title="Controlla l&#39;esistenza della directory &quot;log&quot; e la crea se non presente.">checkLogDir()</a>, <a class="el" href="#a2981ac409f743926dba59e944169800d" title="Restituisce una stringa contenente la data e l&#39;ora locale corrente.">getLocalTimeForLog()</a>, fopen(), snprintf() </dd></dl>
+
+</div>
+</div>
+<a id="a63fac8f267e6e14f2946959cfb11cc59" name="a63fac8f267e6e14f2946959cfb11cc59"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a63fac8f267e6e14f2946959cfb11cc59">&#9670;&#160;</a></span>flushLine()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void flushLine </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Svuota il buffer di input fino al carattere di newline o EOF. </p>
+<p>Svuota l'input buffer fino al prossimo newline (incluso), utile dopo scanf per rimuovere residui dalla riga.</p>
+<p>Legge caratteri da stdin e li scarta fino a incontrare '<br  />
+' oppure EOF. Utile per eliminare input indesiderati rimasti nel buffer dopo letture parziali o errate, evitando che interferiscano con quelle successive.</p>
+<dl class="section note"><dt>Note</dt><dd>Non restituisce valori e non segnala eventuali errori: serve esclusivamente a "pulire" il buffer di input standard.</dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>L’uso su stream diversi da stdin potrebbe non produrre l’effetto desiderato. </dd></dl>
 
 </div>
 </div>
@@ -264,10 +327,21 @@ Functions</h2></td></tr>
 <p>Scorre ogni carattere della stringa ricevuta, identificando l'inizio di una parola (se preceduta da uno spazio o carattere non alfabetico), e converte il primo carattere alfabetico in maiuscolo e i successivi in minuscolo. Ignora i caratteri non alfabetici ma li usa per delimitare le parole.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">str</td><td>Puntatore alla stringa da formattare. Viene modificata direttamente. </td></tr>
+    <tr><td class="paramname">str</td><td>Puntatore alla stringa da formattare. Viene modificata direttamente.</td></tr>
   </table>
   </dd>
 </dl>
+<p>Formattta una stringa in modo che ogni parola inizi con lettera maiuscola seguita da lettere minuscole.</p>
+<p>Modifica la stringa passata in modo che ogni parola inizi con una lettera maiuscola e tutte le altre lettere siano minuscole. Una parola è definita come una sequenza di caratteri alfabetici separata da qualsiasi carattere non alfabetico.</p>
+<p>L’algoritmo scorre la stringa carattere per carattere, controllando se ci si trova all’inizio di una parola. Se sì, converte il carattere in maiuscolo, altrimenti in minuscolo.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">str</td><td>Puntatore alla stringa da formattare. La stringa viene modificata direttamente in loco.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>La funzione agisce solo sui caratteri alfabetici (<span class="tt">A</span>–<span class="tt">Z</span>, <span class="tt">a</span>–<span class="tt">z</span>). Tutti gli altri caratteri non vengono modificati.</dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>La stringa deve essere terminata correttamente con <span class="tt">\0</span>. L’uso su stringhe non inizializzate o costanti (es. stringhe letterali) provoca comportamento indefinito. </dd></dl>
 
 </div>
 </div>
@@ -287,9 +361,15 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Restituisce una stringa contenente la data e l'ora locale corrente. </p>
-<p>Questa funzione ottiene il tempo corrente del sistema, lo converte in formato locale (struct tm), e lo formatta in una stringa leggibile nel formato "YYYY-MM-DD_HH:MM:SS". La stringa � memorizzata in una variabile statica interna, quindi non deve essere deallocata dal chiamante.</p>
-<dl class="section note"><dt>Note</dt><dd>Poich� la stringa � statica, successive chiamate alla funzione sovrascriveranno il valore precedente. Non � thread-safe.</dd></dl>
-<dl class="section return"><dt>Returns</dt><dd>Un puntatore a una stringa statica contenente la data e ora corrente. </dd></dl>
+<p>Questa funzione ottiene il tempo corrente del sistema, lo converte in formato locale (struct tm), e lo formatta in una stringa leggibile nel formato "YYYY-MM-DD_HH:MM:SS". La stringa ' memorizzata in una variabile statica interna, quindi non deve essere deallocata dal chiamante.</p>
+<dl class="section note"><dt>Note</dt><dd>Poich' la stringa ' statica, successive chiamate alla funzione sovrascriveranno il valore precedente. Non ' thread-safe.</dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Un puntatore a una stringa statica contenente la data e ora corrente.</dd></dl>
+<p>Restituisce una stringa contenente la data e l'ora locale corrente.</p>
+<p>Ottiene l’orario corrente del sistema e lo converte in una stringa formattata secondo il pattern "YYYY_MM_DD_HH_MM_SS", adatto per essere utilizzato nei nomi di file di log o nelle voci di log stesso. La stringa viene memorizzata in un buffer statico, quindi il puntatore restituito rimane valido fino alla successiva chiamata della funzione.</p>
+<dl class="section return"><dt>Returns</dt><dd>Puntatore a una stringa statica contenente data e ora formattate.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Poiché viene utilizzato un buffer statico, <b>ogni chiamata successiva sovrascrive il contenuto precedente</b>. Se è necessario conservare più timestamp, copiare la stringa in un buffer separato.</dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>La funzione <b>non è thread-safe</b>: in contesti multithread, più chiamate contemporanee possono sovrascrivere il buffer statico.</dd></dl>
+<dl class="section see"><dt>See also</dt><dd>time(), localtime(), strftime() </dd></dl>
 
 </div>
 </div>
@@ -309,14 +389,30 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Verifica se una stringa rappresenta una targa valida nel formato LLNNNLL. </p>
-<p>Il formato accettato è composto da 2 lettere maiuscole, seguite da 3 cifre numeriche, seguite infine da 2 lettere maiuscole (es. "AB123CD").</p>
+<p>Il formato accettato e' composto da 2 lettere maiuscole, seguite da 3 cifre numeriche, seguite infine da 2 lettere maiuscole (es. "AB123CD").</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">targa</td><td>Stringa contenente la targa da validare. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true se il formato è valido, false altrimenti. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true se il formato e' valido, false altrimenti.</dd></dl>
+<p>Verifica se una stringa rappresenta una targa valida nel formato LLNNNLL.</p>
+<p>Controlla che la stringa passata rispetti il formato di una targa italiana standard di 7 caratteri:</p><ul>
+<li>I primi 2 caratteri devono essere lettere maiuscole (A–Z).</li>
+<li>I caratteri dal 3° al 5° devono essere cifre decimali (0–9).</li>
+<li>Gli ultimi 2 caratteri devono essere lettere maiuscole (A–Z).</li>
+</ul>
+<p>La funzione ritorna <span class="tt">true</span> se la stringa rispetta il formato richiesto, <span class="tt">false</span> in caso contrario (anche se il puntatore è nullo o la lunghezza è diversa da 7).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">targa</td><td>Puntatore alla stringa contenente la targa da verificare.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> se la targa è valida, <span class="tt">false</span> altrimenti.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>La funzione non gestisce spazi, caratteri speciali o lettere minuscole: eventuali caratteri non conformi fanno fallire il controllo.</dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>Assicurarsi che la stringa sia terminata correttamente da <span class="tt">\0</span> prima di passarla alla funzione, altrimenti il comportamento è indefinito. </dd></dl>
 
 </div>
 </div>
@@ -342,7 +438,7 @@ Functions</h2></td></tr>
 <p>Libera la memoria allocata da <span class="tt">leggiRigheCSV</span>. </p>
 <p>Questa funzione si occupa di deallocare correttamente la memoria riservata durante la lettura del file CSV. Viene liberata:</p><ul>
 <li>ogni stringa contenente una riga;</li>
-<li>l�array di puntatori alle righe.</li>
+<li>l'array di puntatori alle righe.</li>
 </ul>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -352,7 +448,20 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section note"><dt>Note</dt><dd>In caso di array nullo o <span class="tt">numRighe &lt;= 0</span>, la funzione non esegue alcuna operazione.</dd></dl>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="IOfun_8c.html#a681f8c87b010317f502e2314aa17941b" title="Legge tutte le righe valide (non vuote) da un file CSV.">leggiRigheCSV</a> </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="IOfun_8c.html#a681f8c87b010317f502e2314aa17941b" title="Legge tutte le righe di un file CSV in memoria.">leggiRigheCSV</a></dd></dl>
+<p>Libera la memoria allocata da <span class="tt">leggiRigheCSV</span>.</p>
+<p>La funzione riceve un array di puntatori a stringhe, dove ogni elemento rappresenta una riga letta da un file CSV. Viene eseguito un ciclo che libera ciascuna riga con <span class="tt">free()</span>, dopodiché viene liberato anche l'array di puntatori stesso.</p>
+<p>Se il puntatore all’array è <span class="tt">NULL</span> o il numero di righe è minore o uguale a zero, la funzione termina senza eseguire alcuna operazione.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">righe</td><td>Puntatore all'array di stringhe da liberare. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">numRighe</td><td>Numero di righe contenute nell'array.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Dopo l'esecuzione di questa funzione, il puntatore <span class="tt">righe</span> non è più valido: se si vuole riutilizzarlo, conviene azzerarlo a <span class="tt">NULL</span> nel chiamante.</dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>L'uso su array non allocati dinamicamente o già liberati porta a comportamento indefinito.</dd></dl>
+<dl class="section see"><dt>See also</dt><dd>free() </dd></dl>
 
 </div>
 </div>
@@ -379,10 +488,135 @@ Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">array</td><td>Array da mescolare. </td></tr>
-    <tr><td class="paramname">n</td><td>Numero di elementi nell'array. </td></tr>
+    <tr><td class="paramname">n</td><td>Numero di elementi nell'array.</td></tr>
   </table>
   </dd>
 </dl>
+<p>Mescola casualmente un array di puntatori a <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a>.</p>
+<p>Applica l'algoritmo di Fisher–Yates (anche noto come Knuth shuffle) per rimescolare in modo uniforme gli elementi dell'array passato. Se l'array è nullo o contiene meno di due elementi, la funzione termina immediatamente senza eseguire alcuna operazione.</p>
+<p>L'inizializzazione del generatore di numeri casuali viene effettuata tramite <span class="tt">srand(time(NULL))</span>, quindi due chiamate successive in tempi ravvicinati possono produrre sequenze uguali.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in,out]</td><td class="paramname">array</td><td>Puntatore all'array di puntatori a <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span> che verrà mescolato in loco. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">n</td><td>Numero di elementi contenuti nell'array.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>L'array viene modificato direttamente: non viene restituita alcuna copia.</dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>Non garantisce un ordine realmente imprevedibile se il seed di <span class="tt">srand</span> è inizializzato più volte nello stesso secondo.</dd></dl>
+<dl class="section see"><dt>See also</dt><dd>srand(), rand(), time() </dd></dl>
+
+</div>
+</div>
+<a id="abd2f5d434c2089b02db1905be3cfaf63" name="abd2f5d434c2089b02db1905be3cfaf63"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd2f5d434c2089b02db1905be3cfaf63">&#9670;&#160;</a></span>ottieniDurata()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int ottieniDurata </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>oraIngresso</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>oraUscita</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Calcola la durata in minuti tra un orario di ingresso e uno di uscita. </p>
+<p>La funzione riceve due stringhe nel formato "HH:MM": <span class="tt">oraIngresso</span> e <span class="tt">oraUscita</span>. Controlla che entrambe le stringhe siano valide, che rispettino il formato corretto, e che i valori di ore e minuti siano compresi nei range [0-23] e [0-59]. Restituisce la differenza in minuti tra l’ora di uscita e l’ora di ingresso.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">oraIngresso</td><td>Orario di ingresso valido nel formato "HH:MM". </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">oraUscita</td><td>Orario di uscita valido nel formato "HH:MM".</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Numero di minuti trascorsi tra ingresso e uscita, oppure -1 in caso di errore (puntatori NULL, formato non valido o oraUscita non successiva a oraIngresso).</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>La funzione considera solo orari nello stesso giorno e non gestisce casi di passaggio a giorno successivo.</dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>Restituisce -1 in caso di input non valido; il chiamante deve gestire questo valore per evitare comportamenti errati. </dd></dl>
+
+</div>
+</div>
+<a id="a5b11f74ea8d13c50f52e443fd48e2f70" name="a5b11f74ea8d13c50f52e443fd48e2f70"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b11f74ea8d13c50f52e443fd48e2f70">&#9670;&#160;</a></span>ottieniExitTime()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">char * ottieniExitTime </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>entryTime</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Richiede all’utente un orario di uscita valido successivo a quello di ingresso. </p>
+<p>La funzione riceve come parametro <span class="tt">entryTime</span>, una stringa nel formato "HH:MM", e richiede all’utente di inserire un orario di uscita tramite stdin. Effettua controlli di validità sul formato e sui valori inseriti, assicurandosi che l’orario di uscita sia successivo all’ingresso. Il valore restituito è un puntatore a un buffer statico contenente l’orario valido in formato "HH:MM".</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">entryTime</td><td>Orario di ingresso valido nel formato "HH:MM".</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Puntatore a una stringa statica contenente l’orario di uscita valido, oppure la stringa "error" se <span class="tt">entryTime</span> non è valida.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>La funzione utilizza un buffer statico; ogni nuova chiamata sovrascrive il valore precedente. Non è thread-safe.</dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>Se <span class="tt">entryTime</span> non rispetta il formato "HH:MM", viene restituita la stringa "error". La funzione legge input da stdin e può bloccare l’esecuzione fino a un inserimento corretto.</dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="utils_8c.html#a63fac8f267e6e14f2946959cfb11cc59" title="Svuota il buffer di input fino al carattere di newline o EOF.">flushLine()</a> </dd></dl>
+
+</div>
+</div>
+<a id="af31f24ab72eb9178bd2339d1da328a44" name="af31f24ab72eb9178bd2339d1da328a44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af31f24ab72eb9178bd2339d1da328a44">&#9670;&#160;</a></span>str_casecmp()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int str_casecmp </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>b</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Confronto case-insensitive tra due stringhe ASCII. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">a</td><td>Prima stringa (puo' essere NULL). </td></tr>
+    <tr><td class="paramname">b</td><td>Seconda stringa (puo' essere NULL). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>&lt;0 se a&lt;b, &gt;0 se a&gt;b, 0 se uguali (NULL trattato come minimo).</dd></dl>
+<p>Confronto case-insensitive tra due stringhe ASCII.</p>
+<p>Funzione simile a <span class="tt">strcasecmp</span> disponibile su POSIX, confronta carattere per carattere due stringhe convertendo ogni carattere in minuscolo prima del confronto. Restituisce zero se le stringhe sono equivalenti indipendentemente dal caso, un valore negativo se la prima stringa è lessicograficamente minore, o un valore positivo se è maggiore.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">a</td><td>Puntatore alla prima stringa da confrontare. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">b</td><td>Puntatore alla seconda stringa da confrontare.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>0 se le stringhe sono equivalenti ignorando il case, negativo se <span class="tt">a &lt; b</span>, positivo se <span class="tt">a &gt; b</span>.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>La funzione gestisce anche puntatori NULL:<ul>
+<li>Se entrambe sono NULL, ritorna 0.</li>
+<li>Se solo <span class="tt">a</span> è NULL, ritorna -1.</li>
+<li>Se solo <span class="tt">b</span> è NULL, ritorna 1.</li>
+</ul>
+</dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>Non thread-unsafe; la funzione non modifica le stringhe originali. </dd></dl>
 
 </div>
 </div>
@@ -410,19 +644,32 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Scrive una riga di log nel file specificato, includendo livello di severit�, timestamp e messaggio. </p>
-<p>Questa funzione apre (o crea) un file di log in modalit� append (<span class="tt">"a"</span>), in modo da aggiungere nuove voci senza sovrascrivere quelle esistenti. Ogni voce di log � formattata come: <span class="tt">{ SEVERITY : &lt;livello&gt;, TIMESTAMP : &lt;data e ora&gt;, MESSAGE : &lt;testo&gt; }</span>.</p>
+<p>Scrive una riga di log nel file specificato, includendo livello di severit', timestamp e messaggio. </p>
+<p>Questa funzione apre (o crea) un file di log in modalit' append (<span class="tt">"a"</span>), in modo da aggiungere nuove voci senza sovrascrivere quelle esistenti. Ogni voce di log ' formattata come: <span class="tt">{ SEVERITY : &lt;livello&gt;, TIMESTAMP : &lt;data e ora&gt;, MESSAGE : &lt;testo&gt; }</span>.</p>
 <p>La data e l'ora vengono generate dinamicamente tramite <span class="tt">ottieni_data_formattata()</span> al momento della scrittura.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">logName</td><td>Nome o percorso del file di log in cui scrivere. </td></tr>
-    <tr><td class="paramname">severity</td><td>Livello di severit� del messaggio (es. <span class="tt">"INFO"</span>, <span class="tt">"ERROR"</span>, <span class="tt">"DEBUG"</span>). </td></tr>
+    <tr><td class="paramname">severity</td><td>Livello di severit' del messaggio (es. <span class="tt">"INFO"</span>, <span class="tt">"ERROR"</span>, <span class="tt">"DEBUG"</span>). </td></tr>
     <tr><td class="paramname">message</td><td>Il contenuto informativo o descrittivo da registrare nel log.</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section note"><dt>Note</dt><dd>Se il file non pu� essere aperto, la funzione stampa un messaggio di errore usando <span class="tt">perror()</span> e termina senza scrivere.</dd></dl>
-<dl class="section return"><dt>Returns</dt><dd>Nessun valore restituito; la funzione ha effetto collaterale sul file di log. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Se il file non pu' essere aperto, la funzione stampa un messaggio di errore usando <span class="tt">perror()</span> e termina senza scrivere.</dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Nessun valore restituito; la funzione ha effetto collaterale sul file di log.</dd></dl>
+<p>Scrive una riga di log nel file specificato, includendo livello di severit', timestamp e messaggio.</p>
+<p>La funzione genera un timestamp corrente tramite <span class="tt"><a class="el" href="#a2981ac409f743926dba59e944169800d" title="Restituisce una stringa contenente la data e l&#39;ora locale corrente.">getLocalTimeForLog()</a></span> e costruisce una stringa JSON compatibile usando <span class="tt"><a class="el" href="utils_8c.html#a30a4e80ea23d6222a77b39b20ad7ba8d" title="Crea una stringa JSON compatibile per una voce di log.">createBodyLogJsonCompatible()</a></span>, contenente i campi "severity", "timestamp" e "message". Apre il file specificato in modalità append (<span class="tt">"a"</span>), quindi aggiunge la voce JSON senza sovrascrivere il contenuto esistente. Dopo la scrittura, chiude il file e libera la memoria dinamica utilizzata per il corpo JSON.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">logName</td><td>Percorso del file di log dove scrivere la voce. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">severity</td><td>Livello di gravità del log (es. "INFO", "ERROR"). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">message</td><td>Messaggio del log.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Se il file non esiste, viene creato automaticamente. La funzione gestisce internamente la liberazione della memoria allocata per il JSON.</dd></dl>
+<dl class="section warning"><dt>Warning</dt><dd>Se il file non può essere aperto, la funzione stampa un errore su stderr e non scrive nulla. Non è thread-safe a causa dell’uso di <span class="tt"><a class="el" href="#a2981ac409f743926dba59e944169800d" title="Restituisce una stringa contenente la data e l&#39;ora locale corrente.">getLocalTimeForLog()</a></span>.</dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="#a2981ac409f743926dba59e944169800d" title="Restituisce una stringa contenente la data e l&#39;ora locale corrente.">getLocalTimeForLog()</a>, <a class="el" href="utils_8c.html#a30a4e80ea23d6222a77b39b20ad7ba8d" title="Crea una stringa JSON compatibile per una voce di log.">createBodyLogJsonCompatible()</a>, fopen(), fputs() </dd></dl>
 
 </div>
 </div>

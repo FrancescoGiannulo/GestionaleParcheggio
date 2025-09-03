@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['utils_2ec_0',['utils.c',['../utils_8c.html',1,'']]],
-  ['utils_2eh_1',['utils.h',['../utils_8h.html',1,'']]]
+  ['strutturadati_2ec_0',['StrutturaDati.c',['../StrutturaDati_8c.html',1,'']]],
+  ['strutturadati_2eh_1',['StrutturaDati.h',['../StrutturaDati_8h.html',1,'']]]
 ];

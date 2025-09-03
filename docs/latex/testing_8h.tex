@@ -8,46 +8,40 @@ Interfaccia delle funzioni di testing e validazione per il progetto Gestionale P
 \doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
-void \mbox{\hyperlink{testing_8h_ade7411ae349a99063f3832b030a7f5b2}{avvia\+Test}} ()
-\item 
+void \mbox{\hyperlink{testing_8h_aea3c72e272a636c8c96524fb3993111a}{avvia\+Test}} (void)
+\begin{DoxyCompactList}\small\item\em Avvia la suite di test automatizzati con logging. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking}} (int condizione, const char \texorpdfstring{$\ast$}{*}LOGNAME, char \texorpdfstring{$\ast$}{*}nome\+Funzione)
-\item 
+\begin{DoxyCompactList}\small\item\em Wrapper di logging/asserzione per i test. \end{DoxyCompactList}\item 
 char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{testing_8h_a25075a3eb3dd64e1c888fcd94506fb6b}{leggi\+Righe\+CSV\+\_\+testing}} (const char \texorpdfstring{$\ast$}{*}nome\+File\+CSV, int \texorpdfstring{$\ast$}{*}num\+Righe, const char \texorpdfstring{$\ast$}{*}LOGNAME)
-\item 
-\mbox{\hyperlink{structVeicolo}{Veicolo}} \mbox{\hyperlink{testing_8h_a842b1b9544baa411b99859678d12127a}{costruisci\+Veicolo\+Da\+Riga\+CSV\+\_\+testing}} (const char \texorpdfstring{$\ast$}{*}riga\+CSV, int \texorpdfstring{$\ast$}{*}esito, const char \texorpdfstring{$\ast$}{*}LOGNAME)
-\item 
-void \mbox{\hyperlink{testing_8h_aa235e52227759b012d75d2dd705959a7}{stampa\+Veicolo\+\_\+testing}} (\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}v, const char \texorpdfstring{$\ast$}{*}LOGNAME)
-\item 
-\mbox{\hyperlink{structVeicolo}{Veicolo}} \mbox{\hyperlink{testing_8h_a9a4f07a922ba56baa44f519d11da4069}{costruisci\+Veicolo\+Da\+Targa\+\_\+testing}} (const char \texorpdfstring{$\ast$}{*}targa, const char \texorpdfstring{$\ast$}{*}LOGNAME)
-\item 
-\mbox{\hyperlink{structRegistroUscita}{Registro\+Uscita}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{testing_8h_a2fc02d87030c53db2e039cb862b9aba7}{registra\+Uscita\+\_\+testing}} (\mbox{\hyperlink{structVeicolo}{Veicolo}} v, const char \texorpdfstring{$\ast$}{*}LOGNAME)
-\item 
-bool \mbox{\hyperlink{testing_8h_ae44b2ab4e119cab4a2a802c93eb99eda}{confronta\+Posti\+\_\+testing}} (const \mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}v1, const \mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}v2, const char \texorpdfstring{$\ast$}{*}LOGNAME)
-\item 
-\mbox{\hyperlink{structVeicolo}{Veicolo}} \mbox{\hyperlink{testing_8h_ac7dca37fc7cc159590affc8fa63d4954}{costruisci\+Veicolo\+Da\+Posto\+\_\+testing}} (const char \texorpdfstring{$\ast$}{*}posto, const char \texorpdfstring{$\ast$}{*}LOGNAME)
-\item 
-\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{testing_8h_a1d36a6e81358c05f387942d7e1d83ce1}{costruisci\+Albero\+CSV\+\_\+testing}} (const char \texorpdfstring{$\ast$}{*}nome\+File\+CSV, const char \texorpdfstring{$\ast$}{*}LOGNAME)
-\item 
-\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{testing_8h_a0515d8087c7e0c5a94dfa1c41421686d}{inserisci\+Nodo\+\_\+testing}} (\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}radice, \mbox{\hyperlink{structVeicolo}{Veicolo}} veicolo, const char \texorpdfstring{$\ast$}{*}LOGNAME)
-\item 
-\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{testing_8h_a827e970bd3b2b43118a985301431e227}{ricerca\+Veicolo\+\_\+testing}} (\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}radice, const char \texorpdfstring{$\ast$}{*}LOGNAME)
-\item 
-\mbox{\hyperlink{structRegistroUscita}{Registro\+Uscita}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{testing_8h_a3820efe78e2e6134071e25faf917fa16}{elimina\+Veicolo\+\_\+testing}} (\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}radice, const char \texorpdfstring{$\ast$}{*}targa, const char \texorpdfstring{$\ast$}{*}LOGNAME)
-\item 
-void \mbox{\hyperlink{testing_8h_a219412d38591872c75bd149d2d2848dc}{visita\+In\+Ordine\+\_\+testing}} (\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}radice, const char \texorpdfstring{$\ast$}{*}LOGNAME)
-\item 
-void \mbox{\hyperlink{testing_8h_af757adbdb49712df8b2a55f0a8b87179}{visita\+Pre\+Ordine\+\_\+testing}} (\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}radice, const char \texorpdfstring{$\ast$}{*}LOGNAME)
-\item 
-void \mbox{\hyperlink{testing_8h_af33758970fec27c5eb9045addbd6d1d7}{visita\+Post\+Ordine\+\_\+testing}} (\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}radice, const char \texorpdfstring{$\ast$}{*}LOGNAME)
-\item 
-bool \mbox{\hyperlink{testing_8h_a9a1a1c911245fab61e1e93b835acfa52}{posto\+Occupato\+\_\+testing}} (\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}radice, const char \texorpdfstring{$\ast$}{*}posto\+Ricercato, const char \texorpdfstring{$\ast$}{*}LOGNAME)
-\item 
-bool \mbox{\hyperlink{testing_8h_ac37ea30ee2af244768a46a0742245aaf}{is\+Targa\+Valida\+\_\+testing}} (const char \texorpdfstring{$\ast$}{*}targa, const char \texorpdfstring{$\ast$}{*}LOGNAME)
-\item 
-void \mbox{\hyperlink{testing_8h_aa737218abd0a9235d64e44c29a643faa}{mescola\+Veicoli\+\_\+testing}} (\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}array, int n, const char \texorpdfstring{$\ast$}{*}LOGNAME)
-\item 
+\begin{DoxyCompactList}\small\item\em Test di lettura righe CSV con validazioni base. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{testing_8h_ad81cf515f6ab6dab46bbd09f054e8bdc}{libera\+Righe\+CSV\+\_\+testing}} (char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}righe, int num\+Righe, const char \texorpdfstring{$\ast$}{*}LOGNAME)
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Libera le righe allocate in leggi\+Righe\+CSV\+\_\+testing, con logging. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{testing_8h_a1d36a6e81358c05f387942d7e1d83ce1}{costruisci\+Albero\+CSV\+\_\+testing}} (const char \texorpdfstring{$\ast$}{*}nome\+File\+CSV, const char \texorpdfstring{$\ast$}{*}LOGNAME)
+\begin{DoxyCompactList}\small\item\em Costruisce l\textquotesingle{}albero dal CSV e verifica il conteggio nodi atteso. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{testing_8h_a729b86b57cdf87c93558858a6d35ec01}{inserisci\+Nodo\+\_\+testing}} (const char \texorpdfstring{$\ast$}{*}LOGNAME)
+\begin{DoxyCompactList}\small\item\em Test inserimento di tre nodi e struttura base (sinistra/destra). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{testing_8h_af392c9dcf2c369e044f596db2413bd1f}{ricerca\+Veicolo\+Per\+Targa\+\_\+testing}} (\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}radice, const char \texorpdfstring{$\ast$}{*}targa, bool atteso\+Presente, const char \texorpdfstring{$\ast$}{*}LOGNAME)
+\begin{DoxyCompactList}\small\item\em Test di ricerca per targa (presente/assente) su BST gia\textquotesingle{} costruito. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{testing_8h_ad984ac69fdf8ba98dac9828feacc4a81}{posto\+Occupato\+\_\+testing}} (const char \texorpdfstring{$\ast$}{*}LOGNAME)
+\begin{DoxyCompactList}\small\item\em Test della funzione posto\+Occupato con casi vero/falso. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{testing_8h_a4fd607e8f837fb5f89a8f1653789ce9c}{is\+Targa\+Valida\+\_\+testing}} (const char \texorpdfstring{$\ast$}{*}LOGNAME)
+\begin{DoxyCompactList}\small\item\em Test di validazione targhe con esempi validi/invalidi. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{testing_8h_a8fd7d0ebb680993a8844615a094b003c}{mescola\+Veicoli\+\_\+testing}} (const char \texorpdfstring{$\ast$}{*}LOGNAME)
+\begin{DoxyCompactList}\small\item\em Test del mescolamento array di veicoli (permutazione degli elementi). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{testing_8h_a461fd0359e7223ef22167af98900e024}{raccogli\+Veicoli\+\_\+e\+\_\+scrivi\+CSV\+\_\+testing}} (const char \texorpdfstring{$\ast$}{*}out\+File, const char \texorpdfstring{$\ast$}{*}LOGNAME)
+\begin{DoxyCompactList}\small\item\em Test raccolta veicoli e scrittura su CSV di test. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{testing_8h_a3796d0458848a6ac1bf1861bc35f365e}{conta\+Veicoli\+\_\+testing}} (const char \texorpdfstring{$\ast$}{*}LOGNAME)
+\begin{DoxyCompactList}\small\item\em Test del conteggio per tipologia (auto, moto, furgoni). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{testing_8h_a84fa58c73c4761445b5e33014e067a1f}{visite\+BST\+\_\+testing}} (const char \texorpdfstring{$\ast$}{*}LOGNAME)
+\begin{DoxyCompactList}\small\item\em Test delle visite in-\/order, pre-\/order e post-\/order. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{testing_8h_af1bf2e60fe03eee5c4198a7b302c4d4b}{confronta\+Veicoli\+Per\+Targa\+\_\+testing}} (const char \texorpdfstring{$\ast$}{*}LOGNAME)
+\begin{DoxyCompactList}\small\item\em Test di confronto targhe in ordine lessicografico. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{testing_8h_a6f545e3eebd42fac36f1d01c585b9322}{confronta\+Posti\+\_\+e\+\_\+estrai\+Posto\+\_\+testing}} (const char \texorpdfstring{$\ast$}{*}LOGNAME)
+\begin{DoxyCompactList}\small\item\em Test di confronta\+Posti ed estrai\+Posto. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{testing_8h_ad73aab665c1edc2ca3185e0279fcebc7}{get\+Accessors\+\_\+testing}} (const char \texorpdfstring{$\ast$}{*}LOGNAME)
+\begin{DoxyCompactList}\small\item\em Test accessor get\+Targa e get\+Entry. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{testing_8h_a394a65ce2a408b9b35690f870b1720e6}{elimina\+Nodo\+\_\+testing}} (const char \texorpdfstring{$\ast$}{*}LOGNAME)
+\begin{DoxyCompactList}\small\item\em Test dell\textquotesingle{}eliminazione nodo per i casi\+: foglia, 1 figlio, 2 figli. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
@@ -58,17 +52,17 @@ Questo modulo dichiara tutte le funzioni necessarie a testare in modo unitario e
 Le funzioni sono progettate per\+:
 \begin{DoxyItemize}
 \item verificare il corretto funzionamento di ciascun modulo isolatamente;
-\item validare l’input/output atteso delle operazioni critiche;
-\item registrare in log i risultati dei test (con severità e timestamp);
+\item validare l\textquotesingle{}input/output atteso delle operazioni critiche;
+\item registrare in log i risultati dei test (con severita\textquotesingle{} e timestamp);
 \item generare errori controllati tramite {\ttfamily assert} in caso di comportamento anomalo.
 \end{DoxyItemize}
 
-Ogni funzione segue il naming convenzionale {\ttfamily \+\_\+testing()} e accetta come parametro aggiuntivo il nome del file di log {\ttfamily LOGNAME}, in modo da centralizzare la tracciabilità degli esiti.
+Ogni funzione segue il naming convenzionale {\ttfamily \+\_\+testing()} e accetta come parametro aggiuntivo il nome del file di log {\ttfamily LOGNAME}, in modo da centralizzare la tracciabilita\textquotesingle{} degli esiti.
 
-La funzione principale {\ttfamily \doxylink{testing_8h_ade7411ae349a99063f3832b030a7f5b2}{avvia\+Test()}} attiva l’intera suite di test in un’unica chiamata, e può essere invocata direttamente dal {\ttfamily \doxylink{main_8c_ae66f6b31b5ad750f1fe042a706a4e3d4}{main()}} o da contesti di debug.
+La funzione principale {\ttfamily \doxylink{testing_8h_aea3c72e272a636c8c96524fb3993111a}{avvia\+Test()}} attiva l\textquotesingle{}intera suite di test in un\textquotesingle{}unica chiamata, e puo\textquotesingle{} essere invocata direttamente dal {\ttfamily \doxylink{main_8c_ae66f6b31b5ad750f1fe042a706a4e3d4}{main()}} o da contesti di debug.
 
 \begin{DoxyNote}{Note}
-Il modulo è completamente indipendente e non ha side effects sullo stato del sistema, fatta eccezione per la scrittura dei log e l’eventuale creazione di file temporanei.
+Il modulo e\textquotesingle{} completamente indipendente e non ha side effects sullo stato del sistema, fatta eccezione per la scrittura dei log e l\textquotesingle{}eventuale creazione di file temporanei.
 \end{DoxyNote}
 \begin{DoxyWarning}{Warning}
 I test si aspettano che il file {\ttfamily parcheggio.\+csv} esista nella directory corrente.
@@ -88,123 +82,786 @@ Luglio 2025
 \label{doc-func-members}
 \Hypertarget{testing_8h_doc-func-members}
 \doxysubsection{Function Documentation}
-\Hypertarget{testing_8h_ade7411ae349a99063f3832b030a7f5b2}\index{testing.h@{testing.h}!avviaTest@{avviaTest}}
+\Hypertarget{testing_8h_aea3c72e272a636c8c96524fb3993111a}\index{testing.h@{testing.h}!avviaTest@{avviaTest}}
 \index{avviaTest@{avviaTest}!testing.h@{testing.h}}
 \doxysubsubsection{\texorpdfstring{avviaTest()}{avviaTest()}}
-{\footnotesize\ttfamily \label{testing_8h_ade7411ae349a99063f3832b030a7f5b2} 
-void avvia\+Test (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{testing_8h_aea3c72e272a636c8c96524fb3993111a} 
+void avvia\+Test (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
 
-\Hypertarget{testing_8h_ae44b2ab4e119cab4a2a802c93eb99eda}\index{testing.h@{testing.h}!confrontaPosti\_testing@{confrontaPosti\_testing}}
-\index{confrontaPosti\_testing@{confrontaPosti\_testing}!testing.h@{testing.h}}
-\doxysubsubsection{\texorpdfstring{confrontaPosti\_testing()}{confrontaPosti\_testing()}}
-{\footnotesize\ttfamily \label{testing_8h_ae44b2ab4e119cab4a2a802c93eb99eda} 
-bool confronta\+Posti\+\_\+testing (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}}]{v1}{, }\item[{const \mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}}]{v2}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
 
+
+Avvia la suite di test automatizzati con logging. 
+
+Crea il file di log, esegue i test principali su I/O, ADT \doxylink{structVeicolo}{Veicolo}, BST e utility. Al termine libera tutta la memoria allocata durante i test.
+
+Avvia la suite di test automatizzati con logging.
+
+Questa funzione coordina l’esecuzione di tutti i test automatici del progetto, registrando i risultati in un file di log generato automaticamente. Le fasi principali includono\+:
+\begin{DoxyEnumerate}
+\item Creazione del file di log tramite {\ttfamily \doxylink{utils_8c_ae085a5d19ae53bb0c42a7fdf6613596c}{create\+Log\+File()}}.
+\item Silenziamento temporaneo di stdout e stderr per ridurre il rumore durante i test.
+\item Esecuzione dei test sulle principali funzionalità\+:
+\begin{DoxyItemize}
+\item Lettura CSV ({\ttfamily leggi\+Righe\+CSV\+\_\+testing})
+\item Costruzione albero e verifica conteggi ({\ttfamily costruisci\+Albero\+CSV\+\_\+testing})
+\item Inserimento e ricerca di nodi ({\ttfamily inserisci\+Nodo\+\_\+testing}, {\ttfamily ricerca\+Veicolo\+Per\+Targa\+\_\+testing})
+\item Verifica posti occupati ({\ttfamily posto\+Occupato\+\_\+testing})
+\item Validazione targhe ({\ttfamily is\+Targa\+Valida\+\_\+testing})
+\item Shuffle di veicoli ({\ttfamily mescola\+Veicoli\+\_\+testing})
+\item Raccolta e scrittura CSV di test
+\item Conteggi per tipologia, visite BST e confronti
+\item Accessori e confronto posti
+\item Eliminazione nodi
+\end{DoxyItemize}
+\item Ripristino di stdout e stderr.
+\item Cleanup finale della memoria allocata ({\ttfamily libera\+Righe\+CSV\+\_\+testing}, {\ttfamily dealloca\+Albero}).
+\end{DoxyEnumerate}
+
+\begin{DoxyNote}{Note}
+Tutti i test registrano risultati dettagliati nel file di log. La funzione è pensata per essere il punto di ingresso unico per l’esecuzione automatica dei test su tutto il sistema.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+La funzione blocca temporaneamente l’output su stdout/stderr, quindi eventuali messaggi diretti su console durante l’esecuzione dei test potrebbero non apparire. Assicurarsi che i file CSV di input esistano e siano validi.
+\end{DoxyWarning}
+\begin{DoxySeeAlso}{See also}
+\doxylink{utils_8c_ae085a5d19ae53bb0c42a7fdf6613596c}{create\+Log\+File()}, \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()}, \doxylink{testing_8h_a25075a3eb3dd64e1c888fcd94506fb6b}{leggi\+Righe\+CSV\+\_\+testing()}, \doxylink{testing_8h_a1d36a6e81358c05f387942d7e1d83ce1}{costruisci\+Albero\+CSV\+\_\+testing()}, \doxylink{testing_8h_a729b86b57cdf87c93558858a6d35ec01}{inserisci\+Nodo\+\_\+testing()}, \doxylink{testing_8h_af392c9dcf2c369e044f596db2413bd1f}{ricerca\+Veicolo\+Per\+Targa\+\_\+testing()}, \doxylink{testing_8h_ad984ac69fdf8ba98dac9828feacc4a81}{posto\+Occupato\+\_\+testing()}, \doxylink{testing_8h_a4fd607e8f837fb5f89a8f1653789ce9c}{is\+Targa\+Valida\+\_\+testing()}, \doxylink{testing_8h_a8fd7d0ebb680993a8844615a094b003c}{mescola\+Veicoli\+\_\+testing()}, \doxylink{testing_8h_ad81cf515f6ab6dab46bbd09f054e8bdc}{libera\+Righe\+CSV\+\_\+testing()}, \doxylink{StrutturaDati_8c_ad680959f4a5dcaa793b7c56fd107bb11}{dealloca\+Albero()} 
+\end{DoxySeeAlso}
+\Hypertarget{testing_8h_a6f545e3eebd42fac36f1d01c585b9322}\index{testing.h@{testing.h}!confrontaPosti\_e\_estraiPosto\_testing@{confrontaPosti\_e\_estraiPosto\_testing}}
+\index{confrontaPosti\_e\_estraiPosto\_testing@{confrontaPosti\_e\_estraiPosto\_testing}!testing.h@{testing.h}}
+\doxysubsubsection{\texorpdfstring{confrontaPosti\_e\_estraiPosto\_testing()}{confrontaPosti\_e\_estraiPosto\_testing()}}
+{\footnotesize\ttfamily \label{testing_8h_a6f545e3eebd42fac36f1d01c585b9322} 
+void confronta\+Posti\+\_\+e\+\_\+estrai\+Posto\+\_\+testing (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+
+
+
+Test di confronta\+Posti ed estrai\+Posto. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em LOGNAME} & Nome del file di log.\\
+\hline
+\end{DoxyParams}
+Test di confronta\+Posti ed estrai\+Posto.
+
+La funzione verifica il corretto funzionamento di {\ttfamily \doxylink{managementVeicoli_8c_a94a38bb032826c6986f8d9ce007d76bd}{confronta\+Posti()}} e {\ttfamily \doxylink{managementVeicoli_8c_abbef1b6f2301971d6b5773af5bf008f1}{estrai\+Posto()}}. Procedura del test\+:
+\begin{DoxyEnumerate}
+\item Costruisce due veicoli tramite {\ttfamily \doxylink{managementVeicoli_8c_a42884d716454e00a9ed455a3b198d871}{costruisci\+Veicolo\+Da\+Riga\+CSV()}} con posti "{}\+A10"{} e "{}a10"{}.
+\item Controlla che i veicoli siano stati creati correttamente.
+\item Verifica che {\ttfamily \doxylink{managementVeicoli_8c_a94a38bb032826c6986f8d9ce007d76bd}{confronta\+Posti()}} identifichi correttamente il posto come identico in modo case-\/insensitive.
+\item Verifica che {\ttfamily \doxylink{managementVeicoli_8c_abbef1b6f2301971d6b5773af5bf008f1}{estrai\+Posto()}} restituisca la stringa corretta del posto del veicolo.
+\end{DoxyEnumerate}
+
+Tutti i controlli vengono registrati tramite {\ttfamily \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()}} nel file di log specificato da {\ttfamily LOGNAME}.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em LOGNAME} & Percorso del file di log dove registrare i risultati dei test.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+La funzione è progettata esclusivamente per scopi di test. Controlla sia la comparazione che l’accessor del posto.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+I veicoli devono essere costruiti correttamente. La funzione non gestisce casi di veicoli non inizializzati.
+\end{DoxyWarning}
+\begin{DoxySeeAlso}{See also}
+\doxylink{managementVeicoli_8c_a94a38bb032826c6986f8d9ce007d76bd}{confronta\+Posti()}, \doxylink{managementVeicoli_8c_abbef1b6f2301971d6b5773af5bf008f1}{estrai\+Posto()}, \doxylink{managementVeicoli_8c_a42884d716454e00a9ed455a3b198d871}{costruisci\+Veicolo\+Da\+Riga\+CSV()}, \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()} 
+\end{DoxySeeAlso}
+\Hypertarget{testing_8h_af1bf2e60fe03eee5c4198a7b302c4d4b}\index{testing.h@{testing.h}!confrontaVeicoliPerTarga\_testing@{confrontaVeicoliPerTarga\_testing}}
+\index{confrontaVeicoliPerTarga\_testing@{confrontaVeicoliPerTarga\_testing}!testing.h@{testing.h}}
+\doxysubsubsection{\texorpdfstring{confrontaVeicoliPerTarga\_testing()}{confrontaVeicoliPerTarga\_testing()}}
+{\footnotesize\ttfamily \label{testing_8h_af1bf2e60fe03eee5c4198a7b302c4d4b} 
+void confronta\+Veicoli\+Per\+Targa\+\_\+testing (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+
+
+
+Test di confronto targhe in ordine lessicografico. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em LOGNAME} & Nome del file di log.\\
+\hline
+\end{DoxyParams}
+Test di confronto targhe in ordine lessicografico.
+
+La funzione verifica il corretto funzionamento di {\ttfamily \doxylink{managementVeicoli_8c_a3bb9809a80ec24c6ee74ef6d8f3167b0}{confronta\+Veicoli\+Per\+Targa()}} confrontando tre veicoli\+:
+\begin{DoxyItemize}
+\item {\ttfamily t1} e {\ttfamily t2} con targhe diverse → deve restituire un valore negativo/positivo coerente con l’ordine lessicografico.
+\item {\ttfamily t2} e {\ttfamily t1} → deve restituire il valore opposto del confronto precedente.
+\item {\ttfamily t1} e {\ttfamily t3} con targhe identiche → deve restituire zero.
+\end{DoxyItemize}
+
+Tutti i confronti vengono registrati tramite {\ttfamily \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()}} nel file di log specificato da {\ttfamily LOGNAME}.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em LOGNAME} & Percorso del file di log dove registrare i risultati dei test.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+La funzione è progettata esclusivamente per scopi di test.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+I veicoli passati devono essere inizializzati correttamente tramite {\ttfamily costruisci\+Veicolo\+Da\+Targa}.
+\end{DoxyWarning}
+\begin{DoxySeeAlso}{See also}
+\doxylink{managementVeicoli_8c_a3bb9809a80ec24c6ee74ef6d8f3167b0}{confronta\+Veicoli\+Per\+Targa()}, \doxylink{managementVeicoli_8c_a638d94f6aab6f91448a5d0260c293bb0}{costruisci\+Veicolo\+Da\+Targa()}, \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()} 
+\end{DoxySeeAlso}
+\Hypertarget{testing_8h_a3796d0458848a6ac1bf1861bc35f365e}\index{testing.h@{testing.h}!contaVeicoli\_testing@{contaVeicoli\_testing}}
+\index{contaVeicoli\_testing@{contaVeicoli\_testing}!testing.h@{testing.h}}
+\doxysubsubsection{\texorpdfstring{contaVeicoli\_testing()}{contaVeicoli\_testing()}}
+{\footnotesize\ttfamily \label{testing_8h_a3796d0458848a6ac1bf1861bc35f365e} 
+void conta\+Veicoli\+\_\+testing (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+
+
+
+Test del conteggio per tipologia (auto, moto, furgoni). 
+
+Costruisce un albero con tre veicoli, uno per tipo, e verifica i contatori.
+
+
+\begin{DoxyParams}{Parameters}
+{\em LOGNAME} & Nome del file di log.\\
+\hline
+\end{DoxyParams}
+Test del conteggio per tipologia (auto, moto, furgoni).
+
+La funzione verifica {\ttfamily \doxylink{StrutturaDati_8c_a8742a100a201872cef54c9cef2d0c14b}{conta\+Veicoli()}} costruendo un piccolo albero binario con tre veicoli\+:
+\begin{DoxyItemize}
+\item Un\textquotesingle{}Auto
+\item Una Moto
+\item Un Furgone
+\end{DoxyItemize}
+
+Dopo aver inserito i veicoli nell’albero, vengono contati\+:
+\begin{DoxyItemize}
+\item Il numero totale di veicoli
+\item Il numero di veicoli per tipologia (Auto, Moto, Furgone)
+\end{DoxyItemize}
+
+Tutti i controlli vengono registrati tramite {\ttfamily \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()}} nel file di log specificato da {\ttfamily LOGNAME}. Alla fine, l’albero viene deallocato.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em LOGNAME} & Percorso del file di log dove registrare i risultati dei test.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+La funzione è progettata esclusivamente per scopi di test. Verifica sia il totale che il conteggio per tipologia.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+Assicurarsi che le funzioni ausiliarie ({\ttfamily costruisci\+Veicolo\+Da\+Riga\+CSV}, {\ttfamily inserisci\+Nodo}, {\ttfamily conta\+Veicoli}) funzionino correttamente.
+\end{DoxyWarning}
+\begin{DoxySeeAlso}{See also}
+\doxylink{StrutturaDati_8c_a8742a100a201872cef54c9cef2d0c14b}{conta\+Veicoli()}, \doxylink{StrutturaDati_8c_a72de56ef1803d456cb05df13dc5d92b6}{inserisci\+Nodo()}, \doxylink{managementVeicoli_8c_a42884d716454e00a9ed455a3b198d871}{costruisci\+Veicolo\+Da\+Riga\+CSV()}, \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()}, \doxylink{StrutturaDati_8c_ad680959f4a5dcaa793b7c56fd107bb11}{dealloca\+Albero()} 
+\end{DoxySeeAlso}
 \Hypertarget{testing_8h_a1d36a6e81358c05f387942d7e1d83ce1}\index{testing.h@{testing.h}!costruisciAlberoCSV\_testing@{costruisciAlberoCSV\_testing}}
 \index{costruisciAlberoCSV\_testing@{costruisciAlberoCSV\_testing}!testing.h@{testing.h}}
 \doxysubsubsection{\texorpdfstring{costruisciAlberoCSV\_testing()}{costruisciAlberoCSV\_testing()}}
 {\footnotesize\ttfamily \label{testing_8h_a1d36a6e81358c05f387942d7e1d83ce1} 
 \mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*} costruisci\+Albero\+CSV\+\_\+testing (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{nome\+File\+CSV}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
 
-\Hypertarget{testing_8h_ac7dca37fc7cc159590affc8fa63d4954}\index{testing.h@{testing.h}!costruisciVeicoloDaPosto\_testing@{costruisciVeicoloDaPosto\_testing}}
-\index{costruisciVeicoloDaPosto\_testing@{costruisciVeicoloDaPosto\_testing}!testing.h@{testing.h}}
-\doxysubsubsection{\texorpdfstring{costruisciVeicoloDaPosto\_testing()}{costruisciVeicoloDaPosto\_testing()}}
-{\footnotesize\ttfamily \label{testing_8h_ac7dca37fc7cc159590affc8fa63d4954} 
-\mbox{\hyperlink{structVeicolo}{Veicolo}} costruisci\+Veicolo\+Da\+Posto\+\_\+testing (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{posto}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
 
-\Hypertarget{testing_8h_a842b1b9544baa411b99859678d12127a}\index{testing.h@{testing.h}!costruisciVeicoloDaRigaCSV\_testing@{costruisciVeicoloDaRigaCSV\_testing}}
-\index{costruisciVeicoloDaRigaCSV\_testing@{costruisciVeicoloDaRigaCSV\_testing}!testing.h@{testing.h}}
-\doxysubsubsection{\texorpdfstring{costruisciVeicoloDaRigaCSV\_testing()}{costruisciVeicoloDaRigaCSV\_testing()}}
-{\footnotesize\ttfamily \label{testing_8h_a842b1b9544baa411b99859678d12127a} 
-\mbox{\hyperlink{structVeicolo}{Veicolo}} costruisci\+Veicolo\+Da\+Riga\+CSV\+\_\+testing (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{riga\+CSV}{, }\item[{int \texorpdfstring{$\ast$}{*}}]{esito}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
 
-\Hypertarget{testing_8h_a9a4f07a922ba56baa44f519d11da4069}\index{testing.h@{testing.h}!costruisciVeicoloDaTarga\_testing@{costruisciVeicoloDaTarga\_testing}}
-\index{costruisciVeicoloDaTarga\_testing@{costruisciVeicoloDaTarga\_testing}!testing.h@{testing.h}}
-\doxysubsubsection{\texorpdfstring{costruisciVeicoloDaTarga\_testing()}{costruisciVeicoloDaTarga\_testing()}}
-{\footnotesize\ttfamily \label{testing_8h_a9a4f07a922ba56baa44f519d11da4069} 
-\mbox{\hyperlink{structVeicolo}{Veicolo}} costruisci\+Veicolo\+Da\+Targa\+\_\+testing (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{targa}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+Costruisce l\textquotesingle{}albero dal CSV e verifica il conteggio nodi atteso. 
 
-\Hypertarget{testing_8h_a3820efe78e2e6134071e25faf917fa16}\index{testing.h@{testing.h}!eliminaVeicolo\_testing@{eliminaVeicolo\_testing}}
-\index{eliminaVeicolo\_testing@{eliminaVeicolo\_testing}!testing.h@{testing.h}}
-\doxysubsubsection{\texorpdfstring{eliminaVeicolo\_testing()}{eliminaVeicolo\_testing()}}
-{\footnotesize\ttfamily \label{testing_8h_a3820efe78e2e6134071e25faf917fa16} 
-\mbox{\hyperlink{structRegistroUscita}{Registro\+Uscita}} \texorpdfstring{$\ast$}{*} elimina\+Veicolo\+\_\+testing (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{radice}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{targa}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+Confronta il numero di nodi con il numero di veicoli validi e unici ottenuti da parsing + sort + dedup delle righe CSV.
 
+
+\begin{DoxyParams}{Parameters}
+{\em nome\+File\+CSV} & Percorso del CSV. \\
+\hline
+{\em LOGNAME} & Nome file di log. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Radice dell\textquotesingle{}albero costruito (deallocare con dealloca\+Albero).
+\end{DoxyReturn}
+Costruisce l\textquotesingle{}albero dal CSV e verifica il conteggio nodi atteso.
+
+Questa funzione verifica passo passo il corretto funzionamento di {\ttfamily \doxylink{StrutturaDati_8c_a3db4a90de1cb926f83666236c34f6183}{costruisci\+Albero\+CSV()}}\+:
+\begin{DoxyItemize}
+\item Controlla che il nome del file CSV non sia NULL.
+\item Costruisce l’albero tramite {\ttfamily \doxylink{StrutturaDati_8c_a3db4a90de1cb926f83666236c34f6183}{costruisci\+Albero\+CSV()}}.
+\item Legge tutte le righe CSV con {\ttfamily \doxylink{IOfun_8c_a681f8c87b010317f502e2314aa17941b}{leggi\+Righe\+CSV()}} e verifica il numero di righe lette.
+\item Converte le righe CSV in veicoli validi, contando quelli corretti.
+\item Ordina i veicoli per targa e rimuove eventuali duplicati.
+\item Confronta il numero di veicoli unici con il numero di nodi presenti nell’albero, assicurandosi che tutti i veicoli siano stati inseriti correttamente.
+\end{DoxyItemize}
+
+Durante ogni fase, utilizza {\ttfamily \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()}} per registrare il risultato dei test nel file di log specificato da {\ttfamily LOGNAME}.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em nome\+File\+CSV} & Percorso del file CSV da leggere e trasformare in albero. \\
+\hline
+\mbox{\texttt{in}}  & {\em LOGNAME} & Percorso del file di log dove registrare i risultati dei test.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Puntatore alla radice dell’albero costruito se tutti i test passano, NULL in caso di errore di lettura o costruzione.
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+La funzione utilizza memoria dinamica per buffer temporanei ({\ttfamily buf} e {\ttfamily unici}) e la libera prima di terminare. Restituisce l’albero senza modificarne i nodi.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+Assicurarsi che {\ttfamily nome\+File\+CSV} sia un file CSV valido. La funzione dipende dal corretto funzionamento di tutte le funzioni ausiliarie utilizzate (lettura CSV, costruzione veicoli, confronto veicoli, qsort, conta\+Veicoli).
+\end{DoxyWarning}
+\begin{DoxySeeAlso}{See also}
+\doxylink{StrutturaDati_8c_a3db4a90de1cb926f83666236c34f6183}{costruisci\+Albero\+CSV()}, \doxylink{IOfun_8c_a681f8c87b010317f502e2314aa17941b}{leggi\+Righe\+CSV()}, \doxylink{managementVeicoli_8c_a42884d716454e00a9ed455a3b198d871}{costruisci\+Veicolo\+Da\+Riga\+CSV()}, cmp\+Veicolo\+Targa\+\_\+qsort\+\_\+test(), \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()} 
+\end{DoxySeeAlso}
+\Hypertarget{testing_8h_a394a65ce2a408b9b35690f870b1720e6}\index{testing.h@{testing.h}!eliminaNodo\_testing@{eliminaNodo\_testing}}
+\index{eliminaNodo\_testing@{eliminaNodo\_testing}!testing.h@{testing.h}}
+\doxysubsubsection{\texorpdfstring{eliminaNodo\_testing()}{eliminaNodo\_testing()}}
+{\footnotesize\ttfamily \label{testing_8h_a394a65ce2a408b9b35690f870b1720e6} 
+void elimina\+Nodo\+\_\+testing (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+
+
+
+Test dell\textquotesingle{}eliminazione nodo per i casi\+: foglia, 1 figlio, 2 figli. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em LOGNAME} & Nome del file di log.\\
+\hline
+\end{DoxyParams}
+Test dell\textquotesingle{}eliminazione nodo per i casi\+: foglia, 1 figlio, 2 figli.
+
+La funzione verifica il corretto funzionamento di {\ttfamily \doxylink{StrutturaDati_8c_a4ebaba3e31e6ee6dc0722878d27d0ea0}{elimina\+Nodo()}} attraverso tre casi principali\+:
+
+
+\begin{DoxyEnumerate}
+\item {\bfseries{Eliminazione di una foglia}}
+\begin{DoxyItemize}
+\item Costruisce un piccolo albero e rimuove un nodo foglia.
+\item Verifica che il numero totale di veicoli diminuisca correttamente.
+\item Controlla che il nodo rimosso non sia più presente nell’albero.
+\end{DoxyItemize}
+\item {\bfseries{Eliminazione di un nodo con un solo figlio}}
+\begin{DoxyItemize}
+\item Costruisce un albero con un nodo avente un figlio.
+\item Elimina il nodo e verifica che il figlio rimanga correttamente nell’albero.
+\item Controlla la consistenza del conteggio totale dei veicoli.
+\end{DoxyItemize}
+\item {\bfseries{Eliminazione di un nodo con due figli (successore in-\/order)}}
+\begin{DoxyItemize}
+\item Costruisce un albero con nodi aventi due figli.
+\item Elimina un nodo e verifica che il BST mantenga la proprietà ordinata.
+\item Controlla la presenza dei nodi rimanenti e la correttezza del conteggio totale.
+\end{DoxyItemize}
+\end{DoxyEnumerate}
+
+Tutti i controlli vengono registrati tramite {\ttfamily \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()}} nel file di log specificato da {\ttfamily LOGNAME}. Al termine di ciascun caso, l’albero viene deallocato.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em LOGNAME} & Percorso del file di log dove registrare i risultati dei test.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+La funzione è progettata esclusivamente per scopi di test e copre i casi più comuni di eliminazione in un BST.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+Gli alberi devono essere costruiti correttamente con veicoli validi.
+\end{DoxyWarning}
+\begin{DoxySeeAlso}{See also}
+\doxylink{StrutturaDati_8c_a4ebaba3e31e6ee6dc0722878d27d0ea0}{elimina\+Nodo()}, \doxylink{StrutturaDati_8c_a72de56ef1803d456cb05df13dc5d92b6}{inserisci\+Nodo()}, \doxylink{StrutturaDati_8c_a8742a100a201872cef54c9cef2d0c14b}{conta\+Veicoli()}, cerca\+Nodo\+Per\+Targa\+Local(), \doxylink{managementVeicoli_8c_a42884d716454e00a9ed455a3b198d871}{costruisci\+Veicolo\+Da\+Riga\+CSV()}, \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()}, \doxylink{StrutturaDati_8c_ad680959f4a5dcaa793b7c56fd107bb11}{dealloca\+Albero()} 
+\end{DoxySeeAlso}
 \Hypertarget{testing_8h_aad737be7f2db6f2d55b68c946486a297}\index{testing.h@{testing.h}!funcChecking@{funcChecking}}
 \index{funcChecking@{funcChecking}!testing.h@{testing.h}}
 \doxysubsubsection{\texorpdfstring{funcChecking()}{funcChecking()}}
 {\footnotesize\ttfamily \label{testing_8h_aad737be7f2db6f2d55b68c946486a297} 
 void func\+Checking (\begin{DoxyParamCaption}\item[{int}]{condizione}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{nome\+Funzione}{}\end{DoxyParamCaption})}
 
-\Hypertarget{testing_8h_a0515d8087c7e0c5a94dfa1c41421686d}\index{testing.h@{testing.h}!inserisciNodo\_testing@{inserisciNodo\_testing}}
+
+
+Wrapper di logging/asserzione per i test. 
+
+Scrive su log esito positivo/negativo e invoca assert quando {\ttfamily condizione} e\textquotesingle{} vera (fallimento).
+
+
+\begin{DoxyParams}{Parameters}
+{\em condizione} & Espressione booleana di errore (true =\texorpdfstring{$>$}{>} test fallito). \\
+\hline
+{\em LOGNAME} & Nome file di log. \\
+\hline
+{\em nome\+Funzione} & Etichetta della funzione di test.\\
+\hline
+\end{DoxyParams}
+Wrapper di logging/asserzione per i test.
+
+La funzione controlla la condizione del test passata come parametro.
+\begin{DoxyItemize}
+\item Se {\ttfamily condizione} è vera, considera il test fallito, scrive un messaggio di errore nel file di log specificato da {\ttfamily LOGNAME} e attiva un {\ttfamily assert}.
+\item Se {\ttfamily condizione} è falsa, considera il test superato e scrive un messaggio di successo nel log.
+\end{DoxyItemize}
+
+Il messaggio di log include il numero del test corrente ({\ttfamily NUMERO\+\_\+\+TEST}) e il nome della funzione testata ({\ttfamily nome\+Funzione}). Dopo la registrazione, {\ttfamily NUMERO\+\_\+\+TEST} viene incrementato.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em condizione} & Valore booleano che indica se il test è fallito (true) o superato (false). \\
+\hline
+\mbox{\texttt{in}}  & {\em LOGNAME} & Percorso del file di log dove scrivere i messaggi. \\
+\hline
+\mbox{\texttt{in}}  & {\em nome\+Funzione} & Nome della funzione testata, incluso nel messaggio di log.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+La funzione utilizza {\ttfamily \doxylink{utils_8c_ac57274aab4582cace9cd64d17c0d02fd}{write\+Log\+File()}} per la registrazione e {\ttfamily assert()} per interrompere l’esecuzione in caso di fallimento del test.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+Assicurarsi che {\ttfamily LOGNAME} e {\ttfamily nome\+Funzione} siano puntatori validi. L’uso su stringhe non inizializzate può portare a comportamento indefinito. {\ttfamily NUMERO\+\_\+\+TEST} deve essere definito e inizializzato globalmente.
+\end{DoxyWarning}
+\begin{DoxySeeAlso}{See also}
+\doxylink{utils_8c_ac57274aab4582cace9cd64d17c0d02fd}{write\+Log\+File()} 
+\end{DoxySeeAlso}
+\Hypertarget{testing_8h_ad73aab665c1edc2ca3185e0279fcebc7}\index{testing.h@{testing.h}!getAccessors\_testing@{getAccessors\_testing}}
+\index{getAccessors\_testing@{getAccessors\_testing}!testing.h@{testing.h}}
+\doxysubsubsection{\texorpdfstring{getAccessors\_testing()}{getAccessors\_testing()}}
+{\footnotesize\ttfamily \label{testing_8h_ad73aab665c1edc2ca3185e0279fcebc7} 
+void get\+Accessors\+\_\+testing (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+
+
+
+Test accessor get\+Targa e get\+Entry. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em LOGNAME} & Nome del file di log.\\
+\hline
+\end{DoxyParams}
+Test accessor get\+Targa e get\+Entry.
+
+La funzione verifica il corretto funzionamento degli accessor {\ttfamily \doxylink{managementVeicoli_8c_ae671052733c5011843998691ac7c5e1c}{get\+Targa()}} e {\ttfamily \doxylink{managementVeicoli_8c_ad8fa6118f1a6f2b80d94eb1bc40905b7}{get\+Entry()}}. Procedura del test\+:
+\begin{DoxyEnumerate}
+\item Costruisce un veicolo tramite {\ttfamily \doxylink{managementVeicoli_8c_a42884d716454e00a9ed455a3b198d871}{costruisci\+Veicolo\+Da\+Riga\+CSV()}} con targa "{}\+TT123\+TT"{} e orario di ingresso "{}08\+:45"{}.
+\item Controlla che il veicolo sia stato creato correttamente.
+\item Recupera la targa tramite {\ttfamily \doxylink{managementVeicoli_8c_ae671052733c5011843998691ac7c5e1c}{get\+Targa()}} e verifica che corrisponda a "{}\+TT123\+TT"{}.
+\item Recupera l’orario di ingresso tramite {\ttfamily \doxylink{managementVeicoli_8c_ad8fa6118f1a6f2b80d94eb1bc40905b7}{get\+Entry()}} e verifica che corrisponda a "{}08\+:45"{}.
+\end{DoxyEnumerate}
+
+Tutti i controlli vengono registrati tramite {\ttfamily \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()}} nel file di log specificato da {\ttfamily LOGNAME}.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em LOGNAME} & Percorso del file di log dove registrare i risultati dei test.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+La funzione è progettata esclusivamente per scopi di test e verifica solo gli accessor principali di un veicolo.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+Il veicolo deve essere costruito correttamente prima di accedere ai suoi dati.
+\end{DoxyWarning}
+\begin{DoxySeeAlso}{See also}
+\doxylink{managementVeicoli_8c_ae671052733c5011843998691ac7c5e1c}{get\+Targa()}, \doxylink{managementVeicoli_8c_ad8fa6118f1a6f2b80d94eb1bc40905b7}{get\+Entry()}, \doxylink{managementVeicoli_8c_a42884d716454e00a9ed455a3b198d871}{costruisci\+Veicolo\+Da\+Riga\+CSV()}, \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()} 
+\end{DoxySeeAlso}
+\Hypertarget{testing_8h_a729b86b57cdf87c93558858a6d35ec01}\index{testing.h@{testing.h}!inserisciNodo\_testing@{inserisciNodo\_testing}}
 \index{inserisciNodo\_testing@{inserisciNodo\_testing}!testing.h@{testing.h}}
 \doxysubsubsection{\texorpdfstring{inserisciNodo\_testing()}{inserisciNodo\_testing()}}
-{\footnotesize\ttfamily \label{testing_8h_a0515d8087c7e0c5a94dfa1c41421686d} 
-\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*} inserisci\+Nodo\+\_\+testing (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}}]{radice}{, }\item[{\mbox{\hyperlink{structVeicolo}{Veicolo}}}]{veicolo}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{testing_8h_a729b86b57cdf87c93558858a6d35ec01} 
+void inserisci\+Nodo\+\_\+testing (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
 
-\Hypertarget{testing_8h_ac37ea30ee2af244768a46a0742245aaf}\index{testing.h@{testing.h}!isTargaValida\_testing@{isTargaValida\_testing}}
+
+
+Test inserimento di tre nodi e struttura base (sinistra/destra). 
+
+Costruisce un piccolo BST e verifica la posizione dei nodi relativi alla radice.
+
+
+\begin{DoxyParams}{Parameters}
+{\em LOGNAME} & Nome file di log.\\
+\hline
+\end{DoxyParams}
+Test inserimento di tre nodi e struttura base (sinistra/destra).
+
+La funzione verifica il corretto inserimento di nodi in un piccolo albero binario di ricerca (BST). Viene creato un albero con tre nodi\+:
+\begin{DoxyItemize}
+\item Radice con targa "{}\+M000\+AAA"{}
+\item \doxylink{structNodo}{Nodo} sinistro con targa "{}\+C000\+AAA"{}
+\item \doxylink{structNodo}{Nodo} destro con targa "{}\+Z000\+AAA"{}
+\end{DoxyItemize}
+
+Dopo ogni inserimento, {\ttfamily \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()}} controlla che\+:
+\begin{DoxyItemize}
+\item L’albero non sia NULL.
+\item I valori dei nodi corrispondano alle targhe attese.
+\end{DoxyItemize}
+
+Al termine del test, l’albero viene deallocato tramite {\ttfamily \doxylink{StrutturaDati_8c_ad680959f4a5dcaa793b7c56fd107bb11}{dealloca\+Albero()}}.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em LOGNAME} & Percorso del file di log dove registrare i risultati dei test.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+La funzione è progettata esclusivamente per scopi di test. Utilizza {\ttfamily \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()}} per registrare successi o fallimenti dei test nel log.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+L’uso su alberi già esistenti o su puntatori non inizializzati può portare a comportamento indefinito.
+\end{DoxyWarning}
+\begin{DoxySeeAlso}{See also}
+\doxylink{StrutturaDati_8c_a72de56ef1803d456cb05df13dc5d92b6}{inserisci\+Nodo()}, \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()}, \doxylink{StrutturaDati_8c_ad680959f4a5dcaa793b7c56fd107bb11}{dealloca\+Albero()} 
+\end{DoxySeeAlso}
+\Hypertarget{testing_8h_a4fd607e8f837fb5f89a8f1653789ce9c}\index{testing.h@{testing.h}!isTargaValida\_testing@{isTargaValida\_testing}}
 \index{isTargaValida\_testing@{isTargaValida\_testing}!testing.h@{testing.h}}
 \doxysubsubsection{\texorpdfstring{isTargaValida\_testing()}{isTargaValida\_testing()}}
-{\footnotesize\ttfamily \label{testing_8h_ac37ea30ee2af244768a46a0742245aaf} 
-bool is\+Targa\+Valida\+\_\+testing (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{targa}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{testing_8h_a4fd607e8f837fb5f89a8f1653789ce9c} 
+void is\+Targa\+Valida\+\_\+testing (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
 
+
+
+Test di validazione targhe con esempi validi/invalidi. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em LOGNAME} & Nome file di log.\\
+\hline
+\end{DoxyParams}
+Test di validazione targhe con esempi validi/invalidi.
+
+La funzione testa la funzione {\ttfamily \doxylink{utils_8c_a4e289b834c95065d78c4aa4b510e745b}{is\+Targa\+Valida()}} con diversi casi\+:
+\begin{DoxyItemize}
+\item Targa valida in maiuscolo ("{}\+AB123\+CD"{}) → deve restituire true.
+\item Targa in minuscolo ("{}ab123cd"{}) → deve restituire false.
+\item Formato non corretto con lettere e numeri mischiati ("{}\+A123\+BCD"{}) → deve restituire false.
+\item Targa con numero di caratteri errato ("{}\+AB12\+CD"{}) → deve restituire false.
+\end{DoxyItemize}
+
+Ogni controllo viene registrato tramite {\ttfamily \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()}} nel file di log specificato da {\ttfamily LOGNAME}.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em LOGNAME} & Percorso del file di log dove registrare i risultati dei test.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+La funzione è pensata esclusivamente per scopi di test e non modifica le stringhe passate.
+\end{DoxyNote}
+\begin{DoxySeeAlso}{See also}
+\doxylink{utils_8c_a4e289b834c95065d78c4aa4b510e745b}{is\+Targa\+Valida()}, \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()} 
+\end{DoxySeeAlso}
 \Hypertarget{testing_8h_a25075a3eb3dd64e1c888fcd94506fb6b}\index{testing.h@{testing.h}!leggiRigheCSV\_testing@{leggiRigheCSV\_testing}}
 \index{leggiRigheCSV\_testing@{leggiRigheCSV\_testing}!testing.h@{testing.h}}
 \doxysubsubsection{\texorpdfstring{leggiRigheCSV\_testing()}{leggiRigheCSV\_testing()}}
 {\footnotesize\ttfamily \label{testing_8h_a25075a3eb3dd64e1c888fcd94506fb6b} 
 char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} leggi\+Righe\+CSV\+\_\+testing (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{nome\+File\+CSV}{, }\item[{int \texorpdfstring{$\ast$}{*}}]{num\+Righe}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
 
+
+
+Test di lettura righe CSV con validazioni base. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em nome\+File\+CSV} & Percorso del CSV da leggere. \\
+\hline
+{\em num\+Righe} & Output\+: numero di righe lette. \\
+\hline
+{\em LOGNAME} & Nome file di log. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Array di stringhe delle righe (da liberare con libera\+Righe\+CSV\+\_\+testing).
+\end{DoxyReturn}
+Test di lettura righe CSV con validazioni base.
+
+Questa funzione verifica il corretto funzionamento di {\ttfamily \doxylink{IOfun_8c_a681f8c87b010317f502e2314aa17941b}{leggi\+Righe\+CSV()}}. Utilizza {\ttfamily \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()}} per effettuare controlli automatici su\+:
+\begin{DoxyItemize}
+\item Validità del puntatore al file CSV ({\ttfamily nome\+File\+CSV} non NULL).
+\item Riuscita della lettura ({\ttfamily righe} non NULL).
+\item Numero di righe lette ({\ttfamily n \texorpdfstring{$>$}{>} 0}).
+\end{DoxyItemize}
+
+Se un controllo fallisce, {\ttfamily \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()}} registra il fallimento nel log specificato da {\ttfamily LOGNAME} e, se impostato, può fermare l’esecuzione tramite {\ttfamily assert}.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em nome\+File\+CSV} & Percorso del file CSV da leggere. \\
+\hline
+\mbox{\texttt{out}}  & {\em num\+Righe} & Puntatore a intero in cui memorizzare il numero di righe lette (opzionale). \\
+\hline
+\mbox{\texttt{in}}  & {\em LOGNAME} & Percorso del file di log dove registrare i risultati dei test.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Array di stringhe contenente le righe lette dal file CSV, oppure NULL se la lettura fallisce.
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+La funzione incrementa automaticamente il numero di test tramite {\ttfamily \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()}}. Restituisce i risultati di {\ttfamily \doxylink{IOfun_8c_a681f8c87b010317f502e2314aa17941b}{leggi\+Righe\+CSV()}} senza modificarli.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+La memoria per le righe lette deve essere liberata dal chiamante usando {\ttfamily \doxylink{utils_8c_a4bdc02aeee5caae61e03f54a46a2f4eb}{libera\+Righe\+CSV()}}.
+\end{DoxyWarning}
+\begin{DoxySeeAlso}{See also}
+\doxylink{IOfun_8c_a681f8c87b010317f502e2314aa17941b}{leggi\+Righe\+CSV()}, \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()}, \doxylink{utils_8c_a4bdc02aeee5caae61e03f54a46a2f4eb}{libera\+Righe\+CSV()} 
+\end{DoxySeeAlso}
 \Hypertarget{testing_8h_ad81cf515f6ab6dab46bbd09f054e8bdc}\index{testing.h@{testing.h}!liberaRigheCSV\_testing@{liberaRigheCSV\_testing}}
 \index{liberaRigheCSV\_testing@{liberaRigheCSV\_testing}!testing.h@{testing.h}}
 \doxysubsubsection{\texorpdfstring{liberaRigheCSV\_testing()}{liberaRigheCSV\_testing()}}
 {\footnotesize\ttfamily \label{testing_8h_ad81cf515f6ab6dab46bbd09f054e8bdc} 
 void libera\+Righe\+CSV\+\_\+testing (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{righe}{, }\item[{int}]{num\+Righe}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
 
-\Hypertarget{testing_8h_aa737218abd0a9235d64e44c29a643faa}\index{testing.h@{testing.h}!mescolaVeicoli\_testing@{mescolaVeicoli\_testing}}
+
+
+Libera le righe allocate in leggi\+Righe\+CSV\+\_\+testing, con logging. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em righe} & Array di stringhe. \\
+\hline
+{\em num\+Righe} & Numero righe. \\
+\hline
+{\em LOGNAME} & Nome file di log.\\
+\hline
+\end{DoxyParams}
+Libera le righe allocate in leggi\+Righe\+CSV\+\_\+testing, con logging.
+
+Questa funzione verifica il corretto funzionamento di {\ttfamily \doxylink{utils_8c_a4bdc02aeee5caae61e03f54a46a2f4eb}{libera\+Righe\+CSV()}}. Chiama {\ttfamily \doxylink{utils_8c_a4bdc02aeee5caae61e03f54a46a2f4eb}{libera\+Righe\+CSV()}} per liberare la memoria allocata per l\textquotesingle{}array di righe e poi registra un test di successo tramite {\ttfamily \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()}}, indicando nel log che la liberazione è stata completata correttamente.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in,out}}  & {\em righe} & Array di stringhe da liberare. \\
+\hline
+\mbox{\texttt{in}}  & {\em num\+Righe} & Numero di righe presenti nell\textquotesingle{}array. \\
+\hline
+\mbox{\texttt{in}}  & {\em LOGNAME} & Percorso del file di log dove registrare il risultato del test.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+Anche se {\ttfamily \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()}} registra il test come passato, la funzione non verifica direttamente errori interni a {\ttfamily \doxylink{utils_8c_a4bdc02aeee5caae61e03f54a46a2f4eb}{libera\+Righe\+CSV()}}.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+È responsabilità del chiamante assicurarsi che {\ttfamily righe} sia un array valido e che {\ttfamily num\+Righe} corrisponda al numero corretto di righe allocate.
+\end{DoxyWarning}
+\begin{DoxySeeAlso}{See also}
+\doxylink{utils_8c_a4bdc02aeee5caae61e03f54a46a2f4eb}{libera\+Righe\+CSV()}, \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()} 
+\end{DoxySeeAlso}
+\Hypertarget{testing_8h_a8fd7d0ebb680993a8844615a094b003c}\index{testing.h@{testing.h}!mescolaVeicoli\_testing@{mescolaVeicoli\_testing}}
 \index{mescolaVeicoli\_testing@{mescolaVeicoli\_testing}!testing.h@{testing.h}}
 \doxysubsubsection{\texorpdfstring{mescolaVeicoli\_testing()}{mescolaVeicoli\_testing()}}
-{\footnotesize\ttfamily \label{testing_8h_aa737218abd0a9235d64e44c29a643faa} 
-void mescola\+Veicoli\+\_\+testing (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{array}{, }\item[{int}]{n}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{testing_8h_a8fd7d0ebb680993a8844615a094b003c} 
+void mescola\+Veicoli\+\_\+testing (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
 
-\Hypertarget{testing_8h_a9a1a1c911245fab61e1e93b835acfa52}\index{testing.h@{testing.h}!postoOccupato\_testing@{postoOccupato\_testing}}
+
+
+Test del mescolamento array di veicoli (permutazione degli elementi). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em LOGNAME} & Nome file di log.\\
+\hline
+\end{DoxyParams}
+Test del mescolamento array di veicoli (permutazione degli elementi).
+
+La funzione testa {\ttfamily \doxylink{utils_8c_af9bb4b5a05898bcfce9719766230ec21}{mescola\+Veicoli()}} creando un piccolo array di 4 veicoli con targhe distinte e memorizzandone lo stato iniziale. Dopo aver chiamato {\ttfamily \doxylink{utils_8c_af9bb4b5a05898bcfce9719766230ec21}{mescola\+Veicoli()}}, verifica che\+:
+\begin{DoxyItemize}
+\item Ogni elemento nell’array mescolato corrisponda a uno degli elementi originali.
+\item Nessun elemento venga duplicato o perso.
+\end{DoxyItemize}
+
+Tutti i controlli vengono registrati tramite {\ttfamily \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()}} nel file di log specificato da {\ttfamily LOGNAME}.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em LOGNAME} & Percorso del file di log dove registrare i risultati dei test.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+La funzione controlla solo la correttezza della permutazione, non l’effettiva casualità del mescolamento.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+Funzione progettata esclusivamente per scopi di test. L’array di veicoli deve essere valido e contenere elementi unici.
+\end{DoxyWarning}
+\begin{DoxySeeAlso}{See also}
+\doxylink{utils_8c_af9bb4b5a05898bcfce9719766230ec21}{mescola\+Veicoli()}, \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()} 
+\end{DoxySeeAlso}
+\Hypertarget{testing_8h_ad984ac69fdf8ba98dac9828feacc4a81}\index{testing.h@{testing.h}!postoOccupato\_testing@{postoOccupato\_testing}}
 \index{postoOccupato\_testing@{postoOccupato\_testing}!testing.h@{testing.h}}
 \doxysubsubsection{\texorpdfstring{postoOccupato\_testing()}{postoOccupato\_testing()}}
-{\footnotesize\ttfamily \label{testing_8h_a9a1a1c911245fab61e1e93b835acfa52} 
-bool posto\+Occupato\+\_\+testing (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}}]{radice}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{posto\+Ricercato}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{testing_8h_ad984ac69fdf8ba98dac9828feacc4a81} 
+void posto\+Occupato\+\_\+testing (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
 
-\Hypertarget{testing_8h_a2fc02d87030c53db2e039cb862b9aba7}\index{testing.h@{testing.h}!registraUscita\_testing@{registraUscita\_testing}}
-\index{registraUscita\_testing@{registraUscita\_testing}!testing.h@{testing.h}}
-\doxysubsubsection{\texorpdfstring{registraUscita\_testing()}{registraUscita\_testing()}}
-{\footnotesize\ttfamily \label{testing_8h_a2fc02d87030c53db2e039cb862b9aba7} 
-\mbox{\hyperlink{structRegistroUscita}{Registro\+Uscita}} \texorpdfstring{$\ast$}{*} registra\+Uscita\+\_\+testing (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structVeicolo}{Veicolo}}}]{v}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
 
-\Hypertarget{testing_8h_a827e970bd3b2b43118a985301431e227}\index{testing.h@{testing.h}!ricercaVeicolo\_testing@{ricercaVeicolo\_testing}}
-\index{ricercaVeicolo\_testing@{ricercaVeicolo\_testing}!testing.h@{testing.h}}
-\doxysubsubsection{\texorpdfstring{ricercaVeicolo\_testing()}{ricercaVeicolo\_testing()}}
-{\footnotesize\ttfamily \label{testing_8h_a827e970bd3b2b43118a985301431e227} 
-\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*} ricerca\+Veicolo\+\_\+testing (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}}]{radice}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
 
-\Hypertarget{testing_8h_aa235e52227759b012d75d2dd705959a7}\index{testing.h@{testing.h}!stampaVeicolo\_testing@{stampaVeicolo\_testing}}
-\index{stampaVeicolo\_testing@{stampaVeicolo\_testing}!testing.h@{testing.h}}
-\doxysubsubsection{\texorpdfstring{stampaVeicolo\_testing()}{stampaVeicolo\_testing()}}
-{\footnotesize\ttfamily \label{testing_8h_aa235e52227759b012d75d2dd705959a7} 
-void stampa\+Veicolo\+\_\+testing (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}}]{v}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+Test della funzione posto\+Occupato con casi vero/falso. 
 
-\Hypertarget{testing_8h_a219412d38591872c75bd149d2d2848dc}\index{testing.h@{testing.h}!visitaInOrdine\_testing@{visitaInOrdine\_testing}}
-\index{visitaInOrdine\_testing@{visitaInOrdine\_testing}!testing.h@{testing.h}}
-\doxysubsubsection{\texorpdfstring{visitaInOrdine\_testing()}{visitaInOrdine\_testing()}}
-{\footnotesize\ttfamily \label{testing_8h_a219412d38591872c75bd149d2d2848dc} 
-void visita\+In\+Ordine\+\_\+testing (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}}]{radice}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
 
-\Hypertarget{testing_8h_af33758970fec27c5eb9045addbd6d1d7}\index{testing.h@{testing.h}!visitaPostOrdine\_testing@{visitaPostOrdine\_testing}}
-\index{visitaPostOrdine\_testing@{visitaPostOrdine\_testing}!testing.h@{testing.h}}
-\doxysubsubsection{\texorpdfstring{visitaPostOrdine\_testing()}{visitaPostOrdine\_testing()}}
-{\footnotesize\ttfamily \label{testing_8h_af33758970fec27c5eb9045addbd6d1d7} 
-void visita\+Post\+Ordine\+\_\+testing (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}}]{radice}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+\begin{DoxyParams}{Parameters}
+{\em LOGNAME} & Nome file di log.\\
+\hline
+\end{DoxyParams}
+Test della funzione posto\+Occupato con casi vero/falso.
 
-\Hypertarget{testing_8h_af757adbdb49712df8b2a55f0a8b87179}\index{testing.h@{testing.h}!visitaPreOrdine\_testing@{visitaPreOrdine\_testing}}
-\index{visitaPreOrdine\_testing@{visitaPreOrdine\_testing}!testing.h@{testing.h}}
-\doxysubsubsection{\texorpdfstring{visitaPreOrdine\_testing()}{visitaPreOrdine\_testing()}}
-{\footnotesize\ttfamily \label{testing_8h_af757adbdb49712df8b2a55f0a8b87179} 
-void visita\+Pre\+Ordine\+\_\+testing (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}}]{radice}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+La funzione testa la funzione {\ttfamily \doxylink{StrutturaDati_8c_a7c3ca1b317c1c20817abd0f5837cf243}{posto\+Occupato()}} su un piccolo albero binario di veicoli. Viene creato un veicolo con posto "{}\+A10"{} a partire da una riga CSV di esempio, inserito in un albero e vengono effettuati i seguenti controlli\+:
+\begin{DoxyItemize}
+\item Il veicolo è stato creato correttamente.
+\item L’inserimento nell’albero ha avuto successo.
+\item Il posto "{}\+A10"{} risulta occupato.
+\item Il controllo è case-\/insensitive ("{}a10"{} è considerato occupato).
+\item Un posto non presente ("{}\+B20"{}) risulta libero.
+\end{DoxyItemize}
 
+Tutti i test registrano il risultato tramite {\ttfamily \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()}}. Al termine, l’albero viene deallocato tramite {\ttfamily \doxylink{StrutturaDati_8c_ad680959f4a5dcaa793b7c56fd107bb11}{dealloca\+Albero()}}.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em LOGNAME} & Percorso del file di log dove registrare i risultati dei test.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+La funzione è progettata esclusivamente per scopi di test.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+L’albero e i veicoli devono essere creati correttamente prima della verifica.
+\end{DoxyWarning}
+\begin{DoxySeeAlso}{See also}
+\doxylink{StrutturaDati_8c_a7c3ca1b317c1c20817abd0f5837cf243}{posto\+Occupato()}, \doxylink{StrutturaDati_8c_a72de56ef1803d456cb05df13dc5d92b6}{inserisci\+Nodo()}, \doxylink{managementVeicoli_8c_a42884d716454e00a9ed455a3b198d871}{costruisci\+Veicolo\+Da\+Riga\+CSV()}, \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()}, \doxylink{StrutturaDati_8c_ad680959f4a5dcaa793b7c56fd107bb11}{dealloca\+Albero()} 
+\end{DoxySeeAlso}
+\Hypertarget{testing_8h_a461fd0359e7223ef22167af98900e024}\index{testing.h@{testing.h}!raccogliVeicoli\_e\_scriviCSV\_testing@{raccogliVeicoli\_e\_scriviCSV\_testing}}
+\index{raccogliVeicoli\_e\_scriviCSV\_testing@{raccogliVeicoli\_e\_scriviCSV\_testing}!testing.h@{testing.h}}
+\doxysubsubsection{\texorpdfstring{raccogliVeicoli\_e\_scriviCSV\_testing()}{raccogliVeicoli\_e\_scriviCSV\_testing()}}
+{\footnotesize\ttfamily \label{testing_8h_a461fd0359e7223ef22167af98900e024} 
+void raccogli\+Veicoli\+\_\+e\+\_\+scrivi\+CSV\+\_\+testing (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{out\+File}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+
+
+
+Test raccolta veicoli e scrittura su CSV di test. 
+
+Costruisce un piccolo albero, raccoglie i veicoli in un array e scrive su file CSV specificato. Verifica che il numero di righe scritte corrisponda al numero di veicoli raccolti. Pulisce il file creato.
+
+
+\begin{DoxyParams}{Parameters}
+{\em out\+File} & Nome del file CSV di output (es. "{}test\+\_\+output.\+csv"{}). \\
+\hline
+{\em LOGNAME} & Nome del file di log.\\
+\hline
+\end{DoxyParams}
+Test raccolta veicoli e scrittura su CSV di test.
+
+La funzione verifica il corretto funzionamento di {\ttfamily \doxylink{StrutturaDati_8c_a14094fb678be715b11b4e510fe60937e}{raccogli\+Veicoli()}} e {\ttfamily \doxylink{IOfun_8c_ac866dcfb7c4421fb14c5ab6540d828ba}{scrivi\+CSV()}}. Procedura del test\+:
+\begin{DoxyEnumerate}
+\item Costruisce un piccolo albero binario di veicoli con tre nodi di tipi differenti (Auto, Moto, Furgone).
+\item Raccoglie i veicoli in un array tramite {\ttfamily \doxylink{StrutturaDati_8c_a14094fb678be715b11b4e510fe60937e}{raccogli\+Veicoli()}}.
+\item Verifica che il numero di veicoli raccolti sia corretto.
+\item Scrive l’array su un file CSV di test con {\ttfamily \doxylink{IOfun_8c_ac866dcfb7c4421fb14c5ab6540d828ba}{scrivi\+CSV()}}.
+\item Conta le righe del file CSV per confermare che siano state scritte correttamente.
+\item Pulisce il file di test e dealloca l’albero.
+\end{DoxyEnumerate}
+
+Tutti i passaggi vengono monitorati tramite {\ttfamily \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()}} e registrati nel file di log specificato da {\ttfamily LOGNAME}.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em out\+File} & Percorso del file CSV di test da creare e verificare. \\
+\hline
+\mbox{\texttt{in}}  & {\em LOGNAME} & Percorso del file di log dove registrare i risultati dei test.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+La funzione è progettata esclusivamente per scopi di test e non altera permanentemente dati esterni grazie alla cancellazione del file CSV creato.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+Assicurarsi che {\ttfamily out\+File} sia un percorso valido e scrivibile. La funzione dipende dal corretto funzionamento di tutte le funzioni ausiliarie utilizzate.
+\end{DoxyWarning}
+\begin{DoxySeeAlso}{See also}
+\doxylink{StrutturaDati_8c_a14094fb678be715b11b4e510fe60937e}{raccogli\+Veicoli()}, \doxylink{IOfun_8c_ac866dcfb7c4421fb14c5ab6540d828ba}{scrivi\+CSV()}, \doxylink{StrutturaDati_8c_a72de56ef1803d456cb05df13dc5d92b6}{inserisci\+Nodo()}, \doxylink{managementVeicoli_8c_a42884d716454e00a9ed455a3b198d871}{costruisci\+Veicolo\+Da\+Riga\+CSV()}, \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()}, \doxylink{StrutturaDati_8c_ad680959f4a5dcaa793b7c56fd107bb11}{dealloca\+Albero()} 
+\end{DoxySeeAlso}
+\Hypertarget{testing_8h_af392c9dcf2c369e044f596db2413bd1f}\index{testing.h@{testing.h}!ricercaVeicoloPerTarga\_testing@{ricercaVeicoloPerTarga\_testing}}
+\index{ricercaVeicoloPerTarga\_testing@{ricercaVeicoloPerTarga\_testing}!testing.h@{testing.h}}
+\doxysubsubsection{\texorpdfstring{ricercaVeicoloPerTarga\_testing()}{ricercaVeicoloPerTarga\_testing()}}
+{\footnotesize\ttfamily \label{testing_8h_af392c9dcf2c369e044f596db2413bd1f} 
+void ricerca\+Veicolo\+Per\+Targa\+\_\+testing (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}}]{radice}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{targa}{, }\item[{bool}]{atteso\+Presente}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+
+
+
+Test di ricerca per targa (presente/assente) su BST gia\textquotesingle{} costruito. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em radice} & Radice del BST. \\
+\hline
+{\em targa} & Targa da cercare. \\
+\hline
+{\em atteso\+Presente} & true se ci si attende un match, false altrimenti. \\
+\hline
+{\em LOGNAME} & Nome file di log.\\
+\hline
+\end{DoxyParams}
+Test di ricerca per targa (presente/assente) su BST gia\textquotesingle{} costruito.
+
+La funzione verifica il corretto funzionamento della ricerca di nodi in un albero binario di ricerca di veicoli. Riceve la radice dell’albero, una targa da cercare e un flag {\ttfamily atteso\+Presente} che indica se ci si aspetta che il veicolo sia presente o meno.
+
+Vengono effettuati controlli tramite {\ttfamily \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()}} su\+:
+\begin{DoxyItemize}
+\item Puntatori validi alla radice e alla targa.
+\item Risultato della ricerca tramite {\ttfamily cerca\+Nodo\+Per\+Targa\+Local()}.
+\begin{DoxyItemize}
+\item Se {\ttfamily atteso\+Presente} è true, il test fallisce se il nodo non viene trovato.
+\item Se {\ttfamily atteso\+Presente} è false, il test fallisce se il nodo viene trovato.
+\end{DoxyItemize}
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em radice} & Puntatore alla radice dell’albero di ricerca. \\
+\hline
+\mbox{\texttt{in}}  & {\em targa} & Stringa contenente la targa del veicolo da cercare. \\
+\hline
+\mbox{\texttt{in}}  & {\em atteso\+Presente} & Booleano che indica se ci si aspetta che il veicolo sia presente. \\
+\hline
+\mbox{\texttt{in}}  & {\em LOGNAME} & Percorso del file di log dove registrare il risultato del test.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+La funzione è pensata esclusivamente per scopi di test.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+L’albero deve essere correttamente costruito e la targa valida, altrimenti il comportamento è indefinito.
+\end{DoxyWarning}
+\begin{DoxySeeAlso}{See also}
+cerca\+Nodo\+Per\+Targa\+Local(), \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()} 
+\end{DoxySeeAlso}
+\Hypertarget{testing_8h_a84fa58c73c4761445b5e33014e067a1f}\index{testing.h@{testing.h}!visiteBST\_testing@{visiteBST\_testing}}
+\index{visiteBST\_testing@{visiteBST\_testing}!testing.h@{testing.h}}
+\doxysubsubsection{\texorpdfstring{visiteBST\_testing()}{visiteBST\_testing()}}
+{\footnotesize\ttfamily \label{testing_8h_a84fa58c73c4761445b5e33014e067a1f} 
+void visite\+BST\+\_\+testing (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{LOGNAME}{}\end{DoxyParamCaption})}
+
+
+
+Test delle visite in-\/order, pre-\/order e post-\/order. 
+
+Esegue le tre visite su un piccolo albero per verificare l\textquotesingle{}assenza di crash.
+
+
+\begin{DoxyParams}{Parameters}
+{\em LOGNAME} & Nome del file di log.\\
+\hline
+\end{DoxyParams}
+Test delle visite in-\/order, pre-\/order e post-\/order.
+
+La funzione verifica che le funzioni di visita di un BST ({\ttfamily visita\+In\+Ordine}, {\ttfamily visita\+Pre\+Ordine}, {\ttfamily visita\+Post\+Ordine}) possano essere eseguite correttamente. Viene creato un piccolo albero con tre veicoli di esempio, inseriti in modo da avere nodi a sinistra, radice e destra\+:
+\begin{DoxyItemize}
+\item Radice\+: "{}\+MM000\+MM"{} (Auto)
+\item \doxylink{structNodo}{Nodo} sinistro\+: "{}\+CC000\+CC"{} (Moto)
+\item \doxylink{structNodo}{Nodo} destro\+: "{}\+ZZ000\+ZZ"{} (Furgone)
+\end{DoxyItemize}
+
+Dopo le visite, {\ttfamily \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()}} registra il test come superato. L’albero viene deallocato al termine della funzione.
+
+
+\begin{DoxyParams}[1]{Parameters}
+\mbox{\texttt{in}}  & {\em LOGNAME} & Percorso del file di log dove registrare i risultati del test.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+La funzione è progettata esclusivamente per scopi di test. Non verifica l’output delle visite, ma assicura che le funzioni possano essere eseguite senza errori.
+\end{DoxyNote}
+\begin{DoxyWarning}{Warning}
+L’albero deve essere costruito correttamente. La funzione non controlla il contenuto restituito dalle visite.
+\end{DoxyWarning}
+\begin{DoxySeeAlso}{See also}
+\doxylink{StrutturaDati_8c_a5e6e1d12128e03502ce803876ea5b1e1}{visita\+In\+Ordine()}, \doxylink{StrutturaDati_8c_a1d8f42ca9f5023ea71810e61b4129062}{visita\+Pre\+Ordine()}, \doxylink{StrutturaDati_8c_a45cabd62bec9130fb563b4c99420ce1f}{visita\+Post\+Ordine()}, \doxylink{StrutturaDati_8c_a72de56ef1803d456cb05df13dc5d92b6}{inserisci\+Nodo()}, \doxylink{managementVeicoli_8c_a42884d716454e00a9ed455a3b198d871}{costruisci\+Veicolo\+Da\+Riga\+CSV()}, \doxylink{testing_8h_aad737be7f2db6f2d55b68c946486a297}{func\+Checking()}, \doxylink{StrutturaDati_8c_ad680959f4a5dcaa793b7c56fd107bb11}{dealloca\+Albero()} 
+\end{DoxySeeAlso}

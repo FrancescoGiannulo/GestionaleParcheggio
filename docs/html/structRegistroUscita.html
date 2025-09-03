@@ -62,7 +62,7 @@ $(function() {
   </div>
 </div>
 <script type="text/javascript">
-$(function(){initNavTree('structRegistroUscita.html','','structRegistroUscita-members'); });
+$(function(){initNavTree('structRegistroUscita.html','',''); });
 </script>
 <div id="container">
 <div id="doc-content">
@@ -92,86 +92,21 @@ $(function(){initNavTree('structRegistroUscita.html','','structRegistroUscita-me
 </div><!--header-->
 <div class="contents">
 
-<p>Struttura dati che rappresenta le informazioni relative all�uscita di un veicolo dal parcheggio.  
+<p>Struttura dati che rappresenta le informazioni relative all'uscita di un veicolo dal parcheggio.  
  <a href="#details">More...</a></p>
 
-<p><code>#include &lt;<a class="el" href="managementVeicoli_8h_source.html">managementVeicoli.h</a>&gt;</code></p>
-<table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
-Public Attributes</h2></td></tr>
-<tr class="memitem:a6f9fee749a238945c30998bc4f751212" id="r_a6f9fee749a238945c30998bc4f751212"><td class="memItemLeft" align="right" valign="top">char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6f9fee749a238945c30998bc4f751212">targa</a> [8]</td></tr>
-<tr class="memitem:a806a350f79f2e3c131109f625bd3f1f2" id="r_a806a350f79f2e3c131109f625bd3f1f2"><td class="memItemLeft" align="right" valign="top">char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a806a350f79f2e3c131109f625bd3f1f2">oraIngresso</a> [6]</td></tr>
-<tr class="memitem:a840bd4fff7d27a89bdb81324965d0b72" id="r_a840bd4fff7d27a89bdb81324965d0b72"><td class="memItemLeft" align="right" valign="top">char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a840bd4fff7d27a89bdb81324965d0b72">oraUscita</a> [6]</td></tr>
-<tr class="memitem:a80a26cef94e5714bf477aca18f4644c3" id="r_a80a26cef94e5714bf477aca18f4644c3"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a80a26cef94e5714bf477aca18f4644c3">tariffa</a></td></tr>
-</table>
+<p><code>#include &lt;<a class="el" href="analisiUscite_8h_source.html">analisiUscite.h</a>&gt;</code></p>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Struttura dati che rappresenta le informazioni relative all�uscita di un veicolo dal parcheggio. </p>
-<p>Questa struttura contiene i dati necessari per registrare un'uscita avvenuta, utile per generare ricevute, statistiche, e per esportazioni in file CSV o simili. Ogni campo � rappresentato come una stringa o un valore numerico compatibile con la stampa e il confronto.</p>
+<div class="textblock"><p>Struttura dati che rappresenta le informazioni relative all'uscita di un veicolo dal parcheggio. </p>
+<p>Questa struttura contiene i dati necessari per registrare un'uscita avvenuta, utile per generare ricevute, statistiche, e per esportazioni in file CSV o simili. Ogni campo ' rappresentato come una stringa o un valore numerico compatibile con la stampa e il confronto.</p>
 <ul>
 <li><span class="tt">targa</span> rappresenta la targa del veicolo, usata come identificatore univoco.</li>
-<li><span class="tt">oraIngresso</span> � una stringa nel formato HH:MM che indica l�orario di entrata.</li>
-<li><span class="tt">oraUscita</span> � una stringa nel formato HH:MM che indica l�orario di uscita.</li>
+<li><span class="tt">oraIngresso</span> ' una stringa nel formato HH:MM che indica l'orario di entrata.</li>
+<li><span class="tt">oraUscita</span> ' una stringa nel formato HH:MM che indica l'orario di uscita.</li>
 <li><span class="tt">tariffa</span> rappresenta il costo totale calcolato in base alla permanenza e alla tariffa oraria. </li>
 </ul>
-</div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
-<a id="a806a350f79f2e3c131109f625bd3f1f2" name="a806a350f79f2e3c131109f625bd3f1f2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a806a350f79f2e3c131109f625bd3f1f2">&#9670;&#160;</a></span>oraIngresso</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">char RegistroUscita::oraIngresso[6]</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a840bd4fff7d27a89bdb81324965d0b72" name="a840bd4fff7d27a89bdb81324965d0b72"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a840bd4fff7d27a89bdb81324965d0b72">&#9670;&#160;</a></span>oraUscita</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">char RegistroUscita::oraUscita[6]</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a6f9fee749a238945c30998bc4f751212" name="a6f9fee749a238945c30998bc4f751212"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6f9fee749a238945c30998bc4f751212">&#9670;&#160;</a></span>targa</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">char RegistroUscita::targa[8]</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a80a26cef94e5714bf477aca18f4644c3" name="a80a26cef94e5714bf477aca18f4644c3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a80a26cef94e5714bf477aca18f4644c3">&#9670;&#160;</a></span>tariffa</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">float RegistroUscita::tariffa</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<hr/>The documentation for this struct was generated from the following file:<ul>
-<li><a class="el" href="managementVeicoli_8h_source.html">managementVeicoli.h</a></li>
+</div><hr/>The documentation for this struct was generated from the following file:<ul>
+<li><a class="el" href="analisiUscite_8h_source.html">analisiUscite.h</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

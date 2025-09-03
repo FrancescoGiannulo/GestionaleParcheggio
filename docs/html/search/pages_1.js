@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['csv_20accettata_0',['&lt;b&gt;🧾 Esempio di riga CSV accettata&lt;/b&gt;',['../md_README.html#autotoc_md10',1,'']]]
+  ['build_0',['Requisiti e build',['../md_README.html#autotoc_md2',1,'']]]
 ];

@@ -2,12 +2,13 @@
 \hypertarget{IOfun_8c}{}\label{IOfun_8c}\index{IOfun.c@{IOfun.c}}
 
 
-Implementazione delle funzionalità di I/O per il progetto Gestionale Parcheggio.  
+Implementazione delle funzionalita\textquotesingle{} di I/O per il progetto Gestionale Parcheggio.  
 
 
 {\ttfamily \#include $<$stdio.\+h$>$}\newline
 {\ttfamily \#include $<$stdlib.\+h$>$}\newline
 {\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include $<$ctype.\+h$>$}\newline
 {\ttfamily \#include "{}IOfun.\+h"{}}\newline
 {\ttfamily \#include "{}management\+Veicoli.\+h"{}}\newline
 \doxysubsubsection*{Macros}
@@ -21,23 +22,23 @@ Implementazione delle funzionalità di I/O per il progetto Gestionale Parcheggio
 \begin{DoxyCompactItemize}
 \item 
 char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} \mbox{\hyperlink{IOfun_8c_a681f8c87b010317f502e2314aa17941b}{leggi\+Righe\+CSV}} (const char \texorpdfstring{$\ast$}{*}nome\+File\+CSV, int \texorpdfstring{$\ast$}{*}num\+Righe)
-\begin{DoxyCompactList}\small\item\em Legge tutte le righe valide (non vuote) da un file CSV. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Legge tutte le righe di un file CSV in memoria. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{IOfun_8c_ac866dcfb7c4421fb14c5ab6540d828ba}{scrivi\+CSV}} (const char \texorpdfstring{$\ast$}{*}nome\+File, \mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}array, int n)
-\begin{DoxyCompactList}\small\item\em Scrive un array di veicoli su file CSV con salvataggio sicuro tramite file temporaneo. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Scrive un array di veicoli su file CSV in modo sicuro usando un file temporaneo. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
-Implementazione delle funzionalità di I/O per il progetto Gestionale Parcheggio. 
+Implementazione delle funzionalita\textquotesingle{} di I/O per il progetto Gestionale Parcheggio. 
 
 Questo modulo contiene l\textquotesingle{}implementazione delle operazioni di input/output su file, necessarie per il caricamento e il salvataggio dei dati del parcheggio multipiano.
 
 Le funzioni implementate gestiscono\+:
 \begin{DoxyItemize}
-\item La lettura da file CSV di righe contenenti dati veicolari (senza conoscere l’implementazione del tipo \doxylink{structVeicolo}{Veicolo})
+\item La lettura da file CSV di righe contenenti dati veicolari (senza conoscere l\textquotesingle{}implementazione del tipo \doxylink{structVeicolo}{Veicolo})
 \item La scrittura sicura su file CSV, tramite utilizzo di un file temporaneo per evitare corruzione in caso di errore
 \end{DoxyItemize}
 
-Il modulo è progettato in modo difensivo e indipendente, e interagisce con {\ttfamily management\+Veicoli} solo attraverso funzioni pubbliche. Non effettua mai accessi diretti ai membri interni della struct \doxylink{structVeicolo}{Veicolo}, rispettando l\textquotesingle{}astrazione dei dati.
+Il modulo e\textquotesingle{} progettato in modo difensivo e indipendente, e interagisce con {\ttfamily management\+Veicoli} solo attraverso funzioni pubbliche. Non effettua mai accessi diretti ai membri interni della struct \doxylink{structVeicolo}{Veicolo}, rispettando l\textquotesingle{}astrazione dei dati.
 
 \begin{DoxyAuthor}{Author}
 Francesco Giannulo -\/ matricola 825071 Filippo Colacicco -\/ matricola 830947
@@ -80,26 +81,25 @@ char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*} leggi\+Righe\+CSV (\be
 
 
 
-Legge tutte le righe valide (non vuote) da un file CSV. 
+Legge tutte le righe di un file CSV in memoria. 
 
-Questa funzione apre il file CSV specificato, legge riga per riga, e memorizza ogni riga (esclusa l{\ucr}intestazione) in un array dinamico di stringhe. L{\ucr}intestazione viene ignorata automaticamente.
+Legge tutte le righe "{}dati"{} (non vuote) da un file CSV.
+
+Questa funzione apre il file CSV specificato, legge riga per riga e le memorizza in un array dinamico di stringhe. Gestisce eventuali intestazioni (header) e ignora righe vuote. Alloca memoria separata per ciascuna riga.
 
 
-\begin{DoxyParams}[1]{Parameters}
-\mbox{\texttt{in}}  & {\em nome\+File\+CSV} & Nome (o percorso) del file CSV da leggere. \\
+\begin{DoxyParams}{Parameters}
+{\em nome\+File\+CSV} & Nome del file CSV da leggere. Deve essere una stringa non nulla. \\
 \hline
-\mbox{\texttt{out}}  & {\em num\+Righe} & Numero di righe lette (output). \\
+{\em num\+Righe} & Puntatore a intero in cui verrà memorizzato il numero di righe lette. \\
 \hline
 \end{DoxyParams}
 \begin{DoxyReturn}{Returns}
-Array dinamico di stringhe (una per riga), oppure NULL in caso di errore. Il chiamante {\ucr} responsabile della deallocazione delle stringhe e dell{\ucr}array.
+Array dinamico di puntatori a stringhe (ogni stringa è una riga CSV), oppure NULL in caso di errore. La memoria deve essere liberata con \doxylink{utils_8c_a4bdc02aeee5caae61e03f54a46a2f4eb}{libera\+Righe\+CSV()}.
 \end{DoxyReturn}
 \begin{DoxyNote}{Note}
-Le righe vengono private del newline finale ({\ttfamily \textbackslash{}n} o {\ttfamily \textbackslash{}r\textbackslash{}n}). 
+La funzione limita il numero massimo di righe a MAX\+\_\+\+RIGHE e la lunghezza massima di ciascuna riga a MAX\+\_\+\+RIGA. Viene effettuata validazione dei parametri e gestione dei possibili errori di apertura file o allocazione memoria. 
 \end{DoxyNote}
-\begin{DoxyWarning}{Warning}
-In caso di errore di apertura file, restituisce NULL e num\+Righe = 0. 
-\end{DoxyWarning}
 \Hypertarget{IOfun_8c_ac866dcfb7c4421fb14c5ab6540d828ba}\index{IOfun.c@{IOfun.c}!scriviCSV@{scriviCSV}}
 \index{scriviCSV@{scriviCSV}!IOfun.c@{IOfun.c}}
 \doxysubsubsection{\texorpdfstring{scriviCSV()}{scriviCSV()}}
@@ -108,14 +108,21 @@ void scrivi\+CSV (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\as
 
 
 
-Scrive un array di veicoli su file CSV con salvataggio sicuro tramite file temporaneo. 
+Scrive un array di veicoli su file CSV in modo sicuro usando un file temporaneo. 
+
+Scrive un array di veicoli su CSV con file temporaneo e rinomina.
+
+La funzione salva tutti i veicoli presenti nell\textquotesingle{}array passato in memoria su un file CSV. Per garantire integrità dei dati, viene prima scritto un file temporaneo e solo successivamente il file originale viene sostituito dal file temporaneo. In caso di errore durante scrittura, rimozione o rinomina, viene stampato un messaggio su stderr.
 
 
 \begin{DoxyParams}{Parameters}
 {\em nome\+File} & Nome del file CSV di destinazione. \\
 \hline
-{\em array} & Array di puntatori a \doxylink{structVeicolo}{Veicolo} da scrivere. \\
+{\em array} & Array di puntatori a \doxylink{structVeicolo}{Veicolo} da salvare. \\
 \hline
-{\em n} & Numero di veicoli da scrivere. \\
+{\em n} & Numero di veicoli presenti nell\textquotesingle{}array.\\
 \hline
 \end{DoxyParams}
+\begin{DoxyNote}{Note}
+La funzione utilizza il file temporaneo "{}temp.\+csv"{}. Il file originale viene cancellato solo se il file temporaneo è stato scritto correttamente. 
+\end{DoxyNote}

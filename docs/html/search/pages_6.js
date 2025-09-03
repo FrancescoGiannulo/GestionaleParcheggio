@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['implementate_0',['&lt;b&gt;⚙️ Funzionalità implementate&lt;/b&gt;',['../md_README.html#autotoc_md4',1,'']]]
+  ['gestionale_20parcheggio_20multipiano_0',['Gestionale Parcheggio Multipiano',['../md_README.html',1,'']]]
 ];

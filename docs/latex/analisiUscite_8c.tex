@@ -1,0 +1,120 @@
+\doxysection{analisi\+Uscite.\+c File Reference}
+\hypertarget{analisiUscite_8c}{}\label{analisiUscite_8c}\index{analisiUscite.c@{analisiUscite.c}}
+{\ttfamily \#include "{}management\+Veicoli.\+h"{}}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include "{}analisi\+Uscite.\+h"{}}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include $<$ctype.\+h$>$}\newline
+{\ttfamily \#include $<$stdbool.\+h$>$}\newline
+{\ttfamily \#include "{}utils.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{analisiUscite_8c_a69c11f1eff5c57cefca64cac1e91f037}{calcola\+Statistiche\+Uscite}} (void)
+\begin{DoxyCompactList}\small\item\em Calcola e stampa statistiche sulle uscite dei veicoli. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{analisiUscite_8c_aa47c37c96f79e8fa889f2773ed63d639}{memorizza\+Uscita}} (\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}v)
+\begin{DoxyCompactList}\small\item\em Registra l\textquotesingle{}uscita di un veicolo nel registro globale delle uscite. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{analisiUscite_8c_abdbf90315d3c35735ae30db91d57ad0f}{calcola\+Tariffa}} (\mbox{\hyperlink{structLogUscita}{Log\+Uscita}} log, const int tipo)
+\begin{DoxyCompactList}\small\item\em Calcola la tariffa di uscita di un veicolo in base alla durata e al tipo. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{analisiUscite_8c_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{analisiUscite_8c_a69c11f1eff5c57cefca64cac1e91f037}\index{analisiUscite.c@{analisiUscite.c}!calcolaStatisticheUscite@{calcolaStatisticheUscite}}
+\index{calcolaStatisticheUscite@{calcolaStatisticheUscite}!analisiUscite.c@{analisiUscite.c}}
+\doxysubsubsection{\texorpdfstring{calcolaStatisticheUscite()}{calcolaStatisticheUscite()}}
+{\footnotesize\ttfamily \label{analisiUscite_8c_a69c11f1eff5c57cefca64cac1e91f037} 
+void calcola\+Statistiche\+Uscite (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Calcola e stampa statistiche sulle uscite dei veicoli. 
+
+Calcola statistiche sulle uscite registrate (guadagno totale, medio, massimo, minimo, moda e mediana).
+
+La funzione elabora le uscite registrate nel registro globale {\ttfamily registro\+Uscite} fino a un massimo di 100 elementi. Vengono calcolati e visualizzati\+:
+\begin{DoxyItemize}
+\item Numero totale di uscite considerate
+\item Guadagno totale
+\item Guadagno medio
+\item Guadagno massimo
+\item Guadagno minimo
+\item Mediana delle tariffe
+\item Moda delle tariffe (valore più frequente)
+\end{DoxyItemize}
+
+La funzione gestisce il caso in cui non siano presenti uscite.
+
+\begin{DoxyNote}{Note}
+Si assume che {\ttfamily registro\+Uscite} sia un array di puntatori a strutture contenenti il campo {\ttfamily tariffa} di tipo float e che {\ttfamily n\+Uscite} indichi il numero di elementi registrati. 
+\end{DoxyNote}
+\Hypertarget{analisiUscite_8c_abdbf90315d3c35735ae30db91d57ad0f}\index{analisiUscite.c@{analisiUscite.c}!calcolaTariffa@{calcolaTariffa}}
+\index{calcolaTariffa@{calcolaTariffa}!analisiUscite.c@{analisiUscite.c}}
+\doxysubsubsection{\texorpdfstring{calcolaTariffa()}{calcolaTariffa()}}
+{\footnotesize\ttfamily \label{analisiUscite_8c_abdbf90315d3c35735ae30db91d57ad0f} 
+float calcola\+Tariffa (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structLogUscita}{Log\+Uscita}}}]{log}{, }\item[{const int}]{tipo}{}\end{DoxyParamCaption})}
+
+
+
+Calcola la tariffa di uscita di un veicolo in base alla durata e al tipo. 
+
+Calcola la tariffa dovuta per la sosta di un veicolo.
+
+La funzione calcola la differenza tra l\textquotesingle{}orario di ingresso e di uscita della struttura {\ttfamily \doxylink{structLogUscita}{Log\+Uscita}}, arrotonda la durata ai quarti d\textquotesingle{}ora superiori e moltiplica per la tariffa specifica del tipo di veicolo\+:
+\begin{DoxyItemize}
+\item Auto\+: 0.\+50 EUR per quarto d\textquotesingle{}ora
+\item Moto\+: 0.\+25 EUR per quarto d\textquotesingle{}ora
+\item Furgone\+: 0.\+375 EUR per quarto d\textquotesingle{}ora
+\end{DoxyItemize}
+
+In caso di tipo non valido viene stampato un messaggio di errore e restituito -\/1.\+0f.
+
+
+\begin{DoxyParams}{Parameters}
+{\em log} & Struttura {\ttfamily \doxylink{structLogUscita}{Log\+Uscita}} contenente orari di ingresso e uscita. \\
+\hline
+{\em tipo} & Intero indicante il tipo di veicolo\+: 0=Auto, 1=Moto, 2=Furgone. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+La tariffa calcolata in EUR. Ritorna -\/1.\+0f se il tipo non è valido. 
+\end{DoxyReturn}
+\Hypertarget{analisiUscite_8c_aa47c37c96f79e8fa889f2773ed63d639}\index{analisiUscite.c@{analisiUscite.c}!memorizzaUscita@{memorizzaUscita}}
+\index{memorizzaUscita@{memorizzaUscita}!analisiUscite.c@{analisiUscite.c}}
+\doxysubsubsection{\texorpdfstring{memorizzaUscita()}{memorizzaUscita()}}
+{\footnotesize\ttfamily \label{analisiUscite_8c_aa47c37c96f79e8fa889f2773ed63d639} 
+void memorizza\+Uscita (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}}]{v}{}\end{DoxyParamCaption})}
+
+
+
+Registra l\textquotesingle{}uscita di un veicolo nel registro globale delle uscite. 
+
+Memorizza l\textquotesingle{}orario di uscita di un veicolo.
+
+La funzione raccoglie tutte le informazioni necessarie del veicolo passato (targa, tipo, ora ingresso, ora uscita) e calcola la tariffa tramite la funzione {\ttfamily calcola\+Tariffa}. Mostra a video un riepilogo dettagliato dell\textquotesingle{}uscita, inclusi\+:
+\begin{DoxyItemize}
+\item Targa
+\item Tipo veicolo
+\item Orario di ingresso
+\item Orario di uscita
+\item Durata in minuti e quarti d\textquotesingle{}ora
+\item Tariffa calcolata
+\end{DoxyItemize}
+
+La registrazione avviene allocando dinamicamente una struttura {\ttfamily \doxylink{structLogUscita}{Log\+Uscita}} e inserendola nel registro globale {\ttfamily registro\+Uscite}, incrementando il contatore {\ttfamily n\+Uscite}.
+
+La funzione effettua controlli difensivi su\+:
+\begin{DoxyItemize}
+\item Puntatore veicolo nullo
+\item Registro pieno (limite 512 uscite)
+\item Tipo veicolo non valido
+\item Fallimento allocazione memoria
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}{Parameters}
+{\em v} & Puntatore al veicolo che sta uscendo. Non deve essere NULL. \\
+\hline
+\end{DoxyParams}

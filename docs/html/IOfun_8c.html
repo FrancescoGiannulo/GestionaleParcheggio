@@ -92,11 +92,12 @@ $(function(){initNavTree('IOfun_8c.html','',''); });
 </div><!--header-->
 <div class="contents">
 
-<p>Implementazione delle funzionalità di I/O per il progetto Gestionale Parcheggio.  
+<p>Implementazione delle funzionalita' di I/O per il progetto Gestionale Parcheggio.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;stdio.h&gt;</code><br />
 <code>#include &lt;stdlib.h&gt;</code><br />
 <code>#include &lt;string.h&gt;</code><br />
+<code>#include &lt;ctype.h&gt;</code><br />
 <code>#include &quot;<a class="el" href="IOfun_8h_source.html">IOfun.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="managementVeicoli_8h_source.html">managementVeicoli.h</a>&quot;</code><br />
 </div><table class="memberdecls">
@@ -108,23 +109,23 @@ Macros</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a681f8c87b010317f502e2314aa17941b" id="r_a681f8c87b010317f502e2314aa17941b"><td class="memItemLeft" align="right" valign="top">char **&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a681f8c87b010317f502e2314aa17941b">leggiRigheCSV</a> (const char *nomeFileCSV, int *numRighe)</td></tr>
-<tr class="memdesc:a681f8c87b010317f502e2314aa17941b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Legge tutte le righe valide (non vuote) da un file CSV.  <br /></td></tr>
+<tr class="memdesc:a681f8c87b010317f502e2314aa17941b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Legge tutte le righe di un file CSV in memoria.  <br /></td></tr>
 <tr class="memitem:ac866dcfb7c4421fb14c5ab6540d828ba" id="r_ac866dcfb7c4421fb14c5ab6540d828ba"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac866dcfb7c4421fb14c5ab6540d828ba">scriviCSV</a> (const char *nomeFile, <a class="el" href="structVeicolo.html">Veicolo</a> **array, int n)</td></tr>
-<tr class="memdesc:ac866dcfb7c4421fb14c5ab6540d828ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scrive un array di veicoli su file CSV con salvataggio sicuro tramite file temporaneo.  <br /></td></tr>
+<tr class="memdesc:ac866dcfb7c4421fb14c5ab6540d828ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scrive un array di veicoli su file CSV in modo sicuro usando un file temporaneo.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Implementazione delle funzionalità di I/O per il progetto Gestionale Parcheggio. </p>
+<div class="textblock"><p>Implementazione delle funzionalita' di I/O per il progetto Gestionale Parcheggio. </p>
 <p>Questo modulo contiene l'implementazione delle operazioni di input/output su file, necessarie per il caricamento e il salvataggio dei dati del parcheggio multipiano.</p>
 <p>Le funzioni implementate gestiscono:</p><ul>
-<li>La lettura da file CSV di righe contenenti dati veicolari (senza conoscere l’implementazione del tipo <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a>)</li>
+<li>La lettura da file CSV di righe contenenti dati veicolari (senza conoscere l'implementazione del tipo <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a>)</li>
 <li>La scrittura sicura su file CSV, tramite utilizzo di un file temporaneo per evitare corruzione in caso di errore</li>
 </ul>
-<p>Il modulo è progettato in modo difensivo e indipendente, e interagisce con <span class="tt">managementVeicoli</span> solo attraverso funzioni pubbliche. Non effettua mai accessi diretti ai membri interni della struct <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a>, rispettando l'astrazione dei dati.</p>
+<p>Il modulo e' progettato in modo difensivo e indipendente, e interagisce con <span class="tt">managementVeicoli</span> solo attraverso funzioni pubbliche. Non effettua mai accessi diretti ai membri interni della struct <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a>, rispettando l'astrazione dei dati.</p>
 <dl class="section author"><dt>Author</dt><dd>Francesco Giannulo - matricola 825071 Filippo Colacicco - matricola 830947</dd></dl>
 <dl class="section date"><dt>Date</dt><dd>Luglio 2025</dd></dl>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="IOfun_8h.html" title="Interfaccia per le operazioni di Input/Output del progetto Gestionale Parcheggio.">IOfun.h</a> </dd>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="IOfun_8h.html" title="Interfaccia per le operazioni di Input/Output su CSV.">IOfun.h</a> </dd>
 <dd>
-<a class="el" href="managementVeicoli_8h.html" title="Interfaccia per la gestione del tipo di dato astratto Veicolo e del RegistroUscita.">managementVeicoli.h</a> </dd></dl>
+<a class="el" href="managementVeicoli_8h.html" title="Interfaccia per la gestione dell&#39;ADT Veicolo.">managementVeicoli.h</a> </dd></dl>
 </div><a name="doc-define-members" id="doc-define-members"></a><h2 id="header-doc-define-members" class="groupheader">Macro Definition Documentation</h2>
 <a id="ad0ac33f167f4e12eb172a824fda65407" name="ad0ac33f167f4e12eb172a824fda65407"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad0ac33f167f4e12eb172a824fda65407">&#9670;&#160;</a></span>MAX_RIGA</h2>
@@ -174,18 +175,18 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Legge tutte le righe valide (non vuote) da un file CSV. </p>
-<p>Questa funzione apre il file CSV specificato, legge riga per riga, e memorizza ogni riga (esclusa l�intestazione) in un array dinamico di stringhe. L�intestazione viene ignorata automaticamente.</p>
+<p>Legge tutte le righe di un file CSV in memoria. </p>
+<p>Legge tutte le righe "dati" (non vuote) da un file CSV.</p>
+<p>Questa funzione apre il file CSV specificato, legge riga per riga e le memorizza in un array dinamico di stringhe. Gestisce eventuali intestazioni (header) e ignora righe vuote. Alloca memoria separata per ciascuna riga.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">nomeFileCSV</td><td>Nome (o percorso) del file CSV da leggere. </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">numRighe</td><td>Numero di righe lette (output). </td></tr>
+    <tr><td class="paramname">nomeFileCSV</td><td>Nome del file CSV da leggere. Deve essere una stringa non nulla. </td></tr>
+    <tr><td class="paramname">numRighe</td><td>Puntatore a intero in cui verrà memorizzato il numero di righe lette. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Array dinamico di stringhe (una per riga), oppure NULL in caso di errore. Il chiamante � responsabile della deallocazione delle stringhe e dell�array.</dd></dl>
-<dl class="section note"><dt>Note</dt><dd>Le righe vengono private del newline finale (<span class="tt">\n</span> o <span class="tt">\r\n</span>). </dd></dl>
-<dl class="section warning"><dt>Warning</dt><dd>In caso di errore di apertura file, restituisce NULL e numRighe = 0. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Array dinamico di puntatori a stringhe (ogni stringa è una riga CSV), oppure NULL in caso di errore. La memoria deve essere liberata con <a class="el" href="utils_8c.html#a4bdc02aeee5caae61e03f54a46a2f4eb" title="Libera la memoria allocata per un array di righe CSV.">liberaRigheCSV()</a>.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>La funzione limita il numero massimo di righe a MAX_RIGHE e la lunghezza massima di ciascuna riga a MAX_RIGA. Viene effettuata validazione dei parametri e gestione dei possibili errori di apertura file o allocazione memoria. </dd></dl>
 
 </div>
 </div>
@@ -213,15 +214,18 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Scrive un array di veicoli su file CSV con salvataggio sicuro tramite file temporaneo. </p>
+<p>Scrive un array di veicoli su file CSV in modo sicuro usando un file temporaneo. </p>
+<p>Scrive un array di veicoli su CSV con file temporaneo e rinomina.</p>
+<p>La funzione salva tutti i veicoli presenti nell'array passato in memoria su un file CSV. Per garantire integrità dei dati, viene prima scritto un file temporaneo e solo successivamente il file originale viene sostituito dal file temporaneo. In caso di errore durante scrittura, rimozione o rinomina, viene stampato un messaggio su stderr.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">nomeFile</td><td>Nome del file CSV di destinazione. </td></tr>
-    <tr><td class="paramname">array</td><td>Array di puntatori a <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a> da scrivere. </td></tr>
-    <tr><td class="paramname">n</td><td>Numero di veicoli da scrivere. </td></tr>
+    <tr><td class="paramname">array</td><td>Array di puntatori a <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a> da salvare. </td></tr>
+    <tr><td class="paramname">n</td><td>Numero di veicoli presenti nell'array.</td></tr>
   </table>
   </dd>
 </dl>
+<dl class="section note"><dt>Note</dt><dd>La funzione utilizza il file temporaneo "temp.csv". Il file originale viene cancellato solo se il file temporaneo è stato scritto correttamente. </dd></dl>
 
 </div>
 </div>

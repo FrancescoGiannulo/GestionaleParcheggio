@@ -1,0 +1,152 @@
+\doxysection{dominio\+Veicoli.\+h File Reference}
+\hypertarget{dominioVeicoli_8h}{}\label{dominioVeicoli_8h}\index{dominioVeicoli.h@{dominioVeicoli.h}}
+{\ttfamily \#include "{}Struttura\+Dati.\+h"{}}\newline
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{dominioVeicoli_8h_ae220dd3266f34f94c9312a5ca6fb244f}{ricerca\+Veicolo}} (\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}radice)
+\begin{DoxyCompactList}\small\item\em Chiede all\textquotesingle{}utente una targa da cercare e restituisce il nodo corrispondente. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{dominioVeicoli_8h_ab3a3a6c05a430056fadc1350607beb66}{modifica\+Veicolo}} (\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}radice)
+\begin{DoxyCompactList}\small\item\em Permette di modificare i dati di un veicolo nell\textquotesingle{}albero. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{dominioVeicoli_8h_aefbf3fd6649e07dbddd82f82efed05c4}{stampa\+Tabella\+In\+Ordine}} (\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}radice)
+\begin{DoxyCompactList}\small\item\em Stampa tabellare dei veicoli con visita in-\/order. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{dominioVeicoli_8h_a23688a0373e990fe69b3b4445fe6236f}{stampa\+Tabella\+Pre\+Ordine}} (\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}radice)
+\begin{DoxyCompactList}\small\item\em Stampa tabellare dei veicoli con visita pre-\/order. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{dominioVeicoli_8h_ab83ae60648b68b5ed49ea8f292ced5ae}{stampa\+Tabella\+Post\+Ordine}} (\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}radice)
+\begin{DoxyCompactList}\small\item\em Stampa tabellare dei veicoli con visita post-\/order. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{dominioVeicoli_8h_doc-func-members}
+\doxysubsection{Function Documentation}
+\Hypertarget{dominioVeicoli_8h_ab3a3a6c05a430056fadc1350607beb66}\index{dominioVeicoli.h@{dominioVeicoli.h}!modificaVeicolo@{modificaVeicolo}}
+\index{modificaVeicolo@{modificaVeicolo}!dominioVeicoli.h@{dominioVeicoli.h}}
+\doxysubsubsection{\texorpdfstring{modificaVeicolo()}{modificaVeicolo()}}
+{\footnotesize\ttfamily \label{dominioVeicoli_8h_ab3a3a6c05a430056fadc1350607beb66} 
+void modifica\+Veicolo (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}}]{radice}{}\end{DoxyParamCaption})}
+
+
+
+Permette di modificare i dati di un veicolo nell\textquotesingle{}albero. 
+
+La funzione richiede all\textquotesingle{}utente la targa del veicolo da modificare, individua il nodo corrispondente nell\textquotesingle{}albero BST e permette di aggiornare i campi del veicolo\+: tipo, ora di ingresso, posto e piano.
+
+La modifica del posto controlla che il nuovo posto non sia già occupato da un altro veicolo nell\textquotesingle{}albero. Tutti gli input vengono validati (es. formato targa, orario, intervallo posti/piani, tipi validi).
+
+L\textquotesingle{}utente può visualizzare i dati correnti del veicolo e uscire senza modifiche.
+
+
+\begin{DoxyParams}{Parameters}
+{\em radice} & Puntatore alla radice dell\textquotesingle{}albero di veicoli.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+La funzione utilizza gli accessor del tipo \doxylink{structVeicolo}{Veicolo} per garantire incapsulamento dei dati e manipola direttamente la struttura ottenuta tramite il nodo corrispondente. 
+\end{DoxyNote}
+\Hypertarget{dominioVeicoli_8h_ae220dd3266f34f94c9312a5ca6fb244f}\index{dominioVeicoli.h@{dominioVeicoli.h}!ricercaVeicolo@{ricercaVeicolo}}
+\index{ricercaVeicolo@{ricercaVeicolo}!dominioVeicoli.h@{dominioVeicoli.h}}
+\doxysubsubsection{\texorpdfstring{ricercaVeicolo()}{ricercaVeicolo()}}
+{\footnotesize\ttfamily \label{dominioVeicoli_8h_ae220dd3266f34f94c9312a5ca6fb244f} 
+\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*} ricerca\+Veicolo (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}}]{radice}{}\end{DoxyParamCaption})}
+
+
+
+Chiede all\textquotesingle{}utente una targa da cercare e restituisce il nodo corrispondente. 
+
+La funzione combina\+:
+\begin{DoxyItemize}
+\item input da tastiera (targa);
+\item ricerca iterativa nell\textquotesingle{}albero BST;
+\item stampa a video del risultato (se trovato);
+\item restituzione del puntatore al nodo trovato.
+\end{DoxyItemize}
+
+
+\begin{DoxyParams}{Parameters}
+{\em radice} & Puntatore alla radice dell\textquotesingle{}albero BST. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Puntatore al nodo contenente il veicolo, oppure NULL se non trovato.
+\end{DoxyReturn}
+Chiede all\textquotesingle{}utente una targa da cercare e restituisce il nodo corrispondente.
+
+La funzione richiede all\textquotesingle{}utente di inserire una targa e la normalizza in maiuscolo. Poi scorre l\textquotesingle{}albero binario di ricerca confrontando la targa con quella dei veicoli memorizzati. Se il veicolo viene trovato, stampa le informazioni del veicolo e restituisce il nodo corrispondente. In caso contrario, informa l\textquotesingle{}utente che il veicolo non esiste e restituisce NULL.
+
+
+\begin{DoxyParams}{Parameters}
+{\em radice} & Puntatore alla radice dell\textquotesingle{}albero BST di veicoli. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Nodo\texorpdfstring{$\ast$}{*} Puntatore al nodo contenente il veicolo trovato, oppure NULL se non presente.
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+La ricerca sfrutta l\textquotesingle{}ordinamento del BST per targa, quindi ha complessità media O(log n). L\textquotesingle{}input dell\textquotesingle{}utente viene normalizzato per rendere la ricerca case-\/insensitive. 
+\end{DoxyNote}
+\Hypertarget{dominioVeicoli_8h_aefbf3fd6649e07dbddd82f82efed05c4}\index{dominioVeicoli.h@{dominioVeicoli.h}!stampaTabellaInOrdine@{stampaTabellaInOrdine}}
+\index{stampaTabellaInOrdine@{stampaTabellaInOrdine}!dominioVeicoli.h@{dominioVeicoli.h}}
+\doxysubsubsection{\texorpdfstring{stampaTabellaInOrdine()}{stampaTabellaInOrdine()}}
+{\footnotesize\ttfamily \label{dominioVeicoli_8h_aefbf3fd6649e07dbddd82f82efed05c4} 
+void stampa\+Tabella\+In\+Ordine (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}}]{radice}{}\end{DoxyParamCaption})}
+
+
+
+Stampa tabellare dei veicoli con visita in-\/order. 
+
+Stampa tabellare dei veicoli con visita in-\/order.
+
+La funzione stampa prima l\textquotesingle{}intestazione della tabella, poi visita ricorsivamente l\textquotesingle{}albero in-\/ordine (sinistra -\/\texorpdfstring{$>$}{>} nodo -\/\texorpdfstring{$>$}{>} destra), stampando ogni veicolo in riga tramite {\ttfamily stampa\+Riga\+Tabella}.
+
+
+\begin{DoxyParams}{Parameters}
+{\em radice} & Puntatore al nodo radice dell\textquotesingle{}albero dei veicoli.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+La visita in-\/ordine produce un elenco ordinato per targa, assumendo che l\textquotesingle{}albero sia un BST basato sulla targa. 
+\end{DoxyNote}
+\Hypertarget{dominioVeicoli_8h_ab83ae60648b68b5ed49ea8f292ced5ae}\index{dominioVeicoli.h@{dominioVeicoli.h}!stampaTabellaPostOrdine@{stampaTabellaPostOrdine}}
+\index{stampaTabellaPostOrdine@{stampaTabellaPostOrdine}!dominioVeicoli.h@{dominioVeicoli.h}}
+\doxysubsubsection{\texorpdfstring{stampaTabellaPostOrdine()}{stampaTabellaPostOrdine()}}
+{\footnotesize\ttfamily \label{dominioVeicoli_8h_ab83ae60648b68b5ed49ea8f292ced5ae} 
+void stampa\+Tabella\+Post\+Ordine (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}}]{radice}{}\end{DoxyParamCaption})}
+
+
+
+Stampa tabellare dei veicoli con visita post-\/order. 
+
+Stampa tabellare dei veicoli con visita post-\/order.
+
+La funzione stampa prima l\textquotesingle{}intestazione della tabella, poi visita ricorsivamente l\textquotesingle{}albero in post-\/ordine (sinistra -\/\texorpdfstring{$>$}{>} destra -\/\texorpdfstring{$>$}{>} nodo), stampando ogni veicolo in riga tramite {\ttfamily stampa\+Riga\+Tabella}.
+
+
+\begin{DoxyParams}{Parameters}
+{\em radice} & Puntatore al nodo radice dell\textquotesingle{}albero dei veicoli.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+La visita post-\/ordine è utile quando si vogliono elaborare prima i sottoalberi e poi il nodo principale, ad esempio per deallocazioni o operazioni dipendenti dai figli. 
+\end{DoxyNote}
+\Hypertarget{dominioVeicoli_8h_a23688a0373e990fe69b3b4445fe6236f}\index{dominioVeicoli.h@{dominioVeicoli.h}!stampaTabellaPreOrdine@{stampaTabellaPreOrdine}}
+\index{stampaTabellaPreOrdine@{stampaTabellaPreOrdine}!dominioVeicoli.h@{dominioVeicoli.h}}
+\doxysubsubsection{\texorpdfstring{stampaTabellaPreOrdine()}{stampaTabellaPreOrdine()}}
+{\footnotesize\ttfamily \label{dominioVeicoli_8h_a23688a0373e990fe69b3b4445fe6236f} 
+void stampa\+Tabella\+Pre\+Ordine (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}}]{radice}{}\end{DoxyParamCaption})}
+
+
+
+Stampa tabellare dei veicoli con visita pre-\/order. 
+
+Stampa tabellare dei veicoli con visita pre-\/order.
+
+La funzione stampa prima l\textquotesingle{}intestazione della tabella, poi visita ricorsivamente l\textquotesingle{}albero in pre-\/ordine (nodo -\/\texorpdfstring{$>$}{>} sinistra -\/\texorpdfstring{$>$}{>} destra), stampando ogni veicolo in riga tramite {\ttfamily stampa\+Riga\+Tabella}.
+
+
+\begin{DoxyParams}{Parameters}
+{\em radice} & Puntatore al nodo radice dell\textquotesingle{}albero dei veicoli.\\
+\hline
+\end{DoxyParams}
+\begin{DoxyNote}{Note}
+La visita pre-\/ordine mostra prima i nodi superiori dell\textquotesingle{}albero e poi i figli, utile per visualizzare la struttura dell\textquotesingle{}albero. 
+\end{DoxyNote}

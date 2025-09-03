@@ -1,10 +1,14 @@
 var searchData=
 [
-  ['veicolo_0',['Veicolo',['../structVeicolo.html',1,'']]],
-  ['visitainordine_1',['visitaInOrdine',['../StrutturaDati_8c.html#a5e6e1d12128e03502ce803876ea5b1e1',1,'visitaInOrdine(Nodo *radice):&#160;StrutturaDati.c'],['../StrutturaDati_8h.html#a5e6e1d12128e03502ce803876ea5b1e1',1,'visitaInOrdine(Nodo *radice):&#160;StrutturaDati.c']]],
-  ['visitainordine_5ftesting_2',['visitaInOrdine_testing',['../testing_8c.html#a219412d38591872c75bd149d2d2848dc',1,'visitaInOrdine_testing(Nodo *radice, const char *LOGNAME):&#160;testing.c'],['../testing_8h.html#a219412d38591872c75bd149d2d2848dc',1,'visitaInOrdine_testing(Nodo *radice, const char *LOGNAME):&#160;testing.c']]],
-  ['visitapostordine_3',['visitaPostOrdine',['../StrutturaDati_8c.html#a45cabd62bec9130fb563b4c99420ce1f',1,'visitaPostOrdine(Nodo *radice):&#160;StrutturaDati.c'],['../StrutturaDati_8h.html#a45cabd62bec9130fb563b4c99420ce1f',1,'visitaPostOrdine(Nodo *radice):&#160;StrutturaDati.c']]],
-  ['visitapostordine_5ftesting_4',['visitaPostOrdine_testing',['../testing_8c.html#af33758970fec27c5eb9045addbd6d1d7',1,'visitaPostOrdine_testing(Nodo *radice, const char *LOGNAME):&#160;testing.c'],['../testing_8h.html#af33758970fec27c5eb9045addbd6d1d7',1,'visitaPostOrdine_testing(Nodo *radice, const char *LOGNAME):&#160;testing.c']]],
-  ['visitapreordine_5',['visitaPreOrdine',['../StrutturaDati_8c.html#a1d8f42ca9f5023ea71810e61b4129062',1,'visitaPreOrdine(Nodo *radice):&#160;StrutturaDati.c'],['../StrutturaDati_8h.html#a1d8f42ca9f5023ea71810e61b4129062',1,'visitaPreOrdine(Nodo *radice):&#160;StrutturaDati.c']]],
-  ['visitapreordine_5ftesting_6',['visitaPreOrdine_testing',['../testing_8c.html#af757adbdb49712df8b2a55f0a8b87179',1,'visitaPreOrdine_testing(Nodo *radice, const char *LOGNAME):&#160;testing.c'],['../testing_8h.html#af757adbdb49712df8b2a55f0a8b87179',1,'visitaPreOrdine_testing(Nodo *radice, const char *LOGNAME):&#160;testing.c']]]
+  ['ui_20ux_0',['Novità UI/UX',['../md_README.html#autotoc_md4',1,'']]],
+  ['usaorario_1',['usaOrario',['../structFiltroVeicoli.html#a6c102d121f3176def3934aa6958f841d',1,'FiltroVeicoli']]],
+  ['usapiano_2',['usaPiano',['../structFiltroVeicoli.html#a91e4e10a37e0c8804829e2820dd13b07',1,'FiltroVeicoli']]],
+  ['usaposto_3',['usaPosto',['../structFiltroVeicoli.html#acbede3512632b778566e75d4a8e8cbb4',1,'FiltroVeicoli']]],
+  ['usatipo_4',['usaTipo',['../structFiltroVeicoli.html#a681dd3949dab22f7e826b89b6aa0dea3',1,'FiltroVeicoli']]],
+  ['uscita_20veicolo_20e_20statistiche_5',['Sessione di esempio (uscita veicolo e statistiche)',['../md_README.html#autotoc_md17',1,'']]],
+  ['uscite_20e_20tariffe_6',['Registrazione uscite e tariffe',['../md_README.html#autotoc_md7',1,'']]],
+  ['utilizzo_20cli_7',['Esempi di utilizzo (CLI)',['../md_README.html#autotoc_md13',1,'']]],
+  ['utils_2ec_8',['utils.c',['../utils_8c.html',1,'']]],
+  ['utils_2eh_9',['utils.h',['../utils_8h.html',1,'']]],
+  ['ux_10',['Novità UI/UX',['../md_README.html#autotoc_md4',1,'']]]
 ];
