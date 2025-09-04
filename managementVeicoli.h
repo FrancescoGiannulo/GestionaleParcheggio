@@ -84,7 +84,7 @@ typedef struct {
  * @see Veicolo, gestione file CSV, programmazione difensiva, parsing robusto.
  */
 
-Veicolo costruisciVeicoloDaRigaCSV(const char* rigaCSV, int* esito);
+/* Funzione di parsing spostata in dominioVeicoli.h/.c: costruisciVeicoloDaRigaCSV() */
 /**
  * @brief Confronto lexicografico per targa (chiave primaria).
  *
@@ -98,16 +98,36 @@ Veicolo costruisciVeicoloDaRigaCSV(const char* rigaCSV, int* esito);
 int confrontaVeicoliPerTarga(const Veicolo* v1, const Veicolo* v2);
 
 /**
- * @brief Acquisisce da tastiera e valida un nuovo veicolo.
- *
- * La funzione guida l'utente attraverso input interattivi, applica normalizzazioni
- * (targa upper, tipo TitleCase, posto con lettera upper) e valida rigorosamente
- * i campi. Non verifica l'occupazione del posto: tale controllo va effettuato a valle
- * (es. in `main`) tramite `postoOccupato` sul BST.
- *
- * @return Una struttura `Veicolo` popolata con valori validi e normalizzati.
+ * @brief Restituisce un `Veicolo` con tutti i campi azzerati.
  */
- Veicolo acquisisciVeicoloDaTastiera(void);
+Veicolo veicoloVuoto(void);
+
+/**
+ * @brief Setter sicuro della targa (normalizza uppercase, max 7 char).
+ */
+void setTarga(Veicolo* v, const char* targa);
+
+/**
+ * @brief Setter sicuro del tipo (normalizza TitleCase: Auto/Moto/Furgone).
+ */
+void setTipo(Veicolo* v, const char* tipo);
+
+/**
+ * @brief Setter dell'orario di ingresso (copia stringa HH:MM, nessuna validazione).
+ */
+void setEntry(Veicolo* v, const char* hhmm);
+
+/**
+ * @brief Setter del posto (uppercasa la lettera iniziale).
+ */
+void setPosto(Veicolo* v, const char* posto);
+
+/**
+ * @brief Setter del piano.
+ */
+void setPiano(Veicolo* v, int piano);
+
+/* Funzione di dominio spostata in dominioVeicoli.h/.c: acquisisciVeicoloDaTastiera() */
 
 /**
  * @brief Stampa i dati di un veicolo in formato leggibile.

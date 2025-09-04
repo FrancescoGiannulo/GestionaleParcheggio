@@ -5,6 +5,7 @@
 #include "utils.h"
 #include "StrutturaDati.h"
 #include "managementVeicoli.h"
+#include "dominioVeicoli.h"
 
 /**
  * @file StrutturaDati.c
@@ -392,18 +393,30 @@ Nodo *aggiungiVeicolo(Nodo *radice, Veicolo v)
  *
  * @note
  * - La funzione utilizza la ricorsione e non restituisce valori.
- * - La stampa effettiva di ciascun veicolo è gestita da `stampaVeicolo()`.
+ * - La stampa avviene in formato tabellare tramite utility di stampa
+ *   (`stampaIntestazioneTabellaVeicoli`, `stampaRigaTabellaVeicolo`).
  * - Se la radice è NULL, la funzione termina immediatamente.
  *
- * @see stampaVeicolo(), visitaPreOrdine(), visitaPostOrdine()
+ * @see visitaPreOrdine(), visitaPostOrdine(), stampaIntestazioneTabellaVeicoli(), stampaRigaTabellaVeicolo()
  */
+// --- Stampa tabellare compatta: una funzione per ciascun ordine ---
+/**
+ * @brief Visita ricorsiva in-order (helper).
+ * @internal Funzione interna al modulo per l'implementazione della visita tabellare.
+ */
+static void visitaInOrdine_rec(Nodo *n)
+{
+    if (!n)
+        return;
+    visitaInOrdine_rec(n->sinistra);
+    stampaRigaTabellaVeicolo(n->dato);
+    visitaInOrdine_rec(n->destra);
+}
+
 void visitaInOrdine(Nodo *radice)
 {
-    if (radice == NULL)
-        return;
-    visitaInOrdine(radice->sinistra);
-    stampaVeicolo(radice->dato);
-    visitaInOrdine(radice->destra);
+    stampaIntestazioneTabellaVeicoli();
+    visitaInOrdine_rec(radice);
 }
 
 /**
@@ -422,18 +435,29 @@ void visitaInOrdine(Nodo *radice)
  *
  * @note
  * - La funzione utilizza la ricorsione e non restituisce valori.
- * - La stampa effettiva di ciascun veicolo è gestita da `stampaVeicolo()`.
+ * - La stampa avviene in formato tabellare tramite utility di stampa
+ *   (`stampaIntestazioneTabellaVeicoli`, `stampaRigaTabellaVeicolo`).
  * - Se la radice è NULL, la funzione termina immediatamente.
  *
- * @see stampaVeicolo(), visitaInOrdine(), visitaPostOrdine()
+ * @see visitaInOrdine(), visitaPostOrdine(), stampaIntestazioneTabellaVeicoli(), stampaRigaTabellaVeicolo()
  */
+/**
+ * @brief Visita ricorsiva pre-order (helper).
+ * @internal Funzione interna al modulo per l'implementazione della visita tabellare.
+ */
+static void visitaPreOrdine_rec(Nodo *n)
+{
+    if (!n)
+        return;
+    stampaRigaTabellaVeicolo(n->dato);
+    visitaPreOrdine_rec(n->sinistra);
+    visitaPreOrdine_rec(n->destra);
+}
+
 void visitaPreOrdine(Nodo *radice)
 {
-    if (radice == NULL)
-        return;
-    stampaVeicolo(radice->dato);
-    visitaPreOrdine(radice->sinistra);
-    visitaPreOrdine(radice->destra);
+    stampaIntestazioneTabellaVeicoli();
+    visitaPreOrdine_rec(radice);
 }
 
 /**
@@ -453,19 +477,31 @@ void visitaPreOrdine(Nodo *radice)
  *
  * @note
  * - La funzione utilizza la ricorsione e non restituisce valori.
- * - La stampa effettiva di ciascun veicolo è gestita da `stampaVeicolo()`.
+ * - La stampa avviene in formato tabellare tramite utility di stampa
+ *   (`stampaIntestazioneTabellaVeicoli`, `stampaRigaTabellaVeicolo`).
  * - Se la radice è NULL, la funzione termina immediatamente.
  *
- * @see stampaVeicolo(), visitaInOrdine(), visitaPreOrdine()
+ * @see visitaInOrdine(), visitaPreOrdine(), stampaIntestazioneTabellaVeicoli(), stampaRigaTabellaVeicolo()
  */
+/**
+ * @brief Visita ricorsiva post-order (helper).
+ * @internal Funzione interna al modulo per l'implementazione della visita tabellare.
+ */
+static void visitaPostOrdine_rec(Nodo *n)
+{
+    if (!n)
+        return;
+    visitaPostOrdine_rec(n->sinistra);
+    visitaPostOrdine_rec(n->destra);
+    stampaRigaTabellaVeicolo(n->dato);
+}
+
 void visitaPostOrdine(Nodo *radice)
 {
-    if (radice == NULL)
-        return;
-    visitaPostOrdine(radice->sinistra);
-    visitaPostOrdine(radice->destra);
-    stampaVeicolo(radice->dato);
+    stampaIntestazioneTabellaVeicoli();
+    visitaPostOrdine_rec(radice);
 }
+
 
 /**
  * @brief Verifica se un determinato posto di parcheggio è già occupato.

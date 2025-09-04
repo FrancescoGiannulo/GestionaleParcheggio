@@ -17,8 +17,8 @@ GestionaleParcheggio/
 |-- utils.c/.h                 -> Utility (logging, stringhe, validazioni, tempo)
 |-- testing.c/.h               -> Suite di test automatizzati con log JSON
 |-- parcheggio.csv             -> File CSV dei veicoli in ingresso
-|-- dominioVeicoli.c/.h        -> Funzioni di dominio per la srtruct Veicolo
-|-- analisiUscite.c/.h         -> ADT per la struct LogUscita
+|-- dominioVeicoli.c/.h        -> Funzioni di dominio per la struct Veicolo
+|-- analisiUscite.c/.h         -> Registrazione uscite e statistiche (struct interna privata)
 `-- log/                       -> Directory per i file di log
 ```
 

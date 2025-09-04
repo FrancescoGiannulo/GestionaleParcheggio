@@ -672,3 +672,26 @@ int str_casecmp(const char *a, const char *b)
     }
     return (unsigned char)*a - (unsigned char)*b;
 }
+
+void stampaIntestazioneTabellaVeicoli(void)
+{
+    printf("\n%-8s %-8s %-6s %-6s %-5s\n", "Targa", "Tipo", "Ora", "Posto", "Piano");
+    printf("%-8s %-8s %-6s %-6s %-5s\n", "------", "----", "----", "-----", "-----");
+}
+
+void stampaRigaTabellaVeicolo(const Veicolo *v)
+{
+    if (!v)
+        return;
+    const char *targa = getTarga(v);
+    const char *tipo = getTipo(v);
+    const char *ora = getEntry(v);
+    const char *posto = estraiPosto(v);
+    int piano = getPiano(v);
+    printf("%-8s %-8s %-6s %-6s %-5d\n",
+           targa ? targa : "?",
+           tipo ? tipo : "?",
+           ora ? ora : "?",
+           posto ? posto : "?",
+           piano);
+}

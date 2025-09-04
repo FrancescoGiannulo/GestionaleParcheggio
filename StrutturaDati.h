@@ -175,51 +175,21 @@ Nodo *inserisciNodo(Nodo *radice, Veicolo veicolo);
  */
 Nodo* eliminaNodo(Nodo* radice, Nodo *daEliminare);
 
- /**
- * @brief Esegue una visita in ordine (in-order) dell'albero binario di ricerca.
- *
- * Questa funzione visita ricorsivamente l'albero secondo la strategia in-order:
- * - visita il sottoalbero sinistro;
- * - elabora (stampa) il nodo corrente;
- * - visita il sottoalbero destro.
- *
- * L'ordine in cui i veicoli vengono stampati corrisponde all'ordinamento crescente
- * della chiave di confronto (tipicamente la targa del veicolo). Questo rende
- * la visita in-order ideale per ottenere una stampa ordinata dei dati nel BST.
- *
- * @param radice Puntatore alla radice dell'albero binario di ricerca.
+/**
+ * @brief Visita in-order e stampa i veicoli in formato tabellare.
+ * @param radice Radice dell'albero.
  */
 void visitaInOrdine(Nodo* radice);
 
 /**
- * @brief Esegue una visita in pre-ordine (pre-order) dell'albero binario di ricerca.
- *
- * Questa funzione visita ricorsivamente l'albero secondo la strategia pre-order:
- * - elabora (stampa) il nodo corrente;
- * - visita il sottoalbero sinistro;
- * - visita il sottoalbero destro.
- *
- * La visita pre-order ' utile, ad esempio, per esportare l'albero in una sequenza
- * che possa essere successivamente ricostruita. Fornisce anche una panoramica immediata
- * della struttura dell'albero partendo dalla radice.
- *
- * @param radice Puntatore alla radice dell'albero binario di ricerca.
+ * @brief Visita pre-ordine e stampa i veicoli in formato tabellare.
+ * @param radice Radice dell'albero.
  */
 void visitaPreOrdine(Nodo* radice);
 
 /**
- * @brief Esegue una visita in post-ordine (post-order) dell'albero binario di ricerca.
- *
- * Questa funzione visita ricorsivamente l'albero secondo la strategia post-order:
- * - visita il sottoalbero sinistro;
- * - visita il sottoalbero destro;
- * - elabora (stampa) il nodo corrente.
- *
- * La visita post-order ' particolarmente indicata quando si vuole
- * deallocare l'intero albero in modo sicuro, oppure quando si devono
- * gestire operazioni dipendenti dai figli (es. valutazioni ricorsive).
- *
- * @param radice Puntatore alla radice dell'albero binario di ricerca.
+ * @brief Visita post-ordine e stampa i veicoli in formato tabellare.
+ * @param radice Radice dell'albero.
  */
 void visitaPostOrdine(Nodo* radice);
 
@@ -276,6 +246,8 @@ void raccogliVeicoli(Nodo* radice, Veicolo** array, int* indice);
  * @return Totale veicoli.
  */
 int contaVeicoli(Nodo* radice, int* numAuto, int* numMoto, int* numFurgoni);
+
+/* Le funzioni tabellari sono unificate nelle visite di cui sopra. */
 
 /**
  * @brief Funzione ausiliaria ricorsiva per scorrere l'albero e aggiornare i contatori.

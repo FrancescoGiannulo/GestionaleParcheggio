@@ -36,6 +36,7 @@
 #include "utils.h"
 #include "IOfun.h"
 #include "managementVeicoli.h"
+#include "dominioVeicoli.h"
 
 /*
  * @file testing.c
@@ -46,6 +47,15 @@ int NUMERO_TEST = 0; // Incrementale
 
 #define MAX_RIGA 128
 #define MAX_RIGHE 10
+
+// Forward declarations delle funzioni di test interne usate da avviaTest()
+static void raccogliVeicoli_e_scriviCSV_testing(const char *outFile, const char *LOGNAME);
+static void contaVeicoli_testing(const char *LOGNAME);
+static void visiteBST_testing(const char *LOGNAME);
+static void confrontaVeicoliPerTarga_testing(const char *LOGNAME);
+static void confrontaPosti_e_estraiPosto_testing(const char *LOGNAME);
+static void getAccessors_testing(const char *LOGNAME);
+static void eliminaNodo_testing(const char *LOGNAME);
 
 /**
  * @brief Verifica il risultato di un test e registra il log corrispondente.
@@ -72,8 +82,10 @@ int NUMERO_TEST = 0; // Incrementale
  * `NUMERO_TEST` deve essere definito e inizializzato globalmente.
  *
  * @see writeLogFile()
+ *
+ * @internal Funzione di supporto interna al modulo di test.
  */
-void funcChecking(int condizione, const char *LOGNAME, char *nomeFunzione)
+static void funcChecking(int condizione, const char *LOGNAME, char *nomeFunzione)
 {
     char messaggio[100];
     if (condizione)
@@ -125,6 +137,8 @@ void funcChecking(int condizione, const char *LOGNAME, char *nomeFunzione)
  * restituisce `NULL`.
  *
  * @see confrontaVeicoliPerTarga(), costruisciVeicoloDaTarga()
+ *
+ * @internal Funzione di supporto interna al modulo di test.
  */
 static Nodo *cercaNodoPerTargaLocal(Nodo *radice, const char *targa)
 {
@@ -170,7 +184,7 @@ static Nodo *cercaNodoPerTargaLocal(Nodo *radice, const char *targa)
  *
  * @see leggiRigheCSV(), funcChecking(), liberaRigheCSV()
  */
-char **leggiRigheCSV_testing(const char *nomeFileCSV, int *numRighe, const char *LOGNAME)
+static char **leggiRigheCSV_testing(const char *nomeFileCSV, int *numRighe, const char *LOGNAME)
 {
     funcChecking((nomeFileCSV == NULL), LOGNAME, (char *)"leggiRigheCSV_testing()");
     int n = 0;
@@ -203,7 +217,7 @@ char **leggiRigheCSV_testing(const char *nomeFileCSV, int *numRighe, const char 
  *
  * @see liberaRigheCSV(), funcChecking()
  */
-void liberaRigheCSV_testing(char **righe, int numRighe, const char *LOGNAME)
+static void liberaRigheCSV_testing(char **righe, int numRighe, const char *LOGNAME)
 {
     liberaRigheCSV(righe, numRighe);
     funcChecking(0, LOGNAME, (char *)"liberaRigheCSV_testing()");
@@ -268,7 +282,7 @@ static int cmpVeicoloTarga_qsort_test(const void *a, const void *b)
  * @see costruisciAlberoCSV(), leggiRigheCSV(), costruisciVeicoloDaRigaCSV(),
  *      cmpVeicoloTarga_qsort_test(), funcChecking()
  */
-Nodo *costruisciAlberoCSV_testing(const char *nomeFileCSV, const char *LOGNAME)
+static Nodo *costruisciAlberoCSV_testing(const char *nomeFileCSV, const char *LOGNAME)
 {
     funcChecking((nomeFileCSV == NULL), LOGNAME, (char *)"costruisciAlberoCSV_testing()");
 
@@ -343,7 +357,7 @@ Nodo *costruisciAlberoCSV_testing(const char *nomeFileCSV, const char *LOGNAME)
  *
  * @see inserisciNodo(), funcChecking(), deallocaAlbero()
  */
-void inserisciNodo_testing(const char *LOGNAME)
+static void inserisciNodo_testing(const char *LOGNAME)
 {
     // Costruzione di un piccolo BST: radice=M..., sinistra=C..., destra=Z...
     Veicolo vRoot = costruisciVeicoloDaTarga("M000AAA");
@@ -392,7 +406,7 @@ void inserisciNodo_testing(const char *LOGNAME)
  *
  * @see cercaNodoPerTargaLocal(), funcChecking()
  */
-void ricercaVeicoloPerTarga_testing(Nodo *radice, const char *targa, bool attesoPresente, const char *LOGNAME)
+static void ricercaVeicoloPerTarga_testing(Nodo *radice, const char *targa, bool attesoPresente, const char *LOGNAME)
 {
     funcChecking((radice == NULL), LOGNAME, (char *)"ricercaVeicoloPerTarga_testing()");
     funcChecking((targa == NULL), LOGNAME, (char *)"ricercaVeicoloPerTarga_testing()");
@@ -431,7 +445,7 @@ void ricercaVeicoloPerTarga_testing(Nodo *radice, const char *targa, bool atteso
  *
  * @see postoOccupato(), inserisciNodo(), costruisciVeicoloDaRigaCSV(), funcChecking(), deallocaAlbero()
  */
-void postoOccupato_testing(const char *LOGNAME)
+static void postoOccupato_testing(const char *LOGNAME)
 {
     // Crea un veicolo con posto A10 e verifica occupazione
     int esito = 0;
@@ -468,7 +482,7 @@ void postoOccupato_testing(const char *LOGNAME)
  *
  * @see isTargaValida(), funcChecking()
  */
-void isTargaValida_testing(const char *LOGNAME)
+static void isTargaValida_testing(const char *LOGNAME)
 {
     funcChecking((!isTargaValida("AB123CD")), LOGNAME, (char *)"isTargaValida_testing()");
     funcChecking((isTargaValida("ab123cd")), LOGNAME, (char *)"isTargaValida_testing()");
@@ -499,7 +513,7 @@ void isTargaValida_testing(const char *LOGNAME)
  *
  * @see mescolaVeicoli(), funcChecking()
  */
-void mescolaVeicoli_testing(const char *LOGNAME)
+static void mescolaVeicoli_testing(const char *LOGNAME)
 {
     Veicolo v1 = costruisciVeicoloDaTarga("AA000AA");
     Veicolo v2 = costruisciVeicoloDaTarga("BB000BB");
@@ -697,7 +711,7 @@ void avviaTest()
  *
  * @see raccogliVeicoli(), scriviCSV(), inserisciNodo(), costruisciVeicoloDaRigaCSV(), funcChecking(), deallocaAlbero()
  */
-void raccogliVeicoli_e_scriviCSV_testing(const char *outFile, const char *LOGNAME)
+static void raccogliVeicoli_e_scriviCSV_testing(const char *outFile, const char *LOGNAME)
 {
     funcChecking((outFile == NULL), LOGNAME, (char *)"raccogliVeicoli_e_scriviCSV_testing()");
     // Costruisci piccolo albero
@@ -766,7 +780,7 @@ void raccogliVeicoli_e_scriviCSV_testing(const char *outFile, const char *LOGNAM
  *
  * @see contaVeicoli(), inserisciNodo(), costruisciVeicoloDaRigaCSV(), funcChecking(), deallocaAlbero()
  */
-void contaVeicoli_testing(const char *LOGNAME)
+static void contaVeicoli_testing(const char *LOGNAME)
 {
     int es = 0;
     Veicolo a = costruisciVeicoloDaRigaCSV("AA111AA,Auto,08:00,A01,0", &es);
@@ -812,7 +826,7 @@ void contaVeicoli_testing(const char *LOGNAME)
  * @see visitaInOrdine(), visitaPreOrdine(), visitaPostOrdine(), inserisciNodo(),
  *      costruisciVeicoloDaRigaCSV(), funcChecking(), deallocaAlbero()
  */
-void visiteBST_testing(const char *LOGNAME)
+static void visiteBST_testing(const char *LOGNAME)
 {
     int es = 0;
     (void)LOGNAME;
@@ -853,7 +867,7 @@ void visiteBST_testing(const char *LOGNAME)
  *
  * @see confrontaVeicoliPerTarga(), costruisciVeicoloDaTarga(), funcChecking()
  */
-void confrontaVeicoliPerTarga_testing(const char *LOGNAME)
+static void confrontaVeicoliPerTarga_testing(const char *LOGNAME)
 {
     Veicolo t1 = costruisciVeicoloDaTarga("AB123CD");
     Veicolo t2 = costruisciVeicoloDaTarga("AC123CD");
@@ -888,7 +902,7 @@ void confrontaVeicoliPerTarga_testing(const char *LOGNAME)
  *
  * @see confrontaPosti(), estraiPosto(), costruisciVeicoloDaRigaCSV(), funcChecking()
  */
-void confrontaPosti_e_estraiPosto_testing(const char *LOGNAME)
+static void confrontaPosti_e_estraiPosto_testing(const char *LOGNAME)
 {
     int es = 0;
     Veicolo v1 = costruisciVeicoloDaRigaCSV("TT123TT,Auto,08:00,A10,1", &es);
@@ -924,7 +938,7 @@ void confrontaPosti_e_estraiPosto_testing(const char *LOGNAME)
  *
  * @see getTarga(), getEntry(), costruisciVeicoloDaRigaCSV(), funcChecking()
  */
-void getAccessors_testing(const char *LOGNAME)
+static void getAccessors_testing(const char *LOGNAME)
 {
     int es = 0;
     Veicolo v = costruisciVeicoloDaRigaCSV("TT123TT,Auto,08:45,B12,1", &es);
@@ -970,7 +984,7 @@ void getAccessors_testing(const char *LOGNAME)
  *      costruisciVeicoloDaRigaCSV(), funcChecking(), deallocaAlbero()
  */
 
-void eliminaNodo_testing(const char *LOGNAME)
+static void eliminaNodo_testing(const char *LOGNAME)
 {
     // Caso 1: elimina foglia
     int es = 0;

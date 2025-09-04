@@ -19,18 +19,24 @@
 
  void modificaVeicolo(Nodo *radice);
 
- /**
-  * @brief Stampa tabellare dei veicoli con visita in-order.
-  */
- void stampaTabellaInOrdine(Nodo* radice);
 
  /**
-  * @brief Stampa tabellare dei veicoli con visita pre-order.
+  * @brief Acquisisce da tastiera e valida un nuovo veicolo (funzione di dominio/UI).
+  *
+  * Guida l'utente attraverso input interattivi, applica normalizzazioni a monte
+  * (targa uppercase, tipo TitleCase, posto con lettera uppercase) e valida i campi.
+  * Non verifica l'occupazione del posto: il controllo va fatto a valle sul BST
+  * (es. con `postoOccupato`).
+  *
+  * @return `Veicolo` popolato con valori validi e normalizzati.
   */
- void stampaTabellaPreOrdine(Nodo* radice);
+ Veicolo acquisisciVeicoloDaTastiera(void);
 
  /**
-  * @brief Stampa tabellare dei veicoli con visita post-order.
+  * @brief Costruisce un Veicolo parsando una riga CSV validata secondo il dominio.
+  * @param rigaCSV Riga CSV nel formato: targa,tipo,oraIngresso,posto,piano
+  * @param esito Puntatore a int: 1 se parsing riuscito, 0 altrimenti.
+  * @return `Veicolo` popolato se valido; struct vuota altrimenti.
   */
- void stampaTabellaPostOrdine(Nodo* radice);
+ Veicolo costruisciVeicoloDaRigaCSV(const char* rigaCSV, int* esito);
 #endif // DOMINIOVEICOLI_H_INCLUDED

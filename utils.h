@@ -195,4 +195,17 @@ int str_casecmp(const char *a, const char *b);
  * utile dopo scanf per rimuovere residui dalla riga.
  */
 void flushLine(void);
+
+/**
+ * @brief Stampa l'intestazione della tabella per l'elenco veicoli.
+ *
+ * Colonne: Targa, Tipo, Ora, Posto, Piano.
+ */
+void stampaIntestazioneTabellaVeicoli(void);
+
+/**
+ * @brief Stampa una riga tabellare per un veicolo (Targa, Tipo, Ora, Posto, Piano).
+ * @param v Puntatore costante a `Veicolo`.
+ */
+void stampaRigaTabellaVeicolo(const Veicolo* v);
 #endif // UTILS_H_INCLUDED

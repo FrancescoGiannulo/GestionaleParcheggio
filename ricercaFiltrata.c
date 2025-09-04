@@ -8,7 +8,18 @@
 #include "utils.h"
 #include "StrutturaDati.h"
 
-// Struttura dei criteri di filtro dichiarata in header (FiltroVeicoli)
+// Struttura dei criteri di filtro: ora privata al modulo
+typedef struct {
+    int  usaTipo;
+    char tipo[10];
+    int  usaPiano;
+    int  piano;
+    int  usaPosto;
+    char posto[5];
+    int  usaOrario;
+    char da[6];
+    char a[6];
+} FiltroVeicoli;
 /**
  * @brief Acquisisce dall'utente un set di filtri per la ricerca di veicoli.
  *
@@ -31,8 +42,10 @@
  * @note Tutti i filtri sono opzionali. Se nessun filtro viene selezionato, la
  *       struttura restituita conterrà tutti i flag a 0, rappresentando una ricerca
  *       senza restrizioni.
+ *
+ * @internal Funzione di supporto interna al modulo; non esposta nell'header.
  */
-FiltroVeicoli acquisisciFiltroRicerca(void)
+static FiltroVeicoli acquisisciFiltroRicerca(void)
 {
     FiltroVeicoli f;
     memset(&f, 0, sizeof(f));
@@ -230,8 +243,9 @@ FiltroVeicoli acquisisciFiltroRicerca(void)
  * Viene stampata anche una riga di separatori per migliorare la leggibilità.
  *
  * @note Non restituisce alcun valore.
+ * @internal Funzione di supporto interna al modulo.
  */
-void stampaIntestazioneRisultati(void)
+static void stampaIntestazioneRisultati(void)
 {
     printf("\n%-8s %-8s %-6s %-6s %-5s\n", "Targa", "Tipo", "Ora", "Posto", "Piano");
     printf("%-8s %-8s %-6s %-6s %-5s\n", "------", "----", "----", "-----", "-----");
@@ -251,8 +265,9 @@ void stampaIntestazioneRisultati(void)
  * In caso di valori mancanti o puntatori NULL, viene stampato il simbolo '?'.
  *
  * @param v Puntatore al veicolo da stampare. Se NULL, la funzione non fa nulla.
+ * @internal Funzione di supporto interna al modulo.
  */
-void stampaRigaVeicolo(const Veicolo *v)
+static void stampaRigaVeicolo(const Veicolo *v)
 {
     if (!v)
         return;
@@ -278,6 +293,7 @@ void stampaRigaVeicolo(const Veicolo *v)
  * @param a Puntatore a una stringa contenente l'orario "HH:MM". Se NULL, viene considerato uguale a b.
  * @param b Puntatore a una stringa contenente l'orario "HH:MM". Se NULL, viene considerato uguale a a.
  * @return Intero negativo se a < b, positivo se a > b, zero se a == b o se uno dei puntatori è NULL.
+ * @internal Funzione di supporto interna al modulo.
  */
 static int cmpOrarioHHMM(const char *a, const char *b)
 {
@@ -299,6 +315,7 @@ static int cmpOrarioHHMM(const char *a, const char *b)
  * @param f Puntatore al filtro FiltroVeicoli. Se NULL, ritorna false.
  * @return true se il veicolo soddisfa tutti i criteri attivi del filtro,
  *         false altrimenti.
+ * @internal Funzione di supporto interna al modulo.
  */
 static bool matchVeicoloFiltro(const Veicolo *v, const FiltroVeicoli *f)
 {
@@ -347,6 +364,7 @@ static bool matchVeicoloFiltro(const Veicolo *v, const FiltroVeicoli *f)
  * @param nodo Puntatore alla radice del sottoalbero da visitare. Se NULL, la funzione ritorna subito.
  * @param f Puntatore al filtro FiltroVeicoli da applicare. Se NULL, nessun veicolo viene considerato valido.
  * @param count Puntatore a un intero che accumula il numero di veicoli stampati. Può essere NULL se il conteggio non interessa.
+ * @internal Funzione di supporto interna al modulo.
  */
 static void visitaFiltrataInOrdine(Nodo *nodo, const FiltroVeicoli *f, int *count)
 {

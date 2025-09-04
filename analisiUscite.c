@@ -8,28 +8,29 @@
 #include "managementVeicoli.h"
 #include "utils.h"
 
+/**
+ * @brief Struttura di log per uscite veicoli.
+ *
+ * Contiene targa, orari di ingresso/uscita e tariffa calcolata.
+ *
+ * @internal Tipo privato del modulo (non esposto nell'header).
+ */
+typedef struct
+{
+    char targa[8];
+    char oraIngresso[6];
+    char oraUscita[6];
+    float tariffa;
+} LogUscita;
+
+// Forward declaration della funzione interna
+static float calcolaTariffa(LogUscita log, const int tipo);
+
+/** @internal Registro interno delle uscite nella sessione. */
 static LogUscita *registroUscite[512] = {NULL};
+/** @internal Numero di uscite attualmente registrate. */
 static int nUscite = 0;
 
-/**
- * @brief Calcola e stampa statistiche sulle uscite dei veicoli.
- *
- * La funzione elabora le uscite registrate nel registro globale `registroUscite`
- * fino a un massimo di 100 elementi. Vengono calcolati e visualizzati:
- * - Numero totale di uscite considerate
- * - Guadagno totale
- * - Guadagno medio
- * - Guadagno massimo
- * - Guadagno minimo
- * - Mediana delle tariffe
- * - Moda delle tariffe (valore più frequente)
- *
- * La funzione gestisce il caso in cui non siano presenti uscite.
- *
- * @note Si assume che `registroUscite` sia un array di puntatori a strutture
- *       contenenti il campo `tariffa` di tipo float e che `nUscite` indichi
- *       il numero di elementi registrati.
- */
 void calcolaStatisticheUscite(void)
 {
     float somme = 0;
@@ -237,8 +238,10 @@ void memorizzaUscita(Veicolo *v)
  * @param log Struttura `LogUscita` contenente orari di ingresso e uscita.
  * @param tipo Intero indicante il tipo di veicolo: 0=Auto, 1=Moto, 2=Furgone.
  * @return La tariffa calcolata in EUR. Ritorna -1.0f se il tipo non è valido.
+ *
+ * @internal Funzione interna al modulo (static); non esposta nell'header.
  */
-float calcolaTariffa(LogUscita log, const int tipo)
+static float calcolaTariffa(LogUscita log, const int tipo)
 {
     int durataMinuti = ottieniDurata(log.oraIngresso, log.oraUscita);
     int quartiOra = (durataMinuti + 14) / 15;

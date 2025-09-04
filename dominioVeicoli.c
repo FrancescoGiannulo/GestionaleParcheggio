@@ -141,9 +141,8 @@ void modificaVeicolo(Nodo *radice)
                     printf("Tipo non valido. Ammessi: Auto, Moto, Furgone.\n");
                 }
             } while (!valida);
-            // ADT Veicolo: modifica tramite puntatore ottenuto dal getter del Nodo
-            strncpy(v->tipo, buffer, sizeof(v->tipo) - 1);
-            v->tipo[sizeof(v->tipo) - 1] = '\0';
+            // ADT Veicolo: modifica tramite API del management
+            setTipo(v, buffer);
             printf("Tipo aggiornato.\n");
             break;
         }
@@ -178,8 +177,7 @@ void modificaVeicolo(Nodo *radice)
                     printf("Formato ora non corretto.\n");
                 }
             } while (!valida);
-            strncpy(v->oraIngresso, buffer, sizeof(v->oraIngresso) - 1);
-            v->oraIngresso[sizeof(v->oraIngresso) - 1] = '\0';
+            setEntry(v, buffer);
             printf("Ora ingresso aggiornata.\n");
             break;
         }
@@ -253,8 +251,7 @@ void modificaVeicolo(Nodo *radice)
                     }
                 }
             } while (!valida);
-            strncpy(v->posto, buffer, sizeof(v->posto) - 1);
-            v->posto[sizeof(v->posto) - 1] = '\0';
+            setPosto(v, buffer);
             printf("Posto aggiornato.\n");
             break;
         }
@@ -281,7 +278,7 @@ void modificaVeicolo(Nodo *radice)
                     valida = 1;
                 }
             } while (!valida);
-            v->piano = nuovoPiano;
+            setPiano(v, nuovoPiano);
             printf("Piano aggiornato.\n");
             break;
         }
@@ -301,172 +298,239 @@ void modificaVeicolo(Nodo *radice)
     } while (scelta != 0);
 }
 
-// --- Stampa tabellare per visite ---
 /**
- * @brief Stampa l'intestazione di una tabella per la visualizzazione dei veicoli.
+ * @brief Costruisce una struttura Veicolo a partire da una riga CSV.
  *
- * L'intestazione contiene le colonne:
- * - Targa
- * - Tipo
- * - Ora (ora di ingresso)
- * - Posto
- * - Piano
+ * Formato atteso: targa,tipo,oraIngresso,posto,piano
+ * - Targa: 7 caratteri alfanumerici; viene normalizzata uppercase.
+ * - Tipo: Auto/Moto/Furgone; viene normalizzato TitleCase.
+ * - Ora: HH:MM con range valido.
+ * - Posto: A-E + 1..55; lettera normalizzata uppercase.
+ * - Piano: intero 0..4.
  *
- * Viene anche stampata una riga di separatori per migliorare la leggibilità.
- *
- * @note Questa funzione non prende parametri e non restituisce valori.
- *       Deve essere chiamata prima di stampare le righe dei veicoli.
+ * Rispetta l'ADT usando i setter del modulo managementVeicoli.
  */
-static void stampaIntestazioneTabella(void)
+Veicolo costruisciVeicoloDaRigaCSV(const char *rigaCSV, int *esito)
 {
-    printf("\n%-8s %-8s %-6s %-6s %-5s\n", "Targa", "Tipo", "Ora", "Posto", "Piano");
-    printf("%-8s %-8s %-6s %-6s %-5s\n", "------", "----", "----", "-----", "-----");
+    Veicolo v = veicoloVuoto();
+    if (esito)
+        *esito = 0;
+    if (rigaCSV == NULL || esito == NULL)
+        return v;
+
+    char buffer[128];
+    copiaStringaDifensiva(buffer, rigaCSV, sizeof(buffer));
+
+    char *campi[5];
+    int i = 0;
+    char *token = strtok(buffer, ",");
+    while (token && i < 5)
+    {
+        campi[i++] = token;
+        token = strtok(NULL, ",");
+    }
+    if (i != 5)
+        return v;
+
+    // Targa
+    if (strlen(campi[0]) != 7)
+        return v;
+    setTarga(&v, campi[0]);
+
+    // Tipo
+    char tipoBuf[16];
+    copiaStringaDifensiva(tipoBuf, campi[1], sizeof(tipoBuf));
+    formattaStringa(tipoBuf);
+    if (strcmp(tipoBuf, "Auto") != 0 && strcmp(tipoBuf, "Moto") != 0 && strcmp(tipoBuf, "Furgone") != 0)
+        return v;
+    setTipo(&v, tipoBuf);
+
+    // Ora ingresso HH:MM
+    if (strlen(campi[2]) != 5 || campi[2][2] != ':')
+        return v;
+    {
+        int hh = atoi(campi[2]);
+        int mm = atoi(campi[2] + 3);
+        if (hh < 0 || hh > 23 || mm < 0 || mm > 59)
+            return v;
+    }
+    setEntry(&v, campi[2]);
+
+    // Posto A-E + 1..55, lunghezza 2..4
+    size_t lenPosto = strlen(campi[3]);
+    if (lenPosto < 2 || lenPosto > 4)
+        return v;
+    {
+        char pbuf[8];
+        copiaStringaDifensiva(pbuf, campi[3], sizeof(pbuf));
+        char p0 = (char)toupper((unsigned char)pbuf[0]);
+        if (p0 < 'A' || p0 > 'E')
+            return v;
+        int numPosto = atoi(pbuf + 1);
+        if (numPosto < 1 || numPosto > 55)
+            return v;
+        pbuf[0] = p0;
+        setPosto(&v, pbuf);
+    }
+
+    // Piano 0..4
+    int piano = atoi(campi[4]);
+    if (piano < 0 || piano > 4)
+        return v;
+    setPiano(&v, piano);
+
+    *esito = 1;
+    return v;
 }
 
 /**
- * @brief Stampa una singola riga della tabella dei veicoli.
+ * @brief Acquisisce i dati di un veicolo dall'utente tramite tastiera.
  *
- * Stampa i campi principali del veicolo in formato tabellare:
- * - Targa
- * - Tipo
- * - Ora di ingresso
- * - Posto
- * - Piano
+ * La funzione guida l'utente nell'inserimento dei campi obbligatori
+ * di un veicolo: targa, tipo, orario di ingresso, posto e piano.
+ * Ogni campo viene validato secondo regole specifiche:
+ * - Targa: formato LLNNNLL (lettere maiuscole e cifre)
+ * - Tipo: Auto, Moto o Furgone (case-insensitive, normalizzato a TitleCase)
+ * - Ora ingresso: formato HH:MM, valori validi per ore (0-23) e minuti (0-59)
+ * - Posto: lettera + numero (A1-E55), numero valido 1-55
+ * - Piano: intero compreso tra 0 e 4
  *
- * Se uno dei campi è NULL o non valido, viene sostituito con "?".
+ * La funzione esegue cicli di input fino a quando l'utente fornisce valori validi.
  *
- * @param v Puntatore al veicolo da stampare. Se NULL, la funzione non fa nulla.
- *
- * @note La funzione si basa sugli accessor del tipo Veicolo (ADT).
+ * @return Veicolo Struttura Veicolo popolata con i valori acquisiti dall'utente.
  */
-static void stampaRigaTabella(const Veicolo *v)
+Veicolo acquisisciVeicoloDaTastiera(void)
 {
-    if (!v)
-        return;
-    const char *targa = getTarga(v);
-    const char *tipo = getTipo(v);
-    const char *ora = getEntry(v);
-    const char *posto = estraiPosto(v);
-    int piano = getPiano(v);
-    printf("%-8s %-8s %-6s %-6s %-5d\n",
-           targa ? targa : "?",
-           tipo ? tipo : "?",
-           ora ? ora : "?",
-           posto ? posto : "?",
-           piano);
-}
+    Veicolo v = veicoloVuoto();
+    char buffer[32];
 
-/**
- * @brief Visita l'albero binario in ordine e stampa i veicoli in formato tabellare.
- *
- * Effettua una visita in-order ricorsiva del sottoalbero radicato in `n` e
- * stampa ogni veicolo incontrato utilizzando la funzione `stampaRigaTabella`.
- *
- * @param n Puntatore al nodo radice del sottoalbero da visitare. Se NULL, la funzione termina.
- *
- * @note L'ordine in-order garantisce che i veicoli vengano stampati ordinati per targa
- *       se l'albero rispetta le proprietà del BST basato sulla targa.
- */
-static void visitaInOrdineTab_(Nodo *n)
-{
-    if (!n)
-        return;
-    visitaInOrdineTab_(n->sinistra);
-    stampaRigaTabella(getVeicolo(n));
-    visitaInOrdineTab_(n->destra);
-}
+    // TARGA: LLNNNLL
+    int valida = 0;
+    do
+    {
+        printf("Inserisci la targa (formato LLNNNLL, es. AB123CD): ");
+        scanf("%7s", buffer);
+        while (getchar() != '\n')
+            ;
 
-/**
- * @brief Visita l'albero binario in pre-ordine e stampa i veicoli in formato tabellare.
- *
- * Effettua una visita pre-order ricorsiva del sottoalbero radicato in `n` e
- * stampa ogni veicolo incontrato utilizzando la funzione `stampaRigaTabella`.
- *
- * @param n Puntatore al nodo radice del sottoalbero da visitare. Se NULL, la funzione termina.
- *
- * @note L'ordine pre-order visita prima il nodo corrente, poi il sottoalbero sinistro,
- *       infine il sottoalbero destro.
- */
-static void visitaPreOrdineTab_(Nodo *n)
-{
-    if (!n)
-        return;
-    stampaRigaTabella(getVeicolo(n));
-    visitaPreOrdineTab_(n->sinistra);
-    visitaPreOrdineTab_(n->destra);
-}
+        if (strlen(buffer) == 7 &&
+            isalpha(buffer[0]) && isalpha(buffer[1]) &&
+            isdigit(buffer[2]) && isdigit(buffer[3]) && isdigit(buffer[4]) &&
+            isalpha(buffer[5]) && isalpha(buffer[6]))
+        {
+            valida = 1;
+        }
+        else
+        {
+            printf("Formato targa non valido. Riprova.\n");
+        }
+    } while (!valida);
+    // Normalizzazione e set tramite API ADT
+    setTarga(&v, buffer);
 
-/**
- * @brief Visita l'albero binario in post-ordine e stampa i veicoli in formato tabellare.
- *
- * Effettua una visita post-order ricorsiva del sottoalbero radicato in `n` e
- * stampa ogni veicolo incontrato utilizzando la funzione `stampaRigaTabella`.
- *
- * @param n Puntatore al nodo radice del sottoalbero da visitare. Se NULL, la funzione termina.
- *
- * @note L'ordine post-order visita prima il sottoalbero sinistro, poi quello destro,
- *       infine il nodo corrente.
- */
-static void visitaPostOrdineTab_(Nodo *n)
-{
-    if (!n)
-        return;
-    visitaPostOrdineTab_(n->sinistra);
-    visitaPostOrdineTab_(n->destra);
-    stampaRigaTabella(getVeicolo(n));
-}
+    // TIPO: Auto, Moto, Furgone
+    valida = 0;
+    do
+    {
+        printf("Inserisci il tipo di veicolo (Auto, Moto, Furgone): ");
+        scanf("%9s", buffer);
+        flushLine();
+        formattaStringa(buffer);
+        if (strcmp(buffer, "Auto") == 0 || strcmp(buffer, "Moto") == 0 || strcmp(buffer, "Furgone") == 0)
+        {
+            valida = 1;
+        }
+        else
+        {
+            printf("Tipo non valido. Ammessi: Auto, Moto, Furgone.\n");
+        }
+    } while (!valida);
+    setTipo(&v, buffer);
 
-/**
- * @brief Stampa l'albero dei veicoli in formato tabellare usando la visita in-ordine.
- *
- * La funzione stampa prima l'intestazione della tabella, poi visita
- * ricorsivamente l'albero in-ordine (sinistra -> nodo -> destra),
- * stampando ogni veicolo in riga tramite `stampaRigaTabella`.
- *
- * @param radice Puntatore al nodo radice dell'albero dei veicoli.
- *
- * @note La visita in-ordine produce un elenco ordinato per targa,
- *       assumendo che l'albero sia un BST basato sulla targa.
- */
-void stampaTabellaInOrdine(Nodo *radice)
-{
-    stampaIntestazioneTabella();
-    visitaInOrdineTab_(radice);
-}
+    // ORA INGRESSO: HH:MM
+    valida = 0;
+    do
+    {
+        printf("Inserisci l'orario di ingresso (formato HH:MM): ");
+        scanf("%5s", buffer);
+        flushLine();
 
-/**
- * @brief Stampa l'albero dei veicoli in formato tabellare usando la visita pre-ordine.
- *
- * La funzione stampa prima l'intestazione della tabella, poi visita
- * ricorsivamente l'albero in pre-ordine (nodo -> sinistra -> destra),
- * stampando ogni veicolo in riga tramite `stampaRigaTabella`.
- *
- * @param radice Puntatore al nodo radice dell'albero dei veicoli.
- *
- * @note La visita pre-ordine mostra prima i nodi superiori dell'albero
- *       e poi i figli, utile per visualizzare la struttura dell'albero.
- */
-void stampaTabellaPreOrdine(Nodo *radice)
-{
-    stampaIntestazioneTabella();
-    visitaPreOrdineTab_(radice);
-}
+        if (strlen(buffer) == 5 && buffer[2] == ':')
+        {
+            char hh[3], mm[3];
+            strncpy(hh, buffer, 2);
+            hh[2] = '\0';
+            strncpy(mm, buffer + 3, 2);
+            mm[2] = '\0';
 
-/**
- * @brief Stampa l'albero dei veicoli in formato tabellare usando la visita post-ordine.
- *
- * La funzione stampa prima l'intestazione della tabella, poi visita
- * ricorsivamente l'albero in post-ordine (sinistra -> destra -> nodo),
- * stampando ogni veicolo in riga tramite `stampaRigaTabella`.
- *
- * @param radice Puntatore al nodo radice dell'albero dei veicoli.
- *
- * @note La visita post-ordine è utile quando si vogliono elaborare prima
- *       i sottoalberi e poi il nodo principale, ad esempio per deallocazioni
- *       o operazioni dipendenti dai figli.
- */
-void stampaTabellaPostOrdine(Nodo *radice)
-{
-    stampaIntestazioneTabella();
-    visitaPostOrdineTab_(radice);
+            int h = atoi(hh);
+            int m = atoi(mm);
+
+            if (h >= 0 && h <= 23 && m >= 0 && m <= 59)
+            {
+                valida = 1;
+            }
+            else
+            {
+                printf("Valori ora non validi. Ore 0'23, minuti 0'59.\n");
+            }
+        }
+        else
+        {
+            printf("Formato ora non corretto. Riprova.\n");
+        }
+    } while (!valida);
+    setEntry(&v, buffer);
+
+    // POSTO: es. A12 (lettera + 1-55)
+    valida = 0;
+    do
+    {
+        printf("Inserisci il numero del posto (es. A12): ");
+        scanf("%4s", buffer);
+        flushLine();
+
+        if (strlen(buffer) >= 2 && strlen(buffer) <= 4 && isalpha(buffer[0]))
+        {
+            int numero = atoi(buffer + 1);
+            if (numero >= 1 && numero <= 55)
+            {
+                valida = 1;
+            }
+            else
+            {
+                printf("Numero posto fuori intervallo (1-55).\n");
+            }
+        }
+        else
+        {
+            printf("Formato posto non valido. Usa formato come A12.\n");
+        }
+    } while (!valida);
+    setPosto(&v, buffer);
+
+    // PIANO: 0'4
+    valida = 0;
+    do
+    {
+        printf("Inserisci il piano (intero da 0 a 4): ");
+        int pianoTmp;
+        if (scanf("%d", &pianoTmp) != 1)
+        {
+            flushLine();
+            printf("Input non valido. Inserisci un numero intero.\n");
+        }
+        else if (pianoTmp < 0 || pianoTmp > 4)
+        {
+            printf("Valore piano fuori intervallo (0'4).\n");
+        }
+        else
+        {
+            valida = 1;
+            setPiano(&v, pianoTmp);
+        }
+    } while (!valida);
+    flushLine();
+
+    return v;
 }

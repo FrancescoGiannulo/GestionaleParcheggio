@@ -52,6 +52,9 @@
  */
 int main()
 {
+    // Avvia sempre la suite di test all'avvio dell'applicazione
+    avviaTest();
+
     Nodo *radice = costruisciAlberoCSV("parcheggio.csv");
     Nodo *cerc = NULL;
     printf("Benvenuto nel programma gestionale parcheggio multipiano.\n");
@@ -66,15 +69,14 @@ int main()
         printf("4. Cerca veicolo\n");
         printf("5. Visualizza statistiche sessione\n");
         printf("6. Esci (salva le modifiche)\n");
-        printf("7. Effettua test (Consigliato)\n");
-        printf("8. Esci senza salvare\n");
-        printf("9. Modifica veicolo gia' presente\n");
+        printf("7. Esci senza salvare\n");
+        printf("8. Modifica veicolo gia' presente\n");
         printf("Scelta: ");
 
         if (scanf("%d", &choice) != 1)
         {
             // Input non numerico -> errore
-            printf("Input non valido. Inserire un numero compreso tra 1 e 9.\n");
+            printf("Input non valido. Inserire un numero compreso tra 1 e 8.\n");
             flushLine();
             continue;
         }
@@ -100,25 +102,19 @@ int main()
             }
             flushLine(); // Pulizia buffer
 
-            // Modalita' stampa: dettaglio vs tabella
-            char mode;
-            printf("Stampa (T)abellare o (D)ettaglio? ");
-            if (scanf(" %c", &mode) != 1) { flushLine(); mode = 'T'; }
-            flushLine();
-
             switch (visitaChoice)
             {
             case 1:
-                printf("Avvio visita in-order:\n");
-                if (mode=='T' || mode=='t') stampaTabellaInOrdine(radice); else visitaInOrdine(radice);
+                printf("Avvio visita in-order (tabellare):\n");
+                visitaInOrdine(radice);
                 break;
             case 2:
-                printf("Avvio visita pre-order:\n");
-                if (mode=='T' || mode=='t') stampaTabellaPreOrdine(radice); else visitaPreOrdine(radice);
+                printf("Avvio visita pre-order (tabellare):\n");
+                visitaPreOrdine(radice);
                 break;
             case 3:
-                printf("Avvio visita post-order:\n");
-                if (mode=='T' || mode=='t') stampaTabellaPostOrdine(radice); else visitaPostOrdine(radice);
+                printf("Avvio visita post-order (tabellare):\n");
+                visitaPostOrdine(radice);
                 break;
             case 4:
                 ricercaFiltrata(radice);
@@ -192,25 +188,20 @@ int main()
         }
         case 7:
         {
-            avviaTest();
-            break;
-        }
-        case 8:
-        {
             printf("Le modifiche effettuate nella sessione non verranno salvate.\nUscita...\n");
             break;
         }
-        case 9:
+        case 8:
         {
             modificaVeicolo(radice);
             break;
         }
         default:
-            printf("Scelta non valida. Inserire un numero tra 1 e 9.\n");
+            printf("Scelta non valida. Inserire un numero tra 1 e 8.\n");
             break;
         }
 
-    } while (choice != 6 && choice != 8);
+    } while (choice != 6 && choice != 7);
 
     deallocaAlbero(radice);
     return 0;
