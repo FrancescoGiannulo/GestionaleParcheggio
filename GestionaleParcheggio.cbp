@@ -58,6 +58,10 @@
 		</Unit>
 		<Unit filename="managementVeicoli.h" />
 		<Unit filename="parcheggio.csv" />
+		<Unit filename="ricercaFiltrata.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="ricercaFiltrata.h" />
 		<Unit filename="testing.c">
 			<Option compilerVar="CC" />
 		</Unit>
