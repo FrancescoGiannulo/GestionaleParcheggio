@@ -58,17 +58,9 @@
  */
 int main()
 {
-    // Esegui la suite di test solo se esplicitamente richiesto
-    // 1) Definendo la macro di compilazione RUN_TESTS_AT_START (usata da `make test`)
-    // 2) Oppure impostando la variabile d'ambiente RUN_TESTS=1 a runtime
+    // Esegui la suite di test solo se esplicitamente richiesto via macro di build
 #ifdef RUN_TESTS_AT_START
     avviaTest();
-#else
-    const char* RUN_TESTS_ENV = getenv("RUN_TESTS");
-    if (RUN_TESTS_ENV && strcmp(RUN_TESTS_ENV, "1") == 0)
-    {
-        avviaTest();
-    }
 #endif
 
     Nodo *radice = costruisciAlberoCSV("parcheggio.csv");
@@ -144,12 +136,13 @@ int main()
         }
         case 2:
         {
-            Veicolo agg;
+            Veicolo *agg = NULL;
             char posto[5];
             do
             {
+                if (agg) { liberaVeicolo(agg); agg = NULL; }
                 agg = acquisisciVeicoloDaTastiera();
-                strcpy(posto, estraiPosto(&agg));
+                strcpy(posto, estraiPosto(agg));
                 if (postoOccupato(radice, posto))
                 {
                     printf("Posto gia' occupato. Riprova con un altro posto.\n");

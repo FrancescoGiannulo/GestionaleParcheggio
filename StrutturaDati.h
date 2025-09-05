@@ -139,7 +139,7 @@ Nodo *costruisciAlberoCSV(const char *filepath);
  * @param veicolo Veicolo valido da inserire (by-value; copiato internamente in heap).
  * @return Radice (eventualmente nuova) del BST.
  */
-Nodo *inserisciNodo(Nodo *radice, Veicolo veicolo);
+Nodo *inserisciNodo(Nodo *radice, Veicolo* veicolo);
 
  /**
  * @brief Acquisisce un veicolo da tastiera e lo inserisce nel BST se non ' gi' presente.
@@ -157,7 +157,7 @@ Nodo *inserisciNodo(Nodo *radice, Veicolo veicolo);
  * @param v Veicolo da aggiungere (gia' acquisito/validato a monte).
  * @return Radice aggiornata del BST.
  */
- Nodo* aggiungiVeicolo(Nodo* radice, Veicolo v);
+ Nodo* aggiungiVeicolo(Nodo* radice, Veicolo* v);
 
 /**
  * Elimina un nodo dall'albero BST dato direttamente il puntatore al nodo.

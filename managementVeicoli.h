@@ -20,28 +20,12 @@
  * questa interfaccia pubblica e non accedere mai direttamente ai campi della struct.
  */
 /**
- * @struct Veicolo
- * @brief Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.
+ * @brief Tipo astratto `Veicolo` (puntatore opaco).
  *
- * Questa struttura contiene tutte le informazioni rilevanti relative a un veicolo che ha effettuato
- * l'ingresso nel parcheggio. E' utilizzata come nodo informativo nell'architettura ad albero binario (BST),
- * dove la chiave primaria per il confronto tra nodi e' la targa.
- *
- * I dati memorizzati sono sufficienti per tracciare posizione, tipo e orario d'ingresso del veicolo.
- *
- * - `targa` ' l'identificatore univoco del veicolo, usato come chiave primaria nel BST.
- * - `tipo` rappresenta la tipologia del veicolo (es. 'Auto', 'Moto', 'Furgone').
- * - `oraIngresso` indica l'orario in cui il veicolo ' entrato, nel formato "HH:MM".
- * - `posto` ' il numero del posto assegnato al veicolo all'interno del parcheggio.
- * - `piano` rappresenta il piano su cui si trova il veicolo.
+ * Implementazione nascosta nel file `.c`. Tutti gli accessi e le modifiche devono
+ * passare dalle API pubbliche di questo header.
  */
-typedef struct {
-    char targa[8];          // es: "AB123CD" - chiave primaria
-    char tipo[10];          // es: "Auto", "Moto", "Furgone"
-    char oraIngresso[6];    // formato: "HH:MM"
-    char posto[5];              // numero del posto assegnato
-    int piano;
-} Veicolo;
+typedef struct Veicolo Veicolo; // dichiarazione incompleta: uso solo tramite puntatore
 
 /**
  * @brief Costruisce e restituisce una struttura Veicolo a partire da una riga CSV.
@@ -100,7 +84,12 @@ int confrontaVeicoliPerTarga(const Veicolo* v1, const Veicolo* v2);
 /**
  * @brief Restituisce un `Veicolo` con tutti i campi azzerati.
  */
-Veicolo veicoloVuoto(void);
+Veicolo* veicoloVuoto(void);
+
+/**
+ * @brief Libera un oggetto Veicolo allocato dinamicamente.
+ */
+void liberaVeicolo(Veicolo* v);
 
 /**
  * @brief Setter sicuro della targa (normalizza uppercase, max 7 char).
@@ -141,14 +130,14 @@ void setPiano(Veicolo* v, int piano);
  *
  * @param v Oggetto di tipo Veicolo da stampare.
  */
- void stampaVeicolo(Veicolo *v);
+void stampaVeicolo(Veicolo *v);
 
  /**
   * @brief Costruisce un `Veicolo` con sola targa (normalizzata uppercase).
   * @param targa Stringa (max 7 char) da copiare.
   * @return Oggetto `Veicolo` con sola targa valorizzata; altri campi azzerati.
   */
- Veicolo costruisciVeicoloDaTarga(const char* targa);
+Veicolo* costruisciVeicoloDaTarga(const char* targa);
 
 /**
  * @brief Confronta i campi "posto" di due veicoli (case-insensitive sulla parte letterale).
@@ -163,7 +152,7 @@ bool confrontaPosti(const Veicolo* v1, const Veicolo* v2);
  * @param posto Stringa identificativa del posto (es: "a12"). La lettera iniziale viene uppercased.
  * @return Veicolo con solo il campo "posto" impostato.
  */
-Veicolo costruisciVeicoloDaPosto(const char* posto);
+Veicolo* costruisciVeicoloDaPosto(const char* posto);
 
 /**
  * @brief Serializza un veicolo su una riga CSV (senza intestazione).

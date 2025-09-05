@@ -336,8 +336,10 @@ static bool matchVeicoloFiltro(const Veicolo *v, const FiltroVeicoli *f)
     }
     if (f->usaPosto)
     {
-        Veicolo tmp = costruisciVeicoloDaPosto(f->posto);
-        if (!confrontaPosti(v, &tmp))
+        Veicolo* tmp = costruisciVeicoloDaPosto(f->posto);
+        bool ok = confrontaPosti(v, tmp);
+        if (tmp) liberaVeicolo(tmp);
+        if (!ok)
             return false;
     }
     if (f->usaOrario)

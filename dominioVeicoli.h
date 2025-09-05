@@ -30,7 +30,7 @@
   *
   * @return `Veicolo` popolato con valori validi e normalizzati.
   */
- Veicolo acquisisciVeicoloDaTastiera(void);
+Veicolo* acquisisciVeicoloDaTastiera(void);
 
  /**
   * @brief Costruisce un Veicolo parsando una riga CSV validata secondo il dominio.
@@ -38,5 +38,5 @@
   * @param esito Puntatore a int: 1 se parsing riuscito, 0 altrimenti.
   * @return `Veicolo` popolato se valido; struct vuota altrimenti.
   */
- Veicolo costruisciVeicoloDaRigaCSV(const char* rigaCSV, int* esito);
+Veicolo* costruisciVeicoloDaRigaCSV(const char* rigaCSV, int* esito);
 #endif // DOMINIOVEICOLI_H_INCLUDED

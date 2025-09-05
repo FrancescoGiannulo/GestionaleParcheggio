@@ -32,14 +32,15 @@ Nodo *ricercaVeicolo(Nodo *radice)
     for (int i = 0; targa[i] != '\0'; ++i)
         targa[i] = (char)toupper((unsigned char)targa[i]);
     Nodo *corrente = radice;
-    Veicolo temp = costruisciVeicoloDaTarga(targa);
+    Veicolo *temp = costruisciVeicoloDaTarga(targa);
     while (corrente != NULL)
     {
-        int cmp = confrontaVeicoliPerTarga(&temp, getVeicolo(corrente));
+        int cmp = confrontaVeicoliPerTarga(temp, getVeicolo(corrente));
         if (cmp == 0)
         {
             printf("Veicolo trovato:\n");
             stampaVeicolo(getVeicolo(corrente));
+            if (temp) liberaVeicolo(temp);
             return corrente;
         }
         else if (cmp < 0)
@@ -53,6 +54,7 @@ Nodo *ricercaVeicolo(Nodo *radice)
     }
 
     printf("Nessun veicolo trovato con la targa \"%s\".\n", targa);
+    if (temp) liberaVeicolo(temp);
     return NULL;
 }
 
@@ -218,13 +220,15 @@ void modificaVeicolo(Nodo *radice)
                 buffer[0] = (char)toupper((unsigned char)buffer[0]);
 
                 // Se il posto non cambia, accetta subito
-                Veicolo vTmp = costruisciVeicoloDaPosto(buffer);
-                if (confrontaPosti(v, &vTmp))
+                Veicolo* vTmp = costruisciVeicoloDaPosto(buffer);
+                if (confrontaPosti(v, vTmp))
                 {
+                    if (vTmp) liberaVeicolo(vTmp);
                     valida = 1;
                 }
                 else
                 {
+                    if (vTmp) liberaVeicolo(vTmp);
                     if (postoOccupato(radice, buffer))
                     {
                         printf("Posto gia' occupato. Riprova.\n");
@@ -311,9 +315,9 @@ void modificaVeicolo(Nodo *radice)
  *
  * Rispetta l'ADT usando i setter del modulo managementVeicoli.
  */
-Veicolo costruisciVeicoloDaRigaCSV(const char *rigaCSV, int *esito)
+Veicolo* costruisciVeicoloDaRigaCSV(const char *rigaCSV, int *esito)
 {
-    Veicolo v = veicoloVuoto();
+    Veicolo *v = veicoloVuoto();
     if (esito)
         *esito = 0;
     if (rigaCSV == NULL || esito == NULL)
@@ -336,7 +340,7 @@ Veicolo costruisciVeicoloDaRigaCSV(const char *rigaCSV, int *esito)
     // Targa
     if (strlen(campi[0]) != 7)
         return v;
-    setTarga(&v, campi[0]);
+    setTarga(v, campi[0]);
 
     // Tipo
     char tipoBuf[16];
@@ -344,7 +348,7 @@ Veicolo costruisciVeicoloDaRigaCSV(const char *rigaCSV, int *esito)
     formattaStringa(tipoBuf);
     if (strcmp(tipoBuf, "Auto") != 0 && strcmp(tipoBuf, "Moto") != 0 && strcmp(tipoBuf, "Furgone") != 0)
         return v;
-    setTipo(&v, tipoBuf);
+    setTipo(v, tipoBuf);
 
     // Ora ingresso HH:MM
     if (strlen(campi[2]) != 5 || campi[2][2] != ':')
@@ -355,7 +359,7 @@ Veicolo costruisciVeicoloDaRigaCSV(const char *rigaCSV, int *esito)
         if (hh < 0 || hh > 23 || mm < 0 || mm > 59)
             return v;
     }
-    setEntry(&v, campi[2]);
+    setEntry(v, campi[2]);
 
     // Posto A-E + 1..55, lunghezza 2..4
     size_t lenPosto = strlen(campi[3]);
@@ -371,14 +375,14 @@ Veicolo costruisciVeicoloDaRigaCSV(const char *rigaCSV, int *esito)
         if (numPosto < 1 || numPosto > 55)
             return v;
         pbuf[0] = p0;
-        setPosto(&v, pbuf);
+        setPosto(v, pbuf);
     }
 
     // Piano 0..4
     int piano = atoi(campi[4]);
     if (piano < 0 || piano > 4)
         return v;
-    setPiano(&v, piano);
+    setPiano(v, piano);
 
     *esito = 1;
     return v;
@@ -400,9 +404,9 @@ Veicolo costruisciVeicoloDaRigaCSV(const char *rigaCSV, int *esito)
  *
  * @return Veicolo Struttura Veicolo popolata con i valori acquisiti dall'utente.
  */
-Veicolo acquisisciVeicoloDaTastiera(void)
+Veicolo* acquisisciVeicoloDaTastiera(void)
 {
-    Veicolo v = veicoloVuoto();
+    Veicolo *v = veicoloVuoto();
     char buffer[32];
 
     // TARGA: LLNNNLL
@@ -427,7 +431,7 @@ Veicolo acquisisciVeicoloDaTastiera(void)
         }
     } while (!valida);
     // Normalizzazione e set tramite API ADT
-    setTarga(&v, buffer);
+    setTarga(v, buffer);
 
     // TIPO: Auto, Moto, Furgone
     valida = 0;
@@ -446,7 +450,7 @@ Veicolo acquisisciVeicoloDaTastiera(void)
             printf("Tipo non valido. Ammessi: Auto, Moto, Furgone.\n");
         }
     } while (!valida);
-    setTipo(&v, buffer);
+    setTipo(v, buffer);
 
     // ORA INGRESSO: HH:MM
     valida = 0;
@@ -481,7 +485,7 @@ Veicolo acquisisciVeicoloDaTastiera(void)
             printf("Formato ora non corretto. Riprova.\n");
         }
     } while (!valida);
-    setEntry(&v, buffer);
+    setEntry(v, buffer);
 
     // POSTO: es. A12 (lettera + 1-55)
     valida = 0;
@@ -508,7 +512,7 @@ Veicolo acquisisciVeicoloDaTastiera(void)
             printf("Formato posto non valido. Usa formato come A12.\n");
         }
     } while (!valida);
-    setPosto(&v, buffer);
+    setPosto(v, buffer);
 
     // PIANO: 0'4
     valida = 0;
@@ -528,7 +532,7 @@ Veicolo acquisisciVeicoloDaTastiera(void)
         else
         {
             valida = 1;
-            setPiano(&v, pianoTmp);
+            setPiano(v, pianoTmp);
         }
     } while (!valida);
     flushLine();

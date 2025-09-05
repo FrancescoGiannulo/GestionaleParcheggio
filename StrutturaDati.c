@@ -72,11 +72,11 @@
  *
  * @see confrontaVeicoliPerTarga(), qsort()
  */
-static int cmpVeicoloTarga_qsort(const void *a, const void *b)
+static int cmpVeicoloTarga_qsort_ptr(const void *a, const void *b)
 {
-    const Veicolo *va = (const Veicolo *)a;
-    const Veicolo *vb = (const Veicolo *)b;
-    return confrontaVeicoliPerTarga(va, vb);
+    const Veicolo *const *pa = (const Veicolo *const *)a;
+    const Veicolo *const *pb = (const Veicolo *const *)b;
+    return confrontaVeicoliPerTarga(*pa, *pb);
 }
 
 /**
@@ -113,7 +113,7 @@ static int cmpVeicoloTarga_qsort(const void *a, const void *b)
  *
  * @see inserisciNodo()
  */
-static Nodo *inserisciDaArrayBilanciato(Nodo *radice, Veicolo *arr, int left, int right)
+static Nodo *inserisciDaArrayBilanciato(Nodo *radice, Veicolo **arr, int left, int right)
 {
     if (left > right)
         return radice;
@@ -174,7 +174,7 @@ Nodo *costruisciAlberoCSV(const char *nomeFileCSV)
 
     // 1) Parsing righe CSV -> array di Veicolo validi
     int validi = 0, malformate = 0;
-    Veicolo *buffer = malloc(sizeof(Veicolo) * numRighe);
+    Veicolo **buffer = malloc(sizeof(Veicolo*) * numRighe);
     if (!buffer)
     {
         fprintf(stderr, "Errore di allocazione memoria per buffer veicoli.\n");
@@ -185,13 +185,14 @@ Nodo *costruisciAlberoCSV(const char *nomeFileCSV)
     for (int i = 0; i < numRighe; i++)
     {
         int esito = 0;
-        Veicolo v = costruisciVeicoloDaRigaCSV(righe[i], &esito);
-        if (esito)
+        Veicolo *v = costruisciVeicoloDaRigaCSV(righe[i], &esito);
+        if (esito && v)
         {
-            buffer[validi++] = v; // copia by-value
+            buffer[validi++] = v; // puntatore posseduto dal buffer
         }
         else
         {
+            if (v) liberaVeicolo(v);
             malformate++;
             fprintf(stderr, "Riga malformata ignorata: \"%s\"\n", righe[i]);
         }
@@ -207,9 +208,9 @@ Nodo *costruisciAlberoCSV(const char *nomeFileCSV)
     }
 
     // 2) Ordina per targa e rimuovi duplicati per costruzione bilanciata stabile
-    qsort(buffer, validi, sizeof(Veicolo), cmpVeicoloTarga_qsort);
+    qsort(buffer, validi, sizeof(Veicolo*), cmpVeicoloTarga_qsort_ptr);
 
-    Veicolo *unici = malloc(sizeof(Veicolo) * validi);
+    Veicolo **unici = malloc(sizeof(Veicolo*) * validi);
     if (!unici)
     {
         fprintf(stderr, "Errore di allocazione memoria per array veicoli unici.\n");
@@ -220,9 +221,14 @@ Nodo *costruisciAlberoCSV(const char *nomeFileCSV)
     int nUnici = 0;
     for (int i = 0; i < validi; i++)
     {
-        if (nUnici == 0 || confrontaVeicoliPerTarga(&buffer[i], &unici[nUnici - 1]) != 0)
+        if (nUnici == 0 || confrontaVeicoliPerTarga(buffer[i], unici[nUnici - 1]) != 0)
         {
             unici[nUnici++] = buffer[i];
+        }
+        else
+        {
+            // duplicato: libera la risorsa in eccesso
+            liberaVeicolo(buffer[i]);
         }
     }
 
@@ -230,7 +236,11 @@ Nodo *costruisciAlberoCSV(const char *nomeFileCSV)
 
     // 3) Inserimento in ordine bilanciato (median-first) per ridurre degenerazione del BST
     Nodo *radice = NULL;
-    radice = inserisciDaArrayBilanciato(radice, unici, 0, nUnici - 1);
+    // Inserisci in ordine bilanciato
+    for (int i = 0; i < nUnici; ++i)
+    {
+        radice = inserisciNodo(radice, unici[i]);
+    }
 
     // 4) Cleanup buffer temporanei
     free(buffer);
@@ -275,7 +285,7 @@ Nodo *costruisciAlberoCSV(const char *nomeFileCSV)
  *
  * @see confrontaVeicoliPerTarga(), deallocaAlbero()
  */
-Nodo *inserisciNodo(Nodo *radice, Veicolo veicolo)
+Nodo *inserisciNodo(Nodo *radice, Veicolo *veicolo)
 {
     if (radice == NULL)
     {
@@ -285,20 +295,12 @@ Nodo *inserisciNodo(Nodo *radice, Veicolo veicolo)
             fprintf(stderr, "Errore di allocazione memoria in inserisciNodo.\n");
             return NULL;
         }
-        Veicolo *copia = malloc(sizeof(Veicolo));
-        if (!copia)
-        {
-            fprintf(stderr, "Errore di allocazione per Veicolo.\n");
-            free(nuovo);
-            return NULL;
-        }
-        *copia = veicolo; // Copia effettiva del contenuto
-        nuovo->dato = copia;
+        nuovo->dato = veicolo; // prende possesso del puntatore passato
         nuovo->sinistra = nuovo->destra = NULL;
         return nuovo;
     }
 
-    int cmp = confrontaVeicoliPerTarga(&veicolo, radice->dato);
+    int cmp = confrontaVeicoliPerTarga(veicolo, radice->dato);
 
     if (cmp < 0)
     {
@@ -347,17 +349,18 @@ Nodo *inserisciNodo(Nodo *radice, Veicolo veicolo)
  *
  * @see inserisciNodo(), confrontaVeicoliPerTarga(), stampaVeicolo()
  */
-Nodo *aggiungiVeicolo(Nodo *radice, Veicolo v)
+Nodo *aggiungiVeicolo(Nodo *radice, Veicolo *v)
 {
 
     Nodo *corrente = radice;
     while (corrente != NULL)
     {
-        int cmp = confrontaVeicoliPerTarga(&v, corrente->dato);
+        int cmp = confrontaVeicoliPerTarga(v, corrente->dato);
         if (cmp == 0)
         {
-            const char *t = getTarga(&v);
+            const char *t = getTarga(v);
             printf("Veicolo con targa \"%s\" gia' presente. Inserimento annullato.\n", t ? t : "(sconosciuta)");
+            liberaVeicolo(v);
             return radice;
         }
         else if (cmp < 0)
@@ -372,7 +375,7 @@ Nodo *aggiungiVeicolo(Nodo *radice, Veicolo v)
 
     radice = inserisciNodo(radice, v);
     printf("Veicolo inserito correttamente:\n");
-    stampaVeicolo(&v);
+    stampaVeicolo(v);
 
     return radice;
 }
@@ -533,15 +536,18 @@ bool postoOccupato(Nodo *radice, const char *postoRicercato)
     if (radice == NULL || postoRicercato == NULL)
         return false;
 
-    Veicolo veicoloFittizio = costruisciVeicoloDaPosto(postoRicercato);
+    Veicolo* veicoloFittizio = costruisciVeicoloDaPosto(postoRicercato);
 
-    if (confrontaPosti(radice->dato, &veicoloFittizio))
+    if (confrontaPosti(radice->dato, veicoloFittizio))
     {
+        if (veicoloFittizio) liberaVeicolo(veicoloFittizio);
         return true;
     }
 
-    return postoOccupato(radice->sinistra, postoRicercato) ||
-           postoOccupato(radice->destra, postoRicercato);
+    bool res = postoOccupato(radice->sinistra, postoRicercato) ||
+               postoOccupato(radice->destra, postoRicercato);
+    if (veicoloFittizio) liberaVeicolo(veicoloFittizio);
+    return res;
 }
 
 /**
@@ -692,7 +698,7 @@ void deallocaAlbero(Nodo *radice)
     deallocaAlbero(radice->sinistra);
     deallocaAlbero(radice->destra);
 
-    free(radice->dato); // il dato e' un puntatore a Veicolo, allocato dinamicamente
+    liberaVeicolo(radice->dato); // libera Veicolo via API ADT
     free(radice);       // libera il nodo stesso
 }
 

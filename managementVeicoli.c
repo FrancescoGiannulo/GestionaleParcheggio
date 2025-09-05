@@ -37,6 +37,15 @@
 
 /* Funzione spostata in dominioVeicoli.c: costruisciVeicoloDaRigaCSV() */
 
+// Implementazione privata della struct Veicolo (opaca all'esterno)
+struct Veicolo {
+    char targa[8];
+    char tipo[10];
+    char oraIngresso[6];
+    char posto[5];
+    int  piano;
+};
+
 /**
  * @brief Confronta due veicoli in base alla loro targa.
  *
@@ -59,11 +68,17 @@ int confrontaVeicoliPerTarga(const Veicolo *v1, const Veicolo *v2)
 
 /* Funzione di dominio spostata in dominioVeicoli.c: acquisisciVeicoloDaTastiera() */
 
-Veicolo veicoloVuoto(void)
+Veicolo* veicoloVuoto(void)
 {
-    Veicolo v;
-    memset(&v, 0, sizeof(Veicolo));
+    Veicolo* v = (Veicolo*)malloc(sizeof(Veicolo));
+    if (!v) return NULL;
+    memset(v, 0, sizeof(Veicolo));
     return v;
+}
+
+void liberaVeicolo(Veicolo* v)
+{
+    if (v) free(v);
 }
 
 void setTarga(Veicolo *v, const char *targa)
@@ -130,6 +145,7 @@ void setPiano(Veicolo *v, int piano)
  */
 void stampaVeicolo(Veicolo *v)
 {
+    if (!v) return;
     printf("Targa:           %s\n", v->targa);
     printf("Tipo:            %s\n", v->tipo);
     printf("Ora ingresso:    %s\n", v->oraIngresso);
@@ -148,15 +164,16 @@ void stampaVeicolo(Veicolo *v)
  * @return Veicolo La struttura Veicolo con la targa impostata e tutti gli altri
  *                 campi azzerati.
  */
-Veicolo costruisciVeicoloDaTarga(const char *targa)
+Veicolo* costruisciVeicoloDaTarga(const char *targa)
 {
-    Veicolo v;
-    memset(&v, 0, sizeof(Veicolo)); // Azzeramento completo per sicurezza
-    // Copia e normalizza targa in maiuscolo
-    strncpy(v.targa, targa, sizeof(v.targa) - 1);
-    v.targa[sizeof(v.targa) - 1] = '\0'; // Null-terminate forzata
-    for (int i = 0; v.targa[i] != '\0'; ++i)
-        v.targa[i] = (char)toupper((unsigned char)v.targa[i]);
+    Veicolo* v = veicoloVuoto();
+    if (!v) return NULL;
+    if (targa) {
+        strncpy(v->targa, targa, sizeof(v->targa) - 1);
+        v->targa[sizeof(v->targa) - 1] = '\0';
+        for (int i = 0; v->targa[i] != '\0'; ++i)
+            v->targa[i] = (char)toupper((unsigned char)v->targa[i]);
+    }
     return v;
 }
 
@@ -187,16 +204,15 @@ bool confrontaPosti(const Veicolo *v1, const Veicolo *v2)
  * @param posto Stringa rappresentante il posto (es. "A12").
  * @return Veicolo con il campo posto impostato e gli altri campi azzerati.
  */
-Veicolo costruisciVeicoloDaPosto(const char *posto)
+Veicolo* costruisciVeicoloDaPosto(const char *posto)
 {
-    Veicolo v;
-    memset(&v, 0, sizeof(Veicolo));
-    if (posto)
-    {
-        strncpy(v.posto, posto, sizeof(v.posto));
-        v.posto[sizeof(v.posto) - 1] = '\0';
-        if (v.posto[0] != '\0')
-            v.posto[0] = (char)toupper((unsigned char)v.posto[0]);
+    Veicolo* v = veicoloVuoto();
+    if (!v) return NULL;
+    if (posto) {
+        strncpy(v->posto, posto, sizeof(v->posto));
+        v->posto[sizeof(v->posto) - 1] = '\0';
+        if (v->posto[0] != '\0')
+            v->posto[0] = (char)toupper((unsigned char)v->posto[0]);
     }
     return v;
 }
