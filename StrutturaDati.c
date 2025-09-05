@@ -245,11 +245,7 @@ Nodo *costruisciAlberoCSV(const char *nomeFileCSV)
 
     // 3) Inserimento in ordine bilanciato (median-first) per ridurre degenerazione del BST
     Nodo *radice = NULL;
-    // Inserisci in ordine bilanciato
-    for (int i = 0; i < nUnici; ++i)
-    {
-        radice = inserisciNodo(radice, unici[i]);
-    }
+    radice = inserisciDaArrayBilanciato(radice, unici, 0, nUnici - 1);
 
     // 4) Cleanup buffer temporanei
     free(buffer);

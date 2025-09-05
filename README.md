@@ -22,6 +22,12 @@ GestionaleParcheggio/
 `-- log/                       -> Directory per i file di log
 ```
 
+### Principi chiave
+- ADT rigorosi: `Veicolo` è opaco; i moduli esterni usano solo le API pubbliche.
+- Incapsulamento struttura dati: `Nodo` del BST è opaco all'esterno di `StrutturaDati.c`.
+- Programmazione difensiva: controlli su puntatori, validazioni d’input, messaggi d’errore chiari.
+- Separazione I/O vs logica: parsing/serializzazione isolate da struttura dati e dominio.
+
 
 ## Requisiti e build
 
@@ -31,6 +37,13 @@ GestionaleParcheggio/
   - Compilazione: `make`
   - Esecuzione: `./gestionale`
   - Pulizia: `make clean`
+  - Test (headless): `make test` (compila un binario separato `gestionale_test` e lo esegue)
+
+### Note sul Makefile
+- Build normale: produce `gestionale` linkando i moduli principali.
+- Build test: compila `main.c` con `-DRUN_TESTS_AT_START` in un oggetto separato (`main.test.o`),
+  linka anche `testing.o` e genera `gestionale_test`. L’esecuzione automatica simula l’input "7" per uscire.
+  Questa separazione evita errori di link quando i test non sono inclusi.
 
 
 ## Flusso principale e funzioni chiave
@@ -67,6 +80,111 @@ GestionaleParcheggio/
   - `piano`: intero compreso tra 0..4
 - Accesso ai campi esclusivamente tramite funzioni pubbliche (getTarga, getEntry, estraiPosto, isAuto/isMoto/isFurgone, salvaVeicoloCSV, ...).  
   Nessun modulo esterno deve accedere ai campi della struct direttamente.
+
+
+## Analisi dettagliata dei moduli
+
+Di seguito una panoramica approfondita di ogni modulo, responsabilità, API esposte e principali invarianti.
+
+### 1) managementVeicoli.c/.h — ADT `Veicolo`
+- Responsabilità: definire e gestire il tipo astratto `Veicolo` con incapsulamento totale.
+- Struttura interna: campi privati (`targa[8]`, `tipo[10]`, `oraIngresso[6]`, `posto[5]`, `int piano`).
+- Costruttori/Destroy:
+  - `veicoloVuoto()` crea un oggetto azzerato; `liberaVeicolo()` rilascia la memoria.
+  - Costruzioni parziali: `costruisciVeicoloDaTarga()`, `costruisciVeicoloDaPosto()`.
+- Setter con normalizzazione: `setTarga` (uppercase, max 7), `setTipo` (TitleCase), `setEntry` (HH:MM), `setPosto` (lettera uppercase), `setPiano`.
+- Getter e accessor: `getTarga`, `getTipo`, `getEntry`, `estraiPosto`, `getPiano` (difensivi su NULL).
+- Confronti e predicati: `confrontaVeicoliPerTarga` (chiave primaria), `confrontaPosti` (case-insensitive), `isAuto/isMoto/isFurgone`.
+- Serializzazione: `salvaVeicoloCSV(FILE*, const Veicolo*)`.
+- Invarianti: tutti i confronti assumono normalizzazioni applicate dai setter; validazioni “forti” sono nel dominio (vedi modulo 3).
+
+### 2) StrutturaDati.c/.h — BST di `Veicolo` per targa
+- Responsabilità: memorizzare i `Veicolo*` in un BST ordinato per targa, fornendo inserimento, cancellazione, visite, conteggio e raccolta.
+- Nodo opaco: `typedef struct nodo Nodo;` con campi interni nascosti.
+- Costruzione da CSV: `costruisciAlberoCSV()`
+  - Pipeline: `leggiRigheCSV` -> `costruisciVeicoloDaRigaCSV` (dominio) -> sort per targa -> dedup -> inserimento median-first.
+  - Obiettivo: albero quasi bilanciato all’avvio, per ricerche/visite efficienti.
+- Inserimento: `inserisciNodo(radice, v)` (ignora duplicati); `aggiungiVeicolo(radice, v)` (pre-check + messaggi utente).
+- Cancellazione: `eliminaNodo(radice, nodo)` gestisce 0/1/2 figli (successore in-order), con robusti check delle anomalie.
+- Visite tabellari: `visitaInOrdine`, `visitaPreOrdine`, `visitaPostOrdine` (stampa con funzioni di `utils`).
+- Query/utilità: `postoOccupato`, `raccogliVeicoli`, `contaVeicoli` (+ `contaVeicoliRicorsiva`).
+- Deallocazione: `deallocaAlbero` libera prima i veicoli poi i nodi (post-order).
+- Accessor del nodo (per rispetto ADT): `getVeicolo`, `getSinistra`, `getDestra`.
+- Ownership: il BST “prende possesso” dei `Veicolo*` passati in inserimento; li libera in `deallocaAlbero`.
+
+### 3) dominioVeicoli.c/.h — Funzioni di dominio/UI
+- Ricerca interattiva per targa: `ricercaVeicolo(radice)` (normalizza input, naviga il BST via accessor, stampa risultato).
+- Modifica interattiva veicolo: `modificaVeicolo(radice)` con validazioni, cambio posto con controllo `postoOccupato`, conferme, e uso dei setter ADT.
+- Parsing con validazione “forte” da CSV: `costruisciVeicoloDaRigaCSV(riga, &esito)` (controlli su formato targa, tipo, orario, posto, piano).
+- Acquisizione da tastiera: `acquisisciVeicoloDaTastiera()` (guida l’utente e valida i campi).
+
+### 4) IOfun.c/.h — I/O CSV
+- Lettura: `leggiRigheCSV(path, &n)`
+  - Rileva header (case-insensitive) e lo salta, rimuove newline, ignora righe vuote.
+  - Restituisce array dinamico di righe (da liberare con `liberaRigheCSV`).
+- Scrittura: `scriviCSV(nomeFile, array, n)`
+  - Strategia sicura: scrive su `temp.csv`, poi `remove` e `rename` al target.
+  - Serializza i veicoli tramite `salvaVeicoloCSV` dell’ADT.
+
+### 5) utils.c/.h — Utility trasversali
+- Input: `flushLine()` per ripulire il buffer di stdin dopo `scanf`.
+- Stringhe e validazioni: `copiaStringaDifensiva`, `formattaStringa`, `isTargaValida`, `str_casecmp`.
+- Tempo e log: `getLocalTimeForLog`, `createLogFile` (crea `./log/log_YYYY_MM_DD_HH_MM_SS.log`), `createBodyLogJsonCompatible`, `writeLogFile` (append JSON-like).
+- Dati e CSV: `liberaRigheCSV`.
+- Operazioni su veicoli: `mescolaVeicoli` (Fisher–Yates), `ottieniExitTime` (interattivo, valida HH:MM), `ottieniDurata` (minuti tra due HH:MM).
+
+### 6) analisiUscite.c/.h — Registro uscite e statistiche
+- Tipo privato: `LogUscita { targa, oraIngresso, oraUscita, tariffa }` (non esposto in header).
+- Registro sessione: array statico di `LogUscita*` (max 512) + contatore.
+- `memorizzaUscita(v)`: estrazione dati via ADT, acquisizione `oraUscita` da `utils`, calcolo tariffa per tipologia, stampa riepilogo, inserimento nel registro.
+- `calcolaStatisticheUscite()`: somma, media, max, min, moda (conteggio naive), mediana (sort semplice) sui valori del registro.
+- Note: il registro vive in memoria per la durata della sessione (nessun salvataggio su disco previsto).
+
+### 7) ricercaFiltrata.c/.h — Ricerca e stampa filtrata
+- Struttura filtro privata con flag di attivazione (tipo, piano, posto, fascia oraria).
+- `ricercaFiltrata(radice)`: guida utente, visita in-order del BST (via accessor ADT), `matchVeicoloFiltro` su ogni veicolo, stampa tabellare risultati.
+- Confronti tramite API ADT (`getTipo`, `getPiano`, `estraiPosto`, `getEntry`, `confrontaPosti`).
+
+### 8) testing.c/.h — Suite di test automatizzati
+- Esecuzione: `avviaTest()` crea file di log e silenzia temporaneamente stdout/stderr (ripristina a fine suite).
+- Macro di asserzione con logging: `ASSERT_TRUE/…` scrivono su log JSON-like (livello INFO/ERROR) e usano `assert` sui fallimenti.
+- Copertura:
+  - Costruzione BST da CSV (ordinamento, dedup, median-first);
+  - Inserimenti, duplicati, visite, conteggi, posto occupato;
+  - Setter/getter e normalizzazioni ADT;
+  - Raccolta + scrittura CSV; utilità (`isTargaValida`, `str_casecmp`, `ottieniDurata`, `mescolaVeicoli`);
+  - Casi edge per CSV (file solo header, file vuoto);
+  - Eliminazione root 0/1/2 figli (casi principali) e varianti.
+- Integrazione con build: `make test` compila `gestionale_test` che invoca `avviaTest()` all’avvio.
+
+### 9) main.c — UI testuale (menu)
+- Costruisce l’albero da `parcheggio.csv`.
+- Menu di operazioni: visite, ricerca filtrata, inserimento, uscita (con conferma e cancellazione dal BST), ricerca per targa, statistiche, modifica veicolo, salvataggio su CSV.
+- Salvataggio: raccoglie puntatori ai veicoli (`raccogliVeicoli`), mescola (`mescolaVeicoli`), scrive (`scriviCSV`).
+
+
+## Complessità e prestazioni
+- BST per targa:
+  - Costruzione da CSV: `O(n log n)` per sort + `O(n)` per inserimento median-first.
+  - Ricerca/inserimento/eliminazione: `O(h)` con `h` altezza dell’albero (≈ `O(log n)` su albero bilanciato, `O(n)` nel peggiore).
+- Visite e scansioni: `O(n)` (visite, `raccogliVeicoli`, `postoOccupato`, `contaVeicoli`).
+- I/O CSV: lettura `O(n)`, scrittura `O(n)` (lineare nel numero di righe/veicoli).
+- Statistiche uscite: `O(k)` sul numero di uscite registrate (k ≤ 512), con calcolo mediana `O(k^2)` nell’implementazione attuale (ordinamento semplice) — sufficiente per k piccolo.
+
+
+## Gestione memoria e ownership
+- IOfun: alloca array di stringhe per le righe lette; il chiamante libera con `liberaRigheCSV`.
+- Dominio: costruisce `Veicolo*` da riga CSV; ownership trasferita al BST in inserimento.
+- BST: possiede i `Veicolo*` contenuti e li rilascia in `deallocaAlbero`.
+- Registro uscite: alloca copie (`LogUscita*`) e le conserva fino a termine sessione (nessuna dealloc esplicita prevista al momento).
+
+
+## Dipendenze tra moduli (sintesi)
+- `StrutturaDati` dipende da `managementVeicoli` (comparazioni, accessor) e dal dominio per la costruzione da CSV.
+- `dominioVeicoli` dipende da `managementVeicoli` (setter/getter) e da `StrutturaDati` (accessor nodo) per la navigazione.
+- `IOfun` è indipendente dal layout di `Veicolo` (usa solo `salvaVeicoloCSV`).
+- `utils` non conosce l’implementazione di `Veicolo` (eccetto accessor pubblici quando stampa).
+- `analisiUscite` usa esclusivamente accessor/predicati dell’ADT `Veicolo`.
 
 
 ## CSV di input
@@ -140,6 +258,8 @@ file temporanei (`test_output.csv`, `tmp_out.csv`, `tmp_io_test.csv`, `tmp_dedup
 - [ ] API non interattive per ricerca/eliminazione per targa (es. cercaPerTarga, eliminaPerTarga)
 - [ ] Scrittura CSV atomica cross-platform (gestione differenze Windows)
 - [ ] Estendere test con casi limite su parsing e tariffe
+ - [ ] Deallocazione del registro uscite a fine sessione
+ - [ ] Migliorare calcolo mediana/moda (complessità) per grandi k
 - [ ] Documentazione Doxygen: esempi d'uso per le API principali
 
 ## Documentazione (Doxygen)
