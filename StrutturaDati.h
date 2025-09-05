@@ -24,7 +24,7 @@
  * E' una componente centrale dell'architettura modulare del progetto Gestionale Parcheggio.
  *
  * @authors
- * Francesco Giannulo - matricola 825071  
+ * Francesco Giannulo - matricola 825071
  * Filippo Colacicco  - matricola 830947
  *
  * @date Luglio 2025
@@ -36,7 +36,7 @@
  * @struct Nodo
  * @brief Nodo dell'albero binario di ricerca (BST) utilizzato per rappresentare veicoli nel parcheggio.
  *
- * Ogni nodo rappresenta un veicolo attualmente presente nel parcheggio e fa parte della struttura dati 
+ * Ogni nodo rappresenta un veicolo attualmente presente nel parcheggio e fa parte della struttura dati
  * centrale del sistema: un albero binario di ricerca (BST), ordinato in base alla targa del veicolo.
  *
  * Il campo `dato` punta a una struttura di tipo `Veicolo`, allocata dinamicamente.
@@ -59,11 +59,7 @@
  *
  * @see Veicolo, inserisciNodo, eliminaVeicolo, visitaInOrdine
  */
-typedef struct nodo {
-    Veicolo *dato;
-    struct nodo *sinistra;
-    struct nodo *destra;
-} Nodo;
+typedef struct nodo Nodo;
 
 /**
  * @brief Costruisce un albero binario di ricerca (BST) di veicoli a partire da un file CSV.
@@ -139,9 +135,9 @@ Nodo *costruisciAlberoCSV(const char *filepath);
  * @param veicolo Veicolo valido da inserire (by-value; copiato internamente in heap).
  * @return Radice (eventualmente nuova) del BST.
  */
-Nodo *inserisciNodo(Nodo *radice, Veicolo* veicolo);
+Nodo *inserisciNodo(Nodo *radice, Veicolo *veicolo);
 
- /**
+/**
  * @brief Acquisisce un veicolo da tastiera e lo inserisce nel BST se non ' gi' presente.
  *
  * Questa funzione rappresenta la logica di aggiunta di un nuovo veicolo al parcheggio.
@@ -157,7 +153,7 @@ Nodo *inserisciNodo(Nodo *radice, Veicolo* veicolo);
  * @param v Veicolo da aggiungere (gia' acquisito/validato a monte).
  * @return Radice aggiornata del BST.
  */
- Nodo* aggiungiVeicolo(Nodo* radice, Veicolo* v);
+Nodo *aggiungiVeicolo(Nodo *radice, Veicolo *v);
 
 /**
  * Elimina un nodo dall'albero BST dato direttamente il puntatore al nodo.
@@ -173,25 +169,25 @@ Nodo *inserisciNodo(Nodo *radice, Veicolo* veicolo);
  * @param daEliminare Nodo appartenente all'albero da eliminare.
  * @return Radice aggiornata.
  */
-Nodo* eliminaNodo(Nodo* radice, Nodo *daEliminare);
+Nodo *eliminaNodo(Nodo *radice, Nodo *daEliminare);
 
 /**
  * @brief Visita in-order e stampa i veicoli in formato tabellare.
  * @param radice Radice dell'albero.
  */
-void visitaInOrdine(Nodo* radice);
+void visitaInOrdine(Nodo *radice);
 
 /**
  * @brief Visita pre-ordine e stampa i veicoli in formato tabellare.
  * @param radice Radice dell'albero.
  */
-void visitaPreOrdine(Nodo* radice);
+void visitaPreOrdine(Nodo *radice);
 
 /**
  * @brief Visita post-ordine e stampa i veicoli in formato tabellare.
  * @param radice Radice dell'albero.
  */
-void visitaPostOrdine(Nodo* radice);
+void visitaPostOrdine(Nodo *radice);
 
 /**
  * @brief Verifica se un posto specifico risulta occupato nell'albero dei veicoli.
@@ -203,7 +199,7 @@ void visitaPostOrdine(Nodo* radice);
  * @param postoRicercato Stringa che identifica il posto (formato: LNN).
  * @return true se il posto e' gia' occupato, false se e' libero.
  */
-bool postoOccupato(Nodo* radice, const char* postoRicercato);
+bool postoOccupato(Nodo *radice, const char *postoRicercato);
 
 /**
  * @brief Raccoglie ricorsivamente tutti i veicoli nell'albero in un array.
@@ -218,7 +214,7 @@ bool postoOccupato(Nodo* radice, const char* postoRicercato);
  * @param array Array di puntatori a Veicolo (gia' allocato) da riempire.
  * @param indice Puntatore all'indice corrente nell'array; viene incrementato.
  */
-void raccogliVeicoli(Nodo* radice, Veicolo** array, int* indice);
+void raccogliVeicoli(Nodo *radice, Veicolo **array, int *indice);
 
 /**
  * @brief Conta il numero totale di veicoli presenti nell'albero e classifica il totale per tipo.
@@ -245,7 +241,7 @@ void raccogliVeicoli(Nodo* radice, Veicolo** array, int* indice);
  * @param[out] numFurgoni Numero di furgoni.
  * @return Totale veicoli.
  */
-int contaVeicoli(Nodo* radice, int* numAuto, int* numMoto, int* numFurgoni);
+int contaVeicoli(Nodo *radice, int *numAuto, int *numMoto, int *numFurgoni);
 
 /* Le funzioni tabellari sono unificate nelle visite di cui sopra. */
 
@@ -259,7 +255,7 @@ int contaVeicoli(Nodo* radice, int* numAuto, int* numMoto, int* numFurgoni);
  *
  * @return Numero di veicoli nel sottoalbero radicato in nodo.
  */
-int contaVeicoliRicorsiva(Nodo* nodo, int* numAuto, int* numMoto, int* numFurgoni);
+int contaVeicoliRicorsiva(Nodo *nodo, int *numAuto, int *numMoto, int *numFurgoni);
 
 /**
  * @brief Dealloca ricorsivamente l'intero albero binario di veicoli.
@@ -272,14 +268,14 @@ int contaVeicoliRicorsiva(Nodo* nodo, int* numAuto, int* numMoto, int* numFurgon
  * @brief Dealloca l'intero BST (visita post-order): libera Veicolo* e Nodo.
  * @param radice Radice del BST.
  */
-void deallocaAlbero(Nodo* radice);
+void deallocaAlbero(Nodo *radice);
 
 /**
  * @brief Restituisce il puntatore al `Veicolo` contenuto nel nodo.
  * @param nodo Nodo da interrogare.
  * @return Puntatore al Veicolo oppure NULL.
  */
-Veicolo *getVeicolo(Nodo* nodo);
+Veicolo *getVeicolo(Nodo *nodo);
 
 /**
  * @brief Accessor per il figlio sinistro del nodo BST.
@@ -292,7 +288,7 @@ Veicolo *getVeicolo(Nodo* nodo);
  * @return Puntatore al figlio sinistro oppure NULL.
  * @since Settembre 2025
  */
-Nodo* getSinistra(Nodo* nodo);
+Nodo *getSinistra(Nodo *nodo);
 
 /**
  * @brief Accessor per il figlio destro del nodo BST.
@@ -305,7 +301,6 @@ Nodo* getSinistra(Nodo* nodo);
  * @return Puntatore al figlio destro oppure NULL.
  * @since Settembre 2025
  */
-Nodo* getDestra(Nodo* nodo);
-
+Nodo *getDestra(Nodo *nodo);
 
 #endif // STRUTTURADATI_H_INCLUDED

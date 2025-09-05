@@ -7,6 +7,13 @@
 #include "managementVeicoli.h"
 #include "dominioVeicoli.h"
 
+struct nodo
+{
+    Veicolo *dato;
+    struct nodo *sinistra;
+    struct nodo *destra;
+};
+
 /**
  * @file StrutturaDati.c
  * @brief Implementazione della struttura dati albero binario di ricerca (BST) per la gestione dei veicoli.
@@ -72,7 +79,8 @@
  *
  * @see confrontaVeicoliPerTarga(), qsort()
  */
-static int cmpVeicoloTarga_qsort_ptr(const void *a, const void *b)
+static int
+cmpVeicoloTarga_qsort_ptr(const void *a, const void *b)
 {
     const Veicolo *const *pa = (const Veicolo *const *)a;
     const Veicolo *const *pb = (const Veicolo *const *)b;
@@ -174,7 +182,7 @@ Nodo *costruisciAlberoCSV(const char *nomeFileCSV)
 
     // 1) Parsing righe CSV -> array di Veicolo validi
     int validi = 0, malformate = 0;
-    Veicolo **buffer = malloc(sizeof(Veicolo*) * numRighe);
+    Veicolo **buffer = malloc(sizeof(Veicolo *) * numRighe);
     if (!buffer)
     {
         fprintf(stderr, "Errore di allocazione memoria per buffer veicoli.\n");
@@ -192,7 +200,8 @@ Nodo *costruisciAlberoCSV(const char *nomeFileCSV)
         }
         else
         {
-            if (v) liberaVeicolo(v);
+            if (v)
+                liberaVeicolo(v);
             malformate++;
             fprintf(stderr, "Riga malformata ignorata: \"%s\"\n", righe[i]);
         }
@@ -208,9 +217,9 @@ Nodo *costruisciAlberoCSV(const char *nomeFileCSV)
     }
 
     // 2) Ordina per targa e rimuovi duplicati per costruzione bilanciata stabile
-    qsort(buffer, validi, sizeof(Veicolo*), cmpVeicoloTarga_qsort_ptr);
+    qsort(buffer, validi, sizeof(Veicolo *), cmpVeicoloTarga_qsort_ptr);
 
-    Veicolo **unici = malloc(sizeof(Veicolo*) * validi);
+    Veicolo **unici = malloc(sizeof(Veicolo *) * validi);
     if (!unici)
     {
         fprintf(stderr, "Errore di allocazione memoria per array veicoli unici.\n");
@@ -505,7 +514,6 @@ void visitaPostOrdine(Nodo *radice)
     visitaPostOrdine_rec(radice);
 }
 
-
 /**
  * @brief Verifica se un determinato posto di parcheggio è già occupato.
  *
@@ -536,17 +544,19 @@ bool postoOccupato(Nodo *radice, const char *postoRicercato)
     if (radice == NULL || postoRicercato == NULL)
         return false;
 
-    Veicolo* veicoloFittizio = costruisciVeicoloDaPosto(postoRicercato);
+    Veicolo *veicoloFittizio = costruisciVeicoloDaPosto(postoRicercato);
 
     if (confrontaPosti(radice->dato, veicoloFittizio))
     {
-        if (veicoloFittizio) liberaVeicolo(veicoloFittizio);
+        if (veicoloFittizio)
+            liberaVeicolo(veicoloFittizio);
         return true;
     }
 
     bool res = postoOccupato(radice->sinistra, postoRicercato) ||
                postoOccupato(radice->destra, postoRicercato);
-    if (veicoloFittizio) liberaVeicolo(veicoloFittizio);
+    if (veicoloFittizio)
+        liberaVeicolo(veicoloFittizio);
     return res;
 }
 
@@ -699,7 +709,7 @@ void deallocaAlbero(Nodo *radice)
     deallocaAlbero(radice->destra);
 
     liberaVeicolo(radice->dato); // libera Veicolo via API ADT
-    free(radice);       // libera il nodo stesso
+    free(radice);                // libera il nodo stesso
 }
 
 /**
