@@ -52,8 +52,18 @@
  */
 int main()
 {
-    // Avvia sempre la suite di test all'avvio dell'applicazione
+    // Esegui la suite di test solo se esplicitamente richiesto
+    // 1) Definendo la macro di compilazione RUN_TESTS_AT_START (usata da `make test`)
+    // 2) Oppure impostando la variabile d'ambiente RUN_TESTS=1 a runtime
+#ifdef RUN_TESTS_AT_START
     avviaTest();
+#else
+    const char* RUN_TESTS_ENV = getenv("RUN_TESTS");
+    if (RUN_TESTS_ENV && strcmp(RUN_TESTS_ENV, "1") == 0)
+    {
+        avviaTest();
+    }
+#endif
 
     Nodo *radice = costruisciAlberoCSV("parcheggio.csv");
     Nodo *cerc = NULL;

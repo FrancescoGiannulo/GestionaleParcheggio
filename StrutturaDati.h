@@ -281,5 +281,19 @@ void deallocaAlbero(Nodo* radice);
  */
 Veicolo *getVeicolo(Nodo* nodo);
 
+/**
+ * @brief Accessor per il figlio sinistro del nodo BST.
+ * @param nodo Nodo da interrogare.
+ * @return Puntatore al figlio sinistro oppure NULL.
+ */
+Nodo* getSinistra(Nodo* nodo);
+
+/**
+ * @brief Accessor per il figlio destro del nodo BST.
+ * @param nodo Nodo da interrogare.
+ * @return Puntatore al figlio destro oppure NULL.
+ */
+Nodo* getDestra(Nodo* nodo);
+
 
 #endif // STRUTTURADATI_H_INCLUDED

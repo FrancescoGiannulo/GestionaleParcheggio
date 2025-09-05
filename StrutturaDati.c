@@ -720,6 +720,30 @@ Veicolo *getVeicolo(Nodo *nodo)
     return nodo->dato;
 }
 
+/**
+ * @brief Restituisce il figlio sinistro del nodo.
+ * @param nodo Nodo da interrogare.
+ * @return Puntatore al figlio sinistro oppure NULL.
+ */
+Nodo *getSinistra(Nodo *nodo)
+{
+    if (!nodo)
+        return NULL;
+    return nodo->sinistra;
+}
+
+/**
+ * @brief Restituisce il figlio destro del nodo.
+ * @param nodo Nodo da interrogare.
+ * @return Puntatore al figlio destro oppure NULL.
+ */
+Nodo *getDestra(Nodo *nodo)
+{
+    if (!nodo)
+        return NULL;
+    return nodo->destra;
+}
+
 // Helper interno con reporting dello stato di "trovato"
 /**
  * @brief Funzione interna ricorsiva per eliminare un nodo specifico da un albero binario di ricerca.

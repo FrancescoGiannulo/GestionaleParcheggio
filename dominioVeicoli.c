@@ -34,20 +34,20 @@ Nodo *ricercaVeicolo(Nodo *radice)
     Veicolo temp = costruisciVeicoloDaTarga(targa);
     while (corrente != NULL)
     {
-        int cmp = confrontaVeicoliPerTarga(&temp, corrente->dato);
+        int cmp = confrontaVeicoliPerTarga(&temp, getVeicolo(corrente));
         if (cmp == 0)
         {
             printf("Veicolo trovato:\n");
-            stampaVeicolo(corrente->dato);
+            stampaVeicolo(getVeicolo(corrente));
             return corrente;
         }
         else if (cmp < 0)
         {
-            corrente = corrente->sinistra;
+            corrente = getSinistra(corrente);
         }
         else
         {
-            corrente = corrente->destra;
+            corrente = getDestra(corrente);
         }
     }
 

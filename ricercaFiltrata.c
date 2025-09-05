@@ -370,7 +370,7 @@ static void visitaFiltrataInOrdine(Nodo *nodo, const FiltroVeicoli *f, int *coun
 {
     if (!nodo)
         return;
-    visitaFiltrataInOrdine(nodo->sinistra, f, count);
+    visitaFiltrataInOrdine(getSinistra(nodo), f, count);
     Veicolo *v = getVeicolo(nodo); // Accesso ADT al veicolo del nodo
     if (matchVeicoloFiltro(v, f))
     {
@@ -378,7 +378,7 @@ static void visitaFiltrataInOrdine(Nodo *nodo, const FiltroVeicoli *f, int *coun
         if (count)
             (*count)++;
     }
-    visitaFiltrataInOrdine(nodo->destra, f, count);
+    visitaFiltrataInOrdine(getDestra(nodo), f, count);
 }
 
 /**
