@@ -283,15 +283,27 @@ Veicolo *getVeicolo(Nodo* nodo);
 
 /**
  * @brief Accessor per il figlio sinistro del nodo BST.
- * @param nodo Nodo da interrogare.
+ *
+ * Restituisce il puntatore al figlio sinistro del nodo passato. Se `nodo` è NULL,
+ * restituisce NULL. È pensata per mantenere l'incapsulamento dell'ADT `Nodo` ed evitare
+ * l'accesso diretto ai campi interni (es. `nodo->sinistra`) dai moduli esterni.
+ *
+ * @param nodo Nodo da interrogare (può essere NULL).
  * @return Puntatore al figlio sinistro oppure NULL.
+ * @since Settembre 2025
  */
 Nodo* getSinistra(Nodo* nodo);
 
 /**
  * @brief Accessor per il figlio destro del nodo BST.
- * @param nodo Nodo da interrogare.
+ *
+ * Restituisce il puntatore al figlio destro del nodo passato. Se `nodo` è NULL,
+ * restituisce NULL. Come `getSinistra`, consente di navigare l'albero senza accedere
+ * direttamente ai campi della struct `Nodo`.
+ *
+ * @param nodo Nodo da interrogare (può essere NULL).
  * @return Puntatore al figlio destro oppure NULL.
+ * @since Settembre 2025
  */
 Nodo* getDestra(Nodo* nodo);
 

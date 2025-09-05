@@ -40,6 +40,11 @@
  *
  * Crea il file di log, esegue i test principali su I/O, ADT Veicolo,
  * BST e utility. Al termine libera tutta la memoria allocata durante i test.
+ *
+ * @par Esecuzione condizionata
+ * La suite non viene eseguita automaticamente in esecuzioni standard. È attivabile in due modi:
+ * - Compilazione con la macro `RUN_TESTS_AT_START` (vd. target `make test`).
+ * - Variabile d'ambiente `RUN_TESTS=1` a runtime.
  */
 void avviaTest(void);
 

@@ -19,6 +19,7 @@
  * @return Nodo* Puntatore al nodo contenente il veicolo trovato, oppure NULL se non presente.
  *
  * @note La ricerca sfrutta l'ordinamento del BST per targa, quindi ha complessità media O(log n).
+ *       La navigazione dell'albero avviene tramite accessor (`getSinistra`, `getDestra`, `getVeicolo`) per rispettare l'ADT.
  *       L'input dell'utente viene normalizzato per rendere la ricerca case-insensitive.
  */
 Nodo *ricercaVeicolo(Nodo *radice)

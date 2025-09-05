@@ -722,6 +722,11 @@ Veicolo *getVeicolo(Nodo *nodo)
 
 /**
  * @brief Restituisce il figlio sinistro del nodo.
+ *
+ * Funzione di accessor che consente ai moduli esterni di interrogare la struttura
+ * dell'albero senza conoscere i dettagli della struct `Nodo`. In caso di `nodo == NULL`,
+ * restituisce `NULL` (programmazione difensiva).
+ *
  * @param nodo Nodo da interrogare.
  * @return Puntatore al figlio sinistro oppure NULL.
  */
@@ -734,6 +739,10 @@ Nodo *getSinistra(Nodo *nodo)
 
 /**
  * @brief Restituisce il figlio destro del nodo.
+ *
+ * Funzione di accessor analoga a `getSinistra`, utile per navigazioni ADT-compliant.
+ * In caso di `nodo == NULL`, restituisce `NULL`.
+ *
  * @param nodo Nodo da interrogare.
  * @return Puntatore al figlio destro oppure NULL.
  */

@@ -44,6 +44,12 @@
  *
  * @note Compilato e testato con Code::Blocks
  *
+ * @par Esecuzione condizionata dei test
+ * I test automatici possono essere eseguiti all'avvio in due modi:
+ * - Compilando con la macro `RUN_TESTS_AT_START` (es. `make test`)
+ * - Oppure impostando l'ENV `RUN_TESTS=1` prima dell'esecuzione (senza ricompilare)
+ * In assenza di entrambi, i test non vengono eseguiti (default user-friendly).
+ *
  * @see StrutturaDati.h
  * @see managementVeicoli.h
  * @see IOfun.h

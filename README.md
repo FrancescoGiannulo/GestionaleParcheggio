@@ -105,12 +105,27 @@ GestionaleParcheggio/
 
 ## Testing
 
-- Avvio dalla UI: menu -> voce 7 (Effettua test).
-- Caratteristiche:
-  - Test silenziosi: durante l'esecuzione i messaggi a schermo sono soppressi, ad eccezione della notifica con il percorso del file di log.
-  - Copertura: I/O CSV, costruzione BST e conteggi, inserimenti/ricerche, posto occupato, validazioni, shuffle, eliminazione nodi (0/1/2 figli), raccolta+scrittura CSV di test.
-  - Log: risultati dei test con severita' INFO/ERROR e numerazione progressiva.
-- Nota: i test creano e rimuovono un file di prova `test_output.csv` nella directory corrente.
+- Esecuzione automatica (consigliato):
+  - `make test`
+    - Compila con macro `RUN_TESTS_AT_START` e avvia i test all'esecuzione.
+    - I test sono silenziosi: l'output su stdout/stderr è temporaneamente disabilitato, resta il path del log.
+- Esecuzione al run-time (senza ricompilare):
+  - `RUN_TESTS=1 ./gestionale`
+- Esecuzione di default (senza test):
+  - `./gestionale`
+
+Copertura test principale:
+- Lettura/scrittura CSV con gestione header e righe vuote
+- Costruzione BST (ordinamento, deduplica, inserimento median-first)
+- Inserimenti, ricerche (per targa), visite e conteggi per tipologia
+- Verifica posto occupato (case-insensitive)
+- Validazioni dominio e normalizzazioni (targa, tipo, orari, posto, piano)
+- Eliminazione nodi (0/1/2 figli) con successore in-order
+- Raccolta veicoli e salvataggio CSV di test
+- Utility: shuffle, durata ingresso→uscita, confronti case-insensitive
+
+I test scrivono log JSON-compatibili in `./log/log_YYYY_MM_DD_HH_MM_SS.log` e possono creare/rimuovere
+file temporanei (`test_output.csv`, `tmp_out.csv`, `tmp_io_test.csv`, `tmp_dedup.csv`).
 
 ## Note di design
 
@@ -125,7 +140,22 @@ GestionaleParcheggio/
 - [ ] API non interattive per ricerca/eliminazione per targa (es. cercaPerTarga, eliminaPerTarga)
 - [ ] Scrittura CSV atomica cross-platform (gestione differenze Windows)
 - [ ] Estendere test con casi limite su parsing e tariffe
-- [ ] Documentazione Doxygen: esempi di utilizzo per le API principali
+- [ ] Documentazione Doxygen: esempi d'uso per le API principali
+
+## Documentazione (Doxygen)
+
+Genera la documentazione HTML e LaTeX a partire dai commenti Doxygen presenti nel codice:
+
+```bash
+doxygen Doxyfile
+```
+
+Punti salienti documentati:
+- ADT `Veicolo` e accessor/setter in `managementVeicoli.h`
+- Struttura `Nodo` e operazioni BST in `StrutturaDati.h/.c` (con nuovi accessor `getSinistra`/`getDestra`)
+- Funzioni I/O su CSV (`IOfun.h/.c`)
+- Suite di test (`testing.c/.h`) con helper macro riutilizzabili per asserzioni
+- Esecuzione condizionata dei test (`RUN_TESTS_AT_START` o env `RUN_TESTS=1`)
 
 
 ## Esempi di utilizzo (CLI)

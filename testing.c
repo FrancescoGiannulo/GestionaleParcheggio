@@ -125,7 +125,28 @@ static void funcChecking(int condizione, const char *LOGNAME, char *nomeFunzione
 // Implementazioni test API
 // =========================
 
-// =========================
+/**
+ * @defgroup test_helpers Helper di test riutilizzabili
+ * @brief Macro di asserzione che incapsulano `funcChecking()` per uniformare i log.
+ *
+ * Le macro seguenti forniscono un set minimo ma espressivo di asserzioni per i test:
+ * - `assertTrue` / `assertFalse`
+ * - `assertNotNull` / `assertNull`
+ * - `assertEqInt` / `assertNeInt`
+ * - `assertEqPtr`
+ * - `assertEqStr` (safe su NULL)
+ *
+ * Tutte le macro passano a `funcChecking()` il nome della funzione corrente (`__func__`)
+ * come etichetta per il log, ottenendo report coerenti senza ripetere il nome testuale.
+ *
+ * Esempio d'uso:
+ * @code
+ *   assertEqInt(3, contaVeicoli(T, &a,&m,&f), LOGNAME);
+ *   assertEqStr("AA000AA", getTarga(&v), LOGNAME);
+ *   assertFalse(postoOccupato(NULL, "A01"), LOGNAME);
+ * @endcode
+ *
+ * @{ */
 // Helper macros riutilizzabili (ADT-friendly)
 // Usano sempre il nome della funzione corrente come label (__func__)
 // Nota: funcChecking considera 'condizione' come FALLIMENTO.
@@ -147,6 +168,7 @@ static void funcChecking(int condizione, const char *LOGNAME, char *nomeFunzione
         else { _fail = (strcmp(_e, _a)!=0); }                                                  \
         funcChecking(_fail, (LOGNAME), (char*)__func__);                                       \
     } while(0)
+/** @} */
 
 // Helper locale: ricerca non interattiva per targa
 /**
