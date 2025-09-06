@@ -21,11 +21,11 @@ void \mbox{\hyperlink{utils_8h_a9fa53feb1282aba55d40f84a5a2609f9}{formatta\+Stri
 bool \mbox{\hyperlink{utils_8h_a0618a4209d8510cf691c3107c54b10b3}{check\+Log\+Dir}} ()
 \begin{DoxyCompactList}\small\item\em Controlla l\textquotesingle{}esistenza della directory "{}log"{} e la crea se non presente. \end{DoxyCompactList}\item 
 char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{utils_8h_a2981ac409f743926dba59e944169800d}{get\+Local\+Time\+For\+Log}} (void)
-\begin{DoxyCompactList}\small\item\em Restituisce una stringa contenente la data e l\textquotesingle{}ora locale corrente. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Restituisce la data/ora locale formattata per i log. \end{DoxyCompactList}\item 
 char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{utils_8h_ac4a5c742d4672bbfe51c931b5a3a71b2}{create\+Log\+File}} (void)
-\begin{DoxyCompactList}\small\item\em Crea (o riutilizza) un file di log basato sulla data corrente. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Crea un file di log in ./log/ con nome basato su data/ora. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{utils_8h_ac57274aab4582cace9cd64d17c0d02fd}{write\+Log\+File}} (const char \texorpdfstring{$\ast$}{*}log\+Name, char \texorpdfstring{$\ast$}{*}severity, char \texorpdfstring{$\ast$}{*}message)
-\begin{DoxyCompactList}\small\item\em Scrive una riga di log nel file specificato, includendo livello di severit\textquotesingle{}, timestamp e messaggio. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Appende una voce JSON-\/compatibile al log con severity/timestamp/messaggio. \end{DoxyCompactList}\item 
 bool \mbox{\hyperlink{utils_8h_a4e289b834c95065d78c4aa4b510e745b}{is\+Targa\+Valida}} (const char \texorpdfstring{$\ast$}{*}targa)
 \begin{DoxyCompactList}\small\item\em Verifica se una stringa rappresenta una targa valida nel formato LLNNNLL. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{utils_8h_af9bb4b5a05898bcfce9719766230ec21}{mescola\+Veicoli}} (\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}array, int n)
@@ -33,11 +33,15 @@ void \mbox{\hyperlink{utils_8h_af9bb4b5a05898bcfce9719766230ec21}{mescola\+Veico
 char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{utils_8h_a5b11f74ea8d13c50f52e443fd48e2f70}{ottieni\+Exit\+Time}} (const char \texorpdfstring{$\ast$}{*}entry\+Time)
 \begin{DoxyCompactList}\small\item\em Richiede all’utente un orario di uscita valido successivo a quello di ingresso. \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{utils_8h_abd2f5d434c2089b02db1905be3cfaf63}{ottieni\+Durata}} (const char \texorpdfstring{$\ast$}{*}ora\+Ingresso, const char \texorpdfstring{$\ast$}{*}ora\+Uscita)
-\begin{DoxyCompactList}\small\item\em Calcola la durata in minuti tra un orario di ingresso e uno di uscita. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Calcola la durata (in minuti) tra due orari "{}\+HH\+:\+MM"{}. \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{utils_8h_af31f24ab72eb9178bd2339d1da328a44}{str\+\_\+casecmp}} (const char \texorpdfstring{$\ast$}{*}a, const char \texorpdfstring{$\ast$}{*}b)
 \begin{DoxyCompactList}\small\item\em Confronto case-\/insensitive tra due stringhe ASCII. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{utils_8h_a63fac8f267e6e14f2946959cfb11cc59}{flush\+Line}} (void)
-\begin{DoxyCompactList}\small\item\em Svuota il buffer di input fino al carattere di newline o EOF. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Svuota il buffer di input fino al carattere di newline o EOF. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{utils_8h_a10071508e566532c1b9d005665990706}{stampa\+Intestazione\+Tabella\+Veicoli}} (void)
+\begin{DoxyCompactList}\small\item\em Stampa l\textquotesingle{}intestazione della tabella per l\textquotesingle{}elenco veicoli. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{utils_8h_a0f9699348248a467e2bcaa99d714ac4e}{stampa\+Riga\+Tabella\+Veicolo}} (const \mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}v)
+\begin{DoxyCompactList}\small\item\em Stampa una riga tabellare per un veicolo (Targa, Tipo, Ora, Posto, Piano). \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
@@ -69,7 +73,7 @@ Francesco Giannulo -\/ matricola 825071 ~\newline
 Luglio 2025
 \end{DoxyDate}
 \begin{DoxySeeAlso}{See also}
-\doxylink{managementVeicoli_8h}{management\+Veicoli.\+h}, \doxylink{IOfun_8h}{IOfun.\+h}, struttura\+Dati.\+h 
+\doxylink{managementVeicoli_8h}{management\+Veicoli.\+h}, \doxylink{IOfun_8h}{IOfun.\+h}, \doxylink{StrutturaDati_8h}{Struttura\+Dati.\+h} 
 \end{DoxySeeAlso}
 
 
@@ -181,28 +185,14 @@ char \texorpdfstring{$\ast$}{*} create\+Log\+File (\begin{DoxyParamCaption}\item
 
 
 
-Crea (o riutilizza) un file di log basato sulla data corrente. 
+Crea un file di log in ./log/ con nome basato su data/ora. 
 
-Questa funzione controlla l\textquotesingle{}esistenza e lo stato della directory di log ({\ttfamily "{}./log/"{}}) tramite {\ttfamily \doxylink{utils_8h_a0618a4209d8510cf691c3107c54b10b3}{check\+Log\+Dir()}} e verifica se \textquotesingle{} vuota con {\ttfamily is\+Directory\+Empty()}. Se la directory \textquotesingle{} accessibile, viene generato un nome di file nel formato\+: {\ttfamily "{}./log/log\+\_\+\+YYYY-\/\+MM-\/\+DD\+\_\+\+HH\+:\+MM\+:\+SS.\+log"{}}, utilizzando la data ottenuta da {\ttfamily ottieni\+\_\+data\+\_\+formattata()}.
+Usa {\ttfamily \doxylink{utils_8h_a0618a4209d8510cf691c3107c54b10b3}{check\+Log\+Dir()}} per assicurare l\textquotesingle{}esistenza della cartella e {\ttfamily \doxylink{utils_8h_a2981ac409f743926dba59e944169800d}{get\+Local\+Time\+For\+Log()}} per generare un nome del tipo {\ttfamily ./log/log\+\_\+\+YYYY\+\_\+\+MM\+\_\+\+DD\+\_\+\+HH\+\_\+\+MM\+\_\+\+SS.log}. Crea il file in modalità scrittura.
 
-
-\begin{DoxyItemize}
-\item Se la directory \textquotesingle{} vuota, il file viene creato con modalit\textquotesingle{} {\ttfamily "{}w"{}}.
-\item Se la directory contiene gi\textquotesingle{} file, il file viene riutilizzato (non viene sovrascritto).
-\end{DoxyItemize}
-
-\begin{DoxyNote}{Note}
-Il nome del file viene scritto in una variabile {\ttfamily static} interna, quindi successive chiamate sovrascrivono il valore precedente. La funzione non \textquotesingle{} thread-\/safe.
-\end{DoxyNote}
-
-\begin{DoxyParams}{Parameters}
-{\em path} & Un percorso fisico della directory dove creare il file di log. (il valore \textquotesingle{} hardcoded a {\ttfamily "{}./log/"{}}).\\
-\hline
-\end{DoxyParams}
 \begin{DoxyReturn}{Returns}
-Un puntatore alla stringa contenente il nome del file di log creato o utilizzato.
+Puntatore a buffer statico con il percorso del file oppure NULL in caso di errore.
 \end{DoxyReturn}
-Crea (o riutilizza) un file di log basato sulla data corrente.
+Crea un file di log in ./log/ con nome basato su data/ora.
 
 La funzione verifica prima l’esistenza della directory "{}./log"{} tramite {\ttfamily \doxylink{utils_8h_a0618a4209d8510cf691c3107c54b10b3}{check\+Log\+Dir()}}. Se la directory esiste o viene creata correttamente, genera un nome file nel formato\+: "{}./log/log\+\_\+\+YYYY\+\_\+\+MM\+\_\+\+DD\+\_\+\+HH\+\_\+\+MM\+\_\+\+SS.\+log"{} usando {\ttfamily \doxylink{utils_8h_a2981ac409f743926dba59e944169800d}{get\+Local\+Time\+For\+Log()}}. Successivamente crea fisicamente il file con {\ttfamily fopen} in modalità scrittura e lo chiude subito. La funzione restituisce un puntatore statico alla stringa contenente il percorso completo del file.
 
@@ -283,17 +273,14 @@ char \texorpdfstring{$\ast$}{*} get\+Local\+Time\+For\+Log (\begin{DoxyParamCapt
 
 
 
-Restituisce una stringa contenente la data e l\textquotesingle{}ora locale corrente. 
+Restituisce la data/ora locale formattata per i log. 
 
-Questa funzione ottiene il tempo corrente del sistema, lo converte in formato locale (struct tm), e lo formatta in una stringa leggibile nel formato "{}\+YYYY-\/\+MM-\/\+DD\+\_\+\+HH\+:\+MM\+:\+SS"{}. La stringa \textquotesingle{} memorizzata in una variabile statica interna, quindi non deve essere deallocata dal chiamante.
+Formatta nel pattern "{}\+YYYY\+\_\+\+MM\+\_\+\+DD\+\_\+\+HH\+\_\+\+MM\+\_\+\+SS"{} e restituisce un puntatore a buffer statico (valido fino alla chiamata successiva).
 
 \begin{DoxyNote}{Note}
-Poich\textquotesingle{} la stringa \textquotesingle{} statica, successive chiamate alla funzione sovrascriveranno il valore precedente. Non \textquotesingle{} thread-\/safe.
+Non thread-\/safe (uso di buffer statico condiviso).
 \end{DoxyNote}
-\begin{DoxyReturn}{Returns}
-Un puntatore a una stringa statica contenente la data e ora corrente.
-\end{DoxyReturn}
-Restituisce una stringa contenente la data e l\textquotesingle{}ora locale corrente.
+Restituisce la data/ora locale formattata per i log.
 
 Ottiene l’orario corrente del sistema e lo converte in una stringa formattata secondo il pattern "{}\+YYYY\+\_\+\+MM\+\_\+\+DD\+\_\+\+HH\+\_\+\+MM\+\_\+\+SS"{}, adatto per essere utilizzato nei nomi di file di log o nelle voci di log stesso. La stringa viene memorizzata in un buffer statico, quindi il puntatore restituito rimane valido fino alla successiva chiamata della funzione.
 
@@ -452,7 +439,21 @@ int ottieni\+Durata (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$
 
 
 
-Calcola la durata in minuti tra un orario di ingresso e uno di uscita. 
+Calcola la durata (in minuti) tra due orari "{}\+HH\+:\+MM"{}. 
+
+Valida i formati, i range e la relazione temporale (uscita \texorpdfstring{$>$}{>} ingresso). Restituisce -\/1 in caso di input invalido o se l’uscita non è successiva all’ingresso.
+
+
+\begin{DoxyParams}{Parameters}
+{\em ora\+Ingresso} & Orario di ingresso "{}\+HH\+:\+MM"{}. \\
+\hline
+{\em ora\+Uscita} & Orario di uscita "{}\+HH\+:\+MM"{}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Minuti trascorsi oppure -\/1 in caso di errore.
+\end{DoxyReturn}
+Calcola la durata (in minuti) tra due orari "{}\+HH\+:\+MM"{}.
 
 La funzione riceve due stringhe nel formato "{}\+HH\+:\+MM"{}\+: {\ttfamily ora\+Ingresso} e {\ttfamily ora\+Uscita}. Controlla che entrambe le stringhe siano valide, che rispettino il formato corretto, e che i valori di ore e minuti siano compresi nei range \mbox{[}0-\/23\mbox{]} e \mbox{[}0-\/59\mbox{]}. Restituisce la differenza in minuti tra l’ora di uscita e l’ora di ingresso.
 
@@ -482,6 +483,19 @@ char \texorpdfstring{$\ast$}{*} ottieni\+Exit\+Time (\begin{DoxyParamCaption}\it
 
 Richiede all’utente un orario di uscita valido successivo a quello di ingresso. 
 
+Acquisisce da stdin un orario nel formato "{}\+HH\+:\+MM"{}, valida formato e range e verifica che sia strettamente successivo a {\ttfamily entry\+Time}. In caso di errori ripete la richiesta finché non ottiene un valore valido.
+
+
+\begin{DoxyParams}{Parameters}
+{\em entry\+Time} & Orario di ingresso nel formato "{}\+HH\+:\+MM"{}. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Puntatore a buffer statico con l’orario di uscita valido; "{}error"{} se {\ttfamily entry\+Time} è invalido.
+\end{DoxyReturn}
+\begin{DoxyNote}{Note}
+Usa un buffer statico condiviso\+: ogni chiamata sovrascrive la precedente. Non thread-\/safe.
+\end{DoxyNote}
 La funzione riceve come parametro {\ttfamily entry\+Time}, una stringa nel formato "{}\+HH\+:\+MM"{}, e richiede all’utente di inserire un orario di uscita tramite stdin. Effettua controlli di validità sul formato e sui valori inseriti, assicurandosi che l’orario di uscita sia successivo all’ingresso. Il valore restituito è un puntatore a un buffer statico contenente l’orario valido in formato "{}\+HH\+:\+MM"{}.
 
 
@@ -501,6 +515,31 @@ Se {\ttfamily entry\+Time} non rispetta il formato "{}\+HH\+:\+MM"{}, viene rest
 \begin{DoxySeeAlso}{See also}
 \doxylink{utils_8c_a63fac8f267e6e14f2946959cfb11cc59}{flush\+Line()} 
 \end{DoxySeeAlso}
+\Hypertarget{utils_8h_a10071508e566532c1b9d005665990706}\index{utils.h@{utils.h}!stampaIntestazioneTabellaVeicoli@{stampaIntestazioneTabellaVeicoli}}
+\index{stampaIntestazioneTabellaVeicoli@{stampaIntestazioneTabellaVeicoli}!utils.h@{utils.h}}
+\doxysubsubsection{\texorpdfstring{stampaIntestazioneTabellaVeicoli()}{stampaIntestazioneTabellaVeicoli()}}
+{\footnotesize\ttfamily \label{utils_8h_a10071508e566532c1b9d005665990706} 
+void stampa\+Intestazione\+Tabella\+Veicoli (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Stampa l\textquotesingle{}intestazione della tabella per l\textquotesingle{}elenco veicoli. 
+
+Colonne\+: Targa, Tipo, Ora, Posto, Piano. \Hypertarget{utils_8h_a0f9699348248a467e2bcaa99d714ac4e}\index{utils.h@{utils.h}!stampaRigaTabellaVeicolo@{stampaRigaTabellaVeicolo}}
+\index{stampaRigaTabellaVeicolo@{stampaRigaTabellaVeicolo}!utils.h@{utils.h}}
+\doxysubsubsection{\texorpdfstring{stampaRigaTabellaVeicolo()}{stampaRigaTabellaVeicolo()}}
+{\footnotesize\ttfamily \label{utils_8h_a0f9699348248a467e2bcaa99d714ac4e} 
+void stampa\+Riga\+Tabella\+Veicolo (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}}]{v}{}\end{DoxyParamCaption})}
+
+
+
+Stampa una riga tabellare per un veicolo (Targa, Tipo, Ora, Posto, Piano). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em v} & Puntatore costante a {\ttfamily \doxylink{structVeicolo}{Veicolo}}. \\
+\hline
+\end{DoxyParams}
 \Hypertarget{utils_8h_af31f24ab72eb9178bd2339d1da328a44}\index{utils.h@{utils.h}!str\_casecmp@{str\_casecmp}}
 \index{str\_casecmp@{str\_casecmp}!utils.h@{utils.h}}
 \doxysubsubsection{\texorpdfstring{str\_casecmp()}{str\_casecmp()}}
@@ -554,28 +593,11 @@ void write\+Log\+File (\begin{DoxyParamCaption}\item[{const char \texorpdfstring
 
 
 
-Scrive una riga di log nel file specificato, includendo livello di severit\textquotesingle{}, timestamp e messaggio. 
+Appende una voce JSON-\/compatibile al log con severity/timestamp/messaggio. 
 
-Questa funzione apre (o crea) un file di log in modalit\textquotesingle{} append ({\ttfamily "{}a"{}}), in modo da aggiungere nuove voci senza sovrascrivere quelle esistenti. Ogni voce di log \textquotesingle{} formattata come\+: {\ttfamily \{ SEVERITY \+: \texorpdfstring{$<$}{<}livello\texorpdfstring{$>$}{>}, TIMESTAMP \+: \texorpdfstring{$<$}{<}data e ora\texorpdfstring{$>$}{>}, MESSAGE \+: \texorpdfstring{$<$}{<}testo\texorpdfstring{$>$}{>} \}}.
+Usa {\ttfamily \doxylink{utils_8h_a2981ac409f743926dba59e944169800d}{get\+Local\+Time\+For\+Log()}} e {\ttfamily \doxylink{utils_8c_a30a4e80ea23d6222a77b39b20ad7ba8d}{create\+Body\+Log\+Json\+Compatible()}} per costruire la riga e la appende a {\ttfamily log\+Name} (apertura in modalità append).
 
-La data e l\textquotesingle{}ora vengono generate dinamicamente tramite {\ttfamily ottieni\+\_\+data\+\_\+formattata()} al momento della scrittura.
-
-
-\begin{DoxyParams}{Parameters}
-{\em log\+Name} & Nome o percorso del file di log in cui scrivere. \\
-\hline
-{\em severity} & Livello di severit\textquotesingle{} del messaggio (es. {\ttfamily "{}\+INFO"{}}, {\ttfamily "{}\+ERROR"{}}, {\ttfamily "{}\+DEBUG"{}}). \\
-\hline
-{\em message} & Il contenuto informativo o descrittivo da registrare nel log.\\
-\hline
-\end{DoxyParams}
-\begin{DoxyNote}{Note}
-Se il file non pu\textquotesingle{} essere aperto, la funzione stampa un messaggio di errore usando {\ttfamily perror()} e termina senza scrivere.
-\end{DoxyNote}
-\begin{DoxyReturn}{Returns}
-Nessun valore restituito; la funzione ha effetto collaterale sul file di log.
-\end{DoxyReturn}
-Scrive una riga di log nel file specificato, includendo livello di severit\textquotesingle{}, timestamp e messaggio.
+Appende una voce JSON-\/compatibile al log con severity/timestamp/messaggio.
 
 La funzione genera un timestamp corrente tramite {\ttfamily \doxylink{utils_8h_a2981ac409f743926dba59e944169800d}{get\+Local\+Time\+For\+Log()}} e costruisce una stringa JSON compatibile usando {\ttfamily \doxylink{utils_8c_a30a4e80ea23d6222a77b39b20ad7ba8d}{create\+Body\+Log\+Json\+Compatible()}}, contenente i campi "{}severity"{}, "{}timestamp"{} e "{}message"{}. Apre il file specificato in modalità append ({\ttfamily "{}a"{}}), quindi aggiunge la voce JSON senza sovrascrivere il contenuto esistente. Dopo la scrittura, chiude il file e libera la memoria dinamica utilizzata per il corpo JSON.
 

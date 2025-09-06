@@ -105,10 +105,18 @@ Architettura del progetto</h1>
 <div class="line">|-- utils.c/.h                 -&gt; Utility (logging, stringhe, validazioni, tempo)</div>
 <div class="line">|-- testing.c/.h               -&gt; Suite di test automatizzati con log JSON</div>
 <div class="line">|-- parcheggio.csv             -&gt; File CSV dei veicoli in ingresso</div>
-<div class="line">|-- dominioVeicoli.c/.h        -&gt; Funzioni di dominio per la srtruct Veicolo</div>
-<div class="line">|-- analisiUscite.c/.h         -&gt; ADT per la struct LogUscita</div>
+<div class="line">|-- dominioVeicoli.c/.h        -&gt; Funzioni di dominio per la struct Veicolo</div>
+<div class="line">|-- analisiUscite.c/.h         -&gt; Registrazione uscite e statistiche (struct interna privata)</div>
 <div class="line">`-- log/                       -&gt; Directory per i file di log</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md2"></a>
+Principi chiave</h2>
+<ul>
+<li>ADT rigorosi: <span class="tt"><a class="el" href="structVeicolo.html" title="Rappresentazione interna dell&#39;ADT veicolo (privata al modulo).">Veicolo</a></span> è opaco; i moduli esterni usano solo le API pubbliche.</li>
+<li>Incapsulamento struttura dati: <span class="tt"><a class="el" href="structNodo.html" title="Nodo dell&#39;albero binario di ricerca (BST) utilizzato per rappresentare veicoli nel parcheggio.">Nodo</a></span> del BST è opaco all'esterno di <span class="tt"><a class="el" href="StrutturaDati_8c.html" title="Implementazione della struttura dati albero binario di ricerca (BST) per la gestione dei veicoli.">StrutturaDati.c</a></span>.</li>
+<li>Programmazione difensiva: controlli su puntatori, validazioni d’input, messaggi d’errore chiari.</li>
+<li>Separazione I/O vs logica: parsing/serializzazione isolate da struttura dati e dominio.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
 Requisiti e build</h1>
 <ul>
 <li>Compilatore C con supporto C11.</li>
@@ -117,15 +125,22 @@ Requisiti e build</h1>
 <li>Compilazione: <span class="tt">make</span></li>
 <li>Esecuzione: <span class="tt">./gestionale</span></li>
 <li>Pulizia: <span class="tt">make clean</span></li>
+<li>I test vengono eseguiti automaticamente ad ogni run (nessun target dedicato)</li>
 </ul>
 </li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md3"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+Note sul Makefile</h2>
+<ul>
+<li>La build produce un unico binario <span class="tt">gestionale</span> che linka anche <span class="tt">testing.o</span>.</li>
+<li>All'avvio, il programma esegue la suite di test in modo silenzioso e poi mostra il menu.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
 Flusso principale e funzioni chiave</h1>
 <ul>
 <li>Import CSV -&gt; costruzione BST quasi bilanciato:<ul>
 <li>Lettura righe con rilevazione automatica dell'header (riga di intestazione saltata solo se presente).</li>
-<li>Parsing robusto della riga in <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span> con normalizzazioni a monte:<ul>
+<li>Parsing robusto della riga in <span class="tt"><a class="el" href="structVeicolo.html" title="Rappresentazione interna dell&#39;ADT veicolo (privata al modulo).">Veicolo</a></span> (in <span class="tt"><a class="el" href="dominioVeicoli_8c.html" title="Funzioni di dominio/UI per l&#39;acquisizione, la ricerca e la modifica dei veicoli.">dominioVeicoli.c</a></span>) con normalizzazioni a monte:<ul>
 <li>Targa: sempre uppercase</li>
 <li>Tipo: TitleCase (Auto, Moto, Furgone)</li>
 <li>Posto: lettera uppercase, numero [1..55]</li>
@@ -146,13 +161,13 @@ Flusso principale e funzioni chiave</h1>
 </ul>
 </li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md4"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
 Novità UI/UX</h2>
 <ul>
 <li>Conferme: prompt per eliminazioni (uscite) e per cambio posto durante la modifica</li>
 <li>Stampa tabellare: colonne allineate per visite e ricerche</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md5"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
 Modello dati (ADT Veicolo)</h1>
 <ul>
 <li>Invarianti garantiti dal modulo <span class="tt">managementVeicoli</span>:<ul>
@@ -166,7 +181,142 @@ Modello dati (ADT Veicolo)</h1>
 <li>Accesso ai campi esclusivamente tramite funzioni pubbliche (getTarga, getEntry, estraiPosto, isAuto/isMoto/isFurgone, salvaVeicoloCSV, ...). <br  />
  Nessun modulo esterno deve accedere ai campi della struct direttamente.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md6"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
+Analisi dettagliata dei moduli</h1>
+<p>Di seguito una panoramica approfondita di ogni modulo, responsabilità, API esposte e principali invarianti.</p>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+1) managementVeicoli.c/.h — ADT <span class="tt">Veicolo</span></h2>
+<ul>
+<li>Responsabilità: definire e gestire il tipo astratto <span class="tt"><a class="el" href="structVeicolo.html" title="Rappresentazione interna dell&#39;ADT veicolo (privata al modulo).">Veicolo</a></span> con incapsulamento totale.</li>
+<li>Struttura interna: campi privati (<span class="tt">targa[8]</span>, <span class="tt">tipo[10]</span>, <span class="tt">oraIngresso[6]</span>, <span class="tt">posto[5]</span>, <span class="tt">int piano</span>).</li>
+<li>Costruttori/Destroy:<ul>
+<li><span class="tt"><a class="el" href="managementVeicoli_8c.html#a35cebfc69f81f019c515dba841ea454d" title="Restituisce un Veicolo con tutti i campi azzerati.">veicoloVuoto()</a></span> crea un oggetto azzerato; <span class="tt"><a class="el" href="managementVeicoli_8c.html#acd56dffcc44aa77285845702766a3ece" title="Libera un oggetto Veicolo allocato dinamicamente.">liberaVeicolo()</a></span> rilascia la memoria.</li>
+<li>Costruzioni parziali: <span class="tt"><a class="el" href="managementVeicoli_8c.html#a29945ad1380485f5437f34374a58a49e" title="Costruisce un veicolo con solo la targa nota.">costruisciVeicoloDaTarga()</a></span>, <span class="tt"><a class="el" href="managementVeicoli_8c.html#af79cc3dcef2498847209695417c50213" title="Costruisce un veicolo &quot;fittizio&quot; con solo il posto valorizzato.">costruisciVeicoloDaPosto()</a></span>.</li>
+</ul>
+</li>
+<li>Setter con normalizzazione: <span class="tt">setTarga</span> (uppercase, max 7), <span class="tt">setTipo</span> (TitleCase), <span class="tt">setEntry</span> (HH:MM), <span class="tt">setPosto</span> (lettera uppercase), <span class="tt">setPiano</span>.</li>
+<li>Getter e accessor: <span class="tt">getTarga</span>, <span class="tt">getTipo</span>, <span class="tt">getEntry</span>, <span class="tt">estraiPosto</span>, <span class="tt">getPiano</span> (difensivi su NULL).</li>
+<li>Confronti e predicati: <span class="tt">confrontaVeicoliPerTarga</span> (chiave primaria), <span class="tt">confrontaPosti</span> (case-insensitive), <span class="tt">isAuto/isMoto/isFurgone</span>.</li>
+<li>Serializzazione: <span class="tt"><a class="el" href="managementVeicoli_8c.html#a3f46780996aac0b096424e734fe6d4bc" title="Scrive i dati di un veicolo su un file CSV.">salvaVeicoloCSV(FILE*, const Veicolo*)</a></span>.</li>
+<li>Invarianti: tutti i confronti assumono normalizzazioni applicate dai setter; validazioni “forti” sono nel dominio (vedi modulo 3).</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
+2) StrutturaDati.c/.h — BST di <span class="tt">Veicolo</span> per targa</h2>
+<ul>
+<li>Responsabilità: memorizzare i <span class="tt">Veicolo*</span> in un BST ordinato per targa, fornendo inserimento, cancellazione, visite, conteggio e raccolta.</li>
+<li><a class="el" href="structNodo.html" title="Nodo dell&#39;albero binario di ricerca (BST) utilizzato per rappresentare veicoli nel parcheggio.">Nodo</a> opaco: <span class="tt">typedef struct nodo <a class="el" href="structNodo.html" title="Nodo dell&#39;albero binario di ricerca (BST) utilizzato per rappresentare veicoli nel parcheggio.">Nodo</a>;</span> con campi interni nascosti.</li>
+<li>Costruzione da CSV: <span class="tt"><a class="el" href="StrutturaDati_8c.html#a3db4a90de1cb926f83666236c34f6183" title="Costruisce un albero binario di ricerca (BST) di veicoli a partire da un file CSV.">costruisciAlberoCSV()</a></span><ul>
+<li>Pipeline: <span class="tt">leggiRigheCSV</span> -&gt; <span class="tt">costruisciVeicoloDaRigaCSV</span> (dominio) -&gt; sort per targa -&gt; dedup -&gt; inserimento median-first.</li>
+<li>Obiettivo: albero quasi bilanciato all’avvio, per ricerche/visite efficienti.</li>
+</ul>
+</li>
+<li>Inserimento: <span class="tt">inserisciNodo(radice, v)</span> (ignora duplicati); <span class="tt">aggiungiVeicolo(radice, v)</span> (pre-check + messaggi utente).</li>
+<li>Cancellazione: <span class="tt">eliminaNodo(radice, nodo)</span> gestisce 0/1/2 figli (successore in-order), con robusti check delle anomalie.</li>
+<li>Visite tabellari: <span class="tt">visitaInOrdine</span>, <span class="tt">visitaPreOrdine</span>, <span class="tt">visitaPostOrdine</span> (stampa con funzioni di <span class="tt">utils</span>).</li>
+<li>Query/utilità: <span class="tt">postoOccupato</span>, <span class="tt">raccogliVeicoli</span>, <span class="tt">contaVeicoli</span> (+ <span class="tt">contaVeicoliRicorsiva</span>).</li>
+<li>Deallocazione: <span class="tt">deallocaAlbero</span> libera prima i veicoli poi i nodi (post-order).</li>
+<li>Accessor del nodo (per rispetto ADT): <span class="tt">getVeicolo</span>, <span class="tt">getSinistra</span>, <span class="tt">getDestra</span>.</li>
+<li>Ownership: il BST “prende possesso” dei <span class="tt">Veicolo*</span> passati in inserimento; li libera in <span class="tt">deallocaAlbero</span>.</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
+3) dominioVeicoli.c/.h — Funzioni di dominio/UI</h2>
+<ul>
+<li>Ricerca interattiva per targa: <span class="tt">ricercaVeicolo(radice)</span> (normalizza input, naviga il BST via accessor, stampa risultato).</li>
+<li>Modifica interattiva veicolo: <span class="tt">modificaVeicolo(radice)</span> con validazioni, cambio posto con controllo <span class="tt">postoOccupato</span>, conferme, e uso dei setter ADT.</li>
+<li>Parsing con validazione “forte” da CSV: <span class="tt">costruisciVeicoloDaRigaCSV(riga, &amp;esito)</span> (controlli su formato targa, tipo, orario, posto, piano).</li>
+<li>Acquisizione da tastiera: <span class="tt"><a class="el" href="dominioVeicoli_8c.html#a6dd3a859c62b7b16a1b6e09192e72253" title="Acquisisce interattivamente un nuovo Veicolo da tastiera con validazioni forti.">acquisisciVeicoloDaTastiera()</a></span> (guida l’utente e valida i campi).</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
+4) IOfun.c/.h — I/O CSV</h2>
+<ul>
+<li>Lettura: <span class="tt">leggiRigheCSV(path, &amp;n)</span><ul>
+<li>Rileva header (case-insensitive) e lo salta, rimuove newline, ignora righe vuote.</li>
+<li>Restituisce array dinamico di righe (da liberare con <span class="tt">liberaRigheCSV</span>).</li>
+</ul>
+</li>
+<li>Scrittura: <span class="tt">scriviCSV(nomeFile, array, n)</span><ul>
+<li>Strategia sicura: scrive su <span class="tt">temp.csv</span>, poi <span class="tt">remove</span> e <span class="tt">rename</span> al target.</li>
+<li>Serializza i veicoli tramite <span class="tt">salvaVeicoloCSV</span> dell’ADT.</li>
+</ul>
+</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
+5) utils.c/.h — Utility trasversali</h2>
+<ul>
+<li>Input: <span class="tt"><a class="el" href="utils_8c.html#a63fac8f267e6e14f2946959cfb11cc59" title="Svuota il buffer di input fino al carattere di newline o EOF.">flushLine()</a></span> per ripulire il buffer di stdin dopo <span class="tt">scanf</span>.</li>
+<li>Stringhe e validazioni: <span class="tt">copiaStringaDifensiva</span>, <span class="tt">formattaStringa</span>, <span class="tt">isTargaValida</span>, <span class="tt">str_casecmp</span>.</li>
+<li>Tempo e log: <span class="tt">getLocalTimeForLog</span>, <span class="tt">createLogFile</span> (crea <span class="tt">./log/log_YYYY_MM_DD_HH_MM_SS.log</span>), <span class="tt">createBodyLogJsonCompatible</span>, <span class="tt">writeLogFile</span> (append JSON-like).</li>
+<li>Dati e CSV: <span class="tt">liberaRigheCSV</span>.</li>
+<li>Operazioni su veicoli: <span class="tt">mescolaVeicoli</span> (Fisher–Yates), <span class="tt">ottieniExitTime</span> (interattivo, valida HH:MM), <span class="tt">ottieniDurata</span> (minuti tra due HH:MM).</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
+6) analisiUscite.c/.h — Registro uscite e statistiche</h2>
+<ul>
+<li>Tipo privato: <span class="tt"><a class="el" href="structLogUscita.html" title="Record di log per le uscite dei veicoli nella sessione corrente.">LogUscita</a> { targa, oraIngresso, oraUscita, tariffa }</span> (non esposto in header).</li>
+<li>Registro sessione: array statico di <span class="tt">LogUscita*</span> (max 512) + contatore.</li>
+<li><span class="tt">memorizzaUscita(v)</span>: estrazione dati via ADT, acquisizione <span class="tt">oraUscita</span> da <span class="tt">utils</span>, calcolo tariffa per tipologia, stampa riepilogo, inserimento nel registro.</li>
+<li><span class="tt"><a class="el" href="analisiUscite_8c.html#a69c11f1eff5c57cefca64cac1e91f037" title="Calcola e stampa le statistiche sulle tariffe delle uscite registrate.">calcolaStatisticheUscite()</a></span>: somma, media, max, min, moda (conteggio naive), mediana (sort semplice) sui valori del registro.</li>
+<li>Note: il registro vive in memoria per la durata della sessione (nessun salvataggio su disco previsto).</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
+7) ricercaFiltrata.c/.h — Ricerca e stampa filtrata</h2>
+<ul>
+<li>Struttura filtro privata con flag di attivazione (tipo, piano, posto, fascia oraria).</li>
+<li><span class="tt">ricercaFiltrata(radice)</span>: guida utente, visita in-order del BST (via accessor ADT), <span class="tt">matchVeicoloFiltro</span> su ogni veicolo, stampa tabellare risultati.</li>
+<li>Confronti tramite API ADT (<span class="tt">getTipo</span>, <span class="tt">getPiano</span>, <span class="tt">estraiPosto</span>, <span class="tt">getEntry</span>, <span class="tt">confrontaPosti</span>).</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
+8) testing.c/.h — Suite di test automatizzati</h2>
+<ul>
+<li>Esecuzione: <span class="tt"><a class="el" href="testing_8c.html#aea3c72e272a636c8c96524fb3993111a" title="Avvia l&#39;intera suite di test con logging e silenziamento output.">avviaTest()</a></span> crea file di log e silenzia temporaneamente stdout/stderr (ripristina a fine suite).</li>
+<li>Macro di asserzione con logging: <span class="tt">ASSERT_TRUE/…</span> scrivono su log JSON-like (livello INFO/ERROR) e usano <span class="tt">assert</span> sui fallimenti.</li>
+<li>Copertura:<ul>
+<li>Costruzione BST da CSV (ordinamento, dedup, median-first);</li>
+<li>Inserimenti, duplicati, visite, conteggi, posto occupato;</li>
+<li>Setter/getter e normalizzazioni ADT;</li>
+<li>Raccolta + scrittura CSV; utilità (<span class="tt">isTargaValida</span>, <span class="tt">str_casecmp</span>, <span class="tt">ottieniDurata</span>, <span class="tt">mescolaVeicoli</span>);</li>
+<li>Casi edge per CSV (file solo header, file vuoto);</li>
+<li>Eliminazione root 0/1/2 figli (casi principali) e varianti. La suite di test è parte integrante del binario ed è eseguita automaticamente ad ogni run.</li>
+</ul>
+</li>
+</ul>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
+9) main.c — UI testuale (menu)</h2>
+<ul>
+<li>Costruisce l’albero da <span class="tt">parcheggio.csv</span>.</li>
+<li>Menu di operazioni: visite, ricerca filtrata, inserimento, uscita (con conferma e cancellazione dal BST), ricerca per targa, statistiche, modifica veicolo, salvataggio su CSV.</li>
+<li>Salvataggio: raccoglie puntatori ai veicoli (<span class="tt">raccogliVeicoli</span>), mescola (<span class="tt">mescolaVeicoli</span>), scrive (<span class="tt">scriviCSV</span>).</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md18"></a>
+Complessità e prestazioni</h1>
+<ul>
+<li>BST per targa:<ul>
+<li>Costruzione da CSV: <span class="tt">O(n log n)</span> per sort + <span class="tt">O(n)</span> per inserimento median-first.</li>
+<li>Ricerca/inserimento/eliminazione: <span class="tt">O(h)</span> con <span class="tt">h</span> altezza dell’albero (≈ <span class="tt">O(log n)</span> su albero bilanciato, <span class="tt">O(n)</span> nel peggiore).</li>
+</ul>
+</li>
+<li>Visite e scansioni: <span class="tt">O(n)</span> (visite, <span class="tt">raccogliVeicoli</span>, <span class="tt">postoOccupato</span>, <span class="tt">contaVeicoli</span>).</li>
+<li>I/O CSV: lettura <span class="tt">O(n)</span>, scrittura <span class="tt">O(n)</span> (lineare nel numero di righe/veicoli).</li>
+<li>Statistiche uscite: <span class="tt">O(k)</span> sul numero di uscite registrate (k ≤ 512), con calcolo mediana <span class="tt">O(k^2)</span> nell’implementazione attuale (ordinamento semplice) — sufficiente per k piccolo.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md19"></a>
+Gestione memoria e ownership</h1>
+<ul>
+<li>IOfun: alloca array di stringhe per le righe lette; il chiamante libera con <span class="tt">liberaRigheCSV</span>.</li>
+<li>Dominio: costruisce <span class="tt">Veicolo*</span> da riga CSV; ownership trasferita al BST in inserimento.</li>
+<li>BST: possiede i <span class="tt">Veicolo*</span> contenuti e li rilascia in <span class="tt">deallocaAlbero</span>.</li>
+<li>Registro uscite: alloca copie (<span class="tt">LogUscita*</span>) e le conserva fino a termine sessione (nessuna dealloc esplicita prevista al momento).</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md20"></a>
+Dipendenze tra moduli (sintesi)</h1>
+<ul>
+<li><span class="tt">StrutturaDati</span> dipende da <span class="tt">managementVeicoli</span> (comparazioni, accessor) e dal dominio per la costruzione da CSV.</li>
+<li><span class="tt">dominioVeicoli</span> dipende da <span class="tt">managementVeicoli</span> (setter/getter) e da <span class="tt">StrutturaDati</span> (accessor nodo) per la navigazione.</li>
+<li><span class="tt">IOfun</span> è indipendente dal layout di <span class="tt"><a class="el" href="structVeicolo.html" title="Rappresentazione interna dell&#39;ADT veicolo (privata al modulo).">Veicolo</a></span> (usa solo <span class="tt">salvaVeicoloCSV</span>).</li>
+<li><span class="tt">utils</span> non conosce l’implementazione di <span class="tt"><a class="el" href="structVeicolo.html" title="Rappresentazione interna dell&#39;ADT veicolo (privata al modulo).">Veicolo</a></span> (eccetto accessor pubblici quando stampa).</li>
+<li><span class="tt">analisiUscite</span> usa esclusivamente accessor/predicati dell’ADT <span class="tt"><a class="el" href="structVeicolo.html" title="Rappresentazione interna dell&#39;ADT veicolo (privata al modulo).">Veicolo</a></span>.</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md21"></a>
 CSV di input</h1>
 <ul>
 <li>Riga dati accettata (senza header): <div class="fragment"><div class="line">AB123CD,Auto,08:15,A13,1</div>
@@ -174,7 +324,7 @@ CSV di input</h1>
 <li>Se il file contiene un header (es. <span class="tt">targa,tipo,oraIngresso,posto,piano</span>), viene rilevato e ignorato automaticamente.</li>
 <li>Righe malformate sono ignorate e segnalate su stderr; targhe duplicate sono deduplicate prima dell'inserimento nel BST.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md7"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md22"></a>
 Registrazione uscite e tariffe</h1>
 <ul>
 <li>Alla registrazione di un'uscita, il sistema richiede un orario di uscita valido (successivo all'ingresso), calcola la durata e applica la tariffa a quarti d'ora:<ul>
@@ -185,40 +335,48 @@ Registrazione uscite e tariffe</h1>
 </li>
 <li>Riepilogo a schermo e memorizzazione su registro interno per statistiche.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md8"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md23"></a>
 Salvataggio su CSV</h1>
 <ul>
 <li>Il salvataggio a fine sessione avviene su file <span class="tt">parcheggio.csv</span> senza intestazione.</li>
 <li>Strategia sicura: scrittura su file temporaneo e rinomina finale; ordine delle righe casuale tramite shuffle.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md9"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md24"></a>
 Logging</h1>
 <ul>
 <li>I test e alcune operazioni scrivono log JSON-compatibili in <span class="tt">./log/log_YYYY_MM_DD_HH_MM_SS.log</span>.</li>
 <li>Esempio di riga di log: <div class="fragment"><div class="line">{ &quot;severity&quot;: &quot;INFO&quot;, &quot;timestamp&quot;: &quot;2025_09_01_11_08_51&quot;, &quot;message&quot;: &quot;TEST N 3 Completato con successo per funzione contaVeicoli_testing()&quot; }</div>
 </div><!-- fragment --></li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md10"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md25"></a>
 Testing</h1>
 <ul>
-<li>Avvio dalla UI: menu -&gt; voce 7 (Effettua test).</li>
-<li>Caratteristiche:<ul>
-<li>Test silenziosi: durante l'esecuzione i messaggi a schermo sono soppressi, ad eccezione della notifica con il percorso del file di log.</li>
-<li>Copertura: I/O CSV, costruzione BST e conteggi, inserimenti/ricerche, posto occupato, validazioni, shuffle, eliminazione nodi (0/1/2 figli), raccolta+scrittura CSV di test.</li>
-<li>Log: risultati dei test con severita' INFO/ERROR e numerazione progressiva.</li>
+<li>Esecuzione: automatica all'avvio di ogni run (<span class="tt">./gestionale</span>).<ul>
+<li>La suite crea un file di log in <span class="tt">./log/</span> e silenzia temporaneamente stdout/stderr.</li>
+<li>Al termine dei test, viene mostrato il menu dell'applicazione.</li>
 </ul>
 </li>
-<li>Nota: i test creano e rimuovono un file di prova <span class="tt">test_output.csv</span> nella directory corrente.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md11"></a>
+<p>Copertura test principale:</p><ul>
+<li>Lettura/scrittura CSV con gestione header e righe vuote</li>
+<li>Costruzione BST (ordinamento, deduplica, inserimento median-first)</li>
+<li>Inserimenti, ricerche (per targa), visite e conteggi per tipologia</li>
+<li>Verifica posto occupato (case-insensitive)</li>
+<li>Validazioni dominio e normalizzazioni (targa, tipo, orari, posto, piano)</li>
+<li>Eliminazione nodi (0/1/2 figli) con successore in-order</li>
+<li>Raccolta veicoli e salvataggio CSV di test</li>
+<li>Utility: shuffle, durata ingresso→uscita, confronti case-insensitive</li>
+</ul>
+<p>I test scrivono log JSON-compatibili in <span class="tt">./log/log_YYYY_MM_DD_HH_MM_SS.log</span> e possono creare/rimuovere file temporanei (<span class="tt">test_output.csv</span>, <span class="tt">tmp_out.csv</span>, <span class="tt">tmp_io_test.csv</span>, <span class="tt">tmp_dedup.csv</span>).</p>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md26"></a>
 Note di design</h1>
 <ul>
-<li>Separazione dei moduli rigorosa (ADT): nessun accesso diretto ai campi di <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span> fuori da <span class="tt">managementVeicoli</span>.</li>
+<li>Separazione dei moduli rigorosa (ADT): nessun accesso diretto ai campi di <span class="tt"><a class="el" href="structVeicolo.html" title="Rappresentazione interna dell&#39;ADT veicolo (privata al modulo).">Veicolo</a></span> fuori da <span class="tt">managementVeicoli</span>.</li>
 <li>Normalizzazioni e validazioni a monte, per garantire confronti coerenti e deduplica affidabile.</li>
 <li>Costruzione BST con strategia median-first per minimizzare l'altezza iniziale; inserimenti successivi non sono bilanciati (possibile evoluzione: AVL/RB-tree).</li>
 <li>CSV robusto: header opzionale rilevato, righe vuote ignorate, newline rimossi.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md12"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md27"></a>
 TODO</h1>
 <ul class="check">
 <li class="unchecked">API non interattive per ricerca/eliminazione per targa (es. cercaPerTarga, eliminaPerTarga)</li>
@@ -227,14 +385,33 @@ TODO</h1>
 <li class="unchecked">Scrittura CSV atomica cross-platform (gestione differenze Windows)</li>
 </ul>
 <ul class="check">
-<li class="unchecked">Estendere test con casi limite su parsing e tariffe</li>
+<li class="unchecked">Estendere test con casi limite su parsing e tariffe<ul class="check">
+<li class="unchecked">Deallocazione del registro uscite a fine sessione</li>
 </ul>
 <ul class="check">
-<li class="unchecked">Documentazione Doxygen: esempi di utilizzo per le API principali</li>
+<li class="unchecked">Migliorare calcolo mediana/moda (complessità) per grandi k</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md13"></a>
+</li>
+</ul>
+<ul class="check">
+<li class="unchecked">Documentazione Doxygen: esempi d'uso per le API principali</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md28"></a>
+Documentazione (Doxygen)</h1>
+<p>Genera la documentazione HTML e LaTeX a partire dai commenti Doxygen presenti nel codice:</p>
+<div class="fragment"><div class="line">doxygen Doxyfile</div>
+</div><!-- fragment --><p>Punti salienti documentati:</p><ul>
+<li>ADT <span class="tt"><a class="el" href="structVeicolo.html" title="Rappresentazione interna dell&#39;ADT veicolo (privata al modulo).">Veicolo</a></span> e accessor/setter in <span class="tt"><a class="el" href="managementVeicoli_8h.html" title="Interfaccia per la gestione dell&#39;ADT Veicolo.">managementVeicoli.h</a></span></li>
+<li>Struttura <span class="tt"><a class="el" href="structNodo.html" title="Nodo dell&#39;albero binario di ricerca (BST) utilizzato per rappresentare veicoli nel parcheggio.">Nodo</a></span> e operazioni BST in <span class="tt"><a class="el" href="StrutturaDati_8h.html" title="Interfaccia per la struttura dati principale del progetto: albero binario di ricerca (BST).">StrutturaDati.h</a>/.c</span> (con nuovi accessor <span class="tt">getSinistra</span>/<span class="tt">getDestra</span>)</li>
+<li>Funzioni I/O su CSV (<span class="tt"><a class="el" href="IOfun_8h.html" title="Interfaccia per le operazioni di Input/Output su CSV.">IOfun.h</a>/.c</span>)</li>
+<li>Suite di test (<span class="tt"><a class="el" href="testing_8c.html" title="Implementazione della suite di test per il progetto Gestionale Parcheggio.">testing.c</a>/.h</span>) con helper macro riutilizzabili per asserzioni<ul>
+<li>Esecuzione automatica dei test all'avvio</li>
+</ul>
+</li>
+</ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md29"></a>
 Esempi di utilizzo (CLI)</h1>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md14"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md30"></a>
 Ricerca filtrata (esempio rapido)</h1>
 <p>Esegue una visita filtrata scegliendo i criteri desiderati; stampa i risultati in forma tabellare.</p>
 <div class="fragment"><div class="line">===== Menu =====</div>
@@ -261,7 +438,7 @@ Ricerca filtrata (esempio rapido)</h1>
 <div class="line">AB123CD  Auto     08:15  A13    1</div>
 <div class="line">CD456EF  Auto     09:40  A02    1</div>
 <div class="line">Totale: 2</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md15"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md31"></a>
 Screenshot testuale del menu</h2>
 <div class="fragment"><div class="line">===== Menu =====</div>
 <div class="line">1. Visualizza veicoli presenti</div>
@@ -270,11 +447,10 @@ Screenshot testuale del menu</h2>
 <div class="line">4. Cerca veicolo</div>
 <div class="line">5. Visualizza statistiche sessione</div>
 <div class="line">6. Esci (salva le modifiche)</div>
-<div class="line">7. Effettua test (Consigliato)</div>
-<div class="line">8. Esci senza salvare</div>
-<div class="line">9. Modifica veicolo gia&#39; presente</div>
+<div class="line">7. Esci senza salvare</div>
+<div class="line">8. Modifica veicolo gia&#39; presente</div>
 <div class="line">Scelta: _</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md16"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md32"></a>
 Sessione di esempio (ricerca, inserimento, salvataggio)</h2>
 <div class="fragment"><div class="line">$ ./gestionale</div>
 <div class="line">Benvenuto nel programma gestionale parcheggio multipiano.</div>
@@ -287,9 +463,8 @@ Sessione di esempio (ricerca, inserimento, salvataggio)</h2>
 <div class="line">4. Cerca veicolo</div>
 <div class="line">5. Visualizza statistiche sessione</div>
 <div class="line">6. Esci (salva le modifiche)</div>
-<div class="line">7. Effettua test (Consigliato)</div>
-<div class="line">8. Esci senza salvare</div>
-<div class="line">9. Modifica veicolo gia&#39; presente</div>
+<div class="line">7. Esci senza salvare</div>
+<div class="line">8. Modifica veicolo gia&#39; presente</div>
 <div class="line">Scelta: 4</div>
 <div class="line">Inserisci la targa da cercare: AB123CD</div>
 <div class="line">Nessun veicolo trovato con la targa &quot;AB123CD&quot;.</div>
@@ -321,7 +496,7 @@ Sessione di esempio (ricerca, inserimento, salvataggio)</h2>
 <div class="line">===== Menu =====</div>
 <div class="line">Scelta: 6</div>
 <div class="line">Uscita dal programma. Salvataggio in corso...</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md17"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md33"></a>
 Sessione di esempio (uscita veicolo e statistiche)</h2>
 <div class="fragment"><div class="line">===== Menu =====</div>
 <div class="line">Scelta: 3</div>

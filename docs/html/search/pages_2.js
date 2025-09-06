@@ -1,7 +1,4 @@
 var searchData=
 [
-  ['chiave_0',['Flusso principale e funzioni chiave',['../md_README.html#autotoc_md3',1,'']]],
-  ['cli_1',['Esempi di utilizzo (CLI)',['../md_README.html#autotoc_md13',1,'']]],
-  ['csv_2',['Salvataggio su CSV',['../md_README.html#autotoc_md8',1,'']]],
-  ['csv_20di_20input_3',['CSV di input',['../md_README.html#autotoc_md6',1,'']]]
+  ['3_20dominioveicoli_20c_20h_20—_20funzioni_20di_20dominio_20ui_0',['3) dominioVeicoli.c/.h — Funzioni di dominio/UI',['../md_README.html#autotoc_md11',1,'']]]
 ];

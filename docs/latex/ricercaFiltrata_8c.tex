@@ -1,5 +1,10 @@
 \doxysection{ricerca\+Filtrata.\+c File Reference}
 \hypertarget{ricercaFiltrata_8c}{}\label{ricercaFiltrata_8c}\index{ricercaFiltrata.c@{ricercaFiltrata.c}}
+
+
+Implementazione della ricerca filtrata dei veicoli con UI testuale.  
+
+
 {\ttfamily \#include $<$stdio.\+h$>$}\newline
 {\ttfamily \#include $<$stdlib.\+h$>$}\newline
 {\ttfamily \#include $<$string.\+h$>$}\newline
@@ -8,50 +13,39 @@
 {\ttfamily \#include "{}management\+Veicoli.\+h"{}}\newline
 {\ttfamily \#include "{}utils.\+h"{}}\newline
 {\ttfamily \#include "{}Struttura\+Dati.\+h"{}}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structFiltroVeicoli}{Filtro\+Veicoli}}
+\begin{DoxyCompactList}\small\item\em Criteri selezionabili per la ricerca di veicoli. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
-\mbox{\hyperlink{structFiltroVeicoli}{Filtro\+Veicoli}} \mbox{\hyperlink{ricercaFiltrata_8c_a654c601b2f843e97dcb3972a48766434}{acquisisci\+Filtro\+Ricerca}} (void)
-\begin{DoxyCompactList}\small\item\em Acquisisce dall\textquotesingle{}utente un set di filtri per la ricerca di veicoli. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{ricercaFiltrata_8c_a32599fa728340733d47aa04a7c2db156}{stampa\+Intestazione\+Risultati}} (void)
-\begin{DoxyCompactList}\small\item\em Stampa l\textquotesingle{}intestazione della tabella dei risultati dei veicoli. \end{DoxyCompactList}\item 
-void \mbox{\hyperlink{ricercaFiltrata_8c_a8d9daac196bb70ba81ef785b152e44b6}{stampa\+Riga\+Veicolo}} (const \mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}v)
-\begin{DoxyCompactList}\small\item\em Stampa i dettagli di un singolo veicolo in formato tabellare. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{ricercaFiltrata_8c_a830c029a2f6df62141d42ee20e4a5f39}{ricerca\+Filtrata}} (\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}radice)
 \begin{DoxyCompactList}\small\item\em Esegue una ricerca filtrata dei veicoli presenti nell\textquotesingle{}albero BST. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Implementazione della ricerca filtrata dei veicoli con UI testuale. 
+
+Fornisce la logica interattiva per acquisire criteri di filtro e per visitare l\textquotesingle{}albero BST stampando solo i veicoli che soddisfano i criteri selezionati. Tutti gli accessi ai dati dei veicoli e dell\textquotesingle{}albero rispettano i vincoli ADT (uso di accessor pubblici; nessun accesso diretto ai campi interni).
+
+Strutture di supporto e funzioni helper sono mantenute private al modulo.
+
+\begin{DoxyAuthor}{Authors}
+Francesco Giannulo -\/ matricola 825071 Filippo Colacicco -\/ matricola 830947
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+Luglio 2025
+\end{DoxyDate}
+\begin{DoxySeeAlso}{See also}
+\doxylink{ricercaFiltrata_8h}{ricerca\+Filtrata.\+h}, \doxylink{StrutturaDati_8h}{Struttura\+Dati.\+h}, \doxylink{managementVeicoli_8h}{management\+Veicoli.\+h}, \doxylink{utils_8h}{utils.\+h} 
+\end{DoxySeeAlso}
 
 
 \label{doc-func-members}
 \Hypertarget{ricercaFiltrata_8c_doc-func-members}
 \doxysubsection{Function Documentation}
-\Hypertarget{ricercaFiltrata_8c_a654c601b2f843e97dcb3972a48766434}\index{ricercaFiltrata.c@{ricercaFiltrata.c}!acquisisciFiltroRicerca@{acquisisciFiltroRicerca}}
-\index{acquisisciFiltroRicerca@{acquisisciFiltroRicerca}!ricercaFiltrata.c@{ricercaFiltrata.c}}
-\doxysubsubsection{\texorpdfstring{acquisisciFiltroRicerca()}{acquisisciFiltroRicerca()}}
-{\footnotesize\ttfamily \label{ricercaFiltrata_8c_a654c601b2f843e97dcb3972a48766434} 
-\mbox{\hyperlink{structFiltroVeicoli}{Filtro\+Veicoli}} acquisisci\+Filtro\+Ricerca (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
-
-
-
-Acquisisce dall\textquotesingle{}utente un set di filtri per la ricerca di veicoli. 
-
-Acquisisce interattivamente un {\ttfamily \doxylink{structFiltroVeicoli}{Filtro\+Veicoli}} da tastiera.
-
-Questa funzione interattiva guida l\textquotesingle{}utente attraverso la selezione dei filtri disponibili, compilando una struttura \doxylink{structFiltroVeicoli}{Filtro\+Veicoli} con i criteri scelti. I filtri includono\+:
-\begin{DoxyItemize}
-\item Tipo di veicolo (Auto, Moto, Furgone)
-\item Piano del parcheggio (0-\/4)
-\item Posto specifico (es. A12, con validazione su lettera iniziale e numero)
-\item Intervallo orario di ingresso (da HH\+:MM a HH\+:MM)
-\end{DoxyItemize}
-
-Per ciascun filtro, l\textquotesingle{}utente può scegliere se applicarlo o meno. I valori inseriti vengono validati per formato e intervallo. In caso di input non valido, l\textquotesingle{}utente viene richiesto di reinserire il valore fino ad ottenere un input corretto.
-
-\begin{DoxyReturn}{Returns}
-\doxylink{structFiltroVeicoli}{Filtro\+Veicoli} Struttura contenente i filtri selezionati dall\textquotesingle{}utente. I campi booleani usa\+Tipo, usa\+Piano, usa\+Posto e usa\+Orario indicano quali filtri sono stati effettivamente impostati.
-\end{DoxyReturn}
-\begin{DoxyNote}{Note}
-Tutti i filtri sono opzionali. Se nessun filtro viene selezionato, la struttura restituita conterrà tutti i flag a 0, rappresentando una ricerca senza restrizioni. 
-\end{DoxyNote}
 \Hypertarget{ricercaFiltrata_8c_a830c029a2f6df62141d42ee20e4a5f39}\index{ricercaFiltrata.c@{ricercaFiltrata.c}!ricercaFiltrata@{ricercaFiltrata}}
 \index{ricercaFiltrata@{ricercaFiltrata}!ricercaFiltrata.c@{ricercaFiltrata.c}}
 \doxysubsubsection{\texorpdfstring{ricercaFiltrata()}{ricercaFiltrata()}}
@@ -64,66 +58,12 @@ Esegue una ricerca filtrata dei veicoli presenti nell\textquotesingle{}albero BS
 
 Ricerca filtrata dei veicoli con stampa tabellare dei risultati.
 
-La funzione guida l\textquotesingle{}utente nell\textquotesingle{}acquisizione di criteri di filtro tramite {\ttfamily \doxylink{ricercaFiltrata_8h_a654c601b2f843e97dcb3972a48766434}{acquisisci\+Filtro\+Ricerca()}}, quindi effettua una visita in-\/ordine dell\textquotesingle{}albero {\ttfamily radice} stampando solo i veicoli che soddisfano il filtro. Alla fine viene mostrato il numero totale di veicoli trovati che rispettano i criteri specificati.
+La funzione guida l\textquotesingle{}utente nell\textquotesingle{}acquisizione di criteri di filtro tramite {\ttfamily acquisisci\+Filtro\+Ricerca()}, quindi effettua una visita in-\/ordine dell\textquotesingle{}albero {\ttfamily radice} stampando solo i veicoli che soddisfano il filtro. Alla fine viene mostrato il numero totale di veicoli trovati che rispettano i criteri specificati.
 
 La ricerca gestisce anche il caso di albero vuoto e indica all\textquotesingle{}utente se non sono stati trovati risultati.
 
 
 \begin{DoxyParams}{Parameters}
 {\em radice} & Puntatore alla radice dell\textquotesingle{}albero BST dei veicoli. Se NULL, stampa un messaggio e termina. \\
-\hline
-\end{DoxyParams}
-\Hypertarget{ricercaFiltrata_8c_a32599fa728340733d47aa04a7c2db156}\index{ricercaFiltrata.c@{ricercaFiltrata.c}!stampaIntestazioneRisultati@{stampaIntestazioneRisultati}}
-\index{stampaIntestazioneRisultati@{stampaIntestazioneRisultati}!ricercaFiltrata.c@{ricercaFiltrata.c}}
-\doxysubsubsection{\texorpdfstring{stampaIntestazioneRisultati()}{stampaIntestazioneRisultati()}}
-{\footnotesize\ttfamily \label{ricercaFiltrata_8c_a32599fa728340733d47aa04a7c2db156} 
-void stampa\+Intestazione\+Risultati (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
-
-
-
-Stampa l\textquotesingle{}intestazione della tabella dei risultati dei veicoli. 
-
-Stampa l\textquotesingle{}intestazione della tabella risultati (Targa, Tipo, Ora, Posto, Piano).
-
-Questa funzione visualizza su stdout le intestazioni delle colonne utilizzate per elencare i veicoli filtrati o presenti nell\textquotesingle{}albero. Le colonne includono\+:
-\begin{DoxyItemize}
-\item Targa\+: codice identificativo del veicolo
-\item Tipo\+: categoria del veicolo (Auto, Moto, Furgone)
-\item Ora\+: orario di ingresso
-\item Posto\+: posizione assegnata nel parcheggio
-\item Piano\+: piano del parcheggio
-\end{DoxyItemize}
-
-Viene stampata anche una riga di separatori per migliorare la leggibilità.
-
-\begin{DoxyNote}{Note}
-Non restituisce alcun valore. 
-\end{DoxyNote}
-\Hypertarget{ricercaFiltrata_8c_a8d9daac196bb70ba81ef785b152e44b6}\index{ricercaFiltrata.c@{ricercaFiltrata.c}!stampaRigaVeicolo@{stampaRigaVeicolo}}
-\index{stampaRigaVeicolo@{stampaRigaVeicolo}!ricercaFiltrata.c@{ricercaFiltrata.c}}
-\doxysubsubsection{\texorpdfstring{stampaRigaVeicolo()}{stampaRigaVeicolo()}}
-{\footnotesize\ttfamily \label{ricercaFiltrata_8c_a8d9daac196bb70ba81ef785b152e44b6} 
-void stampa\+Riga\+Veicolo (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}}]{v}{}\end{DoxyParamCaption})}
-
-
-
-Stampa i dettagli di un singolo veicolo in formato tabellare. 
-
-Stampa una riga tabellare rappresentante il veicolo indicato.
-
-Questa funzione stampa su stdout le informazioni di un veicolo in una riga coerente con l\textquotesingle{}intestazione dei risultati, inclusi\+:
-\begin{DoxyItemize}
-\item Targa\+: codice identificativo del veicolo
-\item Tipo\+: categoria del veicolo (Auto, Moto, Furgone)
-\item Ora\+: orario di ingresso
-\item Posto\+: posizione assegnata nel parcheggio
-\item Piano\+: piano del parcheggio
-\end{DoxyItemize}
-
-In caso di valori mancanti o puntatori NULL, viene stampato il simbolo \textquotesingle{}?\textquotesingle{}.
-
-
-\begin{DoxyParams}{Parameters}
-{\em v} & Puntatore al veicolo da stampare. Se NULL, la funzione non fa nulla. \\
 \hline
 \end{DoxyParams}

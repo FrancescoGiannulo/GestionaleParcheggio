@@ -101,21 +101,26 @@ $(function(){initNavTree('StrutturaDati_8c.html','',''); });
 <code>#include &quot;<a class="el" href="utils_8h_source.html">utils.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="StrutturaDati_8h_source.html">StrutturaDati.h</a>&quot;</code><br />
 <code>#include &quot;<a class="el" href="managementVeicoli_8h_source.html">managementVeicoli.h</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="dominioVeicoli_8h_source.html">dominioVeicoli.h</a>&quot;</code><br />
 </div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:nodo" id="r_nodo"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structnodo.html">nodo</a></td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a3db4a90de1cb926f83666236c34f6183" id="r_a3db4a90de1cb926f83666236c34f6183"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNodo.html">Nodo</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3db4a90de1cb926f83666236c34f6183">costruisciAlberoCSV</a> (const char *nomeFileCSV)</td></tr>
 <tr class="memdesc:a3db4a90de1cb926f83666236c34f6183"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce un albero binario di ricerca (BST) di veicoli a partire da un file CSV.  <br /></td></tr>
-<tr class="memitem:a72de56ef1803d456cb05df13dc5d92b6" id="r_a72de56ef1803d456cb05df13dc5d92b6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNodo.html">Nodo</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a72de56ef1803d456cb05df13dc5d92b6">inserisciNodo</a> (<a class="el" href="structNodo.html">Nodo</a> *radice, <a class="el" href="structVeicolo.html">Veicolo</a> veicolo)</td></tr>
-<tr class="memdesc:a72de56ef1803d456cb05df13dc5d92b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserisce un veicolo in un albero binario di ricerca (BST) basato sulla targa.  <br /></td></tr>
-<tr class="memitem:a33f328ad0181da178d4085af4ba3b187" id="r_a33f328ad0181da178d4085af4ba3b187"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNodo.html">Nodo</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a33f328ad0181da178d4085af4ba3b187">aggiungiVeicolo</a> (<a class="el" href="structNodo.html">Nodo</a> *radice, <a class="el" href="structVeicolo.html">Veicolo</a> v)</td></tr>
-<tr class="memdesc:a33f328ad0181da178d4085af4ba3b187"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiunge un veicolo a un albero binario di ricerca (BST), evitando duplicati.  <br /></td></tr>
+<tr class="memitem:aba731bdb8018326718d2af042f59c09a" id="r_aba731bdb8018326718d2af042f59c09a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNodo.html">Nodo</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aba731bdb8018326718d2af042f59c09a">inserisciNodo</a> (<a class="el" href="structNodo.html">Nodo</a> *radice, <a class="el" href="structVeicolo.html">Veicolo</a> *veicolo)</td></tr>
+<tr class="memdesc:aba731bdb8018326718d2af042f59c09a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserisce un veicolo in un albero binario di ricerca (BST) basato sulla targa.  <br /></td></tr>
+<tr class="memitem:a99e4ec023d97c59b2f344866e6d1b74b" id="r_a99e4ec023d97c59b2f344866e6d1b74b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNodo.html">Nodo</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a99e4ec023d97c59b2f344866e6d1b74b">aggiungiVeicolo</a> (<a class="el" href="structNodo.html">Nodo</a> *radice, <a class="el" href="structVeicolo.html">Veicolo</a> *v)</td></tr>
+<tr class="memdesc:a99e4ec023d97c59b2f344866e6d1b74b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiunge un veicolo a un albero binario di ricerca (BST), evitando duplicati.  <br /></td></tr>
 <tr class="memitem:a5e6e1d12128e03502ce803876ea5b1e1" id="r_a5e6e1d12128e03502ce803876ea5b1e1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5e6e1d12128e03502ce803876ea5b1e1">visitaInOrdine</a> (<a class="el" href="structNodo.html">Nodo</a> *radice)</td></tr>
-<tr class="memdesc:a5e6e1d12128e03502ce803876ea5b1e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Esegue una visita in-order di un albero binario di ricerca (BST) e stampa i veicoli.  <br /></td></tr>
+<tr class="memdesc:a5e6e1d12128e03502ce803876ea5b1e1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Visita in-order e stampa i veicoli in formato tabellare.  <br /></td></tr>
 <tr class="memitem:a1d8f42ca9f5023ea71810e61b4129062" id="r_a1d8f42ca9f5023ea71810e61b4129062"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1d8f42ca9f5023ea71810e61b4129062">visitaPreOrdine</a> (<a class="el" href="structNodo.html">Nodo</a> *radice)</td></tr>
-<tr class="memdesc:a1d8f42ca9f5023ea71810e61b4129062"><td class="mdescLeft">&#160;</td><td class="mdescRight">Esegue una visita pre-order di un albero binario di ricerca (BST) e stampa i veicoli.  <br /></td></tr>
+<tr class="memdesc:a1d8f42ca9f5023ea71810e61b4129062"><td class="mdescLeft">&#160;</td><td class="mdescRight">Visita pre-ordine e stampa i veicoli in formato tabellare.  <br /></td></tr>
 <tr class="memitem:a45cabd62bec9130fb563b4c99420ce1f" id="r_a45cabd62bec9130fb563b4c99420ce1f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a45cabd62bec9130fb563b4c99420ce1f">visitaPostOrdine</a> (<a class="el" href="structNodo.html">Nodo</a> *radice)</td></tr>
-<tr class="memdesc:a45cabd62bec9130fb563b4c99420ce1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Esegue una visita post-order di un albero binario di ricerca (BST) e stampa i veicoli.  <br /></td></tr>
+<tr class="memdesc:a45cabd62bec9130fb563b4c99420ce1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Visita post-ordine e stampa i veicoli in formato tabellare.  <br /></td></tr>
 <tr class="memitem:a7c3ca1b317c1c20817abd0f5837cf243" id="r_a7c3ca1b317c1c20817abd0f5837cf243"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7c3ca1b317c1c20817abd0f5837cf243">postoOccupato</a> (<a class="el" href="structNodo.html">Nodo</a> *radice, const char *postoRicercato)</td></tr>
 <tr class="memdesc:a7c3ca1b317c1c20817abd0f5837cf243"><td class="mdescLeft">&#160;</td><td class="mdescRight">Verifica se un determinato posto di parcheggio è già occupato.  <br /></td></tr>
 <tr class="memitem:a14094fb678be715b11b4e510fe60937e" id="r_a14094fb678be715b11b4e510fe60937e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a14094fb678be715b11b4e510fe60937e">raccogliVeicoli</a> (<a class="el" href="structNodo.html">Nodo</a> *radice, <a class="el" href="structVeicolo.html">Veicolo</a> **array, int *indice)</td></tr>
@@ -128,12 +133,16 @@ Functions</h2></td></tr>
 <tr class="memdesc:ad680959f4a5dcaa793b7c56fd107bb11"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dealloca ricorsivamente un albero binario di ricerca (BST).  <br /></td></tr>
 <tr class="memitem:af77826771fad825f0a49531de532422b" id="r_af77826771fad825f0a49531de532422b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structVeicolo.html">Veicolo</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af77826771fad825f0a49531de532422b">getVeicolo</a> (<a class="el" href="structNodo.html">Nodo</a> *<a class="el" href="structnodo.html">nodo</a>)</td></tr>
 <tr class="memdesc:af77826771fad825f0a49531de532422b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce il puntatore al veicolo memorizzato in un nodo dell'albero.  <br /></td></tr>
+<tr class="memitem:a704e37eeff313c74c9af44fce301f4e5" id="r_a704e37eeff313c74c9af44fce301f4e5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNodo.html">Nodo</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a704e37eeff313c74c9af44fce301f4e5">getSinistra</a> (<a class="el" href="structNodo.html">Nodo</a> *<a class="el" href="structnodo.html">nodo</a>)</td></tr>
+<tr class="memdesc:a704e37eeff313c74c9af44fce301f4e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce il figlio sinistro del nodo.  <br /></td></tr>
+<tr class="memitem:a6a20996b6d4b0b5c85f786444804fe8a" id="r_a6a20996b6d4b0b5c85f786444804fe8a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNodo.html">Nodo</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6a20996b6d4b0b5c85f786444804fe8a">getDestra</a> (<a class="el" href="structNodo.html">Nodo</a> *<a class="el" href="structnodo.html">nodo</a>)</td></tr>
+<tr class="memdesc:a6a20996b6d4b0b5c85f786444804fe8a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce il figlio destro del nodo.  <br /></td></tr>
 <tr class="memitem:a4ebaba3e31e6ee6dc0722878d27d0ea0" id="r_a4ebaba3e31e6ee6dc0722878d27d0ea0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNodo.html">Nodo</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4ebaba3e31e6ee6dc0722878d27d0ea0">eliminaNodo</a> (<a class="el" href="structNodo.html">Nodo</a> *radice, <a class="el" href="structNodo.html">Nodo</a> *daEliminare)</td></tr>
 <tr class="memdesc:a4ebaba3e31e6ee6dc0722878d27d0ea0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina un nodo specifico da un albero binario di ricerca (BST).  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Implementazione della struttura dati albero binario di ricerca (BST) per la gestione dei veicoli. </p>
-<p>Questo modulo implementa tutte le funzionalita' relative alla costruzione, manipolazione e attraversamento della struttura dati principale del sistema: un albero binario di ricerca (BST) che memorizza oggetti <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span> ordinati per targa.</p>
+<p>Questo modulo implementa tutte le funzionalita' relative alla costruzione, manipolazione e attraversamento della struttura dati principale del sistema: un albero binario di ricerca (BST) che memorizza oggetti <span class="tt"><a class="el" href="structVeicolo.html" title="Rappresentazione interna dell&#39;ADT veicolo (privata al modulo).">Veicolo</a></span> ordinati per targa.</p>
 <p>Le principali operazioni offerte includono:</p><ul>
 <li>Costruzione dell'albero a partire da un file CSV</li>
 <li>Inserimento, ricerca, eliminazione e modifica di veicoli</li>
@@ -143,14 +152,14 @@ Functions</h2></td></tr>
 <li>Verifica dell'occupazione di un posto</li>
 <li>Deallocazione completa della struttura</li>
 </ul>
-<p>Il modulo <b>rispetta rigorosamente il paradigma ADT</b>, delegando ogni accesso o confronto tra membri della struct <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span> a funzioni definite in <span class="tt"><a class="el" href="managementVeicoli_8c.html" title="Implementazione delle funzionalita&#39; per la gestione del tipo di dato astratto Veicolo.">managementVeicoli.c</a></span>. Nessun campo della struct viene manipolato direttamente.</p>
+<p>Il modulo <b>rispetta rigorosamente il paradigma ADT</b>, delegando ogni accesso o confronto tra membri della struct <span class="tt"><a class="el" href="structVeicolo.html" title="Rappresentazione interna dell&#39;ADT veicolo (privata al modulo).">Veicolo</a></span> a funzioni definite in <span class="tt"><a class="el" href="managementVeicoli_8c.html" title="Implementazione dell&#39;ADT Veicolo e delle relative operazioni.">managementVeicoli.c</a></span>. Nessun campo della struct viene manipolato direttamente.</p>
 <p>Inoltre, la gestione dell'I/O e del parsing CSV e' completamente demandata al modulo <span class="tt"><a class="el" href="IOfun_8c.html" title="Implementazione delle funzionalita&#39; di I/O per il progetto Gestionale Parcheggio.">IOfun.c</a></span>, favorendo una chiara separazione dei ruoli tra i moduli del progetto.</p>
 <dl class="section author"><dt>Authors</dt><dd>Francesco Giannulo - matricola 825071 Filippo Colacicco - matricola 830947</dd></dl>
 <dl class="section date"><dt>Date</dt><dd>Luglio 2025</dd></dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="managementVeicoli_8h.html" title="Interfaccia per la gestione dell&#39;ADT Veicolo.">managementVeicoli.h</a>, <a class="el" href="IOfun_8h.html" title="Interfaccia per le operazioni di Input/Output su CSV.">IOfun.h</a>, <a class="el" href="utils_8h.html" title="Interfaccia delle funzioni ausiliarie e generiche utilizzate nel progetto Gestionale Parcheggio.">utils.h</a>, <a class="el" href="StrutturaDati_8h.html" title="Interfaccia per la struttura dati principale del progetto: albero binario di ricerca (BST).">StrutturaDati.h</a> </dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
-<a id="a33f328ad0181da178d4085af4ba3b187" name="a33f328ad0181da178d4085af4ba3b187"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a33f328ad0181da178d4085af4ba3b187">&#9670;&#160;</a></span>aggiungiVeicolo()</h2>
+<a id="a99e4ec023d97c59b2f344866e6d1b74b" name="a99e4ec023d97c59b2f344866e6d1b74b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a99e4ec023d97c59b2f344866e6d1b74b">&#9670;&#160;</a></span>aggiungiVeicolo()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -163,14 +172,14 @@ Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="structVeicolo.html">Veicolo</a></td>          <td class="paramname"><span class="paramname"><em>v</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="structVeicolo.html">Veicolo</a> *</td>          <td class="paramname"><span class="paramname"><em>v</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Aggiunge un veicolo a un albero binario di ricerca (BST), evitando duplicati. </p>
-<p>Acquisisce un veicolo da tastiera e lo inserisce nel BST se non ' gi' presente.</p>
-<p>La funzione tenta di inserire un veicolo (<span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span>) in un BST esistente basato sulla targa. A differenza di <span class="tt"><a class="el" href="StrutturaDati_8h.html#a72de56ef1803d456cb05df13dc5d92b6" title="Inserisce un nuovo veicolo nell&#39;albero binario di ricerca (BST), ordinato per targa.">inserisciNodo()</a></span>, questa funzione:</p><ul>
+<p>Inserisce un nuovo veicolo se la targa non è già presente (con messaggi a video).</p>
+<p>La funzione tenta di inserire un veicolo (<span class="tt"><a class="el" href="structVeicolo.html" title="Rappresentazione interna dell&#39;ADT veicolo (privata al modulo).">Veicolo</a></span>) in un BST esistente basato sulla targa. A differenza di <span class="tt"><a class="el" href="StrutturaDati_8h.html#aba731bdb8018326718d2af042f59c09a" title="Inserisce un nuovo veicolo nell&#39;albero binario di ricerca (BST), ordinato per targa.">inserisciNodo()</a></span>, questa funzione:</p><ul>
 <li>Verifica preventivamente se la targa è già presente scorrendo l’albero.</li>
 <li>Stampa un messaggio informativo in caso di duplicato o inserimento riuscito.</li>
 </ul>
@@ -181,14 +190,14 @@ Functions</h2></td></tr>
 <li>Se la targa non è presente, individua la posizione corretta seguendo le regole del BST.</li>
 </ul>
 </li>
-<li><b>Inserimento</b>: chiama <span class="tt"><a class="el" href="StrutturaDati_8h.html#a72de56ef1803d456cb05df13dc5d92b6" title="Inserisce un nuovo veicolo nell&#39;albero binario di ricerca (BST), ordinato per targa.">inserisciNodo()</a></span> per inserire effettivamente il veicolo nell’albero.</li>
+<li><b>Inserimento</b>: chiama <span class="tt"><a class="el" href="StrutturaDati_8h.html#aba731bdb8018326718d2af042f59c09a" title="Inserisce un nuovo veicolo nell&#39;albero binario di ricerca (BST), ordinato per targa.">inserisciNodo()</a></span> per inserire effettivamente il veicolo nell’albero.</li>
 <li><b>Conferma inserimento</b>: stampa le informazioni del veicolo appena inserito tramite <span class="tt"><a class="el" href="managementVeicoli_8c.html#a5af1a904e634b971a8003544b00eea4d" title="Stampa su standard output i dettagli di un veicolo.">stampaVeicolo()</a></span>.</li>
 <li><b>Restituzione radice</b>: restituisce la radice aggiornata del BST.</li>
 </ol>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">radice</td><td>Puntatore alla radice dell’albero BST. </td></tr>
-    <tr><td class="paramdir">[in]</td><td class="paramname">v</td><td><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a> da aggiungere all’albero.</td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">v</td><td><a class="el" href="structVeicolo.html" title="Rappresentazione interna dell&#39;ADT veicolo (privata al modulo).">Veicolo</a> da aggiungere all’albero.</td></tr>
   </table>
   </dd>
 </dl>
@@ -196,10 +205,10 @@ Functions</h2></td></tr>
 <dl class="section note"><dt>Note</dt><dd><ul>
 <li>La funzione evita duplicati basandosi sulla targa del veicolo.</li>
 <li>La funzione stampa sempre messaggi su stdout: sia per duplicati che per inserimenti riusciti.</li>
-<li>La gestione della memoria è delegata a <span class="tt"><a class="el" href="StrutturaDati_8h.html#a72de56ef1803d456cb05df13dc5d92b6" title="Inserisce un nuovo veicolo nell&#39;albero binario di ricerca (BST), ordinato per targa.">inserisciNodo()</a></span>, che alloca un nuovo nodo e copia il veicolo.</li>
+<li>La gestione della memoria è delegata a <span class="tt"><a class="el" href="StrutturaDati_8h.html#aba731bdb8018326718d2af042f59c09a" title="Inserisce un nuovo veicolo nell&#39;albero binario di ricerca (BST), ordinato per targa.">inserisciNodo()</a></span>, che alloca un nuovo nodo e copia il veicolo.</li>
 </ul>
 </dd></dl>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="StrutturaDati_8h.html#a72de56ef1803d456cb05df13dc5d92b6" title="Inserisce un nuovo veicolo nell&#39;albero binario di ricerca (BST), ordinato per targa.">inserisciNodo()</a>, <a class="el" href="managementVeicoli_8c.html#a3bb9809a80ec24c6ee74ef6d8f3167b0" title="Confronta due veicoli in base alla loro targa.">confrontaVeicoliPerTarga()</a>, <a class="el" href="managementVeicoli_8c.html#a5af1a904e634b971a8003544b00eea4d" title="Stampa su standard output i dettagli di un veicolo.">stampaVeicolo()</a> </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="StrutturaDati_8h.html#aba731bdb8018326718d2af042f59c09a" title="Inserisce un nuovo veicolo nell&#39;albero binario di ricerca (BST), ordinato per targa.">inserisciNodo()</a>, <a class="el" href="managementVeicoli_8c.html#a3bb9809a80ec24c6ee74ef6d8f3167b0" title="Confronta due veicoli in base alla loro targa.">confrontaVeicoliPerTarga()</a>, <a class="el" href="managementVeicoli_8c.html#a5af1a904e634b971a8003544b00eea4d" title="Stampa su standard output i dettagli di un veicolo.">stampaVeicolo()</a> </dd></dl>
 
 </div>
 </div>
@@ -233,7 +242,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Conta il numero totale di veicoli presenti nell'albero binario di ricerca. </p>
-<p>Conta il numero totale di veicoli presenti nell'albero e classifica il totale per tipo.</p>
+<p>Conta veicoli totali e per tipologia.</p>
 <p>Questa funzione è un wrapper sicuro che inizializza i contatori per ciascuna tipologia di veicolo (Auto, Moto, Furgoni) e delega la visita ricorsiva dell'albero a <span class="tt"><a class="el" href="StrutturaDati_8h.html#a81de0aa919479f19d6e99eb905b37422" title="Funzione ausiliaria ricorsiva per scorrere l&#39;albero e aggiornare i contatori.">contaVeicoliRicorsiva()</a></span>.</p>
 <p>Viene verificata la validità dei puntatori ai contatori prima di procedere: se uno o più parametri risultano NULL, la funzione segnala l'errore su stderr e ritorna 0 senza accedere all'albero.</p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -305,8 +314,8 @@ Functions</h2></td></tr>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Il numero totale di nodi (veicoli) presenti nel sottoalbero radicato in <span class="tt">nodo</span>. Ritorna 0 se <span class="tt">nodo == NULL</span>.</dd></dl>
-<dl class="section note"><dt>Note</dt><dd>Questa funzione non verifica la validità dei puntatori ai contatori: deve essere chiamata solo da wrapper sicuri come <span class="tt"><a class="el" href="StrutturaDati_8h.html#a8742a100a201872cef54c9cef2d0c14b" title="Conta il numero totale di veicoli presenti nell&#39;albero e classifica il totale per tipo.">contaVeicoli()</a></span>.</dd></dl>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="StrutturaDati_8h.html#a8742a100a201872cef54c9cef2d0c14b" title="Conta il numero totale di veicoli presenti nell&#39;albero e classifica il totale per tipo.">contaVeicoli</a> </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Questa funzione non verifica la validità dei puntatori ai contatori: deve essere chiamata solo da wrapper sicuri come <span class="tt"><a class="el" href="StrutturaDati_8h.html#a8742a100a201872cef54c9cef2d0c14b" title="Conta veicoli totali e per tipologia.">contaVeicoli()</a></span>.</dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="StrutturaDati_8h.html#a8742a100a201872cef54c9cef2d0c14b" title="Conta veicoli totali e per tipologia.">contaVeicoli</a> </dd></dl>
 
 </div>
 </div>
@@ -333,7 +342,7 @@ Functions</h2></td></tr>
 <li>Se il file è vuoto o non contiene righe valide, la funzione termina restituendo NULL.</li>
 </ul>
 </li>
-<li><b>Parsing delle righe</b>: ogni riga viene convertita in un oggetto <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span> tramite <span class="tt"><a class="el" href="managementVeicoli_8c.html#a42884d716454e00a9ed455a3b198d871" title="Costruisce una struttura Veicolo a partire da una riga CSV.">costruisciVeicoloDaRigaCSV()</a></span>. Le righe malformate vengono ignorate con messaggio di errore.</li>
+<li><b>Parsing delle righe</b>: ogni riga viene convertita in un oggetto <span class="tt"><a class="el" href="structVeicolo.html" title="Rappresentazione interna dell&#39;ADT veicolo (privata al modulo).">Veicolo</a></span> tramite <span class="tt"><a class="el" href="dominioVeicoli_8c.html#a4bd3cb4f8807d088fdc8828d4c3fd802" title="Costruisce un Veicolo parsando e validando una riga CSV.">costruisciVeicoloDaRigaCSV()</a></span>. Le righe malformate vengono ignorate con messaggio di errore.</li>
 <li><b>Rimozione duplicati</b>: gli oggetti validi vengono ordinati per targa tramite <span class="tt">qsort()</span> e i duplicati consecutivi vengono eliminati per garantire inserimenti stabili e un albero bilanciato.</li>
 <li><b>Costruzione dell’albero bilanciato</b>: chiama <span class="tt">inserisciDaArrayBilanciato()</span> per inserire i veicoli in ordine median-first, riducendo la possibilità di degenerazione del BST.</li>
 <li><b>Cleanup</b>: libera la memoria dei buffer temporanei usati per parsing e ordinamento.</li>
@@ -352,7 +361,7 @@ Functions</h2></td></tr>
 <li>L’albero risultante è bilanciato solo nella misura in cui l’array ordinato permette una costruzione median-first.</li>
 </ul>
 </dd></dl>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="IOfun_8c.html#a681f8c87b010317f502e2314aa17941b" title="Legge tutte le righe di un file CSV in memoria.">leggiRigheCSV()</a>, <a class="el" href="managementVeicoli_8c.html#a42884d716454e00a9ed455a3b198d871" title="Costruisce una struttura Veicolo a partire da una riga CSV.">costruisciVeicoloDaRigaCSV()</a>, cmpVeicoloTarga_qsort(), <a class="el" href="managementVeicoli_8c.html#a3bb9809a80ec24c6ee74ef6d8f3167b0" title="Confronta due veicoli in base alla loro targa.">confrontaVeicoliPerTarga()</a>, inserisciDaArrayBilanciato(), <a class="el" href="#ad680959f4a5dcaa793b7c56fd107bb11" title="Dealloca ricorsivamente un albero binario di ricerca (BST).">deallocaAlbero()</a> </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="IOfun_8c.html#a681f8c87b010317f502e2314aa17941b" title="Legge tutte le righe di un file CSV in memoria.">leggiRigheCSV()</a>, <a class="el" href="dominioVeicoli_8c.html#a4bd3cb4f8807d088fdc8828d4c3fd802" title="Costruisce un Veicolo parsando e validando una riga CSV.">costruisciVeicoloDaRigaCSV()</a>, cmpVeicoloTarga_qsort_ptr(), <a class="el" href="managementVeicoli_8c.html#a3bb9809a80ec24c6ee74ef6d8f3167b0" title="Confronta due veicoli in base alla loro targa.">confrontaVeicoliPerTarga()</a>, inserisciDaArrayBilanciato(), <a class="el" href="#ad680959f4a5dcaa793b7c56fd107bb11" title="Dealloca ricorsivamente un albero binario di ricerca (BST).">deallocaAlbero()</a> </dd></dl>
 
 </div>
 </div>
@@ -372,7 +381,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Dealloca ricorsivamente un albero binario di ricerca (BST). </p>
-<p>Dealloca ricorsivamente l'intero albero binario di veicoli.</p>
+<p>Dealloca l'intero BST (visita post-order): libera <span class="tt">Veicolo*</span> e <span class="tt"><a class="el" href="structNodo.html" title="Nodo dell&#39;albero binario di ricerca (BST) utilizzato per rappresentare veicoli nel parcheggio.">Nodo</a></span>.</p>
 <p>Questa funzione libera tutta la memoria associata all'albero binario di ricerca radicato in <span class="tt">radice</span>, compresa la memoria dei veicoli contenuti nei nodi. L'attraversamento viene effettuato in post-ordine, in modo da garantire che i sottoalberi sinistro e destro vengano deallocati prima del nodo corrente.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -380,9 +389,9 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section note"><dt>Note</dt><dd>Ogni nodo dell'albero deve contenere un puntatore a un oggetto <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span> allocato dinamicamente. La funzione si occupa sia di liberare tale puntatore (<span class="tt">radice-&gt;dato</span>), sia del nodo stesso.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Ogni nodo dell'albero deve contenere un puntatore a un oggetto <span class="tt"><a class="el" href="structVeicolo.html" title="Rappresentazione interna dell&#39;ADT veicolo (privata al modulo).">Veicolo</a></span> allocato dinamicamente. La funzione si occupa sia di liberare tale puntatore (<span class="tt">radice-&gt;dato</span>), sia del nodo stesso.</dd></dl>
 <dl class="section warning"><dt>Warning</dt><dd>Dopo la chiamata, i puntatori all'albero o ai suoi nodi diventano non validi e non devono essere dereferenziati.</dd></dl>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="StrutturaDati_8h.html#a72de56ef1803d456cb05df13dc5d92b6" title="Inserisce un nuovo veicolo nell&#39;albero binario di ricerca (BST), ordinato per targa.">inserisciNodo</a>, <a class="el" href="StrutturaDati_8h.html#aac546b1bda2696327962b4295ba7f246" title="Costruisce un albero binario di ricerca (BST) di veicoli a partire da un file CSV.">costruisciAlberoCSV</a> </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="StrutturaDati_8h.html#aba731bdb8018326718d2af042f59c09a" title="Inserisce un nuovo veicolo nell&#39;albero binario di ricerca (BST), ordinato per targa.">inserisciNodo</a>, <a class="el" href="StrutturaDati_8h.html#aac546b1bda2696327962b4295ba7f246" title="Costruisce un albero binario di ricerca (BST) di veicoli a partire da un file CSV.">costruisciAlberoCSV</a> </dd></dl>
 
 </div>
 </div>
@@ -425,6 +434,62 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a6a20996b6d4b0b5c85f786444804fe8a" name="a6a20996b6d4b0b5c85f786444804fe8a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a20996b6d4b0b5c85f786444804fe8a">&#9670;&#160;</a></span>getDestra()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structNodo.html">Nodo</a> * getDestra </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structNodo.html">Nodo</a> *</td>          <td class="paramname"><span class="paramname"><em>nodo</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Restituisce il figlio destro del nodo. </p>
+<p>Accessor per il figlio destro del nodo BST.</p>
+<p>Funzione di accessor analoga a <span class="tt">getSinistra</span>, utile per navigazioni ADT-compliant. In caso di <span class="tt">nodo == NULL</span>, restituisce <span class="tt">NULL</span>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">nodo</td><td><a class="el" href="structNodo.html" title="Nodo dell&#39;albero binario di ricerca (BST) utilizzato per rappresentare veicoli nel parcheggio.">Nodo</a> da interrogare. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Puntatore al figlio destro oppure NULL. </dd></dl>
+
+</div>
+</div>
+<a id="a704e37eeff313c74c9af44fce301f4e5" name="a704e37eeff313c74c9af44fce301f4e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a704e37eeff313c74c9af44fce301f4e5">&#9670;&#160;</a></span>getSinistra()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structNodo.html">Nodo</a> * getSinistra </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structNodo.html">Nodo</a> *</td>          <td class="paramname"><span class="paramname"><em>nodo</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Restituisce il figlio sinistro del nodo. </p>
+<p>Accessor per il figlio sinistro del nodo BST.</p>
+<p>Funzione di accessor che consente ai moduli esterni di interrogare la struttura dell'albero senza conoscere i dettagli della struct <span class="tt"><a class="el" href="structNodo.html" title="Nodo dell&#39;albero binario di ricerca (BST) utilizzato per rappresentare veicoli nel parcheggio.">Nodo</a></span>. In caso di <span class="tt">nodo == NULL</span>, restituisce <span class="tt">NULL</span> (programmazione difensiva).</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">nodo</td><td><a class="el" href="structNodo.html" title="Nodo dell&#39;albero binario di ricerca (BST) utilizzato per rappresentare veicoli nel parcheggio.">Nodo</a> da interrogare. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Puntatore al figlio sinistro oppure NULL. </dd></dl>
+
+</div>
+</div>
 <a id="af77826771fad825f0a49531de532422b" name="af77826771fad825f0a49531de532422b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af77826771fad825f0a49531de532422b">&#9670;&#160;</a></span>getVeicolo()</h2>
 
@@ -441,21 +506,21 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Restituisce il puntatore al veicolo memorizzato in un nodo dell'albero. </p>
-<p>Restituisce il puntatore al <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span> contenuto nel nodo.</p>
-<p>Questa funzione permette di accedere al contenuto (<span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span>) di un nodo specifico di un albero binario di ricerca senza modificare la struttura dell'albero.</p>
+<p>Restituisce il puntatore al <span class="tt"><a class="el" href="structVeicolo.html" title="Rappresentazione interna dell&#39;ADT veicolo (privata al modulo).">Veicolo</a></span> contenuto nel nodo.</p>
+<p>Questa funzione permette di accedere al contenuto (<span class="tt"><a class="el" href="structVeicolo.html" title="Rappresentazione interna dell&#39;ADT veicolo (privata al modulo).">Veicolo</a></span>) di un nodo specifico di un albero binario di ricerca senza modificare la struttura dell'albero.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">nodo</td><td>Puntatore al nodo di cui si vuole ottenere il veicolo. Può essere NULL, in tal caso la funzione restituisce NULL.</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Puntatore al <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span> contenuto nel nodo. Restituisce NULL se <span class="tt">nodo</span> è NULL.</dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Puntatore al <span class="tt"><a class="el" href="structVeicolo.html" title="Rappresentazione interna dell&#39;ADT veicolo (privata al modulo).">Veicolo</a></span> contenuto nel nodo. Restituisce NULL se <span class="tt">nodo</span> è NULL.</dd></dl>
 <dl class="section note"><dt>Note</dt><dd>La funzione non copia il veicolo, ma restituisce direttamente il puntatore memorizzato nel nodo. Modifiche effettuate tramite questo puntatore influenzano direttamente il contenuto dell'albero. </dd></dl>
 
 </div>
 </div>
-<a id="a72de56ef1803d456cb05df13dc5d92b6" name="a72de56ef1803d456cb05df13dc5d92b6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a72de56ef1803d456cb05df13dc5d92b6">&#9670;&#160;</a></span>inserisciNodo()</h2>
+<a id="aba731bdb8018326718d2af042f59c09a" name="aba731bdb8018326718d2af042f59c09a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba731bdb8018326718d2af042f59c09a">&#9670;&#160;</a></span>inserisciNodo()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -468,14 +533,14 @@ Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="structVeicolo.html">Veicolo</a></td>          <td class="paramname"><span class="paramname"><em>veicolo</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="structVeicolo.html">Veicolo</a> *</td>          <td class="paramname"><span class="paramname"><em>veicolo</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Inserisce un veicolo in un albero binario di ricerca (BST) basato sulla targa. </p>
 <p>Inserisce un nuovo veicolo nell'albero binario di ricerca (BST), ordinato per targa.</p>
-<p>La funzione inserisce un nuovo nodo contenente un veicolo (<span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span>) in un BST esistente, mantenendo l’ordine lessicografico basato sulla targa. La logica è la seguente:</p>
+<p>La funzione inserisce un nuovo nodo contenente un veicolo (<span class="tt"><a class="el" href="structVeicolo.html" title="Rappresentazione interna dell&#39;ADT veicolo (privata al modulo).">Veicolo</a></span>) in un BST esistente, mantenendo l’ordine lessicografico basato sulla targa. La logica è la seguente:</p>
 <ol type="1">
 <li><b><a class="el" href="structNodo.html" title="Nodo dell&#39;albero binario di ricerca (BST) utilizzato per rappresentare veicoli nel parcheggio.">Nodo</a> vuoto</b>: se la radice corrente è NULL, viene allocato un nuovo nodo:<ul>
 <li>Alloca memoria per il nodo e per la copia del veicolo.</li>
@@ -500,12 +565,12 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Puntatore alla radice aggiornata del sotto-albero dopo l’inserimento.</dd></dl>
 <dl class="section note"><dt>Note</dt><dd><ul>
-<li>La funzione alloca memoria per il nodo e per il veicolo copiato; il chiamante è responsabile della deallocazione tramite <span class="tt"><a class="el" href="StrutturaDati_8h.html#ad680959f4a5dcaa793b7c56fd107bb11" title="Dealloca ricorsivamente l&#39;intero albero binario di veicoli.">deallocaAlbero()</a></span>.</li>
+<li>La funzione alloca memoria per il nodo e per il veicolo copiato; il chiamante è responsabile della deallocazione tramite <span class="tt"><a class="el" href="StrutturaDati_8h.html#ad680959f4a5dcaa793b7c56fd107bb11" title="Dealloca l&#39;intero BST (visita post-order): libera Veicolo* e Nodo.">deallocaAlbero()</a></span>.</li>
 <li>I duplicati di targa non vengono inseriti e generano un messaggio su stderr.</li>
 <li>La funzione funziona correttamente anche se la radice iniziale è NULL.</li>
 </ul>
 </dd></dl>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="managementVeicoli_8c.html#a3bb9809a80ec24c6ee74ef6d8f3167b0" title="Confronta due veicoli in base alla loro targa.">confrontaVeicoliPerTarga()</a>, <a class="el" href="StrutturaDati_8h.html#ad680959f4a5dcaa793b7c56fd107bb11" title="Dealloca ricorsivamente l&#39;intero albero binario di veicoli.">deallocaAlbero()</a> </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="managementVeicoli_8c.html#a3bb9809a80ec24c6ee74ef6d8f3167b0" title="Confronta due veicoli in base alla loro targa.">confrontaVeicoliPerTarga()</a>, <a class="el" href="StrutturaDati_8h.html#ad680959f4a5dcaa793b7c56fd107bb11" title="Dealloca l&#39;intero BST (visita post-order): libera Veicolo* e Nodo.">deallocaAlbero()</a> </dd></dl>
 
 </div>
 </div>
@@ -548,7 +613,7 @@ Functions</h2></td></tr>
 <li>La funzione è case-insensitive se <span class="tt"><a class="el" href="managementVeicoli_8c.html#a94a38bb032826c6986f8d9ce007d76bd" title="Confronta due veicoli in base al posto assegnato.">confrontaPosti()</a></span> è implementata in questo modo.</li>
 </ul>
 </dd></dl>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="managementVeicoli_8c.html#aca175dc976154c50c16f0ccaed325b18" title="Costruisce un veicolo &quot;fittizio&quot; con solo il posto valorizzato.">costruisciVeicoloDaPosto()</a>, <a class="el" href="managementVeicoli_8c.html#a94a38bb032826c6986f8d9ce007d76bd" title="Confronta due veicoli in base al posto assegnato.">confrontaPosti()</a> </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="managementVeicoli_8c.html#af79cc3dcef2498847209695417c50213" title="Costruisce un veicolo &quot;fittizio&quot; con solo il posto valorizzato.">costruisciVeicoloDaPosto()</a>, <a class="el" href="managementVeicoli_8c.html#a94a38bb032826c6986f8d9ce007d76bd" title="Confronta due veicoli in base al posto assegnato.">confrontaPosti()</a> </dd></dl>
 
 </div>
 </div>
@@ -577,13 +642,13 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Raccoglie tutti i veicoli contenuti nell'albero in un array. </p>
-<p>Raccoglie ricorsivamente tutti i veicoli nell'albero in un array.</p>
+<p>Raccoglie tutti i veicoli dell'albero in un array (visita pre-order).</p>
 <p>La funzione attraversa ricorsivamente l’albero binario (in <b>pre-ordine</b>: nodo, sinistra, destra) e copia i puntatori ai veicoli in un array esterno.</p>
 <p>L’array deve essere allocato dal chiamante con dimensione sufficiente (&gt;= numero di nodi nell’albero). L’indice attuale viene gestito tramite un contatore esterno passato per riferimento.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">radice</td><td>Puntatore alla radice dell’albero binario. </td></tr>
-    <tr><td class="paramdir">[out]</td><td class="paramname">array</td><td>Array di puntatori a <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a>, popolato durante l’attraversamento. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">array</td><td>Array di puntatori a <a class="el" href="structVeicolo.html" title="Rappresentazione interna dell&#39;ADT veicolo (privata al modulo).">Veicolo</a>, popolato durante l’attraversamento. </td></tr>
     <tr><td class="paramdir">[in,out]</td><td class="paramname">indice</td><td>Puntatore a un contatore che rappresenta la prossima posizione libera in <span class="tt">array</span>.</td></tr>
   </table>
   </dd>
@@ -594,7 +659,7 @@ Functions</h2></td></tr>
 <li>L’array conterrà solo i puntatori già gestiti dall’albero: <b>non viene fatta alcuna copia dei veicoli</b>.</li>
 </ul>
 </dd></dl>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="StrutturaDati_8h.html#a8742a100a201872cef54c9cef2d0c14b" title="Conta il numero totale di veicoli presenti nell&#39;albero e classifica il totale per tipo.">contaVeicoli()</a>, <a class="el" href="StrutturaDati_8h.html#a1d8f42ca9f5023ea71810e61b4129062" title="Esegue una visita in pre-ordine (pre-order) dell&#39;albero binario di ricerca.">visitaPreOrdine()</a> </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="StrutturaDati_8h.html#a8742a100a201872cef54c9cef2d0c14b" title="Conta veicoli totali e per tipologia.">contaVeicoli()</a>, <a class="el" href="StrutturaDati_8h.html#a1d8f42ca9f5023ea71810e61b4129062" title="Visita pre-ordine e stampa i veicoli in formato tabellare.">visitaPreOrdine()</a> </dd></dl>
 
 </div>
 </div>
@@ -613,27 +678,13 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Esegue una visita in-order di un albero binario di ricerca (BST) e stampa i veicoli. </p>
-<p>Esegue una visita in ordine (in-order) dell'albero binario di ricerca.</p>
-<p>La visita in-order segue il seguente schema ricorsivo:</p><ol type="1">
-<li>Visita il sotto-albero sinistro.</li>
-<li>Elabora il nodo corrente (stampa il veicolo associato).</li>
-<li>Visita il sotto-albero destro.</li>
-</ol>
-<p>Poiché l’albero è un BST ordinato per targa dei veicoli, questa visita stampa i veicoli in ordine crescente di targa.</p>
+<p>Visita in-order e stampa i veicoli in formato tabellare. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">radice</td><td>Puntatore alla radice del sotto-albero da visitare.</td></tr>
+    <tr><td class="paramname">radice</td><td>Radice dell'albero. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section note"><dt>Note</dt><dd><ul>
-<li>La funzione utilizza la ricorsione e non restituisce valori.</li>
-<li>La stampa effettiva di ciascun veicolo è gestita da <span class="tt"><a class="el" href="managementVeicoli_8c.html#a5af1a904e634b971a8003544b00eea4d" title="Stampa su standard output i dettagli di un veicolo.">stampaVeicolo()</a></span>.</li>
-<li>Se la radice è NULL, la funzione termina immediatamente.</li>
-</ul>
-</dd></dl>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="managementVeicoli_8c.html#a5af1a904e634b971a8003544b00eea4d" title="Stampa su standard output i dettagli di un veicolo.">stampaVeicolo()</a>, <a class="el" href="StrutturaDati_8h.html#a1d8f42ca9f5023ea71810e61b4129062" title="Esegue una visita in pre-ordine (pre-order) dell&#39;albero binario di ricerca.">visitaPreOrdine()</a>, <a class="el" href="StrutturaDati_8h.html#a45cabd62bec9130fb563b4c99420ce1f" title="Esegue una visita in post-ordine (post-order) dell&#39;albero binario di ricerca.">visitaPostOrdine()</a> </dd></dl>
 
 </div>
 </div>
@@ -652,27 +703,13 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Esegue una visita post-order di un albero binario di ricerca (BST) e stampa i veicoli. </p>
-<p>Esegue una visita in post-ordine (post-order) dell'albero binario di ricerca.</p>
-<p>La visita post-order segue il seguente schema ricorsivo:</p><ol type="1">
-<li>Visita ricorsivamente il sotto-albero sinistro.</li>
-<li>Visita ricorsivamente il sotto-albero destro.</li>
-<li>Elabora il nodo corrente (stampa il veicolo associato).</li>
-</ol>
-<p>Questo tipo di visita è utile quando è necessario elaborare prima i figli di un nodo e solo successivamente il nodo stesso, ad esempio per deallocare un albero o calcolare aggregazioni dai nodi foglia verso la radice.</p>
+<p>Visita post-ordine e stampa i veicoli in formato tabellare. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">radice</td><td>Puntatore alla radice del sotto-albero da visitare.</td></tr>
+    <tr><td class="paramname">radice</td><td>Radice dell'albero. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section note"><dt>Note</dt><dd><ul>
-<li>La funzione utilizza la ricorsione e non restituisce valori.</li>
-<li>La stampa effettiva di ciascun veicolo è gestita da <span class="tt"><a class="el" href="managementVeicoli_8c.html#a5af1a904e634b971a8003544b00eea4d" title="Stampa su standard output i dettagli di un veicolo.">stampaVeicolo()</a></span>.</li>
-<li>Se la radice è NULL, la funzione termina immediatamente.</li>
-</ul>
-</dd></dl>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="managementVeicoli_8c.html#a5af1a904e634b971a8003544b00eea4d" title="Stampa su standard output i dettagli di un veicolo.">stampaVeicolo()</a>, <a class="el" href="StrutturaDati_8h.html#a5e6e1d12128e03502ce803876ea5b1e1" title="Esegue una visita in ordine (in-order) dell&#39;albero binario di ricerca.">visitaInOrdine()</a>, <a class="el" href="StrutturaDati_8h.html#a1d8f42ca9f5023ea71810e61b4129062" title="Esegue una visita in pre-ordine (pre-order) dell&#39;albero binario di ricerca.">visitaPreOrdine()</a> </dd></dl>
 
 </div>
 </div>
@@ -691,27 +728,13 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Esegue una visita pre-order di un albero binario di ricerca (BST) e stampa i veicoli. </p>
-<p>Esegue una visita in pre-ordine (pre-order) dell'albero binario di ricerca.</p>
-<p>La visita pre-order segue il seguente schema ricorsivo:</p><ol type="1">
-<li>Elabora il nodo corrente (stampa il veicolo associato).</li>
-<li>Visita ricorsivamente il sotto-albero sinistro.</li>
-<li>Visita ricorsivamente il sotto-albero destro.</li>
-</ol>
-<p>Questo tipo di visita è utile quando si desidera elaborare il nodo prima dei suoi figli, ad esempio per clonare l’albero o costruire strutture derivate.</p>
+<p>Visita pre-ordine e stampa i veicoli in formato tabellare. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">radice</td><td>Puntatore alla radice del sotto-albero da visitare.</td></tr>
+    <tr><td class="paramname">radice</td><td>Radice dell'albero. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section note"><dt>Note</dt><dd><ul>
-<li>La funzione utilizza la ricorsione e non restituisce valori.</li>
-<li>La stampa effettiva di ciascun veicolo è gestita da <span class="tt"><a class="el" href="managementVeicoli_8c.html#a5af1a904e634b971a8003544b00eea4d" title="Stampa su standard output i dettagli di un veicolo.">stampaVeicolo()</a></span>.</li>
-<li>Se la radice è NULL, la funzione termina immediatamente.</li>
-</ul>
-</dd></dl>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="managementVeicoli_8c.html#a5af1a904e634b971a8003544b00eea4d" title="Stampa su standard output i dettagli di un veicolo.">stampaVeicolo()</a>, <a class="el" href="StrutturaDati_8h.html#a5e6e1d12128e03502ce803876ea5b1e1" title="Esegue una visita in ordine (in-order) dell&#39;albero binario di ricerca.">visitaInOrdine()</a>, <a class="el" href="StrutturaDati_8h.html#a45cabd62bec9130fb563b4c99420ce1f" title="Esegue una visita in post-ordine (post-order) dell&#39;albero binario di ricerca.">visitaPostOrdine()</a> </dd></dl>
 
 </div>
 </div>

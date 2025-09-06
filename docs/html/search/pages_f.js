@@ -1,8 +1,5 @@
 var searchData=
 [
-  ['ui_20ux_0',['Novità UI/UX',['../md_README.html#autotoc_md4',1,'']]],
-  ['uscita_20veicolo_20e_20statistiche_1',['Sessione di esempio (uscita veicolo e statistiche)',['../md_README.html#autotoc_md17',1,'']]],
-  ['uscite_20e_20tariffe_2',['Registrazione uscite e tariffe',['../md_README.html#autotoc_md7',1,'']]],
-  ['utilizzo_20cli_3',['Esempi di utilizzo (CLI)',['../md_README.html#autotoc_md13',1,'']]],
-  ['ux_4',['Novità UI/UX',['../md_README.html#autotoc_md4',1,'']]]
+  ['gestionale_20parcheggio_20multipiano_0',['Gestionale Parcheggio Multipiano',['../md_README.html',1,'']]],
+  ['gestione_20memoria_20e_20ownership_1',['Gestione memoria e ownership',['../md_README.html#autotoc_md19',1,'']]]
 ];

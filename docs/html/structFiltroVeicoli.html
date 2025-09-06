@@ -92,10 +92,8 @@ $(function(){initNavTree('structFiltroVeicoli.html','','structFiltroVeicoli-memb
 </div><!--header-->
 <div class="contents">
 
-<p>Criteri selezionabili per la ricerca filtrata dei veicoli.  
+<p>Criteri selezionabili per la ricerca di veicoli.  
  <a href="#details">More...</a></p>
-
-<p><code>#include &lt;<a class="el" href="ricercaFiltrata_8h_source.html">ricercaFiltrata.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -110,12 +108,8 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a9e0c426e2e27f362b22ad7aa9195ae5c" id="r_a9e0c426e2e27f362b22ad7aa9195ae5c"><td class="memItemLeft" align="right" valign="top">char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9e0c426e2e27f362b22ad7aa9195ae5c">a</a> [6]</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Criteri selezionabili per la ricerca filtrata dei veicoli. </p>
-<p>Tutti i campi sono opzionali: l'applicazione dei flag <span class="tt">usa*</span> indica quali criteri utilizzare durante il matching. I valori sono normalizzati come segue:</p><ul>
-<li><span class="tt">tipo</span>: TitleCase ("Auto", "Moto", "Furgone")</li>
-<li><span class="tt">posto</span>: iniziale maiuscola, numero nel range 1..55</li>
-<li>orari <span class="tt">da</span>/<span class="tt">a</span>: formato HH:MM </li>
-</ul>
+<div class="textblock"><p>Criteri selezionabili per la ricerca di veicoli. </p>
+<p>Struttura privata al modulo che rappresenta i filtri opzionali applicabili alla ricerca: tipo, piano, posto e intervallo orario. </p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
 <a id="a9e0c426e2e27f362b22ad7aa9195ae5c" name="a9e0c426e2e27f362b22ad7aa9195ae5c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9e0c426e2e27f362b22ad7aa9195ae5c">&#9670;&#160;</a></span>a</h2>
@@ -244,7 +238,7 @@ Public Attributes</h2></td></tr>
 </div>
 </div>
 <hr/>The documentation for this struct was generated from the following file:<ul>
-<li><a class="el" href="ricercaFiltrata_8h_source.html">ricercaFiltrata.h</a></li>
+<li><a class="el" href="ricercaFiltrata_8c.html">ricercaFiltrata.c</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

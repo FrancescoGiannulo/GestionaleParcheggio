@@ -11,6 +11,8 @@ var utils_8h =
     [ "mescolaVeicoli", "utils_8h.html#af9bb4b5a05898bcfce9719766230ec21", null ],
     [ "ottieniDurata", "utils_8h.html#abd2f5d434c2089b02db1905be3cfaf63", null ],
     [ "ottieniExitTime", "utils_8h.html#a5b11f74ea8d13c50f52e443fd48e2f70", null ],
+    [ "stampaIntestazioneTabellaVeicoli", "utils_8h.html#a10071508e566532c1b9d005665990706", null ],
+    [ "stampaRigaTabellaVeicolo", "utils_8h.html#a0f9699348248a467e2bcaa99d714ac4e", null ],
     [ "str_casecmp", "utils_8h.html#af31f24ab72eb9178bd2339d1da328a44", null ],
     [ "writeLogFile", "utils_8h.html#ac57274aab4582cace9cd64d17c0d02fd", null ]
 ];

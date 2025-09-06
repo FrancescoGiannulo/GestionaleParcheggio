@@ -12,21 +12,27 @@ Implementazione della struttura dati albero binario di ricerca (BST) per la gest
 {\ttfamily \#include "{}utils.\+h"{}}\newline
 {\ttfamily \#include "{}Struttura\+Dati.\+h"{}}\newline
 {\ttfamily \#include "{}management\+Veicoli.\+h"{}}\newline
+{\ttfamily \#include "{}dominio\+Veicoli.\+h"{}}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structnodo}{nodo}}
+\end{DoxyCompactItemize}
 \doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
 \mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{StrutturaDati_8c_a3db4a90de1cb926f83666236c34f6183}{costruisci\+Albero\+CSV}} (const char \texorpdfstring{$\ast$}{*}nome\+File\+CSV)
 \begin{DoxyCompactList}\small\item\em Costruisce un albero binario di ricerca (BST) di veicoli a partire da un file CSV. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{StrutturaDati_8c_a72de56ef1803d456cb05df13dc5d92b6}{inserisci\+Nodo}} (\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}radice, \mbox{\hyperlink{structVeicolo}{Veicolo}} veicolo)
+\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{StrutturaDati_8c_aba731bdb8018326718d2af042f59c09a}{inserisci\+Nodo}} (\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}radice, \mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}veicolo)
 \begin{DoxyCompactList}\small\item\em Inserisce un veicolo in un albero binario di ricerca (BST) basato sulla targa. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{StrutturaDati_8c_a33f328ad0181da178d4085af4ba3b187}{aggiungi\+Veicolo}} (\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}radice, \mbox{\hyperlink{structVeicolo}{Veicolo}} v)
+\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{StrutturaDati_8c_a99e4ec023d97c59b2f344866e6d1b74b}{aggiungi\+Veicolo}} (\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}radice, \mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}v)
 \begin{DoxyCompactList}\small\item\em Aggiunge un veicolo a un albero binario di ricerca (BST), evitando duplicati. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{StrutturaDati_8c_a5e6e1d12128e03502ce803876ea5b1e1}{visita\+In\+Ordine}} (\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}radice)
-\begin{DoxyCompactList}\small\item\em Esegue una visita in-\/order di un albero binario di ricerca (BST) e stampa i veicoli. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Visita in-\/order e stampa i veicoli in formato tabellare. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{StrutturaDati_8c_a1d8f42ca9f5023ea71810e61b4129062}{visita\+Pre\+Ordine}} (\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}radice)
-\begin{DoxyCompactList}\small\item\em Esegue una visita pre-\/order di un albero binario di ricerca (BST) e stampa i veicoli. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Visita pre-\/ordine e stampa i veicoli in formato tabellare. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{StrutturaDati_8c_a45cabd62bec9130fb563b4c99420ce1f}{visita\+Post\+Ordine}} (\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}radice)
-\begin{DoxyCompactList}\small\item\em Esegue una visita post-\/order di un albero binario di ricerca (BST) e stampa i veicoli. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Visita post-\/ordine e stampa i veicoli in formato tabellare. \end{DoxyCompactList}\item 
 bool \mbox{\hyperlink{StrutturaDati_8c_a7c3ca1b317c1c20817abd0f5837cf243}{posto\+Occupato}} (\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}radice, const char \texorpdfstring{$\ast$}{*}posto\+Ricercato)
 \begin{DoxyCompactList}\small\item\em Verifica se un determinato posto di parcheggio è già occupato. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{StrutturaDati_8c_a14094fb678be715b11b4e510fe60937e}{raccogli\+Veicoli}} (\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}radice, \mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}array, int \texorpdfstring{$\ast$}{*}indice)
@@ -39,6 +45,10 @@ void \mbox{\hyperlink{StrutturaDati_8c_ad680959f4a5dcaa793b7c56fd107bb11}{deallo
 \begin{DoxyCompactList}\small\item\em Dealloca ricorsivamente un albero binario di ricerca (BST). \end{DoxyCompactList}\item 
 \mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{StrutturaDati_8c_af77826771fad825f0a49531de532422b}{get\+Veicolo}} (\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structnodo}{nodo}})
 \begin{DoxyCompactList}\small\item\em Restituisce il puntatore al veicolo memorizzato in un nodo dell\textquotesingle{}albero. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{StrutturaDati_8c_a704e37eeff313c74c9af44fce301f4e5}{get\+Sinistra}} (\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structnodo}{nodo}})
+\begin{DoxyCompactList}\small\item\em Restituisce il figlio sinistro del nodo. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{StrutturaDati_8c_a6a20996b6d4b0b5c85f786444804fe8a}{get\+Destra}} (\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{structnodo}{nodo}})
+\begin{DoxyCompactList}\small\item\em Restituisce il figlio destro del nodo. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{StrutturaDati_8c_a4ebaba3e31e6ee6dc0722878d27d0ea0}{elimina\+Nodo}} (\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}radice, \mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}da\+Eliminare)
 \begin{DoxyCompactList}\small\item\em Elimina un nodo specifico da un albero binario di ricerca (BST). \end{DoxyCompactList}\end{DoxyCompactItemize}
 
@@ -77,19 +87,19 @@ Luglio 2025
 \label{doc-func-members}
 \Hypertarget{StrutturaDati_8c_doc-func-members}
 \doxysubsection{Function Documentation}
-\Hypertarget{StrutturaDati_8c_a33f328ad0181da178d4085af4ba3b187}\index{StrutturaDati.c@{StrutturaDati.c}!aggiungiVeicolo@{aggiungiVeicolo}}
+\Hypertarget{StrutturaDati_8c_a99e4ec023d97c59b2f344866e6d1b74b}\index{StrutturaDati.c@{StrutturaDati.c}!aggiungiVeicolo@{aggiungiVeicolo}}
 \index{aggiungiVeicolo@{aggiungiVeicolo}!StrutturaDati.c@{StrutturaDati.c}}
 \doxysubsubsection{\texorpdfstring{aggiungiVeicolo()}{aggiungiVeicolo()}}
-{\footnotesize\ttfamily \label{StrutturaDati_8c_a33f328ad0181da178d4085af4ba3b187} 
-\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*} aggiungi\+Veicolo (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}}]{radice}{, }\item[{\mbox{\hyperlink{structVeicolo}{Veicolo}}}]{v}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{StrutturaDati_8c_a99e4ec023d97c59b2f344866e6d1b74b} 
+\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*} aggiungi\+Veicolo (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}}]{radice}{, }\item[{\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}}]{v}{}\end{DoxyParamCaption})}
 
 
 
 Aggiunge un veicolo a un albero binario di ricerca (BST), evitando duplicati. 
 
-Acquisisce un veicolo da tastiera e lo inserisce nel BST se non \textquotesingle{} gi\textquotesingle{} presente.
+Inserisce un nuovo veicolo se la targa non è già presente (con messaggi a video).
 
-La funzione tenta di inserire un veicolo ({\ttfamily \doxylink{structVeicolo}{Veicolo}}) in un BST esistente basato sulla targa. A differenza di {\ttfamily \doxylink{StrutturaDati_8h_a72de56ef1803d456cb05df13dc5d92b6}{inserisci\+Nodo()}}, questa funzione\+:
+La funzione tenta di inserire un veicolo ({\ttfamily \doxylink{structVeicolo}{Veicolo}}) in un BST esistente basato sulla targa. A differenza di {\ttfamily \doxylink{StrutturaDati_8h_aba731bdb8018326718d2af042f59c09a}{inserisci\+Nodo()}}, questa funzione\+:
 \begin{DoxyItemize}
 \item Verifica preventivamente se la targa è già presente scorrendo l’albero.
 \item Stampa un messaggio informativo in caso di duplicato o inserimento riuscito.
@@ -104,7 +114,7 @@ Il comportamento è il seguente\+:
 \item Se la targa è già presente, stampa un messaggio e ritorna la radice originale senza inserire.
 \item Se la targa non è presente, individua la posizione corretta seguendo le regole del BST.
 \end{DoxyItemize}
-\item {\bfseries{Inserimento}}\+: chiama {\ttfamily \doxylink{StrutturaDati_8h_a72de56ef1803d456cb05df13dc5d92b6}{inserisci\+Nodo()}} per inserire effettivamente il veicolo nell’albero.
+\item {\bfseries{Inserimento}}\+: chiama {\ttfamily \doxylink{StrutturaDati_8h_aba731bdb8018326718d2af042f59c09a}{inserisci\+Nodo()}} per inserire effettivamente il veicolo nell’albero.
 \item {\bfseries{Conferma inserimento}}\+: stampa le informazioni del veicolo appena inserito tramite {\ttfamily \doxylink{managementVeicoli_8c_a5af1a904e634b971a8003544b00eea4d}{stampa\+Veicolo()}}.
 \item {\bfseries{Restituzione radice}}\+: restituisce la radice aggiornata del BST.
 \end{DoxyEnumerate}
@@ -124,11 +134,11 @@ Puntatore alla radice aggiornata dell’albero dopo l’eventuale inserimento.
 \begin{DoxyItemize}
 \item La funzione evita duplicati basandosi sulla targa del veicolo.
 \item La funzione stampa sempre messaggi su stdout\+: sia per duplicati che per inserimenti riusciti.
-\item La gestione della memoria è delegata a {\ttfamily \doxylink{StrutturaDati_8h_a72de56ef1803d456cb05df13dc5d92b6}{inserisci\+Nodo()}}, che alloca un nuovo nodo e copia il veicolo.
+\item La gestione della memoria è delegata a {\ttfamily \doxylink{StrutturaDati_8h_aba731bdb8018326718d2af042f59c09a}{inserisci\+Nodo()}}, che alloca un nuovo nodo e copia il veicolo.
 \end{DoxyItemize}
 \end{DoxyNote}
 \begin{DoxySeeAlso}{See also}
-\doxylink{StrutturaDati_8h_a72de56ef1803d456cb05df13dc5d92b6}{inserisci\+Nodo()}, \doxylink{managementVeicoli_8c_a3bb9809a80ec24c6ee74ef6d8f3167b0}{confronta\+Veicoli\+Per\+Targa()}, \doxylink{managementVeicoli_8c_a5af1a904e634b971a8003544b00eea4d}{stampa\+Veicolo()} 
+\doxylink{StrutturaDati_8h_aba731bdb8018326718d2af042f59c09a}{inserisci\+Nodo()}, \doxylink{managementVeicoli_8c_a3bb9809a80ec24c6ee74ef6d8f3167b0}{confronta\+Veicoli\+Per\+Targa()}, \doxylink{managementVeicoli_8c_a5af1a904e634b971a8003544b00eea4d}{stampa\+Veicolo()} 
 \end{DoxySeeAlso}
 \Hypertarget{StrutturaDati_8c_a8742a100a201872cef54c9cef2d0c14b}\index{StrutturaDati.c@{StrutturaDati.c}!contaVeicoli@{contaVeicoli}}
 \index{contaVeicoli@{contaVeicoli}!StrutturaDati.c@{StrutturaDati.c}}
@@ -140,7 +150,7 @@ int conta\+Veicoli (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structNodo}{
 
 Conta il numero totale di veicoli presenti nell\textquotesingle{}albero binario di ricerca. 
 
-Conta il numero totale di veicoli presenti nell\textquotesingle{}albero e classifica il totale per tipo.
+Conta veicoli totali e per tipologia.
 
 Questa funzione è un wrapper sicuro che inizializza i contatori per ciascuna tipologia di veicolo (Auto, Moto, Furgoni) e delega la visita ricorsiva dell\textquotesingle{}albero a {\ttfamily \doxylink{StrutturaDati_8h_a81de0aa919479f19d6e99eb905b37422}{conta\+Veicoli\+Ricorsiva()}}.
 
@@ -234,7 +244,7 @@ La funzione legge un file CSV contenente informazioni sui veicoli e costruisce u
 \begin{DoxyItemize}
 \item Se il file è vuoto o non contiene righe valide, la funzione termina restituendo NULL.
 \end{DoxyItemize}
-\item {\bfseries{Parsing delle righe}}\+: ogni riga viene convertita in un oggetto {\ttfamily \doxylink{structVeicolo}{Veicolo}} tramite {\ttfamily \doxylink{managementVeicoli_8c_a42884d716454e00a9ed455a3b198d871}{costruisci\+Veicolo\+Da\+Riga\+CSV()}}. Le righe malformate vengono ignorate con messaggio di errore.
+\item {\bfseries{Parsing delle righe}}\+: ogni riga viene convertita in un oggetto {\ttfamily \doxylink{structVeicolo}{Veicolo}} tramite {\ttfamily \doxylink{dominioVeicoli_8c_a4bd3cb4f8807d088fdc8828d4c3fd802}{costruisci\+Veicolo\+Da\+Riga\+CSV()}}. Le righe malformate vengono ignorate con messaggio di errore.
 \item {\bfseries{Rimozione duplicati}}\+: gli oggetti validi vengono ordinati per targa tramite {\ttfamily qsort()} e i duplicati consecutivi vengono eliminati per garantire inserimenti stabili e un albero bilanciato.
 \item {\bfseries{Costruzione dell’albero bilanciato}}\+: chiama {\ttfamily inserisci\+Da\+Array\+Bilanciato()} per inserire i veicoli in ordine median-\/first, riducendo la possibilità di degenerazione del BST.
 \item {\bfseries{Cleanup}}\+: libera la memoria dei buffer temporanei usati per parsing e ordinamento.
@@ -258,7 +268,7 @@ Puntatore alla radice del BST costruito, oppure NULL in caso di errore o assenza
 \end{DoxyItemize}
 \end{DoxyNote}
 \begin{DoxySeeAlso}{See also}
-\doxylink{IOfun_8c_a681f8c87b010317f502e2314aa17941b}{leggi\+Righe\+CSV()}, \doxylink{managementVeicoli_8c_a42884d716454e00a9ed455a3b198d871}{costruisci\+Veicolo\+Da\+Riga\+CSV()}, cmp\+Veicolo\+Targa\+\_\+qsort(), \doxylink{managementVeicoli_8c_a3bb9809a80ec24c6ee74ef6d8f3167b0}{confronta\+Veicoli\+Per\+Targa()}, inserisci\+Da\+Array\+Bilanciato(), \doxylink{StrutturaDati_8c_ad680959f4a5dcaa793b7c56fd107bb11}{dealloca\+Albero()} 
+\doxylink{IOfun_8c_a681f8c87b010317f502e2314aa17941b}{leggi\+Righe\+CSV()}, \doxylink{dominioVeicoli_8c_a4bd3cb4f8807d088fdc8828d4c3fd802}{costruisci\+Veicolo\+Da\+Riga\+CSV()}, cmp\+Veicolo\+Targa\+\_\+qsort\+\_\+ptr(), \doxylink{managementVeicoli_8c_a3bb9809a80ec24c6ee74ef6d8f3167b0}{confronta\+Veicoli\+Per\+Targa()}, inserisci\+Da\+Array\+Bilanciato(), \doxylink{StrutturaDati_8c_ad680959f4a5dcaa793b7c56fd107bb11}{dealloca\+Albero()} 
 \end{DoxySeeAlso}
 \Hypertarget{StrutturaDati_8c_ad680959f4a5dcaa793b7c56fd107bb11}\index{StrutturaDati.c@{StrutturaDati.c}!deallocaAlbero@{deallocaAlbero}}
 \index{deallocaAlbero@{deallocaAlbero}!StrutturaDati.c@{StrutturaDati.c}}
@@ -270,7 +280,7 @@ void dealloca\+Albero (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structNod
 
 Dealloca ricorsivamente un albero binario di ricerca (BST). 
 
-Dealloca ricorsivamente l\textquotesingle{}intero albero binario di veicoli.
+Dealloca l\textquotesingle{}intero BST (visita post-\/order)\+: libera {\ttfamily Veicolo\texorpdfstring{$\ast$}{*}} e {\ttfamily \doxylink{structNodo}{Nodo}}.
 
 Questa funzione libera tutta la memoria associata all\textquotesingle{}albero binario di ricerca radicato in {\ttfamily radice}, compresa la memoria dei veicoli contenuti nei nodi. L\textquotesingle{}attraversamento viene effettuato in post-\/ordine, in modo da garantire che i sottoalberi sinistro e destro vengano deallocati prima del nodo corrente.
 
@@ -286,7 +296,7 @@ Ogni nodo dell\textquotesingle{}albero deve contenere un puntatore a un oggetto 
 Dopo la chiamata, i puntatori all\textquotesingle{}albero o ai suoi nodi diventano non validi e non devono essere dereferenziati.
 \end{DoxyWarning}
 \begin{DoxySeeAlso}{See also}
-\doxylink{StrutturaDati_8h_a72de56ef1803d456cb05df13dc5d92b6}{inserisci\+Nodo}, \doxylink{StrutturaDati_8h_aac546b1bda2696327962b4295ba7f246}{costruisci\+Albero\+CSV} 
+\doxylink{StrutturaDati_8h_aba731bdb8018326718d2af042f59c09a}{inserisci\+Nodo}, \doxylink{StrutturaDati_8h_aac546b1bda2696327962b4295ba7f246}{costruisci\+Albero\+CSV} 
 \end{DoxySeeAlso}
 \Hypertarget{StrutturaDati_8c_a4ebaba3e31e6ee6dc0722878d27d0ea0}\index{StrutturaDati.c@{StrutturaDati.c}!eliminaNodo@{eliminaNodo}}
 \index{eliminaNodo@{eliminaNodo}!StrutturaDati.c@{StrutturaDati.c}}
@@ -323,6 +333,50 @@ La funzione delega la logica dettagliata a elimina\+Nodo\+\_\+impl(), che gestis
 \begin{DoxyWarning}{Warning}
 Il parametro {\ttfamily da\+Eliminare} deve essere un puntatore valido a un nodo realmente presente nell\textquotesingle{}albero. In caso contrario, l\textquotesingle{}eliminazione non avrà effetto e verrà emesso un messaggio su stderr. 
 \end{DoxyWarning}
+\Hypertarget{StrutturaDati_8c_a6a20996b6d4b0b5c85f786444804fe8a}\index{StrutturaDati.c@{StrutturaDati.c}!getDestra@{getDestra}}
+\index{getDestra@{getDestra}!StrutturaDati.c@{StrutturaDati.c}}
+\doxysubsubsection{\texorpdfstring{getDestra()}{getDestra()}}
+{\footnotesize\ttfamily \label{StrutturaDati_8c_a6a20996b6d4b0b5c85f786444804fe8a} 
+\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*} get\+Destra (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}}]{nodo}{}\end{DoxyParamCaption})}
+
+
+
+Restituisce il figlio destro del nodo. 
+
+Accessor per il figlio destro del nodo BST.
+
+Funzione di accessor analoga a {\ttfamily get\+Sinistra}, utile per navigazioni ADT-\/compliant. In caso di {\ttfamily nodo == NULL}, restituisce {\ttfamily NULL}.
+
+
+\begin{DoxyParams}{Parameters}
+{\em nodo} & \doxylink{structNodo}{Nodo} da interrogare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Puntatore al figlio destro oppure NULL. 
+\end{DoxyReturn}
+\Hypertarget{StrutturaDati_8c_a704e37eeff313c74c9af44fce301f4e5}\index{StrutturaDati.c@{StrutturaDati.c}!getSinistra@{getSinistra}}
+\index{getSinistra@{getSinistra}!StrutturaDati.c@{StrutturaDati.c}}
+\doxysubsubsection{\texorpdfstring{getSinistra()}{getSinistra()}}
+{\footnotesize\ttfamily \label{StrutturaDati_8c_a704e37eeff313c74c9af44fce301f4e5} 
+\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*} get\+Sinistra (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}}]{nodo}{}\end{DoxyParamCaption})}
+
+
+
+Restituisce il figlio sinistro del nodo. 
+
+Accessor per il figlio sinistro del nodo BST.
+
+Funzione di accessor che consente ai moduli esterni di interrogare la struttura dell\textquotesingle{}albero senza conoscere i dettagli della struct {\ttfamily \doxylink{structNodo}{Nodo}}. In caso di {\ttfamily nodo == NULL}, restituisce {\ttfamily NULL} (programmazione difensiva).
+
+
+\begin{DoxyParams}{Parameters}
+{\em nodo} & \doxylink{structNodo}{Nodo} da interrogare. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Puntatore al figlio sinistro oppure NULL. 
+\end{DoxyReturn}
 \Hypertarget{StrutturaDati_8c_af77826771fad825f0a49531de532422b}\index{StrutturaDati.c@{StrutturaDati.c}!getVeicolo@{getVeicolo}}
 \index{getVeicolo@{getVeicolo}!StrutturaDati.c@{StrutturaDati.c}}
 \doxysubsubsection{\texorpdfstring{getVeicolo()}{getVeicolo()}}
@@ -348,11 +402,11 @@ Puntatore al {\ttfamily \doxylink{structVeicolo}{Veicolo}} contenuto nel nodo. R
 \begin{DoxyNote}{Note}
 La funzione non copia il veicolo, ma restituisce direttamente il puntatore memorizzato nel nodo. Modifiche effettuate tramite questo puntatore influenzano direttamente il contenuto dell\textquotesingle{}albero. 
 \end{DoxyNote}
-\Hypertarget{StrutturaDati_8c_a72de56ef1803d456cb05df13dc5d92b6}\index{StrutturaDati.c@{StrutturaDati.c}!inserisciNodo@{inserisciNodo}}
+\Hypertarget{StrutturaDati_8c_aba731bdb8018326718d2af042f59c09a}\index{StrutturaDati.c@{StrutturaDati.c}!inserisciNodo@{inserisciNodo}}
 \index{inserisciNodo@{inserisciNodo}!StrutturaDati.c@{StrutturaDati.c}}
 \doxysubsubsection{\texorpdfstring{inserisciNodo()}{inserisciNodo()}}
-{\footnotesize\ttfamily \label{StrutturaDati_8c_a72de56ef1803d456cb05df13dc5d92b6} 
-\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*} inserisci\+Nodo (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}}]{radice}{, }\item[{\mbox{\hyperlink{structVeicolo}{Veicolo}}}]{veicolo}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{StrutturaDati_8c_aba731bdb8018326718d2af042f59c09a} 
+\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*} inserisci\+Nodo (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structNodo}{Nodo}} \texorpdfstring{$\ast$}{*}}]{radice}{, }\item[{\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}}]{veicolo}{}\end{DoxyParamCaption})}
 
 
 
@@ -438,7 +492,7 @@ La funzione attraversa ricorsivamente l’albero binario dei veicoli e confronta
 \end{DoxyItemize}
 \end{DoxyNote}
 \begin{DoxySeeAlso}{See also}
-\doxylink{managementVeicoli_8c_aca175dc976154c50c16f0ccaed325b18}{costruisci\+Veicolo\+Da\+Posto()}, \doxylink{managementVeicoli_8c_a94a38bb032826c6986f8d9ce007d76bd}{confronta\+Posti()} 
+\doxylink{managementVeicoli_8c_af79cc3dcef2498847209695417c50213}{costruisci\+Veicolo\+Da\+Posto()}, \doxylink{managementVeicoli_8c_a94a38bb032826c6986f8d9ce007d76bd}{confronta\+Posti()} 
 \end{DoxySeeAlso}
 \Hypertarget{StrutturaDati_8c_a14094fb678be715b11b4e510fe60937e}\index{StrutturaDati.c@{StrutturaDati.c}!raccogliVeicoli@{raccogliVeicoli}}
 \index{raccogliVeicoli@{raccogliVeicoli}!StrutturaDati.c@{StrutturaDati.c}}
@@ -450,7 +504,7 @@ void raccogli\+Veicoli (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structNo
 
 Raccoglie tutti i veicoli contenuti nell\textquotesingle{}albero in un array. 
 
-Raccoglie ricorsivamente tutti i veicoli nell\textquotesingle{}albero in un array.
+Raccoglie tutti i veicoli dell\textquotesingle{}albero in un array (visita pre-\/order).
 
 La funzione attraversa ricorsivamente l’albero binario (in {\bfseries{pre-\/ordine}}\+: nodo, sinistra, destra) e copia i puntatori ai veicoli in un array esterno.
 
@@ -484,35 +538,13 @@ void visita\+In\+Ordine (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structN
 
 
 
-Esegue una visita in-\/order di un albero binario di ricerca (BST) e stampa i veicoli. 
-
-Esegue una visita in ordine (in-\/order) dell\textquotesingle{}albero binario di ricerca.
-
-La visita in-\/order segue il seguente schema ricorsivo\+:
-\begin{DoxyEnumerate}
-\item Visita il sotto-\/albero sinistro.
-\item Elabora il nodo corrente (stampa il veicolo associato).
-\item Visita il sotto-\/albero destro.
-\end{DoxyEnumerate}
-
-Poiché l’albero è un BST ordinato per targa dei veicoli, questa visita stampa i veicoli in ordine crescente di targa.
+Visita in-\/order e stampa i veicoli in formato tabellare. 
 
 
-\begin{DoxyParams}[1]{Parameters}
-\mbox{\texttt{in}}  & {\em radice} & Puntatore alla radice del sotto-\/albero da visitare.\\
+\begin{DoxyParams}{Parameters}
+{\em radice} & Radice dell\textquotesingle{}albero. \\
 \hline
 \end{DoxyParams}
-\begin{DoxyNote}{Note}
-
-\begin{DoxyItemize}
-\item La funzione utilizza la ricorsione e non restituisce valori.
-\item La stampa effettiva di ciascun veicolo è gestita da {\ttfamily \doxylink{managementVeicoli_8c_a5af1a904e634b971a8003544b00eea4d}{stampa\+Veicolo()}}.
-\item Se la radice è NULL, la funzione termina immediatamente.
-\end{DoxyItemize}
-\end{DoxyNote}
-\begin{DoxySeeAlso}{See also}
-\doxylink{managementVeicoli_8c_a5af1a904e634b971a8003544b00eea4d}{stampa\+Veicolo()}, \doxylink{StrutturaDati_8h_a1d8f42ca9f5023ea71810e61b4129062}{visita\+Pre\+Ordine()}, \doxylink{StrutturaDati_8h_a45cabd62bec9130fb563b4c99420ce1f}{visita\+Post\+Ordine()} 
-\end{DoxySeeAlso}
 \Hypertarget{StrutturaDati_8c_a45cabd62bec9130fb563b4c99420ce1f}\index{StrutturaDati.c@{StrutturaDati.c}!visitaPostOrdine@{visitaPostOrdine}}
 \index{visitaPostOrdine@{visitaPostOrdine}!StrutturaDati.c@{StrutturaDati.c}}
 \doxysubsubsection{\texorpdfstring{visitaPostOrdine()}{visitaPostOrdine()}}
@@ -521,35 +553,13 @@ void visita\+Post\+Ordine (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struc
 
 
 
-Esegue una visita post-\/order di un albero binario di ricerca (BST) e stampa i veicoli. 
-
-Esegue una visita in post-\/ordine (post-\/order) dell\textquotesingle{}albero binario di ricerca.
-
-La visita post-\/order segue il seguente schema ricorsivo\+:
-\begin{DoxyEnumerate}
-\item Visita ricorsivamente il sotto-\/albero sinistro.
-\item Visita ricorsivamente il sotto-\/albero destro.
-\item Elabora il nodo corrente (stampa il veicolo associato).
-\end{DoxyEnumerate}
-
-Questo tipo di visita è utile quando è necessario elaborare prima i figli di un nodo e solo successivamente il nodo stesso, ad esempio per deallocare un albero o calcolare aggregazioni dai nodi foglia verso la radice.
+Visita post-\/ordine e stampa i veicoli in formato tabellare. 
 
 
-\begin{DoxyParams}[1]{Parameters}
-\mbox{\texttt{in}}  & {\em radice} & Puntatore alla radice del sotto-\/albero da visitare.\\
+\begin{DoxyParams}{Parameters}
+{\em radice} & Radice dell\textquotesingle{}albero. \\
 \hline
 \end{DoxyParams}
-\begin{DoxyNote}{Note}
-
-\begin{DoxyItemize}
-\item La funzione utilizza la ricorsione e non restituisce valori.
-\item La stampa effettiva di ciascun veicolo è gestita da {\ttfamily \doxylink{managementVeicoli_8c_a5af1a904e634b971a8003544b00eea4d}{stampa\+Veicolo()}}.
-\item Se la radice è NULL, la funzione termina immediatamente.
-\end{DoxyItemize}
-\end{DoxyNote}
-\begin{DoxySeeAlso}{See also}
-\doxylink{managementVeicoli_8c_a5af1a904e634b971a8003544b00eea4d}{stampa\+Veicolo()}, \doxylink{StrutturaDati_8h_a5e6e1d12128e03502ce803876ea5b1e1}{visita\+In\+Ordine()}, \doxylink{StrutturaDati_8h_a1d8f42ca9f5023ea71810e61b4129062}{visita\+Pre\+Ordine()} 
-\end{DoxySeeAlso}
 \Hypertarget{StrutturaDati_8c_a1d8f42ca9f5023ea71810e61b4129062}\index{StrutturaDati.c@{StrutturaDati.c}!visitaPreOrdine@{visitaPreOrdine}}
 \index{visitaPreOrdine@{visitaPreOrdine}!StrutturaDati.c@{StrutturaDati.c}}
 \doxysubsubsection{\texorpdfstring{visitaPreOrdine()}{visitaPreOrdine()}}
@@ -558,32 +568,10 @@ void visita\+Pre\+Ordine (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct
 
 
 
-Esegue una visita pre-\/order di un albero binario di ricerca (BST) e stampa i veicoli. 
-
-Esegue una visita in pre-\/ordine (pre-\/order) dell\textquotesingle{}albero binario di ricerca.
-
-La visita pre-\/order segue il seguente schema ricorsivo\+:
-\begin{DoxyEnumerate}
-\item Elabora il nodo corrente (stampa il veicolo associato).
-\item Visita ricorsivamente il sotto-\/albero sinistro.
-\item Visita ricorsivamente il sotto-\/albero destro.
-\end{DoxyEnumerate}
-
-Questo tipo di visita è utile quando si desidera elaborare il nodo prima dei suoi figli, ad esempio per clonare l’albero o costruire strutture derivate.
+Visita pre-\/ordine e stampa i veicoli in formato tabellare. 
 
 
-\begin{DoxyParams}[1]{Parameters}
-\mbox{\texttt{in}}  & {\em radice} & Puntatore alla radice del sotto-\/albero da visitare.\\
+\begin{DoxyParams}{Parameters}
+{\em radice} & Radice dell\textquotesingle{}albero. \\
 \hline
 \end{DoxyParams}
-\begin{DoxyNote}{Note}
-
-\begin{DoxyItemize}
-\item La funzione utilizza la ricorsione e non restituisce valori.
-\item La stampa effettiva di ciascun veicolo è gestita da {\ttfamily \doxylink{managementVeicoli_8c_a5af1a904e634b971a8003544b00eea4d}{stampa\+Veicolo()}}.
-\item Se la radice è NULL, la funzione termina immediatamente.
-\end{DoxyItemize}
-\end{DoxyNote}
-\begin{DoxySeeAlso}{See also}
-\doxylink{managementVeicoli_8c_a5af1a904e634b971a8003544b00eea4d}{stampa\+Veicolo()}, \doxylink{StrutturaDati_8h_a5e6e1d12128e03502ce803876ea5b1e1}{visita\+In\+Ordine()}, \doxylink{StrutturaDati_8h_a45cabd62bec9130fb563b4c99420ce1f}{visita\+Post\+Ordine()} 
-\end{DoxySeeAlso}

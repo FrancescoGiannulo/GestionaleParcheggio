@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['registrouscita_0',['RegistroUscita',['../structRegistroUscita.html',1,'']]]
+  ['veicolo_0',['Veicolo',['../structVeicolo.html',1,'']]]
 ];

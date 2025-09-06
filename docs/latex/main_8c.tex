@@ -22,7 +22,7 @@ Entry point del progetto Gestionale Parcheggio.
 \begin{DoxyCompactItemize}
 \item 
 int \mbox{\hyperlink{main_8c_ae66f6b31b5ad750f1fe042a706a4e3d4}{main}} ()
-\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em Entry point dell\textquotesingle{}applicazione Gestionale Parcheggio. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
@@ -54,6 +54,9 @@ Luglio 2025
 \begin{DoxyNote}{Note}
 Compilato e testato con Code\+::\+Blocks
 \end{DoxyNote}
+\begin{DoxyParagraph}{Esecuzione test}
+La suite di test ({\ttfamily avvia\+Test}) viene eseguita automaticamente all\textquotesingle{}avvio, prima di presentare il menu dell\textquotesingle{}applicazione.
+\end{DoxyParagraph}
 \begin{DoxySeeAlso}{See also}
 \doxylink{StrutturaDati_8h}{Struttura\+Dati.\+h} 
 
@@ -76,3 +79,21 @@ Compilato e testato con Code\+::\+Blocks
 {\footnotesize\ttfamily \label{main_8c_ae66f6b31b5ad750f1fe042a706a4e3d4} 
 int main (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
 
+
+
+Entry point dell\textquotesingle{}applicazione Gestionale Parcheggio. 
+
+Esegue la suite di test automatizzati all\textquotesingle{}avvio, costruisce l\textquotesingle{}albero dei veicoli a partire dal file CSV {\ttfamily parcheggio.\+csv} e presenta un menu testuale per\+:
+\begin{DoxyItemize}
+\item visualizzare i veicoli (visite in-\/order, pre-\/order, post-\/order);
+\item effettuare ricerche filtrate;
+\item aggiungere veicoli con validazioni difensive;
+\item registrare l\textquotesingle{}uscita di un veicolo (con registrazione e tariffazione);
+\item cercare e modificare veicoli;
+\item visualizzare statistiche di sessione;
+\item salvare su CSV o uscire senza salvare.
+\end{DoxyItemize}
+
+\begin{DoxyReturn}{Returns}
+0 in caso di terminazione regolare. 
+\end{DoxyReturn}

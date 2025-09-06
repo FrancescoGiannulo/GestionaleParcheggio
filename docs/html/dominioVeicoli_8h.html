@@ -91,6 +91,9 @@ $(function(){initNavTree('dominioVeicoli_8h.html','',''); });
   <div class="headertitle"><div class="title">dominioVeicoli.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Interfaccia delle funzioni di dominio/UI per i veicoli (ricerca, modifica, acquisizione, parsing CSV).  
+<a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="StrutturaDati_8h_source.html">StrutturaDati.h</a>&quot;</code><br />
 </div>
 <p><a href="dominioVeicoli_8h_source.html">Go to the source code of this file.</a></p>
@@ -100,15 +103,84 @@ Functions</h2></td></tr>
 <tr class="memitem:ae220dd3266f34f94c9312a5ca6fb244f" id="r_ae220dd3266f34f94c9312a5ca6fb244f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structNodo.html">Nodo</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae220dd3266f34f94c9312a5ca6fb244f">ricercaVeicolo</a> (<a class="el" href="structNodo.html">Nodo</a> *radice)</td></tr>
 <tr class="memdesc:ae220dd3266f34f94c9312a5ca6fb244f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chiede all'utente una targa da cercare e restituisce il nodo corrispondente.  <br /></td></tr>
 <tr class="memitem:ab3a3a6c05a430056fadc1350607beb66" id="r_ab3a3a6c05a430056fadc1350607beb66"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab3a3a6c05a430056fadc1350607beb66">modificaVeicolo</a> (<a class="el" href="structNodo.html">Nodo</a> *radice)</td></tr>
-<tr class="memdesc:ab3a3a6c05a430056fadc1350607beb66"><td class="mdescLeft">&#160;</td><td class="mdescRight">Permette di modificare i dati di un veicolo nell'albero.  <br /></td></tr>
-<tr class="memitem:aefbf3fd6649e07dbddd82f82efed05c4" id="r_aefbf3fd6649e07dbddd82f82efed05c4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aefbf3fd6649e07dbddd82f82efed05c4">stampaTabellaInOrdine</a> (<a class="el" href="structNodo.html">Nodo</a> *radice)</td></tr>
-<tr class="memdesc:aefbf3fd6649e07dbddd82f82efed05c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stampa tabellare dei veicoli con visita in-order.  <br /></td></tr>
-<tr class="memitem:a23688a0373e990fe69b3b4445fe6236f" id="r_a23688a0373e990fe69b3b4445fe6236f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a23688a0373e990fe69b3b4445fe6236f">stampaTabellaPreOrdine</a> (<a class="el" href="structNodo.html">Nodo</a> *radice)</td></tr>
-<tr class="memdesc:a23688a0373e990fe69b3b4445fe6236f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stampa tabellare dei veicoli con visita pre-order.  <br /></td></tr>
-<tr class="memitem:ab83ae60648b68b5ed49ea8f292ced5ae" id="r_ab83ae60648b68b5ed49ea8f292ced5ae"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab83ae60648b68b5ed49ea8f292ced5ae">stampaTabellaPostOrdine</a> (<a class="el" href="structNodo.html">Nodo</a> *radice)</td></tr>
-<tr class="memdesc:ab83ae60648b68b5ed49ea8f292ced5ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stampa tabellare dei veicoli con visita post-order.  <br /></td></tr>
+<tr class="memdesc:ab3a3a6c05a430056fadc1350607beb66"><td class="mdescLeft">&#160;</td><td class="mdescRight">Modifica interattivamente i campi (tipo/ora/posto/piano) di un veicolo esistente.  <br /></td></tr>
+<tr class="memitem:a6dd3a859c62b7b16a1b6e09192e72253" id="r_a6dd3a859c62b7b16a1b6e09192e72253"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structVeicolo.html">Veicolo</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6dd3a859c62b7b16a1b6e09192e72253">acquisisciVeicoloDaTastiera</a> (void)</td></tr>
+<tr class="memdesc:a6dd3a859c62b7b16a1b6e09192e72253"><td class="mdescLeft">&#160;</td><td class="mdescRight">Acquisisce da tastiera e valida un nuovo veicolo (funzione di dominio/UI).  <br /></td></tr>
+<tr class="memitem:a4bd3cb4f8807d088fdc8828d4c3fd802" id="r_a4bd3cb4f8807d088fdc8828d4c3fd802"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structVeicolo.html">Veicolo</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4bd3cb4f8807d088fdc8828d4c3fd802">costruisciVeicoloDaRigaCSV</a> (const char *rigaCSV, int *esito)</td></tr>
+<tr class="memdesc:a4bd3cb4f8807d088fdc8828d4c3fd802"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce un <a class="el" href="structVeicolo.html" title="Rappresentazione interna dell&#39;ADT veicolo (privata al modulo).">Veicolo</a> parsando una riga CSV validata secondo il dominio.  <br /></td></tr>
 </table>
-<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Interfaccia delle funzioni di dominio/UI per i veicoli (ricerca, modifica, acquisizione, parsing CSV). </p>
+<p>Questo header espone le funzioni di alto livello che orchestrano input da tastiera, validazioni e navigazione della struttura dati, mantenendo l'incapsulamento dell'ADT <span class="tt"><a class="el" href="structVeicolo.html" title="Rappresentazione interna dell&#39;ADT veicolo (privata al modulo).">Veicolo</a></span> e <span class="tt"><a class="el" href="structNodo.html" title="Nodo dell&#39;albero binario di ricerca (BST) utilizzato per rappresentare veicoli nel parcheggio.">Nodo</a></span>. L'implementazione è in <span class="tt"><a class="el" href="dominioVeicoli_8c.html" title="Funzioni di dominio/UI per l&#39;acquisizione, la ricerca e la modifica dei veicoli.">dominioVeicoli.c</a></span>.</p>
+<dl class="section author"><dt>Authors</dt><dd>Francesco Giannulo - matricola 825071 Filippo Colacicco - matricola 830947</dd></dl>
+<dl class="section date"><dt>Date</dt><dd>Luglio 2025 </dd></dl>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="a6dd3a859c62b7b16a1b6e09192e72253" name="a6dd3a859c62b7b16a1b6e09192e72253"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6dd3a859c62b7b16a1b6e09192e72253">&#9670;&#160;</a></span>acquisisciVeicoloDaTastiera()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structVeicolo.html">Veicolo</a> * acquisisciVeicoloDaTastiera </td>
+          <td>(</td>
+          <td class="paramtype">void</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Acquisisce da tastiera e valida un nuovo veicolo (funzione di dominio/UI). </p>
+<p>Guida l'utente attraverso input interattivi, applica normalizzazioni a monte (targa uppercase, tipo TitleCase, posto con lettera uppercase) e valida i campi. Non verifica l'occupazione del posto: il controllo va fatto a valle sul BST (es. con <span class="tt">postoOccupato</span>).</p>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt"><a class="el" href="structVeicolo.html" title="Rappresentazione interna dell&#39;ADT veicolo (privata al modulo).">Veicolo</a></span> popolato con valori validi e normalizzati.</dd></dl>
+<p>Acquisisce da tastiera e valida un nuovo veicolo (funzione di dominio/UI).</p>
+<p>Guida l'utente nei campi obbligatori (targa, tipo, ora ingresso, posto, piano), eseguendo cicli fino a input validi e applicando le normalizzazioni a monte.</p>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt"><a class="el" href="structVeicolo.html" title="Rappresentazione interna dell&#39;ADT veicolo (privata al modulo).">Veicolo</a></span> popolato e valido. Il chiamante ne assume l'ownership e deve chiamare <span class="tt">liberaVeicolo</span>. </dd></dl>
+
+</div>
+</div>
+<a id="a4bd3cb4f8807d088fdc8828d4c3fd802" name="a4bd3cb4f8807d088fdc8828d4c3fd802"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4bd3cb4f8807d088fdc8828d4c3fd802">&#9670;&#160;</a></span>costruisciVeicoloDaRigaCSV()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structVeicolo.html">Veicolo</a> * costruisciVeicoloDaRigaCSV </td>
+          <td>(</td>
+          <td class="paramtype">const char *</td>          <td class="paramname"><span class="paramname"><em>rigaCSV</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int *</td>          <td class="paramname"><span class="paramname"><em>esito</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Costruisce un <a class="el" href="structVeicolo.html" title="Rappresentazione interna dell&#39;ADT veicolo (privata al modulo).">Veicolo</a> parsando una riga CSV validata secondo il dominio. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">rigaCSV</td><td>Riga CSV nel formato: targa,tipo,oraIngresso,posto,piano </td></tr>
+    <tr><td class="paramname">esito</td><td>Puntatore a int: 1 se parsing riuscito, 0 altrimenti. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt"><a class="el" href="structVeicolo.html" title="Rappresentazione interna dell&#39;ADT veicolo (privata al modulo).">Veicolo</a></span> popolato se valido; struct vuota altrimenti.</dd></dl>
+<p>Costruisce un <a class="el" href="structVeicolo.html" title="Rappresentazione interna dell&#39;ADT veicolo (privata al modulo).">Veicolo</a> parsando una riga CSV validata secondo il dominio.</p>
+<p>Formato atteso: <span class="tt">targa,tipo,oraIngresso,posto,piano</span>. Applica normalizzazioni (targa uppercase, tipo TitleCase, lettera del posto uppercase) e valida tutti i campi. In caso di errore restituisce una struct vuota e <span class="tt">*esito=0</span>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">rigaCSV</td><td>Riga CSV da parsare. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">esito</td><td>1 se parsing e validazioni sono riusciti, 0 altrimenti. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt"><a class="el" href="structVeicolo.html" title="Rappresentazione interna dell&#39;ADT veicolo (privata al modulo).">Veicolo</a></span> popolato se valido; struct vuota altrimenti (da liberare comunque con <span class="tt">liberaVeicolo</span>).</dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="managementVeicoli_8c.html#a35cebfc69f81f019c515dba841ea454d" title="Restituisce un Veicolo con tutti i campi azzerati.">veicoloVuoto</a>, <a class="el" href="managementVeicoli_8c.html#ac062c04a361527472cf741145347577e" title="Setter sicuro della targa (normalizza uppercase, max 7 char).">setTarga</a>, <a class="el" href="managementVeicoli_8c.html#ac453514f06a62613e44771ddd51a7168" title="Setter sicuro del tipo (normalizza TitleCase: Auto/Moto/Furgone).">setTipo</a>, <a class="el" href="managementVeicoli_8c.html#a04a55bbce0f6bbb1b49b249496e84a2f" title="Setter dell&#39;orario di ingresso (copia stringa HH:MM, nessuna validazione).">setEntry</a>, <a class="el" href="managementVeicoli_8c.html#a3a90be9d4813a3c8ca39e51c46885f00" title="Setter del posto (uppercasa la lettera iniziale).">setPosto</a>, <a class="el" href="managementVeicoli_8c.html#abe2f78cc98f2ce9c528356c81498057e" title="Setter del piano.">setPiano</a> </dd></dl>
+
+</div>
+</div>
 <a id="ab3a3a6c05a430056fadc1350607beb66" name="ab3a3a6c05a430056fadc1350607beb66"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab3a3a6c05a430056fadc1350607beb66">&#9670;&#160;</a></span>modificaVeicolo()</h2>
 
@@ -124,17 +196,23 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Permette di modificare i dati di un veicolo nell'albero. </p>
-<p>La funzione richiede all'utente la targa del veicolo da modificare, individua il nodo corrispondente nell'albero BST e permette di aggiornare i campi del veicolo: tipo, ora di ingresso, posto e piano.</p>
-<p>La modifica del posto controlla che il nuovo posto non sia già occupato da un altro veicolo nell'albero. Tutti gli input vengono validati (es. formato targa, orario, intervallo posti/piani, tipi validi).</p>
-<p>L'utente può visualizzare i dati correnti del veicolo e uscire senza modifiche.</p>
+<p>Modifica interattivamente i campi (tipo/ora/posto/piano) di un veicolo esistente. </p>
+<p>Richiede la targa da modificare, esegue la ricerca nel BST e consente gli aggiornamenti con validazioni difensive e controllo dell'occupazione del nuovo posto con conferma.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">radice</td><td>Puntatore alla radice dell'albero di veicoli.</td></tr>
+    <tr><td class="paramname">radice</td><td>Radice dell'albero BST dei veicoli.</td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section note"><dt>Note</dt><dd>La funzione utilizza gli accessor del tipo <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a> per garantire incapsulamento dei dati e manipola direttamente la struttura ottenuta tramite il nodo corrispondente. </dd></dl>
+<p>Modifica interattivamente i campi (tipo/ora/posto/piano) di un veicolo esistente.</p>
+<p>Richiede una targa da modificare, ricerca il veicolo nel BST e consente di aggiornare tipo, ora di ingresso, posto e piano con validazioni difensive. Il cambio posto verifica l'occupazione e richiede conferma quando il posto cambia.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">radice</td><td>Radice dell'albero di veicoli (non NULL per avere elementi da modificare).</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>Usa accessor dell'ADT <span class="tt"><a class="el" href="structVeicolo.html" title="Rappresentazione interna dell&#39;ADT veicolo (privata al modulo).">Veicolo</a></span> e del <span class="tt"><a class="el" href="structNodo.html" title="Nodo dell&#39;albero binario di ricerca (BST) utilizzato per rappresentare veicoli nel parcheggio.">Nodo</a></span> per garantire incapsulamento. </dd></dl>
 
 </div>
 </div>
@@ -168,99 +246,17 @@ Functions</h2></td></tr>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd>Puntatore al nodo contenente il veicolo, oppure NULL se non trovato.</dd></dl>
 <p>Chiede all'utente una targa da cercare e restituisce il nodo corrispondente.</p>
-<p>La funzione richiede all'utente di inserire una targa e la normalizza in maiuscolo. Poi scorre l'albero binario di ricerca confrontando la targa con quella dei veicoli memorizzati. Se il veicolo viene trovato, stampa le informazioni del veicolo e restituisce il nodo corrispondente. In caso contrario, informa l'utente che il veicolo non esiste e restituisce NULL.</p>
+<p>Acquisisce da tastiera una targa, la normalizza in maiuscolo e naviga il BST confrontando per targa (tramite <span class="tt">confrontaVeicoliPerTarga</span>). Se trova un match, stampa i dettagli del veicolo e restituisce il puntatore al nodo contenente il veicolo.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">radice</td><td>Puntatore alla radice dell'albero BST di veicoli. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">radice</td><td>Radice dell'albero BST dei veicoli (può essere NULL). </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Nodo* Puntatore al nodo contenente il veicolo trovato, oppure NULL se non presente.</dd></dl>
-<dl class="section note"><dt>Note</dt><dd>La ricerca sfrutta l'ordinamento del BST per targa, quindi ha complessità media O(log n). L'input dell'utente viene normalizzato per rendere la ricerca case-insensitive. </dd></dl>
-
-</div>
-</div>
-<a id="aefbf3fd6649e07dbddd82f82efed05c4" name="aefbf3fd6649e07dbddd82f82efed05c4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aefbf3fd6649e07dbddd82f82efed05c4">&#9670;&#160;</a></span>stampaTabellaInOrdine()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void stampaTabellaInOrdine </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="structNodo.html">Nodo</a> *</td>          <td class="paramname"><span class="paramname"><em>radice</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Stampa tabellare dei veicoli con visita in-order. </p>
-<p>Stampa tabellare dei veicoli con visita in-order.</p>
-<p>La funzione stampa prima l'intestazione della tabella, poi visita ricorsivamente l'albero in-ordine (sinistra -&gt; nodo -&gt; destra), stampando ogni veicolo in riga tramite <span class="tt">stampaRigaTabella</span>.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">radice</td><td>Puntatore al nodo radice dell'albero dei veicoli.</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section note"><dt>Note</dt><dd>La visita in-ordine produce un elenco ordinato per targa, assumendo che l'albero sia un BST basato sulla targa. </dd></dl>
-
-</div>
-</div>
-<a id="ab83ae60648b68b5ed49ea8f292ced5ae" name="ab83ae60648b68b5ed49ea8f292ced5ae"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab83ae60648b68b5ed49ea8f292ced5ae">&#9670;&#160;</a></span>stampaTabellaPostOrdine()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void stampaTabellaPostOrdine </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="structNodo.html">Nodo</a> *</td>          <td class="paramname"><span class="paramname"><em>radice</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Stampa tabellare dei veicoli con visita post-order. </p>
-<p>Stampa tabellare dei veicoli con visita post-order.</p>
-<p>La funzione stampa prima l'intestazione della tabella, poi visita ricorsivamente l'albero in post-ordine (sinistra -&gt; destra -&gt; nodo), stampando ogni veicolo in riga tramite <span class="tt">stampaRigaTabella</span>.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">radice</td><td>Puntatore al nodo radice dell'albero dei veicoli.</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section note"><dt>Note</dt><dd>La visita post-ordine è utile quando si vogliono elaborare prima i sottoalberi e poi il nodo principale, ad esempio per deallocazioni o operazioni dipendenti dai figli. </dd></dl>
-
-</div>
-</div>
-<a id="a23688a0373e990fe69b3b4445fe6236f" name="a23688a0373e990fe69b3b4445fe6236f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a23688a0373e990fe69b3b4445fe6236f">&#9670;&#160;</a></span>stampaTabellaPreOrdine()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void stampaTabellaPreOrdine </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="structNodo.html">Nodo</a> *</td>          <td class="paramname"><span class="paramname"><em>radice</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Stampa tabellare dei veicoli con visita pre-order. </p>
-<p>Stampa tabellare dei veicoli con visita pre-order.</p>
-<p>La funzione stampa prima l'intestazione della tabella, poi visita ricorsivamente l'albero in pre-ordine (nodo -&gt; sinistra -&gt; destra), stampando ogni veicolo in riga tramite <span class="tt">stampaRigaTabella</span>.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">radice</td><td>Puntatore al nodo radice dell'albero dei veicoli.</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section note"><dt>Note</dt><dd>La visita pre-ordine mostra prima i nodi superiori dell'albero e poi i figli, utile per visualizzare la struttura dell'albero. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Puntatore al nodo che contiene il veicolo, oppure NULL se non trovato.</dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Navigazione tramite accessor (<span class="tt">getSinistra</span>, <span class="tt">getDestra</span>, <span class="tt">getVeicolo</span>) per rispettare l'ADT. </dd>
+<dd>
+Complessità attesa O(log n) su albero bilanciato, O(n) nel peggiore. </dd></dl>
 
 </div>
 </div>

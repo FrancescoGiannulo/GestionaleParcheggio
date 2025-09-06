@@ -2,12 +2,8 @@
 \hypertarget{structFiltroVeicoli}{}\label{structFiltroVeicoli}\index{FiltroVeicoli@{FiltroVeicoli}}
 
 
-Criteri selezionabili per la ricerca filtrata dei veicoli.  
+Criteri selezionabili per la ricerca di veicoli.  
 
-
-
-
-{\ttfamily \#include $<$ricerca\+Filtrata.\+h$>$}
 
 \doxysubsubsection*{Public Attributes}
 \begin{DoxyCompactItemize}
@@ -33,14 +29,9 @@ char \mbox{\hyperlink{structFiltroVeicoli_a9e0c426e2e27f362b22ad7aa9195ae5c}{a}}
 
 
 \doxysubsection{Detailed Description}
-Criteri selezionabili per la ricerca filtrata dei veicoli. 
+Criteri selezionabili per la ricerca di veicoli. 
 
-Tutti i campi sono opzionali\+: l\textquotesingle{}applicazione dei flag {\ttfamily usa\texorpdfstring{$\ast$}{*}} indica quali criteri utilizzare durante il matching. I valori sono normalizzati come segue\+:
-\begin{DoxyItemize}
-\item {\ttfamily tipo}\+: Title\+Case ("{}\+Auto"{}, "{}\+Moto"{}, "{}\+Furgone"{})
-\item {\ttfamily posto}\+: iniziale maiuscola, numero nel range 1..55
-\item orari {\ttfamily da}/{\ttfamily a}\+: formato HH\+:MM 
-\end{DoxyItemize}
+Struttura privata al modulo che rappresenta i filtri opzionali applicabili alla ricerca\+: tipo, piano, posto e intervallo orario. 
 
 \label{doc-variable-members}
 \Hypertarget{structFiltroVeicoli_doc-variable-members}
@@ -103,4 +94,4 @@ int Filtro\+Veicoli\+::usa\+Tipo}
 
 The documentation for this struct was generated from the following file\+:\begin{DoxyCompactItemize}
 \item 
-\mbox{\hyperlink{ricercaFiltrata_8h}{ricerca\+Filtrata.\+h}}\end{DoxyCompactItemize}
+\mbox{\hyperlink{ricercaFiltrata_8c}{ricerca\+Filtrata.\+c}}\end{DoxyCompactItemize}

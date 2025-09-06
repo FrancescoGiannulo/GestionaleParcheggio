@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['oraingresso_0',['oraIngresso',['../structLogUscita.html#af74b4640a862c51d9c4e4915de180334',1,'LogUscita::oraIngresso'],['../structVeicolo.html#abd36ec1e11a3a468821b5d64785232a1',1,'Veicolo::oraIngresso']]],
-  ['orauscita_1',['oraUscita',['../structLogUscita.html#a9695367f38ce2c2a21efd3a8fed49a22',1,'LogUscita']]]
+  ['piano_0',['piano',['../structVeicolo.html#adb1d9b411d07e7f42079fbf3da89e898',1,'Veicolo::piano'],['../structFiltroVeicoli.html#a3ac68961afef072f42838558c6a65b7a',1,'FiltroVeicoli::piano']]],
+  ['posto_1',['posto',['../structVeicolo.html#adbdadda0c8cbd7740fb9b8c3f999562b',1,'Veicolo::posto'],['../structFiltroVeicoli.html#ae25108f3d6058ff5f5339929d8819d2b',1,'FiltroVeicoli::posto']]]
 ];

@@ -92,10 +92,8 @@ $(function(){initNavTree('structVeicolo.html','','structVeicolo-members'); });
 </div><!--header-->
 <div class="contents">
 
-<p>Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.  
+<p>Rappresentazione interna dell'ADT veicolo (privata al modulo).  
  <a href="#details">More...</a></p>
-
-<p><code>#include &lt;<a class="el" href="managementVeicoli_8h_source.html">managementVeicoli.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -106,16 +104,8 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:adb1d9b411d07e7f42079fbf3da89e898" id="r_adb1d9b411d07e7f42079fbf3da89e898"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adb1d9b411d07e7f42079fbf3da89e898">piano</a></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio. </p>
-<p>Questa struttura contiene tutte le informazioni rilevanti relative a un veicolo che ha effettuato l'ingresso nel parcheggio. E' utilizzata come nodo informativo nell'architettura ad albero binario (BST), dove la chiave primaria per il confronto tra nodi e' la targa.</p>
-<p>I dati memorizzati sono sufficienti per tracciare posizione, tipo e orario d'ingresso del veicolo.</p>
-<ul>
-<li><span class="tt">targa</span> ' l'identificatore univoco del veicolo, usato come chiave primaria nel BST.</li>
-<li><span class="tt">tipo</span> rappresenta la tipologia del veicolo (es. 'Auto', 'Moto', 'Furgone').</li>
-<li><span class="tt">oraIngresso</span> indica l'orario in cui il veicolo ' entrato, nel formato "HH:MM".</li>
-<li><span class="tt">posto</span> ' il numero del posto assegnato al veicolo all'interno del parcheggio.</li>
-<li><span class="tt">piano</span> rappresenta il piano su cui si trova il veicolo. </li>
-</ul>
+<div class="textblock"><p>Rappresentazione interna dell'ADT veicolo (privata al modulo). </p>
+<p>Struttura opaca all'esterno: i moduli client devono usare le API pubbliche. </p>
 </div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
 <a id="abd36ec1e11a3a468821b5d64785232a1" name="abd36ec1e11a3a468821b5d64785232a1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#abd36ec1e11a3a468821b5d64785232a1">&#9670;&#160;</a></span>oraIngresso</h2>
@@ -128,6 +118,7 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Orario di ingresso nel formato "HH:MM" (buffer 5+1). </p>
 
 </div>
 </div>
@@ -142,6 +133,7 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Piano del parcheggio [0..4]. </p>
 
 </div>
 </div>
@@ -156,6 +148,7 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Posto assegnato: lettera A–E (uppercase) + numero [1..55] (buffer 4+1). </p>
 
 </div>
 </div>
@@ -170,6 +163,7 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Targa normalizzata in uppercase (buffer 7+1, terminata da '\0'). </p>
 
 </div>
 </div>
@@ -184,11 +178,12 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>Tipo del veicolo in TitleCase: "Auto", "Moto" o "Furgone" (buffer 10). </p>
 
 </div>
 </div>
 <hr/>The documentation for this struct was generated from the following file:<ul>
-<li><a class="el" href="managementVeicoli_8h_source.html">managementVeicoli.h</a></li>
+<li><a class="el" href="managementVeicoli_8c.html">managementVeicoli.c</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

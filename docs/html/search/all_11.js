@@ -1,9 +1,14 @@
 var searchData=
 [
-  ['veicolo_0',['Veicolo',['../md_README.html#autotoc_md5',1,'Modello dati (ADT Veicolo)'],['../structVeicolo.html',1,'Veicolo']]],
-  ['veicolo_20e_20statistiche_1',['Sessione di esempio (uscita veicolo e statistiche)',['../md_README.html#autotoc_md17',1,'']]],
-  ['visitainordine_2',['visitaInOrdine',['../StrutturaDati_8c.html#a5e6e1d12128e03502ce803876ea5b1e1',1,'visitaInOrdine(Nodo *radice):&#160;StrutturaDati.c'],['../StrutturaDati_8h.html#a5e6e1d12128e03502ce803876ea5b1e1',1,'visitaInOrdine(Nodo *radice):&#160;StrutturaDati.c']]],
-  ['visitapostordine_3',['visitaPostOrdine',['../StrutturaDati_8c.html#a45cabd62bec9130fb563b4c99420ce1f',1,'visitaPostOrdine(Nodo *radice):&#160;StrutturaDati.c'],['../StrutturaDati_8h.html#a45cabd62bec9130fb563b4c99420ce1f',1,'visitaPostOrdine(Nodo *radice):&#160;StrutturaDati.c']]],
-  ['visitapreordine_4',['visitaPreOrdine',['../StrutturaDati_8c.html#a1d8f42ca9f5023ea71810e61b4129062',1,'visitaPreOrdine(Nodo *radice):&#160;StrutturaDati.c'],['../StrutturaDati_8h.html#a1d8f42ca9f5023ea71810e61b4129062',1,'visitaPreOrdine(Nodo *radice):&#160;StrutturaDati.c']]],
-  ['visitebst_5ftesting_5',['visiteBST_testing',['../testing_8c.html#a84fa58c73c4761445b5e33014e067a1f',1,'visiteBST_testing(const char *LOGNAME):&#160;testing.c'],['../testing_8h.html#a84fa58c73c4761445b5e33014e067a1f',1,'visiteBST_testing(const char *LOGNAME):&#160;testing.c']]]
+  ['i_20o_20csv_0',['4) IOfun.c/.h — I/O CSV',['../md_README.html#autotoc_md12',1,'']]],
+  ['input_1',['CSV di input',['../md_README.html#autotoc_md21',1,'']]],
+  ['inserimento_20salvataggio_2',['Sessione di esempio (ricerca, inserimento, salvataggio)',['../md_README.html#autotoc_md32',1,'']]],
+  ['inseriscinodo_3',['inserisciNodo',['../StrutturaDati_8c.html#aba731bdb8018326718d2af042f59c09a',1,'inserisciNodo(Nodo *radice, Veicolo *veicolo):&#160;StrutturaDati.c'],['../StrutturaDati_8h.html#aba731bdb8018326718d2af042f59c09a',1,'inserisciNodo(Nodo *radice, Veicolo *veicolo):&#160;StrutturaDati.c']]],
+  ['iofun_20c_20h_20—_20i_20o_20csv_4',['4) IOfun.c/.h — I/O CSV',['../md_README.html#autotoc_md12',1,'']]],
+  ['iofun_2ec_5',['IOfun.c',['../IOfun_8c.html',1,'']]],
+  ['iofun_2eh_6',['IOfun.h',['../IOfun_8h.html',1,'']]],
+  ['isauto_7',['isAuto',['../managementVeicoli_8c.html#a670c2bd42d8a3ed7e13d18ca00ef89d7',1,'isAuto(const Veicolo *v):&#160;managementVeicoli.c'],['../managementVeicoli_8h.html#a670c2bd42d8a3ed7e13d18ca00ef89d7',1,'isAuto(const Veicolo *v):&#160;managementVeicoli.c']]],
+  ['isfurgone_8',['isFurgone',['../managementVeicoli_8c.html#af8b54ea3d0b3cc3091d312953688bed5',1,'isFurgone(const Veicolo *v):&#160;managementVeicoli.c'],['../managementVeicoli_8h.html#af8b54ea3d0b3cc3091d312953688bed5',1,'isFurgone(const Veicolo *v):&#160;managementVeicoli.c']]],
+  ['ismoto_9',['isMoto',['../managementVeicoli_8c.html#a6f75b9b03c3c3bd5d124e723a2e27e86',1,'isMoto(const Veicolo *v):&#160;managementVeicoli.c'],['../managementVeicoli_8h.html#a6f75b9b03c3c3bd5d124e723a2e27e86',1,'isMoto(const Veicolo *v):&#160;managementVeicoli.c']]],
+  ['istargavalida_10',['isTargaValida',['../utils_8c.html#a4e289b834c95065d78c4aa4b510e745b',1,'isTargaValida(const char *targa):&#160;utils.c'],['../utils_8h.html#a4e289b834c95065d78c4aa4b510e745b',1,'isTargaValida(const char *targa):&#160;utils.c']]]
 ];

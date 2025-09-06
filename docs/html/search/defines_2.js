@@ -1,5 +1,6 @@
 var searchData=
 [
-  ['max_5friga_0',['MAX_RIGA',['../IOfun_8c.html#ad0ac33f167f4e12eb172a824fda65407',1,'MAX_RIGA:&#160;IOfun.c'],['../testing_8c.html#ad0ac33f167f4e12eb172a824fda65407',1,'MAX_RIGA:&#160;testing.c']]],
-  ['max_5frighe_1',['MAX_RIGHE',['../IOfun_8c.html#a5f2c898b04a27496ae292e830566e995',1,'MAX_RIGHE:&#160;IOfun.c'],['../testing_8c.html#a5f2c898b04a27496ae292e830566e995',1,'MAX_RIGHE:&#160;testing.c']]]
+  ['devnull_0',['DEVNULL',['../testing_8c.html#aa598a680313a67ba439a87db42e58bf5',1,'testing.c']]],
+  ['dup_1',['DUP',['../testing_8c.html#aecdbd87ecc051f67fa599cad03807637',1,'testing.c']]],
+  ['dup2_2',['DUP2',['../testing_8c.html#ae332e965320289114fe56a2a891c393c',1,'testing.c']]]
 ];

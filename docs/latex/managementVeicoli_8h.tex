@@ -7,27 +7,37 @@ Interfaccia per la gestione dell\textquotesingle{}ADT \doxylink{structVeicolo}{V
 
 {\ttfamily \#include $<$stdbool.\+h$>$}\newline
 {\ttfamily \#include $<$stdio.\+h$>$}\newline
-\doxysubsubsection*{Classes}
+\doxysubsubsection*{Typedefs}
 \begin{DoxyCompactItemize}
 \item 
-struct \mbox{\hyperlink{structVeicolo}{Veicolo}}
-\begin{DoxyCompactList}\small\item\em Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio. \end{DoxyCompactList}\end{DoxyCompactItemize}
+typedef struct Veicolo \mbox{\hyperlink{managementVeicoli_8h_a671b4a4fae0a3d5c6c43c4bf39d2fb91}{Veicolo}}
+\begin{DoxyCompactList}\small\item\em Tipo astratto {\ttfamily \doxylink{structVeicolo}{Veicolo}} (puntatore opaco). \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsubsection*{Functions}
 \begin{DoxyCompactItemize}
 \item 
-\mbox{\hyperlink{structVeicolo}{Veicolo}} \mbox{\hyperlink{managementVeicoli_8h_a42884d716454e00a9ed455a3b198d871}{costruisci\+Veicolo\+Da\+Riga\+CSV}} (const char \texorpdfstring{$\ast$}{*}riga\+CSV, int \texorpdfstring{$\ast$}{*}esito)
-\begin{DoxyCompactList}\small\item\em Costruisce e restituisce una struttura \doxylink{structVeicolo}{Veicolo} a partire da una riga CSV. \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{managementVeicoli_8h_a3bb9809a80ec24c6ee74ef6d8f3167b0}{confronta\+Veicoli\+Per\+Targa}} (const \mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}v1, const \mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}v2)
 \begin{DoxyCompactList}\small\item\em Confronto lexicografico per targa (chiave primaria). \end{DoxyCompactList}\item 
-\mbox{\hyperlink{structVeicolo}{Veicolo}} \mbox{\hyperlink{managementVeicoli_8h_aef6db26fd193fe8afa4cb6f773cef8f9}{acquisisci\+Veicolo\+Da\+Tastiera}} (void)
-\begin{DoxyCompactList}\small\item\em Acquisisce da tastiera e valida un nuovo veicolo. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{managementVeicoli_8h_a35cebfc69f81f019c515dba841ea454d}{veicolo\+Vuoto}} (void)
+\begin{DoxyCompactList}\small\item\em Restituisce un {\ttfamily \doxylink{structVeicolo}{Veicolo}} con tutti i campi azzerati. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{managementVeicoli_8h_acd56dffcc44aa77285845702766a3ece}{libera\+Veicolo}} (\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}v)
+\begin{DoxyCompactList}\small\item\em Libera un oggetto \doxylink{structVeicolo}{Veicolo} allocato dinamicamente. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{managementVeicoli_8h_ac062c04a361527472cf741145347577e}{set\+Targa}} (\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}v, const char \texorpdfstring{$\ast$}{*}targa)
+\begin{DoxyCompactList}\small\item\em Setter sicuro della targa (normalizza uppercase, max 7 char). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{managementVeicoli_8h_ac453514f06a62613e44771ddd51a7168}{set\+Tipo}} (\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}v, const char \texorpdfstring{$\ast$}{*}tipo)
+\begin{DoxyCompactList}\small\item\em Setter sicuro del tipo (normalizza Title\+Case\+: Auto/\+Moto/\+Furgone). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{managementVeicoli_8h_a04a55bbce0f6bbb1b49b249496e84a2f}{set\+Entry}} (\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}v, const char \texorpdfstring{$\ast$}{*}hhmm)
+\begin{DoxyCompactList}\small\item\em Setter dell\textquotesingle{}orario di ingresso (copia stringa HH\+:MM, nessuna validazione). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{managementVeicoli_8h_a3a90be9d4813a3c8ca39e51c46885f00}{set\+Posto}} (\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}v, const char \texorpdfstring{$\ast$}{*}posto)
+\begin{DoxyCompactList}\small\item\em Setter del posto (uppercasa la lettera iniziale). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{managementVeicoli_8h_abe2f78cc98f2ce9c528356c81498057e}{set\+Piano}} (\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}v, int piano)
+\begin{DoxyCompactList}\small\item\em Setter del piano. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{managementVeicoli_8h_a5af1a904e634b971a8003544b00eea4d}{stampa\+Veicolo}} (\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}v)
 \begin{DoxyCompactList}\small\item\em Stampa i dati di un veicolo in formato leggibile. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{structVeicolo}{Veicolo}} \mbox{\hyperlink{managementVeicoli_8h_a638d94f6aab6f91448a5d0260c293bb0}{costruisci\+Veicolo\+Da\+Targa}} (const char \texorpdfstring{$\ast$}{*}targa)
+\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{managementVeicoli_8h_a29945ad1380485f5437f34374a58a49e}{costruisci\+Veicolo\+Da\+Targa}} (const char \texorpdfstring{$\ast$}{*}targa)
 \begin{DoxyCompactList}\small\item\em Costruisce un {\ttfamily \doxylink{structVeicolo}{Veicolo}} con sola targa (normalizzata uppercase). \end{DoxyCompactList}\item 
 bool \mbox{\hyperlink{managementVeicoli_8h_a94a38bb032826c6986f8d9ce007d76bd}{confronta\+Posti}} (const \mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}v1, const \mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}v2)
 \begin{DoxyCompactList}\small\item\em Confronta i campi "{}posto"{} di due veicoli (case-\/insensitive sulla parte letterale). \end{DoxyCompactList}\item 
-\mbox{\hyperlink{structVeicolo}{Veicolo}} \mbox{\hyperlink{managementVeicoli_8h_aca175dc976154c50c16f0ccaed325b18}{costruisci\+Veicolo\+Da\+Posto}} (const char \texorpdfstring{$\ast$}{*}posto)
+\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{managementVeicoli_8h_af79cc3dcef2498847209695417c50213}{costruisci\+Veicolo\+Da\+Posto}} (const char \texorpdfstring{$\ast$}{*}posto)
 \begin{DoxyCompactList}\small\item\em Costruisce un {\ttfamily \doxylink{structVeicolo}{Veicolo}} fittizio con solo il campo posto inizializzato. \end{DoxyCompactList}\item 
 void \mbox{\hyperlink{managementVeicoli_8h_a3f46780996aac0b096424e734fe6d4bc}{salva\+Veicolo\+CSV}} (FILE \texorpdfstring{$\ast$}{*}fp, const \mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}v)
 \begin{DoxyCompactList}\small\item\em Serializza un veicolo su una riga CSV (senza intestazione). \end{DoxyCompactList}\item 
@@ -44,7 +54,7 @@ const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{managementVeicoli_8h_ae67
 const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{managementVeicoli_8h_ad8fa6118f1a6f2b80d94eb1bc40905b7}{get\+Entry}} (const \mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}v)
 \begin{DoxyCompactList}\small\item\em Accessor per l\textquotesingle{}ora d\textquotesingle{}ingresso (HH\+:MM) -\/ puntatore al buffer interno. \end{DoxyCompactList}\item 
 const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{managementVeicoli_8h_a356a3cfcd2d70a1ebccc7b2c01988d1a}{get\+Tipo}} (const \mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}v)
-\begin{DoxyCompactList}\small\item\em Restituisce il tipo di veicolo. \end{DoxyCompactList}\item 
+\begin{DoxyCompactList}\small\item\em Accessor per il tipo del veicolo (puntatore al buffer interno). \end{DoxyCompactList}\item 
 int \mbox{\hyperlink{managementVeicoli_8h_a439a8ab8b2da795ff56934210bdffc20}{get\+Piano}} (const \mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}v)
 \begin{DoxyCompactList}\small\item\em Accessor per il piano del veicolo. \end{DoxyCompactList}\end{DoxyCompactItemize}
 
@@ -61,42 +71,34 @@ Note di normalizzazione applicate a monte\+:
 \item Posto\+: prima lettera in maiuscolo (A-\/E), numero nel range 1-\/55.
 \end{DoxyItemize}
 
-I moduli esterni (Struttura\+Dati, IOfun, utils, dominio) devono usare esclusivamente questa interfaccia pubblica e non accedere mai direttamente ai campi della struct. 
+I moduli esterni (Struttura\+Dati, IOfun, utils, dominio) devono usare esclusivamente questa interfaccia pubblica e non accedere mai direttamente ai campi della struct.
+
+\begin{DoxyAuthor}{Authors}
+Francesco Giannulo -\/ matricola 825071 Filippo Colacicco -\/ matricola 830947
+\end{DoxyAuthor}
+\begin{DoxyDate}{Date}
+Luglio 2025 
+\end{DoxyDate}
+
+
+\label{doc-typedef-members}
+\Hypertarget{managementVeicoli_8h_doc-typedef-members}
+\doxysubsection{Typedef Documentation}
+\Hypertarget{managementVeicoli_8h_a671b4a4fae0a3d5c6c43c4bf39d2fb91}\index{managementVeicoli.h@{managementVeicoli.h}!Veicolo@{Veicolo}}
+\index{Veicolo@{Veicolo}!managementVeicoli.h@{managementVeicoli.h}}
+\doxysubsubsection{\texorpdfstring{Veicolo}{Veicolo}}
+{\footnotesize\ttfamily \label{managementVeicoli_8h_a671b4a4fae0a3d5c6c43c4bf39d2fb91} 
+typedef struct Veicolo Veicolo}
+
+
+
+Tipo astratto {\ttfamily \doxylink{structVeicolo}{Veicolo}} (puntatore opaco). 
+
+Implementazione nascosta nel file {\ttfamily .c}. Tutti gli accessi e le modifiche devono passare dalle API pubbliche di questo header. 
 
 \label{doc-func-members}
 \Hypertarget{managementVeicoli_8h_doc-func-members}
 \doxysubsection{Function Documentation}
-\Hypertarget{managementVeicoli_8h_aef6db26fd193fe8afa4cb6f773cef8f9}\index{managementVeicoli.h@{managementVeicoli.h}!acquisisciVeicoloDaTastiera@{acquisisciVeicoloDaTastiera}}
-\index{acquisisciVeicoloDaTastiera@{acquisisciVeicoloDaTastiera}!managementVeicoli.h@{managementVeicoli.h}}
-\doxysubsubsection{\texorpdfstring{acquisisciVeicoloDaTastiera()}{acquisisciVeicoloDaTastiera()}}
-{\footnotesize\ttfamily \label{managementVeicoli_8h_aef6db26fd193fe8afa4cb6f773cef8f9} 
-\mbox{\hyperlink{structVeicolo}{Veicolo}} acquisisci\+Veicolo\+Da\+Tastiera (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
-
-
-
-Acquisisce da tastiera e valida un nuovo veicolo. 
-
-La funzione guida l\textquotesingle{}utente attraverso input interattivi, applica normalizzazioni (targa upper, tipo Title\+Case, posto con lettera upper) e valida rigorosamente i campi. Non verifica l\textquotesingle{}occupazione del posto\+: tale controllo va effettuato a valle (es. in {\ttfamily main}) tramite {\ttfamily posto\+Occupato} sul BST.
-
-\begin{DoxyReturn}{Returns}
-Una struttura {\ttfamily \doxylink{structVeicolo}{Veicolo}} popolata con valori validi e normalizzati.
-\end{DoxyReturn}
-Acquisisce da tastiera e valida un nuovo veicolo.
-
-La funzione guida l\textquotesingle{}utente nell\textquotesingle{}inserimento dei campi obbligatori di un veicolo\+: targa, tipo, orario di ingresso, posto e piano. Ogni campo viene validato secondo regole specifiche\+:
-\begin{DoxyItemize}
-\item Targa\+: formato LLNNNLL (lettere maiuscole e cifre)
-\item Tipo\+: Auto, Moto o Furgone (case-\/insensitive, normalizzato a Title\+Case)
-\item Ora ingresso\+: formato HH\+:MM, valori validi per ore (0-\/23) e minuti (0-\/59)
-\item Posto\+: lettera + numero (A1-\/\+E55), numero valido 1-\/55
-\item Piano\+: intero compreso tra 0 e 4
-\end{DoxyItemize}
-
-La funzione esegue cicli di input fino a quando l\textquotesingle{}utente fornisce valori validi.
-
-\begin{DoxyReturn}{Returns}
-\doxylink{structVeicolo}{Veicolo} Struttura \doxylink{structVeicolo}{Veicolo} popolata con i valori acquisiti dall\textquotesingle{}utente. 
-\end{DoxyReturn}
 \Hypertarget{managementVeicoli_8h_a94a38bb032826c6986f8d9ce007d76bd}\index{managementVeicoli.h@{managementVeicoli.h}!confrontaPosti@{confrontaPosti}}
 \index{confrontaPosti@{confrontaPosti}!managementVeicoli.h@{managementVeicoli.h}}
 \doxysubsubsection{\texorpdfstring{confrontaPosti()}{confrontaPosti()}}
@@ -172,11 +174,11 @@ La funzione effettua un confronto lessicografico tra le targhe dei due veicoli. 
 \begin{DoxyReturn}{Returns}
 int Valore della comparazione della targa. 
 \end{DoxyReturn}
-\Hypertarget{managementVeicoli_8h_aca175dc976154c50c16f0ccaed325b18}\index{managementVeicoli.h@{managementVeicoli.h}!costruisciVeicoloDaPosto@{costruisciVeicoloDaPosto}}
+\Hypertarget{managementVeicoli_8h_af79cc3dcef2498847209695417c50213}\index{managementVeicoli.h@{managementVeicoli.h}!costruisciVeicoloDaPosto@{costruisciVeicoloDaPosto}}
 \index{costruisciVeicoloDaPosto@{costruisciVeicoloDaPosto}!managementVeicoli.h@{managementVeicoli.h}}
 \doxysubsubsection{\texorpdfstring{costruisciVeicoloDaPosto()}{costruisciVeicoloDaPosto()}}
-{\footnotesize\ttfamily \label{managementVeicoli_8h_aca175dc976154c50c16f0ccaed325b18} 
-\mbox{\hyperlink{structVeicolo}{Veicolo}} costruisci\+Veicolo\+Da\+Posto (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{posto}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{managementVeicoli_8h_af79cc3dcef2498847209695417c50213} 
+\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*} costruisci\+Veicolo\+Da\+Posto (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{posto}{}\end{DoxyParamCaption})}
 
 
 
@@ -202,91 +204,11 @@ Questa funzione è utile per confronti basati esclusivamente sul posto, senza la
 \begin{DoxyReturn}{Returns}
 \doxylink{structVeicolo}{Veicolo} con il campo posto impostato e gli altri campi azzerati. 
 \end{DoxyReturn}
-\Hypertarget{managementVeicoli_8h_a42884d716454e00a9ed455a3b198d871}\index{managementVeicoli.h@{managementVeicoli.h}!costruisciVeicoloDaRigaCSV@{costruisciVeicoloDaRigaCSV}}
-\index{costruisciVeicoloDaRigaCSV@{costruisciVeicoloDaRigaCSV}!managementVeicoli.h@{managementVeicoli.h}}
-\doxysubsubsection{\texorpdfstring{costruisciVeicoloDaRigaCSV()}{costruisciVeicoloDaRigaCSV()}}
-{\footnotesize\ttfamily \label{managementVeicoli_8h_a42884d716454e00a9ed455a3b198d871} 
-\mbox{\hyperlink{structVeicolo}{Veicolo}} costruisci\+Veicolo\+Da\+Riga\+CSV (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{riga\+CSV}{, }\item[{int \texorpdfstring{$\ast$}{*}}]{esito}{}\end{DoxyParamCaption})}
-
-
-
-Costruisce e restituisce una struttura \doxylink{structVeicolo}{Veicolo} a partire da una riga CSV. 
-
-Questa funzione e\textquotesingle{} l\textquotesingle{}unico punto del programma autorizzato a conoscere la struttura interna del tipo astratto {\ttfamily \doxylink{structVeicolo}{Veicolo}}. Riceve una riga CSV in formato testuale e si occupa di\+:
-\begin{DoxyItemize}
-\item eseguire il parsing dei singoli campi
-\item validare rigorosamente i dati secondo il dominio dell\textquotesingle{}applicazione
-\item popolare in sicurezza la struttura {\ttfamily \doxylink{structVeicolo}{Veicolo}} (programmazione difensiva)
-\end{DoxyItemize}
-
-Il formato atteso per la riga CSV e\textquotesingle{}\+:
-
-
-\begin{DoxyCode}{0}
-\DoxyCodeLine{targa,tipo,oraIngresso,posto,piano}
-
-\end{DoxyCode}
-
-
-Dove\+:
-\begin{DoxyItemize}
-\item {\bfseries{targa}}\+: stringa di 7 caratteri alfanumerici (es\+: {\ttfamily "{}\+AB123\+CD"{}})
-\item {\bfseries{tipo}}\+: uno tra {\ttfamily "{}\+Auto"{}}, {\ttfamily "{}\+Moto"{}}, {\ttfamily "{}\+Furgone"{}}
-\item {\bfseries{ora\+Ingresso}}\+: stringa nel formato orario {\ttfamily "{}\+HH\+:\+MM"{}} (es\+: {\ttfamily "{}08\+:45"{}})
-\item {\bfseries{posto}}\+: codice alfanumerico da 2 a 4 caratteri che rappresenta il posto (es\+: {\ttfamily "{}\+B13"{}})
-\item {\bfseries{piano}}\+: numero intero compreso tra 0 e 4 (in stringa)
-\end{DoxyItemize}
-
-In caso di errore in uno qualsiasi dei campi, la funzione restituisce una struct vuota e imposta {\ttfamily \texorpdfstring{$\ast$}{*}esito = 0}. La funzione applica inoltre le normalizzazioni elencate nella sezione di file.
-
-
-\begin{DoxyParams}[1]{Parameters}
-\mbox{\texttt{in}}  & {\em riga\+CSV} & Puntatore a una stringa contenente una riga CSV da parsare. \\
-\hline
-\mbox{\texttt{out}}  & {\em esito} & Puntatore a intero che sara\textquotesingle{} posto a 1 se la costruzione ha successo, 0 altrimenti.\\
-\hline
-\end{DoxyParams}
-\begin{DoxyReturn}{Returns}
-Struct {\ttfamily \doxylink{structVeicolo}{Veicolo}} correttamente popolata in caso di parsing riuscito, oppure una struct vuota (tutti campi a zero) se la riga e\textquotesingle{} malformata o invalida.
-\end{DoxyReturn}
-\begin{DoxyWarning}{Warning}
-Questa funzione assume che la riga sia ben formattata nel numero di campi. In caso di piu\textquotesingle{} di 5 campi (es. CSV corrotto), i campi in eccesso verranno ignorati, mentre in caso di meno di 5 campi il parsing fallira\textquotesingle{}.
-\end{DoxyWarning}
-\begin{DoxyNote}{Note}
-Questa funzione \textquotesingle{} pensata per essere utilizzata nei moduli I/O o nei moduli di costruzione dell\textquotesingle{}albero, i quali non devono conoscere l\textquotesingle{}implementazione interna di {\ttfamily \doxylink{structVeicolo}{Veicolo}}.
-\end{DoxyNote}
-\begin{DoxySeeAlso}{See also}
-\doxylink{structVeicolo}{Veicolo}, gestione file CSV, programmazione difensiva, parsing robusto.
-\end{DoxySeeAlso}
-Costruisce e restituisce una struttura \doxylink{structVeicolo}{Veicolo} a partire da una riga CSV.
-
-La riga CSV deve contenere esattamente 5 campi separati da virgola\+: Targa, Tipo, Ora\+Ingresso, Posto, Piano.
-
-La funzione esegue\+:
-\begin{DoxyItemize}
-\item Validazione di ciascun campo (lunghezza, formato, intervalli validi)
-\item Normalizzazione di targa (maiuscolo) e tipo (Title Case)
-\item Parsing di ora ingresso (HH\+:MM), piano e numero posto
-\item Creazione della struct \doxylink{structVeicolo}{Veicolo} con valori validi
-\end{DoxyItemize}
-
-Se la riga non è valida (campi mancanti, formati errati o valori fuori intervallo), viene restituita una struct \doxylink{structVeicolo}{Veicolo} "{}vuota"{} e \texorpdfstring{$\ast$}{*}esito è impostato a 0.
-
-
-\begin{DoxyParams}{Parameters}
-{\em riga\+CSV} & La riga CSV da cui creare il veicolo. \\
-\hline
-{\em esito} & Puntatore a intero in cui viene restituito lo stato\+: 1 = creazione avvenuta con successo, 0 = riga malformata o valori non validi. \\
-\hline
-\end{DoxyParams}
-\begin{DoxyReturn}{Returns}
-\doxylink{structVeicolo}{Veicolo} Popolato se valido, altrimenti struct vuota. 
-\end{DoxyReturn}
-\Hypertarget{managementVeicoli_8h_a638d94f6aab6f91448a5d0260c293bb0}\index{managementVeicoli.h@{managementVeicoli.h}!costruisciVeicoloDaTarga@{costruisciVeicoloDaTarga}}
+\Hypertarget{managementVeicoli_8h_a29945ad1380485f5437f34374a58a49e}\index{managementVeicoli.h@{managementVeicoli.h}!costruisciVeicoloDaTarga@{costruisciVeicoloDaTarga}}
 \index{costruisciVeicoloDaTarga@{costruisciVeicoloDaTarga}!managementVeicoli.h@{managementVeicoli.h}}
 \doxysubsubsection{\texorpdfstring{costruisciVeicoloDaTarga()}{costruisciVeicoloDaTarga()}}
-{\footnotesize\ttfamily \label{managementVeicoli_8h_a638d94f6aab6f91448a5d0260c293bb0} 
-\mbox{\hyperlink{structVeicolo}{Veicolo}} costruisci\+Veicolo\+Da\+Targa (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{targa}{}\end{DoxyParamCaption})}
+{\footnotesize\ttfamily \label{managementVeicoli_8h_a29945ad1380485f5437f34374a58a49e} 
+\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*} costruisci\+Veicolo\+Da\+Targa (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{targa}{}\end{DoxyParamCaption})}
 
 
 
@@ -440,7 +362,17 @@ const char \texorpdfstring{$\ast$}{*} get\+Tipo (\begin{DoxyParamCaption}\item[{
 
 
 
-Restituisce il tipo di veicolo. 
+Accessor per il tipo del veicolo (puntatore al buffer interno). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em v} & Puntatore costante a \doxylink{structVeicolo}{Veicolo}; puo\textquotesingle{} essere NULL. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Puntatore a stringa terminata da \textquotesingle{}\textbackslash{}0\textquotesingle{} contenente il tipo, oppure NULL.
+\end{DoxyReturn}
+Accessor per il tipo del veicolo (puntatore al buffer interno).
 
 Funzione di accesso sicura al campo \textquotesingle{}tipo\textquotesingle{} della struttura \doxylink{structVeicolo}{Veicolo}. Se il puntatore passato è NULL, stampa un messaggio di errore e restituisce NULL.
 
@@ -542,6 +474,16 @@ Controlla il campo \textquotesingle{}tipo\textquotesingle{} della struttura \dox
 \begin{DoxyReturn}{Returns}
 true se il veicolo è una Moto, false altrimenti o se v è NULL. 
 \end{DoxyReturn}
+\Hypertarget{managementVeicoli_8h_acd56dffcc44aa77285845702766a3ece}\index{managementVeicoli.h@{managementVeicoli.h}!liberaVeicolo@{liberaVeicolo}}
+\index{liberaVeicolo@{liberaVeicolo}!managementVeicoli.h@{managementVeicoli.h}}
+\doxysubsubsection{\texorpdfstring{liberaVeicolo()}{liberaVeicolo()}}
+{\footnotesize\ttfamily \label{managementVeicoli_8h_acd56dffcc44aa77285845702766a3ece} 
+void libera\+Veicolo (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}}]{v}{}\end{DoxyParamCaption})}
+
+
+
+Libera un oggetto \doxylink{structVeicolo}{Veicolo} allocato dinamicamente. 
+
 \Hypertarget{managementVeicoli_8h_a3f46780996aac0b096424e734fe6d4bc}\index{managementVeicoli.h@{managementVeicoli.h}!salvaVeicoloCSV@{salvaVeicoloCSV}}
 \index{salvaVeicoloCSV@{salvaVeicoloCSV}!managementVeicoli.h@{managementVeicoli.h}}
 \doxysubsubsection{\texorpdfstring{salvaVeicoloCSV()}{salvaVeicoloCSV()}}
@@ -570,6 +512,56 @@ La funzione stampa i campi del veicolo nel formato CSV\+: Targa,Tipo,Ora\+Ingres
 {\em v} & Puntatore al veicolo da salvare. \\
 \hline
 \end{DoxyParams}
+\Hypertarget{managementVeicoli_8h_a04a55bbce0f6bbb1b49b249496e84a2f}\index{managementVeicoli.h@{managementVeicoli.h}!setEntry@{setEntry}}
+\index{setEntry@{setEntry}!managementVeicoli.h@{managementVeicoli.h}}
+\doxysubsubsection{\texorpdfstring{setEntry()}{setEntry()}}
+{\footnotesize\ttfamily \label{managementVeicoli_8h_a04a55bbce0f6bbb1b49b249496e84a2f} 
+void set\+Entry (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}}]{v}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{hhmm}{}\end{DoxyParamCaption})}
+
+
+
+Setter dell\textquotesingle{}orario di ingresso (copia stringa HH\+:MM, nessuna validazione). 
+
+\Hypertarget{managementVeicoli_8h_abe2f78cc98f2ce9c528356c81498057e}\index{managementVeicoli.h@{managementVeicoli.h}!setPiano@{setPiano}}
+\index{setPiano@{setPiano}!managementVeicoli.h@{managementVeicoli.h}}
+\doxysubsubsection{\texorpdfstring{setPiano()}{setPiano()}}
+{\footnotesize\ttfamily \label{managementVeicoli_8h_abe2f78cc98f2ce9c528356c81498057e} 
+void set\+Piano (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}}]{v}{, }\item[{int}]{piano}{}\end{DoxyParamCaption})}
+
+
+
+Setter del piano. 
+
+\Hypertarget{managementVeicoli_8h_a3a90be9d4813a3c8ca39e51c46885f00}\index{managementVeicoli.h@{managementVeicoli.h}!setPosto@{setPosto}}
+\index{setPosto@{setPosto}!managementVeicoli.h@{managementVeicoli.h}}
+\doxysubsubsection{\texorpdfstring{setPosto()}{setPosto()}}
+{\footnotesize\ttfamily \label{managementVeicoli_8h_a3a90be9d4813a3c8ca39e51c46885f00} 
+void set\+Posto (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}}]{v}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{posto}{}\end{DoxyParamCaption})}
+
+
+
+Setter del posto (uppercasa la lettera iniziale). 
+
+\Hypertarget{managementVeicoli_8h_ac062c04a361527472cf741145347577e}\index{managementVeicoli.h@{managementVeicoli.h}!setTarga@{setTarga}}
+\index{setTarga@{setTarga}!managementVeicoli.h@{managementVeicoli.h}}
+\doxysubsubsection{\texorpdfstring{setTarga()}{setTarga()}}
+{\footnotesize\ttfamily \label{managementVeicoli_8h_ac062c04a361527472cf741145347577e} 
+void set\+Targa (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}}]{v}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{targa}{}\end{DoxyParamCaption})}
+
+
+
+Setter sicuro della targa (normalizza uppercase, max 7 char). 
+
+\Hypertarget{managementVeicoli_8h_ac453514f06a62613e44771ddd51a7168}\index{managementVeicoli.h@{managementVeicoli.h}!setTipo@{setTipo}}
+\index{setTipo@{setTipo}!managementVeicoli.h@{managementVeicoli.h}}
+\doxysubsubsection{\texorpdfstring{setTipo()}{setTipo()}}
+{\footnotesize\ttfamily \label{managementVeicoli_8h_ac453514f06a62613e44771ddd51a7168} 
+void set\+Tipo (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*}}]{v}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{tipo}{}\end{DoxyParamCaption})}
+
+
+
+Setter sicuro del tipo (normalizza Title\+Case\+: Auto/\+Moto/\+Furgone). 
+
 \Hypertarget{managementVeicoli_8h_a5af1a904e634b971a8003544b00eea4d}\index{managementVeicoli.h@{managementVeicoli.h}!stampaVeicolo@{stampaVeicolo}}
 \index{stampaVeicolo@{stampaVeicolo}!managementVeicoli.h@{managementVeicoli.h}}
 \doxysubsubsection{\texorpdfstring{stampaVeicolo()}{stampaVeicolo()}}
@@ -612,3 +604,13 @@ I dati vengono stampati in formato leggibile, con etichette per ciascun campo.
 {\em v} & Puntatore al \doxylink{structVeicolo}{Veicolo} da stampare. Deve essere non NULL. \\
 \hline
 \end{DoxyParams}
+\Hypertarget{managementVeicoli_8h_a35cebfc69f81f019c515dba841ea454d}\index{managementVeicoli.h@{managementVeicoli.h}!veicoloVuoto@{veicoloVuoto}}
+\index{veicoloVuoto@{veicoloVuoto}!managementVeicoli.h@{managementVeicoli.h}}
+\doxysubsubsection{\texorpdfstring{veicoloVuoto()}{veicoloVuoto()}}
+{\footnotesize\ttfamily \label{managementVeicoli_8h_a35cebfc69f81f019c515dba841ea454d} 
+\mbox{\hyperlink{structVeicolo}{Veicolo}} \texorpdfstring{$\ast$}{*} veicolo\+Vuoto (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+
+
+Restituisce un {\ttfamily \doxylink{structVeicolo}{Veicolo}} con tutti i campi azzerati. 
+

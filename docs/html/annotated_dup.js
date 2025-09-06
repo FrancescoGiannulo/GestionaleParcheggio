@@ -4,6 +4,5 @@ var annotated_dup =
     [ "LogUscita", "structLogUscita.html", "structLogUscita" ],
     [ "Nodo", "structNodo.html", null ],
     [ "nodo", "structnodo.html", "structnodo" ],
-    [ "RegistroUscita", "structRegistroUscita.html", null ],
     [ "Veicolo", "structVeicolo.html", "structVeicolo" ]
 ];

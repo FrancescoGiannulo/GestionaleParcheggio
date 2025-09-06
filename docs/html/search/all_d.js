@@ -1,17 +1,16 @@
 var searchData=
 [
-  ['raccogliveicoli_0',['raccogliVeicoli',['../StrutturaDati_8c.html#a14094fb678be715b11b4e510fe60937e',1,'raccogliVeicoli(Nodo *radice, Veicolo **array, int *indice):&#160;StrutturaDati.c'],['../StrutturaDati_8h.html#a14094fb678be715b11b4e510fe60937e',1,'raccogliVeicoli(Nodo *radice, Veicolo **array, int *indice):&#160;StrutturaDati.c']]],
-  ['raccogliveicoli_5fe_5fscrivicsv_5ftesting_1',['raccogliVeicoli_e_scriviCSV_testing',['../testing_8c.html#a461fd0359e7223ef22167af98900e024',1,'raccogliVeicoli_e_scriviCSV_testing(const char *outFile, const char *LOGNAME):&#160;testing.c'],['../testing_8h.html#a461fd0359e7223ef22167af98900e024',1,'raccogliVeicoli_e_scriviCSV_testing(const char *outFile, const char *LOGNAME):&#160;testing.c']]],
-  ['rapido_2',['Ricerca filtrata (esempio rapido)',['../md_README.html#autotoc_md14',1,'']]],
-  ['readme_2emd_3',['README.md',['../README_8md.html',1,'']]],
-  ['registrazione_20uscite_20e_20tariffe_4',['Registrazione uscite e tariffe',['../md_README.html#autotoc_md7',1,'']]],
-  ['registrouscita_5',['RegistroUscita',['../structRegistroUscita.html',1,'']]],
-  ['requisiti_20e_20build_6',['Requisiti e build',['../md_README.html#autotoc_md2',1,'']]],
-  ['ricerca_20filtrata_20esempio_20rapido_7',['Ricerca filtrata (esempio rapido)',['../md_README.html#autotoc_md14',1,'']]],
-  ['ricerca_20inserimento_20salvataggio_8',['Sessione di esempio (ricerca, inserimento, salvataggio)',['../md_README.html#autotoc_md16',1,'']]],
-  ['ricercafiltrata_9',['ricercaFiltrata',['../ricercaFiltrata_8c.html#a830c029a2f6df62141d42ee20e4a5f39',1,'ricercaFiltrata(Nodo *radice):&#160;ricercaFiltrata.c'],['../ricercaFiltrata_8h.html#a830c029a2f6df62141d42ee20e4a5f39',1,'ricercaFiltrata(Nodo *radice):&#160;ricercaFiltrata.c']]],
-  ['ricercafiltrata_2ec_10',['ricercaFiltrata.c',['../ricercaFiltrata_8c.html',1,'']]],
-  ['ricercafiltrata_2eh_11',['ricercaFiltrata.h',['../ricercaFiltrata_8h.html',1,'']]],
-  ['ricercaveicolo_12',['ricercaVeicolo',['../dominioVeicoli_8c.html#ae220dd3266f34f94c9312a5ca6fb244f',1,'ricercaVeicolo(Nodo *radice):&#160;dominioVeicoli.c'],['../dominioVeicoli_8h.html#ae220dd3266f34f94c9312a5ca6fb244f',1,'ricercaVeicolo(Nodo *radice):&#160;dominioVeicoli.c']]],
-  ['ricercaveicolopertarga_5ftesting_13',['ricercaVeicoloPerTarga_testing',['../testing_8c.html#af392c9dcf2c369e044f596db2413bd1f',1,'ricercaVeicoloPerTarga_testing(Nodo *radice, const char *targa, bool attesoPresente, const char *LOGNAME):&#160;testing.c'],['../testing_8h.html#af392c9dcf2c369e044f596db2413bd1f',1,'ricercaVeicoloPerTarga_testing(Nodo *radice, const char *targa, bool attesoPresente, const char *LOGNAME):&#160;testing.c']]]
+  ['e_20build_0',['Requisiti e build',['../md_README.html#autotoc_md3',1,'']]],
+  ['e_20funzioni_20chiave_1',['Flusso principale e funzioni chiave',['../md_README.html#autotoc_md5',1,'']]],
+  ['e_20ownership_2',['Gestione memoria e ownership',['../md_README.html#autotoc_md19',1,'']]],
+  ['e_20prestazioni_3',['Complessità e prestazioni',['../md_README.html#autotoc_md18',1,'']]],
+  ['e_20stampa_20filtrata_4',['7) ricercaFiltrata.c/.h — Ricerca e stampa filtrata',['../md_README.html#autotoc_md15',1,'']]],
+  ['e_20statistiche_5',['e statistiche',['../md_README.html#autotoc_md14',1,'6) analisiUscite.c/.h — Registro uscite e statistiche'],['../md_README.html#autotoc_md33',1,'Sessione di esempio (uscita veicolo e statistiche)']]],
+  ['e_20tariffe_6',['Registrazione uscite e tariffe',['../md_README.html#autotoc_md22',1,'']]],
+  ['eliminanodo_7',['eliminaNodo',['../StrutturaDati_8c.html#a4ebaba3e31e6ee6dc0722878d27d0ea0',1,'eliminaNodo(Nodo *radice, Nodo *daEliminare):&#160;StrutturaDati.c'],['../StrutturaDati_8h.html#a4ebaba3e31e6ee6dc0722878d27d0ea0',1,'eliminaNodo(Nodo *radice, Nodo *daEliminare):&#160;StrutturaDati.c']]],
+  ['esempi_20di_20utilizzo_20cli_8',['Esempi di utilizzo (CLI)',['../md_README.html#autotoc_md29',1,'']]],
+  ['esempio_20rapido_9',['Ricerca filtrata (esempio rapido)',['../md_README.html#autotoc_md30',1,'']]],
+  ['esempio_20ricerca_20inserimento_20salvataggio_10',['Sessione di esempio (ricerca, inserimento, salvataggio)',['../md_README.html#autotoc_md32',1,'']]],
+  ['esempio_20uscita_20veicolo_20e_20statistiche_11',['Sessione di esempio (uscita veicolo e statistiche)',['../md_README.html#autotoc_md33',1,'']]],
+  ['estraiposto_12',['estraiPosto',['../managementVeicoli_8c.html#abbef1b6f2301971d6b5773af5bf008f1',1,'estraiPosto(const Veicolo *v):&#160;managementVeicoli.c'],['../managementVeicoli_8h.html#abbef1b6f2301971d6b5773af5bf008f1',1,'estraiPosto(const Veicolo *v):&#160;managementVeicoli.c']]]
 ];

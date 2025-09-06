@@ -1,6 +1,4 @@
 var searchData=
 [
-  ['filtrata_20esempio_20rapido_0',['Ricerca filtrata (esempio rapido)',['../md_README.html#autotoc_md14',1,'']]],
-  ['flusso_20principale_20e_20funzioni_20chiave_1',['Flusso principale e funzioni chiave',['../md_README.html#autotoc_md3',1,'']]],
-  ['funzioni_20chiave_2',['Flusso principale e funzioni chiave',['../md_README.html#autotoc_md3',1,'']]]
+  ['6_20analisiuscite_20c_20h_20—_20registro_20uscite_20e_20statistiche_0',['6) analisiUscite.c/.h — Registro uscite e statistiche',['../md_README.html#autotoc_md14',1,'']]]
 ];

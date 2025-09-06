@@ -1,12 +1,13 @@
 var searchData=
 [
-  ['targa_0',['targa',['../structLogUscita.html#a728cc2635a002442b6debdd364a1da44',1,'LogUscita::targa'],['../structVeicolo.html#a4bea925ed50e028851734cd6126d992e',1,'Veicolo::targa']]],
-  ['tariffa_1',['tariffa',['../structLogUscita.html#a2a7a774c955b3820a854c266d58835e9',1,'LogUscita']]],
-  ['tariffe_2',['Registrazione uscite e tariffe',['../md_README.html#autotoc_md7',1,'']]],
-  ['testing_3',['Testing',['../md_README.html#autotoc_md10',1,'']]],
-  ['testing_2ec_4',['testing.c',['../testing_8c.html',1,'']]],
-  ['testing_2eh_5',['testing.h',['../testing_8h.html',1,'']]],
-  ['testuale_20del_20menu_6',['Screenshot testuale del menu',['../md_README.html#autotoc_md15',1,'']]],
-  ['tipo_7',['tipo',['../structVeicolo.html#aa259dc074f8b6c4e6686ae7e16847c90',1,'Veicolo::tipo'],['../structFiltroVeicoli.html#ac301c247c014ddd94acdd0d654079f39',1,'FiltroVeicoli::tipo']]],
-  ['todo_8',['TODO',['../md_README.html#autotoc_md12',1,'']]]
+  ['gestionale_20parcheggio_20multipiano_0',['Gestionale Parcheggio Multipiano',['../md_README.html',1,'']]],
+  ['gestione_20memoria_20e_20ownership_1',['Gestione memoria e ownership',['../md_README.html#autotoc_md19',1,'']]],
+  ['getdestra_2',['getDestra',['../StrutturaDati_8c.html#a6a20996b6d4b0b5c85f786444804fe8a',1,'getDestra(Nodo *nodo):&#160;StrutturaDati.c'],['../StrutturaDati_8h.html#a6a20996b6d4b0b5c85f786444804fe8a',1,'getDestra(Nodo *nodo):&#160;StrutturaDati.c']]],
+  ['getentry_3',['getEntry',['../managementVeicoli_8c.html#ad8fa6118f1a6f2b80d94eb1bc40905b7',1,'getEntry(const Veicolo *v):&#160;managementVeicoli.c'],['../managementVeicoli_8h.html#ad8fa6118f1a6f2b80d94eb1bc40905b7',1,'getEntry(const Veicolo *v):&#160;managementVeicoli.c']]],
+  ['getlocaltimeforlog_4',['getLocalTimeForLog',['../utils_8c.html#a9cd5b8f5280f0df666503ce36469e2a8',1,'getLocalTimeForLog():&#160;utils.c'],['../utils_8h.html#a2981ac409f743926dba59e944169800d',1,'getLocalTimeForLog(void):&#160;utils.c']]],
+  ['getpiano_5',['getPiano',['../managementVeicoli_8c.html#a439a8ab8b2da795ff56934210bdffc20',1,'getPiano(const Veicolo *v):&#160;managementVeicoli.c'],['../managementVeicoli_8h.html#a439a8ab8b2da795ff56934210bdffc20',1,'getPiano(const Veicolo *v):&#160;managementVeicoli.c']]],
+  ['getsinistra_6',['getSinistra',['../StrutturaDati_8c.html#a704e37eeff313c74c9af44fce301f4e5',1,'getSinistra(Nodo *nodo):&#160;StrutturaDati.c'],['../StrutturaDati_8h.html#a704e37eeff313c74c9af44fce301f4e5',1,'getSinistra(Nodo *nodo):&#160;StrutturaDati.c']]],
+  ['gettarga_7',['getTarga',['../managementVeicoli_8c.html#ae671052733c5011843998691ac7c5e1c',1,'getTarga(const Veicolo *v):&#160;managementVeicoli.c'],['../managementVeicoli_8h.html#ae671052733c5011843998691ac7c5e1c',1,'getTarga(const Veicolo *v):&#160;managementVeicoli.c']]],
+  ['gettipo_8',['getTipo',['../managementVeicoli_8c.html#a356a3cfcd2d70a1ebccc7b2c01988d1a',1,'getTipo(const Veicolo *v):&#160;managementVeicoli.c'],['../managementVeicoli_8h.html#a356a3cfcd2d70a1ebccc7b2c01988d1a',1,'getTipo(const Veicolo *v):&#160;managementVeicoli.c']]],
+  ['getveicolo_9',['getVeicolo',['../StrutturaDati_8c.html#af77826771fad825f0a49531de532422b',1,'getVeicolo(Nodo *nodo):&#160;StrutturaDati.c'],['../StrutturaDati_8h.html#af77826771fad825f0a49531de532422b',1,'getVeicolo(Nodo *nodo):&#160;StrutturaDati.c']]]
 ];

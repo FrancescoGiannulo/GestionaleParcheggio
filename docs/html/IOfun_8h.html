@@ -107,9 +107,11 @@ Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Interfaccia per le operazioni di Input/Output su CSV. </p>
-<p>Il modulo espone primitive di I/O indipendenti dall'implementazione del tipo <span class="tt"><a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a></span>. In lettura, restituisce le righe "dati" del CSV come array dinamico di stringhe; in scrittura, serializza veicoli su file con approccio sicuro tramite file temporaneo e rinomina finale.</p>
+<p>Il modulo espone primitive di I/O indipendenti dall'implementazione del tipo <span class="tt"><a class="el" href="structVeicolo.html" title="Rappresentazione interna dell&#39;ADT veicolo (privata al modulo).">Veicolo</a></span>. In lettura, restituisce le righe "dati" del CSV come array dinamico di stringhe; in scrittura, serializza veicoli su file con approccio sicuro tramite file temporaneo e rinomina finale.</p>
 <p>Nota su intestazione: la lettura rileva automaticamente un'eventuale riga di intestazione (header) e la salta; se la prima riga non appare come intestazione, viene trattata come riga di dati.</p>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="managementVeicoli_8h.html" title="Interfaccia per la gestione dell&#39;ADT Veicolo.">managementVeicoli.h</a> per <span class="tt"><a class="el" href="managementVeicoli_8c.html#a3f46780996aac0b096424e734fe6d4bc" title="Scrive i dati di un veicolo su un file CSV.">salvaVeicoloCSV</a></span> </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="managementVeicoli_8h.html" title="Interfaccia per la gestione dell&#39;ADT Veicolo.">managementVeicoli.h</a> per <span class="tt"><a class="el" href="managementVeicoli_8c.html#a3f46780996aac0b096424e734fe6d4bc" title="Scrive i dati di un veicolo su un file CSV.">salvaVeicoloCSV</a></span></dd></dl>
+<dl class="section author"><dt>Authors</dt><dd>Francesco Giannulo - matricola 825071 Filippo Colacicco - matricola 830947</dd></dl>
+<dl class="section date"><dt>Date</dt><dd>Luglio 2025 </dd></dl>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
 <a id="a681f8c87b010317f502e2314aa17941b" name="a681f8c87b010317f502e2314aa17941b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a681f8c87b010317f502e2314aa17941b">&#9670;&#160;</a></span>leggiRigheCSV()</h2>
@@ -186,7 +188,7 @@ Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">nomeFile</td><td>Nome del file CSV di destinazione (senza header). </td></tr>
-    <tr><td class="paramname">array</td><td>Array di puntatori a <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a> da scrivere. </td></tr>
+    <tr><td class="paramname">array</td><td>Array di puntatori a <a class="el" href="structVeicolo.html" title="Rappresentazione interna dell&#39;ADT veicolo (privata al modulo).">Veicolo</a> da scrivere. </td></tr>
     <tr><td class="paramname">n</td><td>Numero di veicoli da scrivere.</td></tr>
   </table>
   </dd>
@@ -197,7 +199,7 @@ Functions</h2></td></tr>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">nomeFile</td><td>Nome del file CSV di destinazione. </td></tr>
-    <tr><td class="paramname">array</td><td>Array di puntatori a <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a> da salvare. </td></tr>
+    <tr><td class="paramname">array</td><td>Array di puntatori a <a class="el" href="structVeicolo.html" title="Rappresentazione interna dell&#39;ADT veicolo (privata al modulo).">Veicolo</a> da salvare. </td></tr>
     <tr><td class="paramname">n</td><td>Numero di veicoli presenti nell'array.</td></tr>
   </table>
   </dd>

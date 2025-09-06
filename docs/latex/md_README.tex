@@ -18,12 +18,19 @@ Il progetto e\textquotesingle{} suddiviso in moduli indipendenti secondo il para
 \DoxyCodeLine{|-\/-\/\ utils.c/.h\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ Utility\ (logging,\ stringhe,\ validazioni,\ tempo)}
 \DoxyCodeLine{|-\/-\/\ testing.c/.h\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ Suite\ di\ test\ automatizzati\ con\ log\ JSON}
 \DoxyCodeLine{|-\/-\/\ parcheggio.csv\ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ File\ CSV\ dei\ veicoli\ in\ ingresso}
-\DoxyCodeLine{|-\/-\/\ dominioVeicoli.c/.h\ \ \ \ \ \ \ \ -\/>\ Funzioni\ di\ dominio\ per\ la\ srtruct\ Veicolo}
-\DoxyCodeLine{|-\/-\/\ analisiUscite.c/.h\ \ \ \ \ \ \ \ \ -\/>\ ADT\ per\ la\ struct\ LogUscita}
+\DoxyCodeLine{|-\/-\/\ dominioVeicoli.c/.h\ \ \ \ \ \ \ \ -\/>\ Funzioni\ di\ dominio\ per\ la\ struct\ Veicolo}
+\DoxyCodeLine{|-\/-\/\ analisiUscite.c/.h\ \ \ \ \ \ \ \ \ -\/>\ Registrazione\ uscite\ e\ statistiche\ (struct\ interna\ privata)}
 \DoxyCodeLine{\`{}-\/-\/\ log/\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ Directory\ per\ i\ file\ di\ log}
 
 \end{DoxyCode}
-\hypertarget{md_README_autotoc_md2}{}\doxysection{\texorpdfstring{Requisiti e build}{Requisiti e build}}\label{md_README_autotoc_md2}
+\hypertarget{md_README_autotoc_md2}{}\doxysubsection{\texorpdfstring{Principi chiave}{Principi chiave}}\label{md_README_autotoc_md2}
+
+\begin{DoxyItemize}
+\item ADT rigorosi\+: {\ttfamily \doxylink{structVeicolo}{Veicolo}} è opaco; i moduli esterni usano solo le API pubbliche.
+\item Incapsulamento struttura dati\+: {\ttfamily \doxylink{structNodo}{Nodo}} del BST è opaco all\textquotesingle{}esterno di {\ttfamily \doxylink{StrutturaDati_8c}{Struttura\+Dati.\+c}}.
+\item Programmazione difensiva\+: controlli su puntatori, validazioni d’input, messaggi d’errore chiari.
+\item Separazione I/O vs logica\+: parsing/serializzazione isolate da struttura dati e dominio.
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md3}{}\doxysection{\texorpdfstring{Requisiti e build}{Requisiti e build}}\label{md_README_autotoc_md3}
 
 \begin{DoxyItemize}
 \item Compilatore C con supporto C11.
@@ -33,14 +40,20 @@ Il progetto e\textquotesingle{} suddiviso in moduli indipendenti secondo il para
 \item Compilazione\+: {\ttfamily make}
 \item Esecuzione\+: {\ttfamily ./gestionale}
 \item Pulizia\+: {\ttfamily make clean}
+\item I test vengono eseguiti automaticamente ad ogni run (nessun target dedicato)
 \end{DoxyItemize}
-\end{DoxyItemize}\hypertarget{md_README_autotoc_md3}{}\doxysection{\texorpdfstring{Flusso principale e funzioni chiave}{Flusso principale e funzioni chiave}}\label{md_README_autotoc_md3}
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md4}{}\doxysubsection{\texorpdfstring{Note sul Makefile}{Note sul Makefile}}\label{md_README_autotoc_md4}
+
+\begin{DoxyItemize}
+\item La build produce un unico binario {\ttfamily gestionale} che linka anche {\ttfamily testing.\+o}.
+\item All\textquotesingle{}avvio, il programma esegue la suite di test in modo silenzioso e poi mostra il menu.
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md5}{}\doxysection{\texorpdfstring{Flusso principale e funzioni chiave}{Flusso principale e funzioni chiave}}\label{md_README_autotoc_md5}
 
 \begin{DoxyItemize}
 \item Import CSV -\/\texorpdfstring{$>$}{>} costruzione BST quasi bilanciato\+:
 \begin{DoxyItemize}
 \item Lettura righe con rilevazione automatica dell\textquotesingle{}header (riga di intestazione saltata solo se presente).
-\item Parsing robusto della riga in {\ttfamily \doxylink{structVeicolo}{Veicolo}} con normalizzazioni a monte\+:
+\item Parsing robusto della riga in {\ttfamily \doxylink{structVeicolo}{Veicolo}} (in {\ttfamily \doxylink{dominioVeicoli_8c}{dominio\+Veicoli.\+c}}) con normalizzazioni a monte\+:
 \begin{DoxyItemize}
 \item Targa\+: sempre uppercase
 \item Tipo\+: Title\+Case (Auto, Moto, Furgone)
@@ -59,12 +72,12 @@ Il progetto e\textquotesingle{} suddiviso in moduli indipendenti secondo il para
 \item Statistiche delle uscite (totale, medio, minimo, massimo, mediana, moda)
 \item Salvataggio su CSV a fine sessione (senza header, ordine casuale tramite shuffle)
 \end{DoxyItemize}
-\end{DoxyItemize}\hypertarget{md_README_autotoc_md4}{}\doxysubsection{\texorpdfstring{Novità UI/\+UX}{Novità UI/\+UX}}\label{md_README_autotoc_md4}
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md6}{}\doxysubsection{\texorpdfstring{Novità UI/\+UX}{Novità UI/\+UX}}\label{md_README_autotoc_md6}
 
 \begin{DoxyItemize}
 \item Conferme\+: prompt per eliminazioni (uscite) e per cambio posto durante la modifica
 \item Stampa tabellare\+: colonne allineate per visite e ricerche
-\end{DoxyItemize}\hypertarget{md_README_autotoc_md5}{}\doxysection{\texorpdfstring{Modello dati (ADT Veicolo)}{Modello dati (ADT Veicolo)}}\label{md_README_autotoc_md5}
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md7}{}\doxysection{\texorpdfstring{Modello dati (ADT Veicolo)}{Modello dati (ADT Veicolo)}}\label{md_README_autotoc_md7}
 
 \begin{DoxyItemize}
 \item Invarianti garantiti dal modulo {\ttfamily management\+Veicoli}\+:
@@ -77,7 +90,128 @@ Il progetto e\textquotesingle{} suddiviso in moduli indipendenti secondo il para
 \end{DoxyItemize}
 \item Accesso ai campi esclusivamente tramite funzioni pubbliche (get\+Targa, get\+Entry, estrai\+Posto, is\+Auto/is\+Moto/is\+Furgone, salva\+Veicolo\+CSV, ...). ~\newline
  Nessun modulo esterno deve accedere ai campi della struct direttamente.
-\end{DoxyItemize}\hypertarget{md_README_autotoc_md6}{}\doxysection{\texorpdfstring{CSV di input}{CSV di input}}\label{md_README_autotoc_md6}
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md8}{}\doxysection{\texorpdfstring{Analisi dettagliata dei moduli}{Analisi dettagliata dei moduli}}\label{md_README_autotoc_md8}
+Di seguito una panoramica approfondita di ogni modulo, responsabilità, API esposte e principali invarianti.\hypertarget{md_README_autotoc_md9}{}\doxysubsection{\texorpdfstring{1) management\+Veicoli.\+c/.h — ADT {\ttfamily Veicolo}}{1) management\+Veicoli.\+c/.h — ADT {\ttfamily Veicolo}}}\label{md_README_autotoc_md9}
+
+\begin{DoxyItemize}
+\item Responsabilità\+: definire e gestire il tipo astratto {\ttfamily \doxylink{structVeicolo}{Veicolo}} con incapsulamento totale.
+\item Struttura interna\+: campi privati ({\ttfamily targa\mbox{[}8\mbox{]}}, {\ttfamily tipo\mbox{[}10\mbox{]}}, {\ttfamily ora\+Ingresso\mbox{[}6\mbox{]}}, {\ttfamily posto\mbox{[}5\mbox{]}}, {\ttfamily int piano}).
+\item Costruttori/\+Destroy\+:
+\begin{DoxyItemize}
+\item {\ttfamily \doxylink{managementVeicoli_8c_a35cebfc69f81f019c515dba841ea454d}{veicolo\+Vuoto()}} crea un oggetto azzerato; {\ttfamily \doxylink{managementVeicoli_8c_acd56dffcc44aa77285845702766a3ece}{libera\+Veicolo()}} rilascia la memoria.
+\item Costruzioni parziali\+: {\ttfamily \doxylink{managementVeicoli_8c_a29945ad1380485f5437f34374a58a49e}{costruisci\+Veicolo\+Da\+Targa()}}, {\ttfamily \doxylink{managementVeicoli_8c_af79cc3dcef2498847209695417c50213}{costruisci\+Veicolo\+Da\+Posto()}}.
+\end{DoxyItemize}
+\item Setter con normalizzazione\+: {\ttfamily set\+Targa} (uppercase, max 7), {\ttfamily set\+Tipo} (Title\+Case), {\ttfamily set\+Entry} (HH\+:MM), {\ttfamily set\+Posto} (lettera uppercase), {\ttfamily set\+Piano}.
+\item Getter e accessor\+: {\ttfamily get\+Targa}, {\ttfamily get\+Tipo}, {\ttfamily get\+Entry}, {\ttfamily estrai\+Posto}, {\ttfamily get\+Piano} (difensivi su NULL).
+\item Confronti e predicati\+: {\ttfamily confronta\+Veicoli\+Per\+Targa} (chiave primaria), {\ttfamily confronta\+Posti} (case-\/insensitive), {\ttfamily is\+Auto/is\+Moto/is\+Furgone}.
+\item Serializzazione\+: {\ttfamily \doxylink{managementVeicoli_8c_a3f46780996aac0b096424e734fe6d4bc}{salva\+Veicolo\+CSV(\+FILE\texorpdfstring{$\ast$}{*}, const Veicolo\texorpdfstring{$\ast$}{*})}}.
+\item Invarianti\+: tutti i confronti assumono normalizzazioni applicate dai setter; validazioni “forti” sono nel dominio (vedi modulo 3).
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md10}{}\doxysubsection{\texorpdfstring{2) Struttura\+Dati.\+c/.h — BST di {\ttfamily Veicolo} per targa}{2) Struttura\+Dati.\+c/.h — BST di {\ttfamily Veicolo} per targa}}\label{md_README_autotoc_md10}
+
+\begin{DoxyItemize}
+\item Responsabilità\+: memorizzare i {\ttfamily Veicolo\texorpdfstring{$\ast$}{*}} in un BST ordinato per targa, fornendo inserimento, cancellazione, visite, conteggio e raccolta.
+\item \doxylink{structNodo}{Nodo} opaco\+: {\ttfamily typedef struct nodo \doxylink{structNodo}{Nodo};} con campi interni nascosti.
+\item Costruzione da CSV\+: {\ttfamily \doxylink{StrutturaDati_8c_a3db4a90de1cb926f83666236c34f6183}{costruisci\+Albero\+CSV()}}
+\begin{DoxyItemize}
+\item Pipeline\+: {\ttfamily leggi\+Righe\+CSV} -\/\texorpdfstring{$>$}{>} {\ttfamily costruisci\+Veicolo\+Da\+Riga\+CSV} (dominio) -\/\texorpdfstring{$>$}{>} sort per targa -\/\texorpdfstring{$>$}{>} dedup -\/\texorpdfstring{$>$}{>} inserimento median-\/first.
+\item Obiettivo\+: albero quasi bilanciato all’avvio, per ricerche/visite efficienti.
+\end{DoxyItemize}
+\item Inserimento\+: {\ttfamily inserisci\+Nodo(radice, v)} (ignora duplicati); {\ttfamily aggiungi\+Veicolo(radice, v)} (pre-\/check + messaggi utente).
+\item Cancellazione\+: {\ttfamily elimina\+Nodo(radice, nodo)} gestisce 0/1/2 figli (successore in-\/order), con robusti check delle anomalie.
+\item Visite tabellari\+: {\ttfamily visita\+In\+Ordine}, {\ttfamily visita\+Pre\+Ordine}, {\ttfamily visita\+Post\+Ordine} (stampa con funzioni di {\ttfamily utils}).
+\item Query/utilità\+: {\ttfamily posto\+Occupato}, {\ttfamily raccogli\+Veicoli}, {\ttfamily conta\+Veicoli} (+ {\ttfamily conta\+Veicoli\+Ricorsiva}).
+\item Deallocazione\+: {\ttfamily dealloca\+Albero} libera prima i veicoli poi i nodi (post-\/order).
+\item Accessor del nodo (per rispetto ADT)\+: {\ttfamily get\+Veicolo}, {\ttfamily get\+Sinistra}, {\ttfamily get\+Destra}.
+\item Ownership\+: il BST “prende possesso” dei {\ttfamily Veicolo\texorpdfstring{$\ast$}{*}} passati in inserimento; li libera in {\ttfamily dealloca\+Albero}.
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md11}{}\doxysubsection{\texorpdfstring{3) dominio\+Veicoli.\+c/.h — Funzioni di dominio/\+UI}{3) dominio\+Veicoli.\+c/.h — Funzioni di dominio/\+UI}}\label{md_README_autotoc_md11}
+
+\begin{DoxyItemize}
+\item Ricerca interattiva per targa\+: {\ttfamily ricerca\+Veicolo(radice)} (normalizza input, naviga il BST via accessor, stampa risultato).
+\item Modifica interattiva veicolo\+: {\ttfamily modifica\+Veicolo(radice)} con validazioni, cambio posto con controllo {\ttfamily posto\+Occupato}, conferme, e uso dei setter ADT.
+\item Parsing con validazione “forte” da CSV\+: {\ttfamily costruisci\+Veicolo\+Da\+Riga\+CSV(riga, \&esito)} (controlli su formato targa, tipo, orario, posto, piano).
+\item Acquisizione da tastiera\+: {\ttfamily \doxylink{dominioVeicoli_8c_a6dd3a859c62b7b16a1b6e09192e72253}{acquisisci\+Veicolo\+Da\+Tastiera()}} (guida l’utente e valida i campi).
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md12}{}\doxysubsection{\texorpdfstring{4) IOfun.\+c/.h — I/O CSV}{4) IOfun.\+c/.h — I/O CSV}}\label{md_README_autotoc_md12}
+
+\begin{DoxyItemize}
+\item Lettura\+: {\ttfamily leggi\+Righe\+CSV(path, \&n)}
+\begin{DoxyItemize}
+\item Rileva header (case-\/insensitive) e lo salta, rimuove newline, ignora righe vuote.
+\item Restituisce array dinamico di righe (da liberare con {\ttfamily libera\+Righe\+CSV}).
+\end{DoxyItemize}
+\item Scrittura\+: {\ttfamily scrivi\+CSV(nome\+File, array, n)}
+\begin{DoxyItemize}
+\item Strategia sicura\+: scrive su {\ttfamily temp.\+csv}, poi {\ttfamily remove} e {\ttfamily rename} al target.
+\item Serializza i veicoli tramite {\ttfamily salva\+Veicolo\+CSV} dell’\+ADT.
+\end{DoxyItemize}
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md13}{}\doxysubsection{\texorpdfstring{5) utils.\+c/.h — Utility trasversali}{5) utils.\+c/.h — Utility trasversali}}\label{md_README_autotoc_md13}
+
+\begin{DoxyItemize}
+\item Input\+: {\ttfamily \doxylink{utils_8c_a63fac8f267e6e14f2946959cfb11cc59}{flush\+Line()}} per ripulire il buffer di stdin dopo {\ttfamily scanf}.
+\item Stringhe e validazioni\+: {\ttfamily copia\+Stringa\+Difensiva}, {\ttfamily formatta\+Stringa}, {\ttfamily is\+Targa\+Valida}, {\ttfamily str\+\_\+casecmp}.
+\item Tempo e log\+: {\ttfamily get\+Local\+Time\+For\+Log}, {\ttfamily create\+Log\+File} (crea {\ttfamily ./log/log\+\_\+\+YYYY\+\_\+\+MM\+\_\+\+DD\+\_\+\+HH\+\_\+\+MM\+\_\+\+SS.log}), {\ttfamily create\+Body\+Log\+Json\+Compatible}, {\ttfamily write\+Log\+File} (append JSON-\/like).
+\item Dati e CSV\+: {\ttfamily libera\+Righe\+CSV}.
+\item Operazioni su veicoli\+: {\ttfamily mescola\+Veicoli} (Fisher–\+Yates), {\ttfamily ottieni\+Exit\+Time} (interattivo, valida HH\+:MM), {\ttfamily ottieni\+Durata} (minuti tra due HH\+:MM).
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md14}{}\doxysubsection{\texorpdfstring{6) analisi\+Uscite.\+c/.h — Registro uscite e statistiche}{6) analisi\+Uscite.\+c/.h — Registro uscite e statistiche}}\label{md_README_autotoc_md14}
+
+\begin{DoxyItemize}
+\item Tipo privato\+: {\ttfamily \doxylink{structLogUscita}{Log\+Uscita} \{ targa, ora\+Ingresso, ora\+Uscita, tariffa \}} (non esposto in header).
+\item Registro sessione\+: array statico di {\ttfamily Log\+Uscita\texorpdfstring{$\ast$}{*}} (max 512) + contatore.
+\item {\ttfamily memorizza\+Uscita(v)}\+: estrazione dati via ADT, acquisizione {\ttfamily ora\+Uscita} da {\ttfamily utils}, calcolo tariffa per tipologia, stampa riepilogo, inserimento nel registro.
+\item {\ttfamily \doxylink{analisiUscite_8c_a69c11f1eff5c57cefca64cac1e91f037}{calcola\+Statistiche\+Uscite()}}\+: somma, media, max, min, moda (conteggio naive), mediana (sort semplice) sui valori del registro.
+\item Note\+: il registro vive in memoria per la durata della sessione (nessun salvataggio su disco previsto).
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md15}{}\doxysubsection{\texorpdfstring{7) ricerca\+Filtrata.\+c/.h — Ricerca e stampa filtrata}{7) ricerca\+Filtrata.\+c/.h — Ricerca e stampa filtrata}}\label{md_README_autotoc_md15}
+
+\begin{DoxyItemize}
+\item Struttura filtro privata con flag di attivazione (tipo, piano, posto, fascia oraria).
+\item {\ttfamily ricerca\+Filtrata(radice)}\+: guida utente, visita in-\/order del BST (via accessor ADT), {\ttfamily match\+Veicolo\+Filtro} su ogni veicolo, stampa tabellare risultati.
+\item Confronti tramite API ADT ({\ttfamily get\+Tipo}, {\ttfamily get\+Piano}, {\ttfamily estrai\+Posto}, {\ttfamily get\+Entry}, {\ttfamily confronta\+Posti}).
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md16}{}\doxysubsection{\texorpdfstring{8) testing.\+c/.h — Suite di test automatizzati}{8) testing.\+c/.h — Suite di test automatizzati}}\label{md_README_autotoc_md16}
+
+\begin{DoxyItemize}
+\item Esecuzione\+: {\ttfamily \doxylink{testing_8c_aea3c72e272a636c8c96524fb3993111a}{avvia\+Test()}} crea file di log e silenzia temporaneamente stdout/stderr (ripristina a fine suite).
+\item Macro di asserzione con logging\+: {\ttfamily ASSERT\+\_\+\+TRUE/…} scrivono su log JSON-\/like (livello INFO/\+ERROR) e usano {\ttfamily assert} sui fallimenti.
+\item Copertura\+:
+\begin{DoxyItemize}
+\item Costruzione BST da CSV (ordinamento, dedup, median-\/first);
+\item Inserimenti, duplicati, visite, conteggi, posto occupato;
+\item Setter/getter e normalizzazioni ADT;
+\item Raccolta + scrittura CSV; utilità ({\ttfamily is\+Targa\+Valida}, {\ttfamily str\+\_\+casecmp}, {\ttfamily ottieni\+Durata}, {\ttfamily mescola\+Veicoli});
+\item Casi edge per CSV (file solo header, file vuoto);
+\item Eliminazione root 0/1/2 figli (casi principali) e varianti. La suite di test è parte integrante del binario ed è eseguita automaticamente ad ogni run.
+\end{DoxyItemize}
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md17}{}\doxysubsection{\texorpdfstring{9) main.\+c — UI testuale (menu)}{9) main.\+c — UI testuale (menu)}}\label{md_README_autotoc_md17}
+
+\begin{DoxyItemize}
+\item Costruisce l’albero da {\ttfamily parcheggio.\+csv}.
+\item Menu di operazioni\+: visite, ricerca filtrata, inserimento, uscita (con conferma e cancellazione dal BST), ricerca per targa, statistiche, modifica veicolo, salvataggio su CSV.
+\item Salvataggio\+: raccoglie puntatori ai veicoli ({\ttfamily raccogli\+Veicoli}), mescola ({\ttfamily mescola\+Veicoli}), scrive ({\ttfamily scrivi\+CSV}).
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md18}{}\doxysection{\texorpdfstring{Complessità e prestazioni}{Complessità e prestazioni}}\label{md_README_autotoc_md18}
+
+\begin{DoxyItemize}
+\item BST per targa\+:
+\begin{DoxyItemize}
+\item Costruzione da CSV\+: {\ttfamily O(n log n)} per sort + {\ttfamily O(n)} per inserimento median-\/first.
+\item Ricerca/inserimento/eliminazione\+: {\ttfamily O(h)} con {\ttfamily h} altezza dell’albero (≈ {\ttfamily O(log n)} su albero bilanciato, {\ttfamily O(n)} nel peggiore).
+\end{DoxyItemize}
+\item Visite e scansioni\+: {\ttfamily O(n)} (visite, {\ttfamily raccogli\+Veicoli}, {\ttfamily posto\+Occupato}, {\ttfamily conta\+Veicoli}).
+\item I/O CSV\+: lettura {\ttfamily O(n)}, scrittura {\ttfamily O(n)} (lineare nel numero di righe/veicoli).
+\item Statistiche uscite\+: {\ttfamily O(k)} sul numero di uscite registrate (k ≤ 512), con calcolo mediana {\ttfamily O(k\texorpdfstring{$^\wedge$}{\string^}2)} nell’implementazione attuale (ordinamento semplice) — sufficiente per k piccolo.
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md19}{}\doxysection{\texorpdfstring{Gestione memoria e ownership}{Gestione memoria e ownership}}\label{md_README_autotoc_md19}
+
+\begin{DoxyItemize}
+\item IOfun\+: alloca array di stringhe per le righe lette; il chiamante libera con {\ttfamily libera\+Righe\+CSV}.
+\item Dominio\+: costruisce {\ttfamily Veicolo\texorpdfstring{$\ast$}{*}} da riga CSV; ownership trasferita al BST in inserimento.
+\item BST\+: possiede i {\ttfamily Veicolo\texorpdfstring{$\ast$}{*}} contenuti e li rilascia in {\ttfamily dealloca\+Albero}.
+\item Registro uscite\+: alloca copie ({\ttfamily Log\+Uscita\texorpdfstring{$\ast$}{*}}) e le conserva fino a termine sessione (nessuna dealloc esplicita prevista al momento).
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md20}{}\doxysection{\texorpdfstring{Dipendenze tra moduli (sintesi)}{Dipendenze tra moduli (sintesi)}}\label{md_README_autotoc_md20}
+
+\begin{DoxyItemize}
+\item {\ttfamily Struttura\+Dati} dipende da {\ttfamily management\+Veicoli} (comparazioni, accessor) e dal dominio per la costruzione da CSV.
+\item {\ttfamily dominio\+Veicoli} dipende da {\ttfamily management\+Veicoli} (setter/getter) e da {\ttfamily Struttura\+Dati} (accessor nodo) per la navigazione.
+\item {\ttfamily IOfun} è indipendente dal layout di {\ttfamily \doxylink{structVeicolo}{Veicolo}} (usa solo {\ttfamily salva\+Veicolo\+CSV}).
+\item {\ttfamily utils} non conosce l’implementazione di {\ttfamily \doxylink{structVeicolo}{Veicolo}} (eccetto accessor pubblici quando stampa).
+\item {\ttfamily analisi\+Uscite} usa esclusivamente accessor/predicati dell’\+ADT {\ttfamily \doxylink{structVeicolo}{Veicolo}}.
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md21}{}\doxysection{\texorpdfstring{CSV di input}{CSV di input}}\label{md_README_autotoc_md21}
 
 \begin{DoxyItemize}
 \item Riga dati accettata (senza header)\+: 
@@ -88,7 +222,7 @@ Il progetto e\textquotesingle{} suddiviso in moduli indipendenti secondo il para
 
 \item Se il file contiene un header (es. {\ttfamily targa,tipo,ora\+Ingresso,posto,piano}), viene rilevato e ignorato automaticamente.
 \item Righe malformate sono ignorate e segnalate su stderr; targhe duplicate sono deduplicate prima dell\textquotesingle{}inserimento nel BST.
-\end{DoxyItemize}\hypertarget{md_README_autotoc_md7}{}\doxysection{\texorpdfstring{Registrazione uscite e tariffe}{Registrazione uscite e tariffe}}\label{md_README_autotoc_md7}
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md22}{}\doxysection{\texorpdfstring{Registrazione uscite e tariffe}{Registrazione uscite e tariffe}}\label{md_README_autotoc_md22}
 
 \begin{DoxyItemize}
 \item Alla registrazione di un\textquotesingle{}uscita, il sistema richiede un orario di uscita valido (successivo all\textquotesingle{}ingresso), calcola la durata e applica la tariffa a quarti d\textquotesingle{}ora\+:
@@ -98,12 +232,12 @@ Il progetto e\textquotesingle{} suddiviso in moduli indipendenti secondo il para
 \item Furgone\+: 0.\+375 EUR per quarto d\textquotesingle{}ora
 \end{DoxyItemize}
 \item Riepilogo a schermo e memorizzazione su registro interno per statistiche.
-\end{DoxyItemize}\hypertarget{md_README_autotoc_md8}{}\doxysection{\texorpdfstring{Salvataggio su CSV}{Salvataggio su CSV}}\label{md_README_autotoc_md8}
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md23}{}\doxysection{\texorpdfstring{Salvataggio su CSV}{Salvataggio su CSV}}\label{md_README_autotoc_md23}
 
 \begin{DoxyItemize}
 \item Il salvataggio a fine sessione avviene su file {\ttfamily parcheggio.\+csv} senza intestazione.
 \item Strategia sicura\+: scrittura su file temporaneo e rinomina finale; ordine delle righe casuale tramite shuffle.
-\end{DoxyItemize}\hypertarget{md_README_autotoc_md9}{}\doxysection{\texorpdfstring{Logging}{Logging}}\label{md_README_autotoc_md9}
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md24}{}\doxysection{\texorpdfstring{Logging}{Logging}}\label{md_README_autotoc_md24}
 
 \begin{DoxyItemize}
 \item I test e alcune operazioni scrivono log JSON-\/compatibili in {\ttfamily ./log/log\+\_\+\+YYYY\+\_\+\+MM\+\_\+\+DD\+\_\+\+HH\+\_\+\+MM\+\_\+\+SS.log}.
@@ -113,25 +247,36 @@ Il progetto e\textquotesingle{} suddiviso in moduli indipendenti secondo il para
 
 \end{DoxyCode}
 
-\end{DoxyItemize}\hypertarget{md_README_autotoc_md10}{}\doxysection{\texorpdfstring{Testing}{Testing}}\label{md_README_autotoc_md10}
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md25}{}\doxysection{\texorpdfstring{Testing}{Testing}}\label{md_README_autotoc_md25}
 
 \begin{DoxyItemize}
-\item Avvio dalla UI\+: menu -\/\texorpdfstring{$>$}{>} voce 7 (Effettua test).
-\item Caratteristiche\+:
+\item Esecuzione\+: automatica all\textquotesingle{}avvio di ogni run ({\ttfamily ./gestionale}).
 \begin{DoxyItemize}
-\item Test silenziosi\+: durante l\textquotesingle{}esecuzione i messaggi a schermo sono soppressi, ad eccezione della notifica con il percorso del file di log.
-\item Copertura\+: I/O CSV, costruzione BST e conteggi, inserimenti/ricerche, posto occupato, validazioni, shuffle, eliminazione nodi (0/1/2 figli), raccolta+scrittura CSV di test.
-\item Log\+: risultati dei test con severita\textquotesingle{} INFO/\+ERROR e numerazione progressiva.
+\item La suite crea un file di log in {\ttfamily ./log/} e silenzia temporaneamente stdout/stderr.
+\item Al termine dei test, viene mostrato il menu dell\textquotesingle{}applicazione.
 \end{DoxyItemize}
-\item Nota\+: i test creano e rimuovono un file di prova {\ttfamily test\+\_\+output.\+csv} nella directory corrente.
-\end{DoxyItemize}\hypertarget{md_README_autotoc_md11}{}\doxysection{\texorpdfstring{Note di design}{Note di design}}\label{md_README_autotoc_md11}
+\end{DoxyItemize}
+
+Copertura test principale\+:
+\begin{DoxyItemize}
+\item Lettura/scrittura CSV con gestione header e righe vuote
+\item Costruzione BST (ordinamento, deduplica, inserimento median-\/first)
+\item Inserimenti, ricerche (per targa), visite e conteggi per tipologia
+\item Verifica posto occupato (case-\/insensitive)
+\item Validazioni dominio e normalizzazioni (targa, tipo, orari, posto, piano)
+\item Eliminazione nodi (0/1/2 figli) con successore in-\/order
+\item Raccolta veicoli e salvataggio CSV di test
+\item Utility\+: shuffle, durata ingresso→uscita, confronti case-\/insensitive
+\end{DoxyItemize}
+
+I test scrivono log JSON-\/compatibili in {\ttfamily ./log/log\+\_\+\+YYYY\+\_\+\+MM\+\_\+\+DD\+\_\+\+HH\+\_\+\+MM\+\_\+\+SS.log} e possono creare/rimuovere file temporanei ({\ttfamily test\+\_\+output.\+csv}, {\ttfamily tmp\+\_\+out.\+csv}, {\ttfamily tmp\+\_\+io\+\_\+test.\+csv}, {\ttfamily tmp\+\_\+dedup.\+csv}).\hypertarget{md_README_autotoc_md26}{}\doxysection{\texorpdfstring{Note di design}{Note di design}}\label{md_README_autotoc_md26}
 
 \begin{DoxyItemize}
 \item Separazione dei moduli rigorosa (ADT)\+: nessun accesso diretto ai campi di {\ttfamily \doxylink{structVeicolo}{Veicolo}} fuori da {\ttfamily management\+Veicoli}.
 \item Normalizzazioni e validazioni a monte, per garantire confronti coerenti e deduplica affidabile.
 \item Costruzione BST con strategia median-\/first per minimizzare l\textquotesingle{}altezza iniziale; inserimenti successivi non sono bilanciati (possibile evoluzione\+: AVL/\+RB-\/tree).
 \item CSV robusto\+: header opzionale rilevato, righe vuote ignorate, newline rimossi.
-\end{DoxyItemize}\hypertarget{md_README_autotoc_md12}{}\doxysection{\texorpdfstring{TODO}{TODO}}\label{md_README_autotoc_md12}
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md27}{}\doxysection{\texorpdfstring{TODO}{TODO}}\label{md_README_autotoc_md27}
 
 \begin{DoxyItemize}
 \item[\DoxyUnchecked] API non interattive per ricerca/eliminazione per targa (es. cerca\+Per\+Targa, elimina\+Per\+Targa)
@@ -141,11 +286,36 @@ Il progetto e\textquotesingle{} suddiviso in moduli indipendenti secondo il para
 \end{DoxyItemize}
 \begin{DoxyItemize}
 \item[\DoxyUnchecked] Estendere test con casi limite su parsing e tariffe
+\begin{DoxyItemize}
+\item[\DoxyUnchecked] Deallocazione del registro uscite a fine sessione
 \end{DoxyItemize}
 \begin{DoxyItemize}
-\item[\DoxyUnchecked] Documentazione Doxygen\+: esempi di utilizzo per le API principali
-\end{DoxyItemize}\hypertarget{md_README_autotoc_md13}{}\doxysection{\texorpdfstring{Esempi di utilizzo (CLI)}{Esempi di utilizzo (CLI)}}\label{md_README_autotoc_md13}
-\hypertarget{md_README_autotoc_md14}{}\doxysection{\texorpdfstring{Ricerca filtrata (esempio rapido)}{Ricerca filtrata (esempio rapido)}}\label{md_README_autotoc_md14}
+\item[\DoxyUnchecked] Migliorare calcolo mediana/moda (complessità) per grandi k
+\end{DoxyItemize}
+\end{DoxyItemize}
+\begin{DoxyItemize}
+\item[\DoxyUnchecked] Documentazione Doxygen\+: esempi d\textquotesingle{}uso per le API principali
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md28}{}\doxysection{\texorpdfstring{Documentazione (Doxygen)}{Documentazione (Doxygen)}}\label{md_README_autotoc_md28}
+Genera la documentazione HTML e La\+TeX a partire dai commenti Doxygen presenti nel codice\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{doxygen\ Doxyfile}
+
+\end{DoxyCode}
+
+
+Punti salienti documentati\+:
+\begin{DoxyItemize}
+\item ADT {\ttfamily \doxylink{structVeicolo}{Veicolo}} e accessor/setter in {\ttfamily \doxylink{managementVeicoli_8h}{management\+Veicoli.\+h}}
+\item Struttura {\ttfamily \doxylink{structNodo}{Nodo}} e operazioni BST in {\ttfamily \doxylink{StrutturaDati_8h}{Struttura\+Dati.\+h}/.c} (con nuovi accessor {\ttfamily get\+Sinistra}/{\ttfamily get\+Destra})
+\item Funzioni I/O su CSV ({\ttfamily \doxylink{IOfun_8h}{IOfun.\+h}/.c})
+\item Suite di test ({\ttfamily \doxylink{testing_8c}{testing.\+c}/.h}) con helper macro riutilizzabili per asserzioni
+\begin{DoxyItemize}
+\item Esecuzione automatica dei test all\textquotesingle{}avvio
+\end{DoxyItemize}
+\end{DoxyItemize}\hypertarget{md_README_autotoc_md29}{}\doxysection{\texorpdfstring{Esempi di utilizzo (CLI)}{Esempi di utilizzo (CLI)}}\label{md_README_autotoc_md29}
+\hypertarget{md_README_autotoc_md30}{}\doxysection{\texorpdfstring{Ricerca filtrata (esempio rapido)}{Ricerca filtrata (esempio rapido)}}\label{md_README_autotoc_md30}
 Esegue una visita filtrata scegliendo i criteri desiderati; stampa i risultati in forma tabellare.
 
 
@@ -176,7 +346,7 @@ Esegue una visita filtrata scegliendo i criteri desiderati; stampa i risultati i
 \DoxyCodeLine{Totale:\ 2}
 
 \end{DoxyCode}
-\hypertarget{md_README_autotoc_md15}{}\doxysubsection{\texorpdfstring{Screenshot testuale del menu}{Screenshot testuale del menu}}\label{md_README_autotoc_md15}
+\hypertarget{md_README_autotoc_md31}{}\doxysubsection{\texorpdfstring{Screenshot testuale del menu}{Screenshot testuale del menu}}\label{md_README_autotoc_md31}
 
 \begin{DoxyCode}{0}
 \DoxyCodeLine{=====\ Menu\ =====}
@@ -186,13 +356,12 @@ Esegue una visita filtrata scegliendo i criteri desiderati; stampa i risultati i
 \DoxyCodeLine{4.\ Cerca\ veicolo}
 \DoxyCodeLine{5.\ Visualizza\ statistiche\ sessione}
 \DoxyCodeLine{6.\ Esci\ (salva\ le\ modifiche)}
-\DoxyCodeLine{7.\ Effettua\ test\ (Consigliato)}
-\DoxyCodeLine{8.\ Esci\ senza\ salvare}
-\DoxyCodeLine{9.\ Modifica\ veicolo\ gia'\ presente}
+\DoxyCodeLine{7.\ Esci\ senza\ salvare}
+\DoxyCodeLine{8.\ Modifica\ veicolo\ gia'\ presente}
 \DoxyCodeLine{Scelta:\ \_}
 
 \end{DoxyCode}
-\hypertarget{md_README_autotoc_md16}{}\doxysubsection{\texorpdfstring{Sessione di esempio (ricerca, inserimento, salvataggio)}{Sessione di esempio (ricerca, inserimento, salvataggio)}}\label{md_README_autotoc_md16}
+\hypertarget{md_README_autotoc_md32}{}\doxysubsection{\texorpdfstring{Sessione di esempio (ricerca, inserimento, salvataggio)}{Sessione di esempio (ricerca, inserimento, salvataggio)}}\label{md_README_autotoc_md32}
 
 \begin{DoxyCode}{0}
 \DoxyCodeLine{\$\ ./gestionale}
@@ -206,9 +375,8 @@ Esegue una visita filtrata scegliendo i criteri desiderati; stampa i risultati i
 \DoxyCodeLine{4.\ Cerca\ veicolo}
 \DoxyCodeLine{5.\ Visualizza\ statistiche\ sessione}
 \DoxyCodeLine{6.\ Esci\ (salva\ le\ modifiche)}
-\DoxyCodeLine{7.\ Effettua\ test\ (Consigliato)}
-\DoxyCodeLine{8.\ Esci\ senza\ salvare}
-\DoxyCodeLine{9.\ Modifica\ veicolo\ gia'\ presente}
+\DoxyCodeLine{7.\ Esci\ senza\ salvare}
+\DoxyCodeLine{8.\ Modifica\ veicolo\ gia'\ presente}
 \DoxyCodeLine{Scelta:\ 4}
 \DoxyCodeLine{Inserisci\ la\ targa\ da\ cercare:\ AB123CD}
 \DoxyCodeLine{Nessun\ veicolo\ trovato\ con\ la\ targa\ "{}AB123CD"{}.}
@@ -242,7 +410,7 @@ Esegue una visita filtrata scegliendo i criteri desiderati; stampa i risultati i
 \DoxyCodeLine{Uscita\ dal\ programma.\ Salvataggio\ in\ corso...}
 
 \end{DoxyCode}
-\hypertarget{md_README_autotoc_md17}{}\doxysubsection{\texorpdfstring{Sessione di esempio (uscita veicolo e statistiche)}{Sessione di esempio (uscita veicolo e statistiche)}}\label{md_README_autotoc_md17}
+\hypertarget{md_README_autotoc_md33}{}\doxysubsection{\texorpdfstring{Sessione di esempio (uscita veicolo e statistiche)}{Sessione di esempio (uscita veicolo e statistiche)}}\label{md_README_autotoc_md33}
 
 \begin{DoxyCode}{0}
 \DoxyCodeLine{=====\ Menu\ =====}

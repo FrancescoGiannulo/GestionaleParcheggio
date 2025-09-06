@@ -1,11 +1,10 @@
 var managementVeicoli_8c =
 [
-    [ "acquisisciVeicoloDaTastiera", "managementVeicoli_8c.html#aef6db26fd193fe8afa4cb6f773cef8f9", null ],
+    [ "Veicolo", "structVeicolo.html", "structVeicolo" ],
     [ "confrontaPosti", "managementVeicoli_8c.html#a94a38bb032826c6986f8d9ce007d76bd", null ],
     [ "confrontaVeicoliPerTarga", "managementVeicoli_8c.html#a3bb9809a80ec24c6ee74ef6d8f3167b0", null ],
-    [ "costruisciVeicoloDaPosto", "managementVeicoli_8c.html#aca175dc976154c50c16f0ccaed325b18", null ],
-    [ "costruisciVeicoloDaRigaCSV", "managementVeicoli_8c.html#a42884d716454e00a9ed455a3b198d871", null ],
-    [ "costruisciVeicoloDaTarga", "managementVeicoli_8c.html#a638d94f6aab6f91448a5d0260c293bb0", null ],
+    [ "costruisciVeicoloDaPosto", "managementVeicoli_8c.html#af79cc3dcef2498847209695417c50213", null ],
+    [ "costruisciVeicoloDaTarga", "managementVeicoli_8c.html#a29945ad1380485f5437f34374a58a49e", null ],
     [ "estraiPosto", "managementVeicoli_8c.html#abbef1b6f2301971d6b5773af5bf008f1", null ],
     [ "getEntry", "managementVeicoli_8c.html#ad8fa6118f1a6f2b80d94eb1bc40905b7", null ],
     [ "getPiano", "managementVeicoli_8c.html#a439a8ab8b2da795ff56934210bdffc20", null ],
@@ -14,6 +13,13 @@ var managementVeicoli_8c =
     [ "isAuto", "managementVeicoli_8c.html#a670c2bd42d8a3ed7e13d18ca00ef89d7", null ],
     [ "isFurgone", "managementVeicoli_8c.html#af8b54ea3d0b3cc3091d312953688bed5", null ],
     [ "isMoto", "managementVeicoli_8c.html#a6f75b9b03c3c3bd5d124e723a2e27e86", null ],
+    [ "liberaVeicolo", "managementVeicoli_8c.html#acd56dffcc44aa77285845702766a3ece", null ],
     [ "salvaVeicoloCSV", "managementVeicoli_8c.html#a3f46780996aac0b096424e734fe6d4bc", null ],
-    [ "stampaVeicolo", "managementVeicoli_8c.html#a5af1a904e634b971a8003544b00eea4d", null ]
+    [ "setEntry", "managementVeicoli_8c.html#a04a55bbce0f6bbb1b49b249496e84a2f", null ],
+    [ "setPiano", "managementVeicoli_8c.html#abe2f78cc98f2ce9c528356c81498057e", null ],
+    [ "setPosto", "managementVeicoli_8c.html#a3a90be9d4813a3c8ca39e51c46885f00", null ],
+    [ "setTarga", "managementVeicoli_8c.html#ac062c04a361527472cf741145347577e", null ],
+    [ "setTipo", "managementVeicoli_8c.html#ac453514f06a62613e44771ddd51a7168", null ],
+    [ "stampaVeicolo", "managementVeicoli_8c.html#a5af1a904e634b971a8003544b00eea4d", null ],
+    [ "veicoloVuoto", "managementVeicoli_8c.html#a35cebfc69f81f019c515dba841ea454d", null ]
 ];

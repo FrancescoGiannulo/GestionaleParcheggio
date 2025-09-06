@@ -1,14 +1,11 @@
 var searchData=
 [
-  ['ui_20ux_0',['Novità UI/UX',['../md_README.html#autotoc_md4',1,'']]],
-  ['usaorario_1',['usaOrario',['../structFiltroVeicoli.html#a6c102d121f3176def3934aa6958f841d',1,'FiltroVeicoli']]],
-  ['usapiano_2',['usaPiano',['../structFiltroVeicoli.html#a91e4e10a37e0c8804829e2820dd13b07',1,'FiltroVeicoli']]],
-  ['usaposto_3',['usaPosto',['../structFiltroVeicoli.html#acbede3512632b778566e75d4a8e8cbb4',1,'FiltroVeicoli']]],
-  ['usatipo_4',['usaTipo',['../structFiltroVeicoli.html#a681dd3949dab22f7e826b89b6aa0dea3',1,'FiltroVeicoli']]],
-  ['uscita_20veicolo_20e_20statistiche_5',['Sessione di esempio (uscita veicolo e statistiche)',['../md_README.html#autotoc_md17',1,'']]],
-  ['uscite_20e_20tariffe_6',['Registrazione uscite e tariffe',['../md_README.html#autotoc_md7',1,'']]],
-  ['utilizzo_20cli_7',['Esempi di utilizzo (CLI)',['../md_README.html#autotoc_md13',1,'']]],
-  ['utils_2ec_8',['utils.c',['../utils_8c.html',1,'']]],
-  ['utils_2eh_9',['utils.h',['../utils_8h.html',1,'']]],
-  ['ux_10',['Novità UI/UX',['../md_README.html#autotoc_md4',1,'']]]
+  ['h_20—_20adt_20veicolo_0',['1) managementVeicoli.c/.h — ADT &lt;span class=&quot;tt&quot;&gt;Veicolo&lt;/span&gt;',['../md_README.html#autotoc_md9',1,'']]],
+  ['h_20—_20bst_20di_20veicolo_20per_20targa_1',['2) StrutturaDati.c/.h — BST di &lt;span class=&quot;tt&quot;&gt;Veicolo&lt;/span&gt; per targa',['../md_README.html#autotoc_md10',1,'']]],
+  ['h_20—_20funzioni_20di_20dominio_20ui_2',['3) dominioVeicoli.c/.h — Funzioni di dominio/UI',['../md_README.html#autotoc_md11',1,'']]],
+  ['h_20—_20i_20o_20csv_3',['4) IOfun.c/.h — I/O CSV',['../md_README.html#autotoc_md12',1,'']]],
+  ['h_20—_20registro_20uscite_20e_20statistiche_4',['6) analisiUscite.c/.h — Registro uscite e statistiche',['../md_README.html#autotoc_md14',1,'']]],
+  ['h_20—_20ricerca_20e_20stampa_20filtrata_5',['7) ricercaFiltrata.c/.h — Ricerca e stampa filtrata',['../md_README.html#autotoc_md15',1,'']]],
+  ['h_20—_20suite_20di_20test_20automatizzati_6',['8) testing.c/.h — Suite di test automatizzati',['../md_README.html#autotoc_md16',1,'']]],
+  ['h_20—_20utility_20trasversali_7',['5) utils.c/.h — Utility trasversali',['../md_README.html#autotoc_md13',1,'']]]
 ];

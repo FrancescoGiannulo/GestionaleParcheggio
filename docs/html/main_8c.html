@@ -111,6 +111,7 @@ $(function(){initNavTree('main_8c.html','',''); });
 <tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:ae66f6b31b5ad750f1fe042a706a4e3d4" id="r_ae66f6b31b5ad750f1fe042a706a4e3d4"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae66f6b31b5ad750f1fe042a706a4e3d4">main</a> ()</td></tr>
+<tr class="memdesc:ae66f6b31b5ad750f1fe042a706a4e3d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Entry point dell'applicazione Gestionale Parcheggio.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Entry point del progetto Gestionale Parcheggio. </p>
@@ -126,10 +127,11 @@ Functions</h2></td></tr>
 <li>Salvataggio su file CSV al termine della sessione, con mescolamento casuale dell'ordine</li>
 <li>Uscita senza salvataggio</li>
 </ul>
-<p>Il modulo non accede mai direttamente alla struttura interna del tipo <a class="el" href="structVeicolo.html" title="Struttura dati che rappresenta un veicolo attualmente presente nel parcheggio.">Veicolo</a>, rispettando il paradigma ADT. Tutti gli accessi e modifiche ai membri della struttura sono effettuati tramite le funzioni esposte nel modulo <span class="tt"><a class="el" href="managementVeicoli_8c.html" title="Implementazione delle funzionalita&#39; per la gestione del tipo di dato astratto Veicolo.">managementVeicoli.c</a></span>. La funzione <span class="tt"><a class="el" href="#ae66f6b31b5ad750f1fe042a706a4e3d4">main()</a></span> e' robusta e gestisce input errati con tecniche di programmazione difensiva. Migliorie UX: conferme su eliminazioni e cambio posto, sottomenù "Gestione veicoli" con scorciatoie, stampa tabellare.</p>
+<p>Il modulo non accede mai direttamente alla struttura interna del tipo <a class="el" href="structVeicolo.html" title="Rappresentazione interna dell&#39;ADT veicolo (privata al modulo).">Veicolo</a>, rispettando il paradigma ADT. Tutti gli accessi e modifiche ai membri della struttura sono effettuati tramite le funzioni esposte nel modulo <span class="tt"><a class="el" href="managementVeicoli_8c.html" title="Implementazione dell&#39;ADT Veicolo e delle relative operazioni.">managementVeicoli.c</a></span>. La funzione <span class="tt"><a class="el" href="#ae66f6b31b5ad750f1fe042a706a4e3d4" title="Entry point dell&#39;applicazione Gestionale Parcheggio.">main()</a></span> e' robusta e gestisce input errati con tecniche di programmazione difensiva. Migliorie UX: conferme su eliminazioni e cambio posto, sottomenù "Gestione veicoli" con scorciatoie, stampa tabellare.</p>
 <dl class="section author"><dt>Authors</dt><dd>Francesco Giannulo - matricola 825071 Filippo Colacicco - matricola 830947</dd></dl>
 <dl class="section date"><dt>Date</dt><dd>Luglio 2025</dd></dl>
 <dl class="section note"><dt>Note</dt><dd>Compilato e testato con Code::Blocks</dd></dl>
+<dl class="section user"><dt>Esecuzione test</dt><dd>La suite di test (<span class="tt">avviaTest</span>) viene eseguita automaticamente all'avvio, prima di presentare il menu dell'applicazione.</dd></dl>
 <dl class="section see"><dt>See also</dt><dd><a class="el" href="StrutturaDati_8h.html" title="Interfaccia per la struttura dati principale del progetto: albero binario di ricerca (BST).">StrutturaDati.h</a> </dd>
 <dd>
 <a class="el" href="managementVeicoli_8h.html" title="Interfaccia per la gestione dell&#39;ADT Veicolo.">managementVeicoli.h</a> </dd>
@@ -154,6 +156,18 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Entry point dell'applicazione Gestionale Parcheggio. </p>
+<p>Esegue la suite di test automatizzati all'avvio, costruisce l'albero dei veicoli a partire dal file CSV <span class="tt">parcheggio.csv</span> e presenta un menu testuale per:</p><ul>
+<li>visualizzare i veicoli (visite in-order, pre-order, post-order);</li>
+<li>effettuare ricerche filtrate;</li>
+<li>aggiungere veicoli con validazioni difensive;</li>
+<li>registrare l'uscita di un veicolo (con registrazione e tariffazione);</li>
+<li>cercare e modificare veicoli;</li>
+<li>visualizzare statistiche di sessione;</li>
+<li>salvare su CSV o uscire senza salvare.</li>
+</ul>
+<dl class="section return"><dt>Returns</dt><dd>0 in caso di terminazione regolare. </dd></dl>
 
 </div>
 </div>

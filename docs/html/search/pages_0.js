@@ -1,5 +1,4 @@
 var searchData=
 [
-  ['adt_20veicolo_0',['Modello dati (ADT Veicolo)',['../md_README.html#autotoc_md5',1,'']]],
-  ['architettura_20del_20progetto_1',['Architettura del progetto',['../md_README.html#autotoc_md1',1,'']]]
+  ['1_20managementveicoli_20c_20h_20—_20adt_20veicolo_0',['1) managementVeicoli.c/.h — ADT &lt;span class=&quot;tt&quot;&gt;Veicolo&lt;/span&gt;',['../md_README.html#autotoc_md9',1,'']]]
 ];
