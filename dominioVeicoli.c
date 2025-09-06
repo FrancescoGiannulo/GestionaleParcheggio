@@ -1,3 +1,29 @@
+/**
+ * @file dominioVeicoli.c
+ * @brief Funzioni di dominio/UI per l'acquisizione, la ricerca e la modifica dei veicoli.
+ *
+ * Questo modulo contiene la logica di alto livello legata al dominio applicativo,
+ * ovvero le operazioni interattive su `Veicolo` che coinvolgono input da tastiera,
+ * validazioni e navigazione della struttura dati (BST) senza mai accedere ai campi
+ * interni dell'ADT `Veicolo` o dell'ADT `Nodo`.
+ *
+ * Funzionalità principali:
+ * - Ricerca interattiva per targa con stampa del risultato;
+ * - Modifica interattiva dei campi del veicolo (tipo, ora, posto, piano) con controlli e conferme;
+ * - Parsing rigoroso da riga CSV in `Veicolo` con normalizzazioni;
+ * - Acquisizione guidata da tastiera di un nuovo `Veicolo` con validazioni difensive.
+ *
+ * Tutti gli accessi ai dati dei veicoli passano dalle API pubbliche di `managementVeicoli.h`.
+ * La navigazione dell'albero avviene esclusivamente tramite accessor di `StrutturaDati.h`.
+ *
+ * @authors
+ * Francesco Giannulo - matricola 825071
+ * Filippo Colacicco  - matricola 830947
+ *
+ * @date Luglio 2025
+ *
+ * @see dominioVeicoli.h, managementVeicoli.h, StrutturaDati.h, utils.h
+ */
 #include "dominioVeicoli.h"
 #include "StrutturaDati.h"
 #include "managementVeicoli.h"
@@ -8,19 +34,17 @@
 #include <ctype.h>
 
 /**
- * @brief Ricerca un veicolo nell'albero BST tramite la sua targa.
+ * @brief Ricerca interattiva di un veicolo tramite targa nel BST.
  *
- * La funzione richiede all'utente di inserire una targa e la normalizza in maiuscolo.
- * Poi scorre l'albero binario di ricerca confrontando la targa con quella dei veicoli memorizzati.
- * Se il veicolo viene trovato, stampa le informazioni del veicolo e restituisce il nodo corrispondente.
- * In caso contrario, informa l'utente che il veicolo non esiste e restituisce NULL.
+ * Acquisisce da tastiera una targa, la normalizza in maiuscolo e naviga il BST
+ * confrontando per targa (tramite `confrontaVeicoliPerTarga`). Se trova un match,
+ * stampa i dettagli del veicolo e restituisce il puntatore al nodo contenente il veicolo.
  *
- * @param radice Puntatore alla radice dell'albero BST di veicoli.
- * @return Nodo* Puntatore al nodo contenente il veicolo trovato, oppure NULL se non presente.
+ * @param[in] radice Radice dell'albero BST dei veicoli (può essere NULL).
+ * @return Puntatore al nodo che contiene il veicolo, oppure NULL se non trovato.
  *
- * @note La ricerca sfrutta l'ordinamento del BST per targa, quindi ha complessità media O(log n).
- *       La navigazione dell'albero avviene tramite accessor (`getSinistra`, `getDestra`, `getVeicolo`) per rispettare l'ADT.
- *       L'input dell'utente viene normalizzato per rendere la ricerca case-insensitive.
+ * @note Navigazione tramite accessor (`getSinistra`, `getDestra`, `getVeicolo`) per rispettare l'ADT.
+ * @note Complessità attesa O(log n) su albero bilanciato, O(n) nel peggiore.
  */
 Nodo *ricercaVeicolo(Nodo *radice)
 {
@@ -59,23 +83,15 @@ Nodo *ricercaVeicolo(Nodo *radice)
 }
 
 /**
- * @brief Permette di modificare i dati di un veicolo nell'albero.
+ * @brief Modifica interattiva dei campi di un veicolo esistente.
  *
- * La funzione richiede all'utente la targa del veicolo da modificare,
- * individua il nodo corrispondente nell'albero BST e permette di aggiornare
- * i campi del veicolo: tipo, ora di ingresso, posto e piano.
+ * Richiede una targa da modificare, ricerca il veicolo nel BST e consente di aggiornare
+ * tipo, ora di ingresso, posto e piano con validazioni difensive. Il cambio posto verifica
+ * l'occupazione e richiede conferma quando il posto cambia.
  *
- * La modifica del posto controlla che il nuovo posto non sia già occupato
- * da un altro veicolo nell'albero. Tutti gli input vengono validati
- * (es. formato targa, orario, intervallo posti/piani, tipi validi).
+ * @param[in] radice Radice dell'albero di veicoli (non NULL per avere elementi da modificare).
  *
- * L'utente può visualizzare i dati correnti del veicolo e uscire senza modifiche.
- *
- * @param radice Puntatore alla radice dell'albero di veicoli.
- *
- * @note La funzione utilizza gli accessor del tipo Veicolo per garantire
- *       incapsulamento dei dati e manipola direttamente la struttura ottenuta
- *       tramite il nodo corrispondente.
+ * @note Usa accessor dell'ADT `Veicolo` e del `Nodo` per garantire incapsulamento.
  */
 void modificaVeicolo(Nodo *radice)
 {
@@ -304,16 +320,17 @@ void modificaVeicolo(Nodo *radice)
 }
 
 /**
- * @brief Costruisce una struttura Veicolo a partire da una riga CSV.
+ * @brief Costruisce un `Veicolo` parsando e validando una riga CSV.
  *
- * Formato atteso: targa,tipo,oraIngresso,posto,piano
- * - Targa: 7 caratteri alfanumerici; viene normalizzata uppercase.
- * - Tipo: Auto/Moto/Furgone; viene normalizzato TitleCase.
- * - Ora: HH:MM con range valido.
- * - Posto: A-E + 1..55; lettera normalizzata uppercase.
- * - Piano: intero 0..4.
+ * Formato atteso: `targa,tipo,oraIngresso,posto,piano`.
+ * Applica normalizzazioni (targa uppercase, tipo TitleCase, lettera del posto uppercase)
+ * e valida tutti i campi. In caso di errore restituisce una struct vuota e `*esito=0`.
  *
- * Rispetta l'ADT usando i setter del modulo managementVeicoli.
+ * @param[in]  rigaCSV Riga CSV da parsare.
+ * @param[out] esito   1 se parsing e validazioni sono riusciti, 0 altrimenti.
+ * @return `Veicolo` popolato se valido; struct vuota altrimenti (da liberare comunque con `liberaVeicolo`).
+ *
+ * @see veicoloVuoto, setTarga, setTipo, setEntry, setPosto, setPiano
  */
 Veicolo* costruisciVeicoloDaRigaCSV(const char *rigaCSV, int *esito)
 {
@@ -389,20 +406,12 @@ Veicolo* costruisciVeicoloDaRigaCSV(const char *rigaCSV, int *esito)
 }
 
 /**
- * @brief Acquisisce i dati di un veicolo dall'utente tramite tastiera.
+ * @brief Acquisisce interattivamente un nuovo `Veicolo` da tastiera con validazioni forti.
  *
- * La funzione guida l'utente nell'inserimento dei campi obbligatori
- * di un veicolo: targa, tipo, orario di ingresso, posto e piano.
- * Ogni campo viene validato secondo regole specifiche:
- * - Targa: formato LLNNNLL (lettere maiuscole e cifre)
- * - Tipo: Auto, Moto o Furgone (case-insensitive, normalizzato a TitleCase)
- * - Ora ingresso: formato HH:MM, valori validi per ore (0-23) e minuti (0-59)
- * - Posto: lettera + numero (A1-E55), numero valido 1-55
- * - Piano: intero compreso tra 0 e 4
+ * Guida l'utente nei campi obbligatori (targa, tipo, ora ingresso, posto, piano),
+ * eseguendo cicli fino a input validi e applicando le normalizzazioni a monte.
  *
- * La funzione esegue cicli di input fino a quando l'utente fornisce valori validi.
- *
- * @return Veicolo Struttura Veicolo popolata con i valori acquisiti dall'utente.
+ * @return `Veicolo` popolato e valido. Il chiamante ne assume l'ownership e deve chiamare `liberaVeicolo`.
  */
 Veicolo* acquisisciVeicoloDaTastiera(void)
 {

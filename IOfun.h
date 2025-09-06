@@ -16,6 +16,12 @@
  * viene trattata come riga di dati.
  *
  * @see managementVeicoli.h per `salvaVeicoloCSV`
+ *
+ * @authors
+ * Francesco Giannulo - matricola 825071
+ * Filippo Colacicco  - matricola 830947
+ *
+ * @date Luglio 2025
  */
 
 /**

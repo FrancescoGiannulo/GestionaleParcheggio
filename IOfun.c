@@ -5,8 +5,16 @@
 #include "IOfun.h"
 #include "managementVeicoli.h"
 
-#define MAX_RIGA 128   // Lunghezza massima di una riga CSV (incluso '\0')
-#define MAX_RIGHE 1000 // Numero massimo di righe gestibili (escludendo intestazione)
+/**
+ * @def MAX_RIGA
+ * Lunghezza massima di una riga CSV (incluso il terminatore di stringa).
+ */
+#define MAX_RIGA 128
+/**
+ * @def MAX_RIGHE
+ * Numero massimo di righe dati gestibili in lettura (esclude l'eventuale intestazione).
+ */
+#define MAX_RIGHE 1000
 /**
  * @file IOfun.c
  * @brief Implementazione delle funzionalita' di I/O per il progetto Gestionale Parcheggio.
@@ -21,9 +29,9 @@
  * Il modulo e' progettato in modo difensivo e indipendente, e interagisce con `managementVeicoli` solo attraverso funzioni pubbliche.
  * Non effettua mai accessi diretti ai membri interni della struct Veicolo, rispettando l'astrazione dei dati.
  *
- * @author
+ * @authors
  * Francesco Giannulo - matricola 825071
- * Filippo Colacicco - matricola 830947
+ * Filippo Colacicco  - matricola 830947
  *
  * @date Luglio 2025
  *

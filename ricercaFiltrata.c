@@ -1,4 +1,22 @@
-// Ricerca filtrata con I/O locale al modulo (no IOfun)
+/**
+ * @file ricercaFiltrata.c
+ * @brief Implementazione della ricerca filtrata dei veicoli con UI testuale.
+ *
+ * Fornisce la logica interattiva per acquisire criteri di filtro e per visitare
+ * l'albero BST stampando solo i veicoli che soddisfano i criteri selezionati.
+ * Tutti gli accessi ai dati dei veicoli e dell'albero rispettano i vincoli ADT
+ * (uso di accessor pubblici; nessun accesso diretto ai campi interni).
+ *
+ * Strutture di supporto e funzioni helper sono mantenute private al modulo.
+ *
+ * @authors
+ * Francesco Giannulo - matricola 825071
+ * Filippo Colacicco  - matricola 830947
+ *
+ * @date Luglio 2025
+ *
+ * @see ricercaFiltrata.h, StrutturaDati.h, managementVeicoli.h, utils.h
+ */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -8,7 +26,34 @@
 #include "utils.h"
 #include "StrutturaDati.h"
 
-// Struttura dei criteri di filtro: ora privata al modulo
+/**
+ * @struct FiltroVeicoli
+ * @brief Criteri selezionabili per la ricerca di veicoli.
+ *
+ * Struttura privata al modulo che rappresenta i filtri opzionali applicabili
+ * alla ricerca: tipo, piano, posto e intervallo orario.
+ *
+ * @internal Tipo privato del modulo; non esposto nell'header.
+ *
+ * @var FiltroVeicoli::usaTipo
+ * Flag booleano: 1 se filtrare per tipo; 0 altrimenti.
+ * @var FiltroVeicoli::tipo
+ * Tipo del veicolo (TitleCase: "Auto" | "Moto" | "Furgone").
+ * @var FiltroVeicoli::usaPiano
+ * Flag booleano: 1 se filtrare per piano; 0 altrimenti.
+ * @var FiltroVeicoli::piano
+ * Piano del parcheggio [0..4].
+ * @var FiltroVeicoli::usaPosto
+ * Flag booleano: 1 se filtrare per posto; 0 altrimenti.
+ * @var FiltroVeicoli::posto
+ * Codice posto (lettera A–E uppercase + numero 1..55).
+ * @var FiltroVeicoli::usaOrario
+ * Flag booleano: 1 se filtrare per intervallo orario; 0 altrimenti.
+ * @var FiltroVeicoli::da
+ * Orario di inizio intervallo inclusivo ("HH:MM").
+ * @var FiltroVeicoli::a
+ * Orario di fine intervallo inclusivo ("HH:MM").
+ */
 typedef struct {
     int  usaTipo;
     char tipo[10];

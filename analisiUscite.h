@@ -8,6 +8,12 @@
  *
  * Nota di design: i dettagli dell'implementazione (es. la struct del registro
  * delle uscite) sono privati al modulo e non esposti nell'header.
+ *
+ * @authors
+ * Francesco Giannulo - matricola 825071
+ * Filippo Colacicco  - matricola 830947
+ *
+ * @date Luglio 2025
  */
 
 /**

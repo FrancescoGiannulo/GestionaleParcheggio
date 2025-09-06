@@ -86,7 +86,7 @@ typedef struct nodo Nodo;
  *
  * @note Separazione dei moduli:
  *       - I/O e memoria: `IOfun.c`;
- *       - parsing/validazione `Veicolo`: `managementVeicoli.c`;
+ *       - parsing/validazione `Veicolo`: `dominioVeicoli.c`;
  *       - costruzione struttura dati: questo modulo.
  *
  * @warning Righe malformate sono ignorate e segnalate su stderr; targhe duplicate sono deduplicate.
@@ -108,13 +108,12 @@ Nodo *costruisciAlberoCSV(const char *filepath);
  * `managementVeicoli.c`.
  *
  * In particolare:
- * - Se l'albero ' vuoto (`radice == NULL`), viene allocato un nuovo nodo contenente il veicolo;
- * - Se la targa del veicolo da inserire ' **minore** di quella del nodo corrente, si procede nel sottoalbero sinistro;
- * - Se la targa ' **maggiore**, si procede nel sottoalbero destro;
- * - Se le targhe sono **uguali**, l'inserimento viene ignorato per evitare duplicati (targa come chiave primaria).
+ * - Se l'albero è vuoto (`radice == NULL`), viene allocato un nuovo nodo contenente il veicolo;
+ * - Se la targa del veicolo da inserire è **minore** di quella del nodo corrente, si procede nel sottoalbero sinistro;
+ * - Se la targa è **maggiore**, si procede nel sottoalbero destro;
+ * - Se le targhe sono **uguali**, l'inserimento viene ignorato (niente duplicati).
  *
- * La funzione restituisce sempre il puntatore aggiornato alla radice dell'albero (utile in caso
- * di inserimento alla radice stessa).
+ * Ownership: il BST prende possesso del puntatore `veicolo` passato e lo libererà in `deallocaAlbero()`.
  *
  * @param[in] radice Puntatore alla radice dell'albero corrente (pu' essere NULL).
  * @param[in] veicolo Veicolo da inserire (si assume valido e completo).
@@ -127,42 +126,18 @@ Nodo *costruisciAlberoCSV(const char *filepath);
  * @note Il confronto tra veicoli ' completamente delegato al modulo `managementVeicoli`
  *       tramite la funzione `confrontaVeicoliPerTarga`, in accordo con l'astrazione dell'ADT.
  *
- * @see Nodo, Veicolo, confrontaVeicoliPerTarga, costruisciAlberoDaCSV
- */
-/**
- * @brief Inserisce un veicolo mantenendo l'ordinamento per targa.
- * @param radice Radice corrente del BST (puo' essere NULL).
- * @param veicolo Veicolo valido da inserire (by-value; copiato internamente in heap).
- * @return Radice (eventualmente nuova) del BST.
+ * @see Nodo, Veicolo, confrontaVeicoliPerTarga, costruisciAlberoCSV
  */
 Nodo *inserisciNodo(Nodo *radice, Veicolo *veicolo);
 
 /**
- * @brief Acquisisce un veicolo da tastiera e lo inserisce nel BST se non ' gi' presente.
- *
- * Questa funzione rappresenta la logica di aggiunta di un nuovo veicolo al parcheggio.
- * - Verifica che la targa non sia gi' presente nell'albero.
- * - Se non presente, inserisce il veicolo e aggiorna l'albero.
- *
- * @param radice Puntatore alla radice dell'albero BST.
- * @return Puntatore alla radice aggiornata dell'albero.
- */
-/**
- * @brief Inserisce un nuovo veicolo se la targa non e' gia' presente (con messaggio a video).
+ * @brief Inserisce un nuovo veicolo se la targa non è già presente (con messaggi a video).
  * @param radice Radice del BST.
- * @param v Veicolo da aggiungere (gia' acquisito/validato a monte).
+ * @param v Veicolo da aggiungere (già acquisito/validato a monte).
  * @return Radice aggiornata del BST.
  */
 Nodo *aggiungiVeicolo(Nodo *radice, Veicolo *v);
 
-/**
- * Elimina un nodo dall'albero BST dato direttamente il puntatore al nodo.
- * Funzione ausiliaria: non gestisce log o statistiche di uscita.
- *
- * @param radice Puntatore alla radice corrente dell'albero.
- * @param daEliminare Puntatore al nodo da eliminare (appartenente all'albero).
- * @return Puntatore alla radice aggiornata dopo l'eliminazione.
- */
 /**
  * @brief Elimina un nodo dato il suo puntatore; gestisce correttamente 0/1/2 figli.
  * @param radice Radice del BST.
@@ -202,48 +177,22 @@ void visitaPostOrdine(Nodo *radice);
 bool postoOccupato(Nodo *radice, const char *postoRicercato);
 
 /**
- * @brief Raccoglie ricorsivamente tutti i veicoli nell'albero in un array.
- *
- * @param radice Puntatore alla radice del BST.
- * @param array Array di puntatori a Veicolo da riempire.
- * @param indice Puntatore all'indice corrente dell'array.
- */
-/**
- * @brief Raccoglie tutti i veicoli dell'albero in un array (pre-order).
+ * @brief Raccoglie tutti i veicoli dell'albero in un array (visita pre-order).
  * @param radice Radice del BST.
- * @param array Array di puntatori a Veicolo (gia' allocato) da riempire.
+ * @param array Array di puntatori a Veicolo (già allocato) da riempire.
  * @param indice Puntatore all'indice corrente nell'array; viene incrementato.
  */
 void raccogliVeicoli(Nodo *radice, Veicolo **array, int *indice);
 
 /**
- * @brief Conta il numero totale di veicoli presenti nell'albero e classifica il totale per tipo.
- *
- * Questa funzione effettua una visita ricorsiva dell'albero binario di ricerca, partendo dalla radice,
- * incrementando i contatori forniti per ogni veicolo incontrato in base al tipo: auto, moto o furgone.
- * Utilizza le funzioni isAuto, isMoto, isFurgone definite nel modulo managementVeicoli.c, garantendo
- * il rispetto dell'astrazione del tipo di dato (ADT).
- *
- * La funzione e' progettata in modo difensivo: controlla la validita' dei puntatori prima di procedere.
- *
- * @param[in] radice Puntatore alla radice dell'albero dei veicoli.
- * @param[out] numAuto Puntatore a intero per il conteggio delle auto.
- * @param[out] numMoto Puntatore a intero per il conteggio delle moto.
- * @param[out] numFurgoni Puntatore a intero per il conteggio dei furgoni.
- *
- * @return Il numero totale di veicoli presenti nell'albero.
- */
-/**
  * @brief Conta veicoli totali e per tipologia.
- * @param[in]  radice Radice del BST.
- * @param[out] numAuto Numero di auto.
- * @param[out] numMoto Numero di moto.
+ * @param[in]  radice   Radice del BST.
+ * @param[out] numAuto  Numero di auto.
+ * @param[out] numMoto  Numero di moto.
  * @param[out] numFurgoni Numero di furgoni.
- * @return Totale veicoli.
+ * @return Totale veicoli presenti.
  */
 int contaVeicoli(Nodo *radice, int *numAuto, int *numMoto, int *numFurgoni);
-
-/* Le funzioni tabellari sono unificate nelle visite di cui sopra. */
 
 /**
  * @brief Funzione ausiliaria ricorsiva per scorrere l'albero e aggiornare i contatori.
@@ -258,14 +207,7 @@ int contaVeicoli(Nodo *radice, int *numAuto, int *numMoto, int *numFurgoni);
 int contaVeicoliRicorsiva(Nodo *nodo, int *numAuto, int *numMoto, int *numFurgoni);
 
 /**
- * @brief Dealloca ricorsivamente l'intero albero binario di veicoli.
- *
- * Libera tutta la memoria dinamica associata all'albero, inclusi i veicoli e i nodi.
- *
- * @param radice Puntatore alla radice dell'albero.
- */
-/**
- * @brief Dealloca l'intero BST (visita post-order): libera Veicolo* e Nodo.
+ * @brief Dealloca l'intero BST (visita post-order): libera `Veicolo*` e `Nodo`.
  * @param radice Radice del BST.
  */
 void deallocaAlbero(Nodo *radice);

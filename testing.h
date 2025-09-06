@@ -18,8 +18,8 @@
  * Ogni funzione segue il naming convenzionale `_testing()` e accetta come parametro aggiuntivo
  * il nome del file di log `LOGNAME`, in modo da centralizzare la tracciabilita' degli esiti.
  *
- * La funzione principale `avviaTest()` attiva l'intera suite di test in un'unica chiamata,
- * e puo' essere invocata direttamente dal `main()` o da contesti di debug.
+ * La funzione principale `avviaTest()` attiva l'intera suite di test in un'unica chiamata
+ * ed è invocata automaticamente all'avvio dell'applicazione dal `main()`.
  *
  * @note Il modulo e' completamente indipendente e non ha side effects sullo stato del sistema,
  *       fatta eccezione per la scrittura dei log e l'eventuale creazione di file temporanei.
@@ -41,10 +41,8 @@
  * Crea il file di log, esegue i test principali su I/O, ADT Veicolo,
  * BST e utility. Al termine libera tutta la memoria allocata durante i test.
  *
- * @par Esecuzione condizionata
- * La suite non viene eseguita automaticamente in esecuzioni standard. È attivabile in due modi:
- * - Compilazione con la macro `RUN_TESTS_AT_START` (vd. target `make test`).
- * - Variabile d'ambiente `RUN_TESTS=1` a runtime.
+ * @par Esecuzione
+ * La suite viene eseguita automaticamente all'avvio di ogni run, prima del menu.
  */
 void avviaTest(void);
 

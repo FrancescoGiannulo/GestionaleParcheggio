@@ -44,11 +44,9 @@
  *
  * @note Compilato e testato con Code::Blocks
  *
- * @par Esecuzione condizionata dei test
- * I test automatici possono essere eseguiti all'avvio in due modi:
- * - Compilando con la macro `RUN_TESTS_AT_START` (es. `make test`)
- * - Oppure impostando l'ENV `RUN_TESTS=1` prima dell'esecuzione (senza ricompilare)
- * In assenza di entrambi, i test non vengono eseguiti (default user-friendly).
+ * @par Esecuzione test
+ * La suite di test (`avviaTest`) viene eseguita automaticamente all'avvio,
+ * prima di presentare il menu dell'applicazione.
  *
  * @see StrutturaDati.h
  * @see managementVeicoli.h
@@ -56,12 +54,25 @@
  * @see utils.h
  * @see testing.h
  */
+/**
+ * @brief Entry point dell'applicazione Gestionale Parcheggio.
+ *
+ * Esegue la suite di test automatizzati all'avvio, costruisce l'albero dei veicoli
+ * a partire dal file CSV `parcheggio.csv` e presenta un menu testuale per:
+ * - visualizzare i veicoli (visite in-order, pre-order, post-order);
+ * - effettuare ricerche filtrate;
+ * - aggiungere veicoli con validazioni difensive;
+ * - registrare l'uscita di un veicolo (con registrazione e tariffazione);
+ * - cercare e modificare veicoli;
+ * - visualizzare statistiche di sessione;
+ * - salvare su CSV o uscire senza salvare.
+ *
+ * @return 0 in caso di terminazione regolare.
+ */
 int main()
 {
-    // Esegui la suite di test solo se esplicitamente richiesto via macro di build
-#ifdef RUN_TESTS_AT_START
+    // Esegue sempre la suite di test ad ogni run
     avviaTest();
-#endif
 
     Nodo *radice = costruisciAlberoCSV("parcheggio.csv");
     Nodo *cerc = NULL;

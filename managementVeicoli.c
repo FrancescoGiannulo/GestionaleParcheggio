@@ -9,22 +9,18 @@
 
 /**
  * @file managementVeicoli.c
- * @brief Implementazione delle funzionalita' per la gestione del tipo di dato astratto Veicolo.
+ * @brief Implementazione dell'ADT `Veicolo` e delle relative operazioni.
  *
- * Questo modulo contiene l'unica implementazione autorizzata a manipolare direttamente la struttura
- * interna della struct `Veicolo`, rispettando il paradigma dell'incapsulamento imposto dall'ADT.
+ * Implementa l'unica rappresentazione autorizzata della struct `Veicolo` e fornisce
+ * le API per manipolarla nel rispetto del paradigma ADT. In particolare:
+ * - costruttori e distruttori (oggetti vuoti, da targa, da posto);
+ * - setter con normalizzazioni (targa uppercase, tipo TitleCase, posto con lettera uppercase);
+ * - accessor sicuri (getTarga, getTipo, getEntry, estraiPosto, getPiano);
+ * - predicati e confronti (isAuto/isMoto/isFurgone, confrontaVeicoliPerTarga, confrontaPosti);
+ * - serializzazione su CSV (`salvaVeicoloCSV`).
  *
- * Le funzioni qui definite si occupano di:
- * - Parsing da stringhe CSV verso oggetti `Veicolo`
- * - Acquisizione interattiva da tastiera con validazione rigorosa dei campi
- * - Confronti tra veicoli (per targa e per posto)
- * - Estrazione di informazioni (targa, posto, tipo)
- * - Costruzione di oggetti parziali (solo targa, solo posto)
- * - Serializzazione su file CSV
- * - Calcolo statistico sulle uscite veicolari (medie, moda, mediana, range)
- *
- * Questo modulo espone tutte le funzionalita' che gli altri moduli devono usare per accedere o
- * manipolare i dati dei veicoli. Non deve mai essere aggirato o sostituito da accessi diretti.
+ * Parsing CSV e acquisizione interattiva sono demandati al modulo di dominio (`dominioVeicoli.c`).
+ * Statistiche e logiche di uscita sono nel modulo `analisiUscite.c`.
  *
  * @authors
  * Francesco Giannulo - matricola 825071
@@ -32,12 +28,28 @@
  *
  * @date Luglio 2025
  *
- * @see managementVeicoli.h, IOfun.c, strutturaDati.c, utils.c
+ * @see managementVeicoli.h, dominioVeicoli.c, StrutturaDati.c, IOfun.c, utils.c
  */
 
 /* Funzione spostata in dominioVeicoli.c: costruisciVeicoloDaRigaCSV() */
 
-// Implementazione privata della struct Veicolo (opaca all'esterno)
+/**
+ * @struct Veicolo
+ * @brief Rappresentazione interna dell'ADT veicolo (privata al modulo).
+ *
+ * Struttura opaca all'esterno: i moduli client devono usare le API pubbliche.
+ *
+ * @var Veicolo::targa
+ * Targa normalizzata in uppercase (buffer 7+1, terminata da '\0').
+ * @var Veicolo::tipo
+ * Tipo del veicolo in TitleCase: "Auto", "Moto" o "Furgone" (buffer 10).
+ * @var Veicolo::oraIngresso
+ * Orario di ingresso nel formato "HH:MM" (buffer 5+1).
+ * @var Veicolo::posto
+ * Posto assegnato: lettera A–E (uppercase) + numero [1..55] (buffer 4+1).
+ * @var Veicolo::piano
+ * Piano del parcheggio [0..4].
+ */
 struct Veicolo {
     char targa[8];
     char tipo[10];

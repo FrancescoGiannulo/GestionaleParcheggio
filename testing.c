@@ -1,4 +1,24 @@
-// testing.c — Suite di test ADT-compliant (puntatore opaco)
+/**
+ * @file testing.c
+ * @brief Implementazione della suite di test per il progetto Gestionale Parcheggio.
+ *
+ * Contiene test unitari e di integrazione per i principali moduli: gestione ADT `Veicolo`,
+ * struttura dati BST, utilità varie e I/O CSV. I test sono pensati per rispettare
+ * l'incapsulamento dell'ADT (accesso solo tramite API pubbliche) e per registrare
+ * gli esiti in un file di log con severità e timestamp.
+ *
+ * La suite è richiamabile tramite `avviaTest()` (esposta in `testing.h`).
+ * Per ridurre il rumore in console, durante l'esecuzione dei test lo stdout/stderr viene
+ * temporaneamente reindirizzato a `"/dev/null"` (o `"NUL"` su Windows).
+ *
+ * @authors
+ * Francesco Giannulo - matricola 825071
+ * Filippo Colacicco  - matricola 830947
+ *
+ * @date Luglio 2025
+ *
+ * @see testing.h, managementVeicoli.h, StrutturaDati.h, IOfun.h, utils.h
+ */
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -33,7 +53,20 @@ static int NUM_TEST = 0;
 static int TESTS_RUN = 0;
 static int TESTS_FAIL = 0;
 
-// Wrapper di logging/asserzione per i test.
+/**
+ * @brief Wrapper centralizzato per asserzioni e logging dei test.
+ *
+ * Registra su file di log l'esito del test corrente e aggiorna i contatori
+ * globali. In caso di fallimento invoca `assert(false)` per interrompere
+ * eventualmente l'esecuzione in ambienti non catturati.
+ *
+ * Convenzione: la condizione passata è vera se il test FALLISCE.
+ * Le macro `ASSERT_*` definiscono comodamente il verso della condizione.
+ *
+ * @param condizione Condizione di fallimento (true se il test è fallito).
+ * @param LOGNAME    Percorso del file di log generato da `createLogFile()`.
+ * @param nomeFunzione Nome simbolico del test (di solito `__func__`).
+ */
 static void funcChecking(int condizione, const char *LOGNAME, const char *nomeFunzione)
 {
     char msg[160];
@@ -58,6 +91,16 @@ static void funcChecking(int condizione, const char *LOGNAME, const char *nomeFu
 #define ASSERT_NULL(P, LOG)      funcChecking(((P)!=NULL), (LOG), __func__)
 #define ASSERT_NOT_NULL(P, LOG)  funcChecking(((P)==NULL), (LOG), __func__)
 #define ASSERT_EQ_INT(E,A,LOG)   funcChecking(((E)!=(A)), (LOG), __func__)
+/**
+ * @brief Comparator per `qsort` su array di `Veicolo*` (per targa).
+ *
+ * Interpreta i parametri come puntatori a puntatori di `Veicolo` e demanda
+ * il confronto a `confrontaVeicoliPerTarga` per rispettare l'ADT.
+ *
+ * @param a Puntatore al primo elemento dell'array (tipo effettivo: `Veicolo**`).
+ * @param b Puntatore al secondo elemento dell'array (tipo effettivo: `Veicolo**`).
+ * @return <0, 0, >0 secondo l'ordinamento per targa.
+ */
 static int cmpTargaPtr_qsort(const void* a, const void* b)
 {
     const Veicolo* const *pa = (const Veicolo* const*)a;
@@ -65,7 +108,17 @@ static int cmpTargaPtr_qsort(const void* a, const void* b)
     return confrontaVeicoliPerTarga(*pa, *pb);
 }
 
-// Cerca Nodo per targa (non interattivo), usando ADT
+/**
+ * @brief Ricerca non interattiva del nodo tramite targa (uso test).
+ *
+ * Costruisce una chiave `Veicolo` con sola targa e percorre il BST utilizzando
+ * esclusivamente le API pubbliche (`getVeicolo`, `getSinistra`, `getDestra`,
+ * `confrontaVeicoliPerTarga`).
+ *
+ * @param radice Radice dell'albero BST.
+ * @param targa  Stringa targa da cercare (case-insensitive secondo normalizzazione a monte).
+ * @return Puntatore al nodo contenente la targa cercata, oppure NULL se non trovato/parametri invalidi.
+ */
 static Nodo* trovaNodoPerTarga(Nodo* radice, const char* targa)
 {
     if (!radice || !targa) return NULL;
@@ -82,7 +135,17 @@ static Nodo* trovaNodoPerTarga(Nodo* radice, const char* targa)
     return cur;
 }
 
-// Conta veicoli aspettati da un CSV (parsing + dedup per targa)
+/**
+ * @brief Conta i veicoli unici validi presenti in un CSV (helper test).
+ *
+ * Esegue parsing di ogni riga con `costruisciVeicoloDaRigaCSV`, scarta righe
+ * malformate e deduplica per targa ordinando i puntatori e comprimendo in-place.
+ * Tutti i `Veicolo*` creati vengono deallocati prima del ritorno.
+ *
+ * @param csvPath Percorso del file CSV d'ingresso.
+ * @param LOG     File di log per registrare eventuali asserzioni (può essere NULL se non usato).
+ * @return Numero di veicoli validi e unici.
+ */
 static int contaVeicoliUniciCSV(const char* csvPath, const char* LOG)
 {
     int n = 0; char** rows = leggiRigheCSV(csvPath, &n);
@@ -115,7 +178,14 @@ static int contaVeicoliUniciCSV(const char* csvPath, const char* LOG)
     return unici;
 }
 
-// Test: costruzione albero da CSV e conteggi
+/**
+ * @brief Test: costruzione albero da CSV e conteggio veicoli.
+ *
+ * Verifica che `costruisciAlberoCSV` produca un albero con numero di elementi
+ * uguale ai veicoli validi e unici attesi nel CSV.
+ *
+ * @param LOG Percorso file di log.
+ */
 static void test_costruisciAlberoCSV(const char* LOG)
 {
     const char* path = "parcheggio.csv";
@@ -128,7 +198,14 @@ static void test_costruisciAlberoCSV(const char* LOG)
     deallocaAlbero(T);
 }
 
-// Test: inserimento base e struttura
+/**
+ * @brief Test: inserimento base in BST e struttura dei figli.
+ *
+ * Inserisce tre veicoli in modo da verificare radice, figlio sinistro e destro
+ * e confronta le targhe attese su ciascun nodo.
+ *
+ * @param LOG Percorso file di log.
+ */
 static void test_inserimento_BST(const char* LOG)
 {
     Nodo* T=NULL;
@@ -148,7 +225,14 @@ static void test_inserimento_BST(const char* LOG)
     deallocaAlbero(T); // libera anche i Veicolo*
 }
 
-// Test: aggiunta con duplicato (non aumenta count e libera duplicato)
+/**
+ * @brief Test: aggiunta duplicato non incrementa il conteggio.
+ *
+ * Verifica che `aggiungiVeicolo` rifiuti una targa già presente (senza alterare
+ * la radice) e che accetti una targa nuova incrementando il totale.
+ *
+ * @param LOG Percorso file di log.
+ */
 static void test_aggiungiVeicolo_duplicato(const char* LOG)
 {
     Nodo* T=NULL;
@@ -167,7 +251,10 @@ static void test_aggiungiVeicolo_duplicato(const char* LOG)
     deallocaAlbero(T);
 }
 
-// Test: posto occupato (case-insensitive)
+/**
+ * @brief Test: verifica di `postoOccupato` (case-insensitive).
+ * @param LOG Percorso file di log.
+ */
 static void test_postoOccupato(const char* LOG)
 {
     Nodo* T=NULL; int es=0;
@@ -180,7 +267,14 @@ static void test_postoOccupato(const char* LOG)
     deallocaAlbero(T);
 }
 
-// Test: setter/getter e normalizzazioni
+/**
+ * @brief Test: setter/getter dell'ADT `Veicolo` e normalizzazioni.
+ *
+ * Verifica: targa uppercased e tronco, tipo TitleCase, posto lettera uppercase,
+ * orario copiato, piano assegnato/corrispondente con getter.
+ *
+ * @param LOG Percorso file di log.
+ */
 static void test_setters_getters(const char* LOG)
 {
     Veicolo* v = veicoloVuoto();
@@ -194,7 +288,14 @@ static void test_setters_getters(const char* LOG)
     liberaVeicolo(v);
 }
 
-// Test: visita e stampa (solo smoke test: non si asserisce l'output)
+/**
+ * @brief Test smoke: visite e stampa tabellare.
+ *
+ * Esegue le tre visite (in/pre/post-order) e la stampa dell'intestazione.
+ * Non asserisce l'output testuale, ma garantisce l'assenza di crash.
+ *
+ * @param LOG Percorso file di log (non usato).
+ */
 static void test_visite_smoke(const char* LOG)
 {
     (void)LOG;
@@ -210,7 +311,14 @@ static void test_visite_smoke(const char* LOG)
     ASSERT_TRUE(1, LOG);
 }
 
-// Test: scrittura CSV da raccolta
+/**
+ * @brief Test: raccolta veicoli in array e scrittura CSV.
+ *
+ * Verifica che `raccogliVeicoli` produca il numero atteso e che `scriviCSV`
+ * scriva esattamente una riga per veicolo. Pulisce file temporaneo a fine test.
+ *
+ * @param LOG Percorso file di log.
+ */
 static void test_raccogli_e_scriviCSV(const char* LOG)
 {
     Nodo* T=NULL; int es=0;
@@ -231,7 +339,13 @@ static void test_raccogli_e_scriviCSV(const char* LOG)
     deallocaAlbero(T);
 }
 
-// Test: utils (isTargaValida, str_casecmp, ottieniDurata, mescolaVeicoli)
+/**
+ * @brief Test delle utility: validazione targa, confronti case-insensitive, durata e shuffle.
+ *
+ * Copre `isTargaValida`, `str_casecmp`, `ottieniDurata` e `mescolaVeicoli` (proprietà di permutazione).
+ *
+ * @param LOG Percorso file di log.
+ */
 static void test_utils(const char* LOG)
 {
     ASSERT_TRUE(isTargaValida("AB123CD"), LOG);
@@ -263,8 +377,11 @@ static void test_utils(const char* LOG)
     for (int i=0;i<4;i++) liberaVeicolo(before[i]);
 }
 
-// Test: eliminaNodo (casi 0/1/2 figli)
-// marcato unused per evitare warning quando non incluso nella suite
+/**
+ * @brief Test: `eliminaNodo` nei casi 0/1/2 figli (helper non sempre incluso).
+ * @note Marcato `unused` per evitare warning quando escluso dalla suite.
+ * @param LOG Percorso file di log.
+ */
 static void test_eliminaNodo(const char* LOG) __attribute__((unused));
 static void test_eliminaNodo(const char* LOG)
 {
@@ -326,9 +443,16 @@ static void test_costruisciVeicoloDaTarga_normalizza(const char* LOG);
 static void test_getSinDestra_nullsafe(const char* LOG);
 static void test_costruisciAlberoCSV_complesso(const char* LOG);
 
+/**
+ * @brief Avvia l'intera suite di test con logging e silenziamento output.
+ *
+ * Crea il file di log, reindirizza temporaneamente stdout/stderr, invoca i test
+ * modulari e infine ripristina gli stream stampando un riepilogo su log.
+ *
+ * @see testing.h::avviaTest
+ */
 void avviaTest(void)
 {
-    const char* LOG = createLogFile();
     // Silenzia stdout/stderr durante i test per evitare output "fuori luogo"
     int saved_out = DUP(1);
     int saved_err = DUP(2);
@@ -341,6 +465,8 @@ void avviaTest(void)
         DUP2(devnull, 2);
         CLOSE(devnull);
     }
+    // Crea il file di log dopo il silenziamento per non stampare su stdout
+    const char* LOG = createLogFile();
     // Esegui test principali
     test_costruisciAlberoCSV(LOG);
     test_inserimento_BST(LOG);
@@ -378,7 +504,14 @@ void avviaTest(void)
 
 // ===== Nuovi test aggiuntivi =====
 
-// Header-only ed empty file per I/O CSV
+/**
+ * @brief Test I/O CSV: file con solo header e file vuoto.
+ *
+ * Verifica che `leggiRigheCSV` ignori l'intestazione e gestisca correttamente
+ * un file completamente vuoto. Libera eventuali risorse e rimuove file temporanei.
+ *
+ * @param LOG Percorso file di log.
+ */
 static void test_IOfun_header_empty(const char* LOG)
 {
     // File con solo header
@@ -401,7 +534,10 @@ static void test_IOfun_header_empty(const char* LOG)
     remove(f2);
 }
 
-// Conta veicoli per tipologia
+/**
+ * @brief Test: conteggio per tipologia (Auto/Moto/Furgone).
+ * @param LOG Percorso file di log.
+ */
 static void test_conta_per_tipologia(const char* LOG)
 {
     Nodo* T=NULL; int es=0;
@@ -416,7 +552,10 @@ static void test_conta_per_tipologia(const char* LOG)
     deallocaAlbero(T);
 }
 
-// Elimina root in vari casi
+/**
+ * @brief Test: eliminazione della radice in vari scenari (0/1/2 figli).
+ * @param LOG Percorso file di log.
+ */
 static void test_elimina_root_vari(const char* LOG)
 {
     int es=0; int a=0,m=0,f=0;
@@ -461,7 +600,13 @@ static void test_elimina_root_vari(const char* LOG)
     deallocaAlbero(T);
 }
 
-// costruisciVeicoloDaRigaCSV: frontiere valide/invalid
+/**
+ * @brief Test: frontiere valide e casi invalidi per `costruisciVeicoloDaRigaCSV`.
+ *
+ * Copre limiti su targa, tipo, orari, posto e piano.
+ *
+ * @param LOG Percorso file di log.
+ */
 static void test_costruisciVeicoloDaRigaCSV_edge(const char* LOG)
 {
     int es=0; Veicolo* v;
@@ -489,7 +634,10 @@ static void test_costruisciVeicoloDaRigaCSV_edge(const char* LOG)
     ASSERT_TRUE(!es && v, LOG); liberaVeicolo(v);
 }
 
-// writeLogFile: verifica che scriva una riga JSON
+/**
+ * @brief Test: verifica che `writeLogFile` appenda una riga contenente il messaggio.
+ * @param LOG Percorso file di log.
+ */
 static void test_logging_JSON(const char* LOG)
 {
     writeLogFile(LOG, (char*)"INFO", (char*)"Messaggio di test");
@@ -502,8 +650,11 @@ static void test_logging_JSON(const char* LOG)
 }
 
 
-// CSV complesso: header, linee vuote, duplicati, righe malformate, extra campi
-// marcato unused per evitare warning quando non incluso nella suite
+/**
+ * @brief Test CSV complesso: header, righe vuote, duplicati, malformati, extra campi.
+ * @note Marcato `unused` per evitare warning quando escluso dalla suite.
+ * @param LOG Percorso file di log.
+ */
 static void test_costruisciAlberoCSV_complesso(const char* LOG) __attribute__((unused));
 static void test_costruisciAlberoCSV_complesso(const char* LOG)
 {
@@ -549,7 +700,10 @@ static void inorderCollect(Nodo* n, Veicolo** out, int* idx)
     inorderCollect(getDestra(n), out, idx);
 }
 
-// Verifica che la visita in-order corrisponda a ordinamento per targa
+/**
+ * @brief Test: la visita in-order deve risultare ordinata per targa.
+ * @param LOG Percorso file di log.
+ */
 static void test_inorder_sorted_by_targa(const char* LOG)
 {
     Nodo* T=NULL; int es=0;
@@ -568,7 +722,10 @@ static void test_inorder_sorted_by_targa(const char* LOG)
     deallocaAlbero(T);
 }
 
-// Inserimenti duplicati massivi: deve rimanere un solo elemento
+/**
+ * @brief Test stress: inserimenti duplicati massivi mantengono un solo elemento.
+ * @param LOG Percorso file di log.
+ */
 static void test_aggiungiVeicolo_stress_duplicati(const char* LOG)
 {
     Nodo* T=NULL; int es=0;
@@ -588,7 +745,10 @@ static void test_aggiungiVeicolo_stress_duplicati(const char* LOG)
     deallocaAlbero(T);
 }
 
-// Normalizzazione targa in costruisciVeicoloDaTarga
+/**
+ * @brief Test: normalizzazione della targa in `costruisciVeicoloDaTarga`.
+ * @param LOG Percorso file di log.
+ */
 static void test_costruisciVeicoloDaTarga_normalizza(const char* LOG)
 {
     Veicolo* v = costruisciVeicoloDaTarga("ab123cd");
@@ -596,7 +756,10 @@ static void test_costruisciVeicoloDaTarga_normalizza(const char* LOG)
     liberaVeicolo(v);
 }
 
-// Null-safety accessor figli
+/**
+ * @brief Test: null-safety degli accessor `getSinistra` e `getDestra`.
+ * @param LOG Percorso file di log.
+ */
 static void test_getSinDestra_nullsafe(const char* LOG)
 {
     ASSERT_NULL(getSinistra(NULL), LOG);

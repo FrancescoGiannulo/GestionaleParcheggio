@@ -14,6 +14,12 @@
  *
  * Nota di design: i dettagli (struct dei criteri e funzioni di supporto)
  * sono privati al modulo e non esposti nell'header pubblico.
+ *
+ * @authors
+ * Francesco Giannulo - matricola 825071
+ * Filippo Colacicco  - matricola 830947
+ *
+ * @date Luglio 2025
  */
 
 /* Struttura FiltroVeicoli resa privata al modulo (vedi ricercaFiltrata.c) */

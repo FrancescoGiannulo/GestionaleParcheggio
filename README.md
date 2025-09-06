@@ -37,13 +37,11 @@ GestionaleParcheggio/
   - Compilazione: `make`
   - Esecuzione: `./gestionale`
   - Pulizia: `make clean`
-  - Test (headless): `make test` (compila un binario separato `gestionale_test` e lo esegue)
+  - I test vengono eseguiti automaticamente ad ogni run (nessun target dedicato)
 
 ### Note sul Makefile
-- Build normale: produce `gestionale` linkando i moduli principali.
-- Build test: compila `main.c` con `-DRUN_TESTS_AT_START` in un oggetto separato (`main.test.o`),
-  linka anche `testing.o` e genera `gestionale_test`. L’esecuzione automatica simula l’input "7" per uscire.
-  Questa separazione evita errori di link quando i test non sono inclusi.
+- La build produce un unico binario `gestionale` che linka anche `testing.o`.
+- All'avvio, il programma esegue la suite di test in modo silenzioso e poi mostra il menu.
 
 
 ## Flusso principale e funzioni chiave
@@ -155,7 +153,7 @@ Di seguito una panoramica approfondita di ogni modulo, responsabilità, API espo
   - Raccolta + scrittura CSV; utilità (`isTargaValida`, `str_casecmp`, `ottieniDurata`, `mescolaVeicoli`);
   - Casi edge per CSV (file solo header, file vuoto);
   - Eliminazione root 0/1/2 figli (casi principali) e varianti.
-- Integrazione con build: `make test` compila `gestionale_test` che invoca `avviaTest()` all’avvio.
+  La suite di test è parte integrante del binario ed è eseguita automaticamente ad ogni run.
 
 ### 9) main.c — UI testuale (menu)
 - Costruisce l’albero da `parcheggio.csv`.
@@ -223,14 +221,9 @@ Di seguito una panoramica approfondita di ogni modulo, responsabilità, API espo
 
 ## Testing
 
-- Esecuzione automatica (consigliato):
-  - `make test`
-    - Compila con macro `RUN_TESTS_AT_START` e avvia i test all'esecuzione.
-    - I test sono silenziosi: l'output su stdout/stderr è temporaneamente disabilitato, resta il path del log.
-- Esecuzione al run-time (senza ricompilare):
-  - `RUN_TESTS=1 ./gestionale`
-- Esecuzione di default (senza test):
-  - `./gestionale`
+- Esecuzione: automatica all'avvio di ogni run (`./gestionale`).
+  - La suite crea un file di log in `./log/` e silenzia temporaneamente stdout/stderr.
+  - Al termine dei test, viene mostrato il menu dell'applicazione.
 
 Copertura test principale:
 - Lettura/scrittura CSV con gestione header e righe vuote
@@ -275,7 +268,7 @@ Punti salienti documentati:
 - Struttura `Nodo` e operazioni BST in `StrutturaDati.h/.c` (con nuovi accessor `getSinistra`/`getDestra`)
 - Funzioni I/O su CSV (`IOfun.h/.c`)
 - Suite di test (`testing.c/.h`) con helper macro riutilizzabili per asserzioni
-- Esecuzione condizionata dei test (`RUN_TESTS_AT_START` o env `RUN_TESTS=1`)
+  Esecuzione automatica dei test all'avvio
 
 
 ## Esempi di utilizzo (CLI)

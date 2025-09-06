@@ -18,6 +18,12 @@
  *
  * I moduli esterni (StrutturaDati, IOfun, utils, dominio) devono usare esclusivamente
  * questa interfaccia pubblica e non accedere mai direttamente ai campi della struct.
+ *
+ * @authors
+ * Francesco Giannulo - matricola 825071
+ * Filippo Colacicco  - matricola 830947
+ *
+ * @date Luglio 2025
  */
 /**
  * @brief Tipo astratto `Veicolo` (puntatore opaco).
@@ -27,48 +33,7 @@
  */
 typedef struct Veicolo Veicolo; // dichiarazione incompleta: uso solo tramite puntatore
 
-/**
- * @brief Costruisce e restituisce una struttura Veicolo a partire da una riga CSV.
- *
- * Questa funzione e' l'unico punto del programma autorizzato a conoscere la struttura interna del tipo
- * astratto `Veicolo`. Riceve una riga CSV in formato testuale e si occupa di:
- * - eseguire il parsing dei singoli campi
- * - validare rigorosamente i dati secondo il dominio dell'applicazione
- * - popolare in sicurezza la struttura `Veicolo` (programmazione difensiva)
- *
- * Il formato atteso per la riga CSV e':
- *
- * ```
- * targa,tipo,oraIngresso,posto,piano
- * ```
- *
- * Dove:
- * - **targa**: stringa di 7 caratteri alfanumerici (es: `"AB123CD"`)
- * - **tipo**: uno tra `"Auto"`, `"Moto"`, `"Furgone"`
- * - **oraIngresso**: stringa nel formato orario `"HH:MM"` (es: `"08:45"`)
- * - **posto**: codice alfanumerico da 2 a 4 caratteri che rappresenta il posto (es: `"B13"`)
- * - **piano**: numero intero compreso tra 0 e 4 (in stringa)
- *
- * In caso di errore in uno qualsiasi dei campi, la funzione restituisce una struct vuota e imposta `*esito = 0`.
- * La funzione applica inoltre le normalizzazioni elencate nella sezione di file.
- *
- * @param[in]  rigaCSV Puntatore a una stringa contenente una riga CSV da parsare.
- * @param[out] esito   Puntatore a intero che sara' posto a 1 se la costruzione ha successo, 0 altrimenti.
- *
- * @return Struct `Veicolo` correttamente popolata in caso di parsing riuscito, oppure una struct vuota
- *         (tutti campi a zero) se la riga e' malformata o invalida.
- *
- * @warning Questa funzione assume che la riga sia ben formattata nel numero di campi. In caso di piu'
- *          di 5 campi (es. CSV corrotto), i campi in eccesso verranno ignorati, mentre in caso di meno
- *          di 5 campi il parsing fallira'.
- *
- * @note Questa funzione ' pensata per essere utilizzata nei moduli I/O o nei moduli di costruzione
- *       dell'albero, i quali non devono conoscere l'implementazione interna di `Veicolo`.
- *
- * @see Veicolo, gestione file CSV, programmazione difensiva, parsing robusto.
- */
-
-/* Funzione di parsing spostata in dominioVeicoli.h/.c: costruisciVeicoloDaRigaCSV() */
+/* Nota: il parsing CSV e' implementato in dominioVeicoli.h/.c (costruisciVeicoloDaRigaCSV). */
 /**
  * @brief Confronto lexicografico per targa (chiave primaria).
  *
@@ -206,7 +171,7 @@ const char* getTarga(const Veicolo* v);
  */
 const char* getEntry(const Veicolo* v);
 
-/*
+/**
  * @brief Accessor per il tipo del veicolo (puntatore al buffer interno).
  * @param v Puntatore costante a Veicolo; puo' essere NULL.
  * @return Puntatore a stringa terminata da '\0' contenente il tipo, oppure NULL.

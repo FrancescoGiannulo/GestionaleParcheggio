@@ -161,7 +161,7 @@ static Nodo *inserisciDaArrayBilanciato(Nodo *radice, Veicolo **arr, int left, i
  * - Le righe malformate vengono ignorate, ma viene stampato un messaggio di errore.
  * - L’albero risultante è bilanciato solo nella misura in cui l’array ordinato permette una costruzione median-first.
  *
- * @see leggiRigheCSV(), costruisciVeicoloDaRigaCSV(), cmpVeicoloTarga_qsort(),
+ * @see leggiRigheCSV(), costruisciVeicoloDaRigaCSV(), cmpVeicoloTarga_qsort_ptr(),
  *      confrontaVeicoliPerTarga(), inserisciDaArrayBilanciato(), deallocaAlbero()
  */
 Nodo *costruisciAlberoCSV(const char *nomeFileCSV)

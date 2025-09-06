@@ -1,3 +1,25 @@
+/**
+ * @file analisiUscite.c
+ * @brief Implementazione delle funzionalità di registrazione uscite e statistiche.
+ *
+ * Questo modulo gestisce un registro in memoria delle uscite dei veicoli durante la
+ * sessione corrente e fornisce funzioni per:
+ * - memorizzare un'uscita acquisendo in modo interattivo l'orario di uscita,
+ *   calcolando la durata e la tariffa in base alla tipologia del veicolo;
+ * - calcolare e stampare statistiche descrittive sulle tariffe registrate
+ *   (totale, media, massimo, minimo, moda, mediana).
+ *
+ * Il tipo `LogUscita` e il registro interno sono privati del modulo e non vengono
+ * esposti nell'header, nel rispetto dell'incapsulamento.
+ *
+ * @authors
+ * Francesco Giannulo - matricola 825071
+ * Filippo Colacicco  - matricola 830947
+ *
+ * @date Luglio 2025
+ *
+ * @see analisiUscite.h, managementVeicoli.h, utils.h
+ */
 #include "managementVeicoli.h"
 #include <stdio.h>
 #include "analisiUscite.h"
@@ -9,11 +31,26 @@
 #include "utils.h"
 
 /**
- * @brief Struttura di log per uscite veicoli.
+ * @struct LogUscita
+ * @brief Record di log per le uscite dei veicoli nella sessione corrente.
  *
- * Contiene targa, orari di ingresso/uscita e tariffa calcolata.
+ * Raccoglie le informazioni essenziali di un'uscita: targa del veicolo,
+ * orari di ingresso e uscita, e la tariffa calcolata sulla base della durata
+ * e della tipologia del veicolo.
  *
  * @internal Tipo privato del modulo (non esposto nell'header).
+ *
+ * @var LogUscita::targa
+ * Buffer (7+1) con la targa del veicolo in uppercase.
+ *
+ * @var LogUscita::oraIngresso
+ * Orario di ingresso nel formato stringa "HH:MM" (5+1).
+ *
+ * @var LogUscita::oraUscita
+ * Orario di uscita nel formato stringa "HH:MM" (5+1).
+ *
+ * @var LogUscita::tariffa
+ * Tariffa calcolata (in EUR) per la sosta relativa a questa uscita.
  */
 typedef struct
 {
@@ -31,6 +68,17 @@ static LogUscita *registroUscite[512] = {NULL};
 /** @internal Numero di uscite attualmente registrate. */
 static int nUscite = 0;
 
+/**
+ * @brief Calcola e stampa le statistiche sulle tariffe delle uscite registrate.
+ *
+ * Scorre il registro interno delle uscite e calcola:
+ * - guadagno totale, medio, massimo e minimo;
+ * - moda (valore più frequente) e relativa frequenza;
+ * - mediana (dopo ordinamento dei valori).
+ *
+ * Stampa un report riepilogativo su standard output. Se non sono presenti uscite,
+ * stampa un messaggio informativo e termina.
+ */
 void calcolaStatisticheUscite(void)
 {
     float somme = 0;

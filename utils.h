@@ -33,7 +33,7 @@
  *
  * @date Luglio 2025
  *
- * @see managementVeicoli.h, IOfun.h, strutturaDati.h
+ * @see managementVeicoli.h, IOfun.h, StrutturaDati.h
  */
 
 /**
@@ -102,60 +102,31 @@ void formattaStringa(char *str);
 bool checkLogDir();
 
 /**
- * @brief Restituisce una stringa contenente la data e l'ora locale corrente.
+ * @brief Restituisce la data/ora locale formattata per i log.
  *
- * Questa funzione ottiene il tempo corrente del sistema, lo converte
- * in formato locale (struct tm), e lo formatta in una stringa leggibile
- * nel formato "YYYY-MM-DD_HH:MM:SS". La stringa ' memorizzata in una
- * variabile statica interna, quindi non deve essere deallocata dal chiamante.
+ * Formatta nel pattern "YYYY_MM_DD_HH_MM_SS" e restituisce un puntatore
+ * a buffer statico (valido fino alla chiamata successiva).
  *
- * @note Poich' la stringa ' statica, successive chiamate alla funzione
- * sovrascriveranno il valore precedente. Non ' thread-safe.
- *
- * @return Un puntatore a una stringa statica contenente la data e ora corrente.
+ * @note Non thread-safe (uso di buffer statico condiviso).
  */
 char *getLocalTimeForLog(void);
 
 
 /**
- * @brief Crea (o riutilizza) un file di log basato sulla data corrente.
+ * @brief Crea un file di log in ./log/ con nome basato su data/ora.
  *
- * Questa funzione controlla l'esistenza e lo stato della directory di log (`"./log/"`)
- * tramite `checkLogDir()` e verifica se ' vuota con `isDirectoryEmpty()`.
- * Se la directory ' accessibile, viene generato un nome di file nel formato:
- * `"./log/log_YYYY-MM-DD_HH:MM:SS.log"`, utilizzando la data ottenuta da
- * `ottieni_data_formattata()`.
+ * Usa `checkLogDir()` per assicurare l'esistenza della cartella e `getLocalTimeForLog()`
+ * per generare un nome del tipo `./log/log_YYYY_MM_DD_HH_MM_SS.log`. Crea il file in modalità scrittura.
  *
- * - Se la directory ' vuota, il file viene creato con modalit' `"w"`.
- * - Se la directory contiene gi' file, il file viene riutilizzato (non viene sovrascritto).
- *
- * @note Il nome del file viene scritto in una variabile `static` interna,
- * quindi successive chiamate sovrascrivono il valore precedente. La funzione
- * non ' thread-safe.
- *
- * @param path Un percorso fisico della directory dove creare il file di log.
- * (il valore ' hardcoded a `"./log/"`).
- *
- * @return Un puntatore alla stringa contenente il nome del file di log creato o utilizzato.
+ * @return Puntatore a buffer statico con il percorso del file oppure NULL in caso di errore.
  */
 char *createLogFile(void);
 
 /**
- * @brief Scrive una riga di log nel file specificato, includendo livello di severit', timestamp e messaggio.
+ * @brief Appende una voce JSON-compatibile al log con severity/timestamp/messaggio.
  *
- * Questa funzione apre (o crea) un file di log in modalit' append (`"a"`), in modo da aggiungere nuove voci
- * senza sovrascrivere quelle esistenti. Ogni voce di log ' formattata come:
- * `{ SEVERITY : <livello>, TIMESTAMP : <data e ora>, MESSAGE : <testo> }`.
- *
- * La data e l'ora vengono generate dinamicamente tramite `ottieni_data_formattata()` al momento della scrittura.
- *
- * @param logName Nome o percorso del file di log in cui scrivere.
- * @param severity Livello di severit' del messaggio (es. `"INFO"`, `"ERROR"`, `"DEBUG"`).
- * @param message Il contenuto informativo o descrittivo da registrare nel log.
- *
- * @note Se il file non pu' essere aperto, la funzione stampa un messaggio di errore usando `perror()` e termina senza scrivere.
- *
- * @return Nessun valore restituito; la funzione ha effetto collaterale sul file di log.
+ * Usa `getLocalTimeForLog()` e `createBodyLogJsonCompatible()` per costruire la riga
+ * e la appende a `logName` (apertura in modalità append).
  */
 void writeLogFile(const char *logName,char *severity, char *message);
 
@@ -178,8 +149,30 @@ bool isTargaValida(const char *targa);
  */
 void mescolaVeicoli(Veicolo** array, int n);
 
+/**
+ * @brief Richiede all’utente un orario di uscita valido successivo a quello di ingresso.
+ *
+ * Acquisisce da stdin un orario nel formato "HH:MM", valida formato e range e
+ * verifica che sia strettamente successivo a `entryTime`. In caso di errori ripete
+ * la richiesta finché non ottiene un valore valido.
+ *
+ * @param entryTime Orario di ingresso nel formato "HH:MM".
+ * @return Puntatore a buffer statico con l’orario di uscita valido; "error" se `entryTime` è invalido.
+ *
+ * @note Usa un buffer statico condiviso: ogni chiamata sovrascrive la precedente. Non thread-safe.
+ */
 char *ottieniExitTime(const char *entryTime);
 
+/**
+ * @brief Calcola la durata (in minuti) tra due orari "HH:MM".
+ *
+ * Valida i formati, i range e la relazione temporale (uscita > ingresso).
+ * Restituisce -1 in caso di input invalido o se l’uscita non è successiva all’ingresso.
+ *
+ * @param oraIngresso Orario di ingresso "HH:MM".
+ * @param oraUscita   Orario di uscita   "HH:MM".
+ * @return Minuti trascorsi oppure -1 in caso di errore.
+ */
 int ottieniDurata(const char *oraIngresso, const char *oraUscita);
 
 /*!
