@@ -24,7 +24,7 @@
 */
 var NAVTREE =
 [
-  [ "My Project", "index.html", [
+  [ "Gestionale Parcheggio Multipiano", "index.html", [
     [ "Gestionale Parcheggio Multipiano", "md_README.html", [
       [ "Architettura del progetto", "md_README.html#autotoc_md1", [
         [ "Principi chiave", "md_README.html#autotoc_md2", null ]
