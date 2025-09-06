@@ -48,7 +48,7 @@ GestionaleParcheggio/
 
 - Import CSV -> costruzione BST quasi bilanciato:
   - Lettura righe con rilevazione automatica dell'header (riga di intestazione saltata solo se presente).
-  - Parsing robusto della riga in `Veicolo` con normalizzazioni a monte:
+  - Parsing robusto della riga in `Veicolo` (in `dominioVeicoli.c`) con normalizzazioni a monte:
     - Targa: sempre uppercase
     - Tipo: TitleCase (Auto, Moto, Furgone)
     - Posto: lettera uppercase, numero [1..55]
@@ -268,7 +268,7 @@ Punti salienti documentati:
 - Struttura `Nodo` e operazioni BST in `StrutturaDati.h/.c` (con nuovi accessor `getSinistra`/`getDestra`)
 - Funzioni I/O su CSV (`IOfun.h/.c`)
 - Suite di test (`testing.c/.h`) con helper macro riutilizzabili per asserzioni
-  Esecuzione automatica dei test all'avvio
+  - Esecuzione automatica dei test all'avvio
 
 
 ## Esempi di utilizzo (CLI)
@@ -314,9 +314,8 @@ Totale: 2
 4. Cerca veicolo
 5. Visualizza statistiche sessione
 6. Esci (salva le modifiche)
-7. Effettua test (Consigliato)
-8. Esci senza salvare
-9. Modifica veicolo gia' presente
+7. Esci senza salvare
+8. Modifica veicolo gia' presente
 Scelta: _
 ```
 
@@ -334,9 +333,8 @@ Albero di gestione costruito con successo.
 4. Cerca veicolo
 5. Visualizza statistiche sessione
 6. Esci (salva le modifiche)
-7. Effettua test (Consigliato)
-8. Esci senza salvare
-9. Modifica veicolo gia' presente
+7. Esci senza salvare
+8. Modifica veicolo gia' presente
 Scelta: 4
 Inserisci la targa da cercare: AB123CD
 Nessun veicolo trovato con la targa "AB123CD".

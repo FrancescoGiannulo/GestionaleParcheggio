@@ -494,6 +494,9 @@ void avviaTest(void)
     fflush(stderr);
     if (saved_out != -1) { DUP2(saved_out, 1); CLOSE(saved_out); }
     if (saved_err != -1) { DUP2(saved_err, 2); CLOSE(saved_err); }
+    // Ripristina la modalità di buffering tipica del terminale (line-buffered su stdout, unbuffered su stderr)
+    setvbuf(stdout, NULL, _IOLBF, 0);
+    setvbuf(stderr, NULL, _IONBF, 0);
     // Riassunto finale
     char summary[200];
     int passed = TESTS_RUN - TESTS_FAIL;
